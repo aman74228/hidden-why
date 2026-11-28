@@ -81,12 +81,18 @@ shot("soil", T(8) - PRE, "05", 0.8, captionY=0.70, sfx=[{"name": "press-thump", 
 DEMO_B = T(10) + 0.86 - PRE  # just after "tunnels"
 PACKED = W("packed", T(10)) - 0.12
 SPILL = W("it", T(10)) - PRE
-shot("demo", T(9) - PRE, "06", 0.0, to=3.0, captionY=0.84, sfx=[{"name": "drip", "at": 1.5, "gain": -12}, {"name": "bubbles", "at": 2.0, "gain": -14}])
-shot("demo-tunnels", DEMO_B, "06", 3.0, to=3.0 + FREEZE, zoom=1.8, zoomAt=origin((0.24, 0.6), 1.8), holdZoom=0.05, captionY=0.88,
-     overlays=[{"kind": "label", "text": "TUNNELS", "at": 0.1, "pos": [0.43, 0.77], "scale": 1.0}])
-shot("demo-packed", PACKED, "06", 3.0, to=3.0 + FREEZE, zoom=1.8, zoomAt=origin((0.78, 0.6), 1.8), holdZoom=0.05, captionY=0.88,
-     overlays=[{"kind": "label", "text": "PACKED", "at": 0.1, "pos": [0.57, 0.77], "scale": 1.0}])
-shot("demo-spill", SPILL, "06", 3.0, captionY=0.68, sfx=[{"name": "water-splash", "at": 0.45, "gain": -12}])
+# both pots stay in frame for the whole demo, each with its 2x label centred under it (tracked):
+# live pour (0-3.0 s), the same frame held with a gentle push-in, then the spill-over plays
+def pot_labels(keys, pop):
+    """keys: [(t, left x, right x, y)] in shot time"""
+    return [{"kind": "label", "text": txt, "at": 0.3 if pop else 0.0, "noPop": not pop, "scale": 2.0,
+             "pos": [[t, max(0.245, lx) if k == 0 else rx, y] for t, lx, rx, y in keys]} for k, txt in enumerate(("TUNNELS", "PACKED"))]  # TUNNELS is wider than its pot: kept inside the frame
+shot("demo", T(9) - PRE, "06", 0.0, to=3.0, captionY=0.62, overlays=pot_labels([(0.0, 0.215, 0.765, 0.77), (2.9, 0.23, 0.74, 0.77)], True),
+     sfx=[{"name": "drip", "at": 1.5, "gain": -12}, {"name": "bubbles", "at": 2.0, "gain": -14}])
+shot("demo-hold", DEMO_B, "06", 3.0, to=3.0 + FREEZE, holdZoom=0.04, zoomAt=[0.5, 0.72], captionY=0.62,
+     overlays=pot_labels([(0.0, 0.23, 0.74, 0.77), (3.6, 0.22, 0.75, 0.772)], False))
+shot("demo-spill", SPILL, "06", 3.0, captionY=0.62, sfx=[{"name": "water-splash", "at": 0.45, "gain": -12}],
+     overlays=pot_labels([(0.0, 0.23, 0.74, 0.78), (0.6, 0.24, 0.735, 0.80), (1.0, 0.24, 0.75, 0.81), (1.3, 0.27, 0.75, 0.82), (1.6, 0.25, 0.75, 0.83), (1.85, 0.27, 0.76, 0.85)], False))
 # 11 seeds (07): reveal the seed piles, then two framings of a pile that just lies there
 SEEDS_B = W("carry", T(11)) - 0.3
 SEEDS_C = W("now", T(11)) - PRE
