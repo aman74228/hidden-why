@@ -32,7 +32,7 @@ export type Shot = SetSpec & {
   focusDist?: number | [number, number]; // metres, overrides the cast-based focus; [from, to] = rack focus over the shot
   sfx?: {name: string; at: number; volume?: number; dur?: number; gain?: number}[]; // public/sfx/<name>.mp3, `at` seconds into the shot
   // ---- shots cut from Google Flow clips (scripts/flow_prep.py upscales them) ----
-  flow?: {clip: string; from?: number; to?: number; freeze?: {at: number; dur: number; zoom?: number; cut?: {after: number; zoom: [number, number]; origin: [number, number]}}; clipDur?: number; zoom?: [number, number]; holdZoom?: number; zoomAt?: [number, number]};
+  flow?: {clip: string; from?: number; to?: number; zoomOver?: number; freeze?: {at: number; dur: number; zoom?: number; cut?: {after: number; zoom: [number, number]; origin: [number, number]}}; clipDur?: number; zoom?: [number, number]; holdZoom?: number; zoomAt?: [number, number]};
   overlays?: FlowOverlay[];
   captionY?: number; // fixed caption centre (fraction from top) for this shot
   allowFace?: string; // CHARACTERS.md rule 4: a declared, intended overlap with a face
@@ -40,7 +40,7 @@ export type Shot = SetSpec & {
 
 // overlays on Flow shots: price tags, a rubber stamp, a card landing on an object.
 // pos: [x, y] fractions, or keyframes [[t, x, y], ...] (seconds into the shot) to follow a moving object
-export type FlowOverlay = {kind: 'tag' | 'stamp' | 'card'; at: number; until?: number; pos?: [number, number] | [number, number, number][]; rot?: number; scale?: number; text?: string; label?: string; word?: string};
+export type FlowOverlay = {kind: 'tag' | 'stamp' | 'card' | 'label'; at: number; until?: number; noPop?: boolean; pos?: [number, number] | [number, number, number][]; rot?: number; scale?: number; text?: string; label?: string; word?: string};
 
 export type ShotList = {
   slug: string;

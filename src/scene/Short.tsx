@@ -58,7 +58,7 @@ export const Short: React.FC<{list: ShotList; words: Word[] | null}> = ({list, w
         );
       })}
 
-      {words && words.length && !(getInputProps() as {qaHands?: boolean}).qaHands ? <Captions words={words} offset={list.captionOffset ?? 0} placeAt={placeAt} /> : null}
+      {words && words.length && !(getInputProps() as {qaHands?: boolean; noCaptions?: boolean}).qaHands && !(getInputProps() as {noCaptions?: boolean}).noCaptions ? <Captions words={words} offset={list.captionOffset ?? 0} placeAt={placeAt} /> : null}
 
       {list.audio ? <Audio src={staticFile(list.audio)} /> : null}
       {list.music !== false ? <Audio src={staticFile('sfx/music.mp3')} volume={dB(-22)} loop /> : null}
