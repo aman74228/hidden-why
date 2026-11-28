@@ -102,7 +102,7 @@ export const FlowScene: React.FC<{shot: Shot; frames: number}> = ({shot, frames}
   const local = Math.min(clipFrame, avail);
   // hold: last frame + slow push-in; optional zoom over the whole shot
   const holdK = clipFrame > avail ? (clipFrame - avail) / Math.max(1, frames - 1 - fd - avail) : 0;
-  const zoom = (fl.zoom ? fl.zoom[0] + (fl.zoom[1] - fl.zoom[0]) * (frame / Math.max(1, frames - 1)) : 1) * (1 + (fl.holdZoom ?? 0.05) * holdK) * (1 + (fz?.zoom ?? 0.06) * ease(freezeK));
+  const zoom = (fl.zoom ? fl.zoom[0] + (fl.zoom[1] - fl.zoom[0]) * (fl.zoomOver ? 1 - Math.pow(1 - Math.min(1, frame / (fl.zoomOver * fps)), 2) : frame / Math.max(1, frames - 1)) : 1) * (1 + (fl.holdZoom ?? 0.05) * holdK) * (1 + (fz?.zoom ?? 0.06) * ease(freezeK));
   if (qaHands) return <AbsoluteFill style={{background: '#000'}} />;
   const cards = shot.titleCards ?? (shot.titleCard ? [shot.titleCard] : []);
   return (

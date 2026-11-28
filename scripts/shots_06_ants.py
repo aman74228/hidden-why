@@ -45,8 +45,10 @@ def shot(sid, t0, clip, frm, **kw):
 # 1 hook: Nik mid-question (his own voice), punch-in to 09's close-up framing; hook text 0-2 s
 # zoom 1.5 maps Nik's face (0.49, 0.34) onto where 09's last frame has it (0.54, 0.33): same size, same place
 Z1 = 1.5
-shot("hook", 0.0, "01", L1["from"], zoom=Z1, zoomAt=[round((0.54 - 0.49 * Z1) / (1 - Z1), 4), round((0.33 - 0.34 * Z1) / (1 - Z1), 4)], captionY=0.9,
-     overlays=[{"kind": "card", "word": "NO MORE ANTS?", "at": 0.0, "until": 2.0, "noPop": True, "pos": [0.5, 0.765], "scale": 2.0}])
+# then a quick ease-out pull-back to 1.1x by 1.0 s, so the ants on his finger are in frame on "ants" (1.16 s);
+# the hook card rides up off them as the frame widens
+shot("hook", 0.0, "01", L1["from"], zoomRange=[Z1, 1.1], zoomOver=1.0, zoomAt=[round((0.54 - 0.49 * Z1) / (1 - Z1), 4), round((0.33 - 0.34 * Z1) / (1 - Z1), 4)], captionY=0.9,
+     overlays=[{"kind": "card", "word": "NO MORE ANTS?", "at": 0.0, "until": 2.0, "noPop": True, "pos": [[0.0, 0.5, 0.765], [1.0, 0.5, 0.6]], "scale": 2.0}])
 # 2 the bet: Vik slaps down the sandwich, "Good! Nobody would even notice!" (his own voice)
 shot("bet", T(2), "02", L2["from"], captionY=0.86, sfx=[{"name": "plate-clink", "at": 0.05, "gain": -10}])
 # 3 punch-in on the sandwich: "Vik bets his whole picnic on it."
@@ -121,6 +123,7 @@ for i, s in enumerate(S):
     if "zoom" in s: fl["zoom"] = [s["zoom"], s["zoom"]]
     if "zoomRange" in s: fl["zoom"] = s["zoomRange"]
     if "zoomAt" in s: fl["zoomAt"] = s["zoomAt"]
+    if "zoomOver" in s: fl["zoomOver"] = s["zoomOver"]
     if "holdZoom" in s: fl["holdZoom"] = s["holdZoom"]
     if "freeze" in s:
         fz = s["freeze"]
