@@ -93,10 +93,14 @@ shot("seeds-pile", SEEDS_B, "07", 2.4, to=2.4 + FREEZE, zoom=1.8, zoomAt=origin(
 shot("seeds-lie", SEEDS_C, "07", 2.4, to=2.4 + FREEZE, zoom=2.6, zoomAt=origin((0.45, 0.74), 2.6), holdZoom=0.06, captionY=0.62)
 # 12 pull back to the thinning forest: the rest of 07, ending on its last frame
 shot("forest", T(12) - PRE, "07", "END", captionY=0.70)
-# 13 payoff (08): the buried picnic, then Nik's thumbs-up and Vik laughing; ding on Vik's face
-PAY_B = W("leaves", T(13)) + 0.55
-shot("payoff", T(13) - PRE, "08", 0.0, captionY=0.70)
-shot("payoff-laugh", PAY_B, "08", 5.2, captionY=0.70, payoff=True, payoffWord="after")
+# 13 payoff (08, re-generated: Vik alone): "And Vik's picnic? Buried under rotting leaves." on his
+# nose-pinch (clip 1.4-2.9 s: played, then frozen on a punch-in to his face = the thumbnail frame);
+# "Turns out he'd miss them after all." on his defeated look at the returning ant (4.4-5.6 s) and
+# the reluctant thumbs-up (6.4 s+). Ding on the defeated face ("miss"), nobody laughing.
+PAY_B = W("turns", T(13)) - 0.36
+shot("payoff", T(13) - PRE, "08", 1.2, freeze={"at": 2.6, "cut": {"after": 0.0, "zoom": [1.8, 1.9], "origin": origin((0.5, 0.3), 1.8)}, "zoom": 0.0},
+     captionY=0.80)
+shot("payoff-ant", PAY_B, "08", 4.4, captionY=0.70, payoff=True, payoffWord="miss")
 # 14 loop: Nik with an ant on his magnifier looks up; its last frame cuts to frame 0
 shot("loop", T(14) - PRE, "09", "END", captionY=0.82)
 

@@ -488,26 +488,43 @@
    "cast": [],
    "flow": {
     "clip": "flow/06/08.mp4",
-    "from": 0.0,
-    "clipDur": 8.043
+    "from": 1.2,
+    "clipDur": 8.043,
+    "freeze": {
+     "at": 2.6,
+     "dur": 1.4,
+     "zoom": 0.0,
+     "cut": {
+      "after": 0.0,
+      "zoom": [
+       1.8,
+       1.9
+      ],
+      "origin": [
+       0.5,
+       0.05
+      ]
+     }
+    },
+    "to": 2.61
    },
-   "captionY": 0.7,
+   "captionY": 0.8,
    "sfx": []
   },
   {
-   "id": "payoff-laugh",
+   "id": "payoff-ant",
    "duration": 2.3667,
    "set": "studio",
    "cast": [],
    "flow": {
     "clip": "flow/06/08.mp4",
-    "from": 5.2,
+    "from": 4.4,
     "clipDur": 8.043
    },
    "captionY": 0.7,
    "sfx": [],
    "payoff": true,
-   "payoffAt": 1.36
+   "payoffAt": 0.98
   },
   {
    "id": "loop",
