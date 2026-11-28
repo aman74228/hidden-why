@@ -46,8 +46,8 @@
  },
  "ambience": {
   "file": "audio/06-ants.ambience.wav",
-  "lufs": -30.5,
-  "true_peak_dbtp": -15.7
+  "lufs": -30.6,
+  "true_peak_dbtp": -15.8
  },
  "checks_offending_seconds": [],
  "checks": {
