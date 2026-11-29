@@ -25,6 +25,7 @@ def clip_dur(n):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(DIR / f"{n}.mp4")],
                                 capture_output=True, text=True, check=True).stdout)
 D = {p.stem: round(clip_dur(p.stem), 3) for p in DIR.glob("*.mp4")}
+D["derived/05-unlit"] = round(clip_dur("derived/05-unlit"), 3)
 
 def origin(c, z):
     """zoom origin that puts source point c at the frame centre, clamped so no edge shows"""
@@ -79,17 +80,19 @@ shot("burst", B04, "04", 0.0, freeze={"at": 5.6, "zoom": 0.05}, captionY=0.84,
 # clip 05's flames never go out, so the dying is a hard cut: 05 fully lit up to "Then the fires", then
 # exactly on "go" an unlit shot, clip 08's first frame cropped tight on the cold grill and raw sausages
 # (the lit candles behind are out of frame), held with a slow push-in through "...dies at once."
-GO = round(W("go", T(8)), 3)
-shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
-# three framings of the cold grill (~2 s each, all under 3 s), pushing in on the raw sausages; every window
-# starts below y 0.65 of 08's first frame, so Vik's hands, tongs and jacket stay out
 def below(z, cx, top=0.652):
     return [round(min(1.0, max(0.0, (0.5 - cx * z) / (1 - z))), 4), round(min(1.0, max(0.0, (0 - top * z) / (1 - z))), 4)]
-U = (W("go", T(8)), W("so", T(8) + 2.0) - PRE, W("grill", T(8)) - PRE)
-shot("unlit", round(U[0], 3), "08", 0.0, to=0.05, zoom=2.8, zoomAt=below(2.8, 0.47), grade=1.3, contrast=0.85, captionY=0.72,
+GO = round(W("go", T(8)), 3)
+OUT8 = round(W("out", T(8)), 3)          # hard cut exactly on "out"
+CANDLE_END = round(W("stove", T(8)) - 0.39, 3)  # in the comma pause after "candle," (keeps (b) at 3.0 s)
+# a) clip 05 fully lit up to "out"
+shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
+# b) clip 05 after its dim, every flame baked out (scripts/flow_unlit.py: masked flames, dimmed glow, bluer),
+#    slow push-in along the table; lanterns and grill stay out of frame
+shot("unlit-table", OUT8, "derived/05-unlit", 0.6, zoomRange=[1.2, 1.38], zoomAt=[0.0, 1.0], captionY=0.62,
      sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
-shot("unlit-mid", round(U[1], 3), "08", 0.0, to=0.05, zoom=3.2, zoomAt=below(3.2, 0.46), grade=1.3, contrast=0.85, captionY=0.72)
-shot("unlit-close", round(U[2], 3), "08", 0.0, to=0.05, zoom=3.6, zoomAt=below(3.6, 0.44), holdZoom=0.0, grade=1.3, contrast=0.85, captionY=0.72)
+# c) one cold-grill framing from clip 08 (widest crop below Vik's hands)
+shot("unlit-grill", CANDLE_END, "08", 0.0, to=0.05, zoom=2.9, zoomAt=below(2.9, 0.47, 0.65), grade=1.3, contrast=0.85, captionY=0.72)
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
 J0 = T(9) - PRE
