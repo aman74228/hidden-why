@@ -44,8 +44,8 @@
  },
  "ambience": {
   "file": "audio/07-ocean-salt.ambience.wav",
-  "lufs": -30.9,
-  "true_peak_dbtp": -16.4
+  "lufs": -30.8,
+  "true_peak_dbtp": -16.3
  },
  "checks_offending_seconds": [],
  "checks": {

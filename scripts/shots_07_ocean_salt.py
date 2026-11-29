@@ -69,9 +69,11 @@ shot("salt-mound", W("spread", T(4)) - PRE, "03", 2.3, zoom=1.35, zoomAt=[0.5, 1
 shot("salt-tower", W("it", T(4) + 3.0) - PRE, "03", "END", captionY=0.70, overlays=[{**SALT, "at": 0.0, "noPop": True}])
 # --- after 15 s ---------------------------------------------------------------------------------
 # 5 the reef: the salt sparkles away, the water goes clear; then the fish start to panic
-shot("reef", T(5) - PRE, "04", 0.3, captionY=0.78,
+# one wide reef framing for the whole line (no close-up on the blue fish; the clip's own camera pushes in
+# on him from ~3 s): play to 2.2 s (school + last sparkles vanishing), then hold that wide frame with a slow
+# push-in toward the school at upper right, so the blue fish stays small and off-centre
+shot("reef", T(5) - PRE, "04", 0.3, freeze={"at": 1.9, "dur": None, "zoom": 0.12}, zoomAt=[0.95, 0.2], captionY=0.78,
      sfx=[{"name": "shimmer", "at": 0.5, "gain": -16}] + [{"name": "pop-soft", "at": t, "gain": -15} for t in (0.9, 1.3, 1.7)] + [{"name": "bubbles", "at": 1.0, "gain": -18}])
-shot("reef-fish", W("and", T(5) + 2.4) - PRE, "04", 4.0, zoom=1.3, zoomAt=[0.2, 0.55], captionY=0.80)
 # 6 puffed-up, queasy fish (05)
 shot("puffed", T(6) - PRE, "05", 0.0, zoomRange=[1.0, 1.15], zoomAt=[0.45, 0.5], captionY=0.80, sfx=[{"name": "bubbles", "at": 0.6, "gain": -16}])
 # 7 the currents (new Flow clip 10; placeholder until it exists)
@@ -117,7 +119,7 @@ for i, s in enumerate(S):
     if "freeze" in s:  # hold the clip at `at` (seconds into the shot) for whatever the clip can't cover
         fz = dict(s["freeze"])
         at_clip = round(frm + fz["at"], 3)
-        fd = round(dur - (D[clip] - frm), 3)
+        fd = round(dur - fz["at"], 3) if s["id"] == "reef" else round(dur - (D[clip] - frm), 3)
         fl["freeze"] = {"at": at_clip, "dur": max(0.0, fd), "zoom": fz.get("zoom", 0.05)}
     left = min(fl.get("to", 99), D[clip]) - frm + fl.get("freeze", {}).get("dur", 0)
     if dur > left + 0.02 and "holdZoom" not in fl and "to" not in fl:

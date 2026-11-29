@@ -248,13 +248,22 @@
   },
   {
    "id": "reef",
-   "duration": 2.6,
+   "duration": 5.1667,
    "set": "studio",
    "cast": [],
    "flow": {
     "clip": "flow/07/04.mp4",
     "from": 0.3,
-    "clipDur": 8.043
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.95,
+     0.2
+    ],
+    "freeze": {
+     "at": 2.2,
+     "dur": 3.267,
+     "zoom": 0.12
+    }
    },
    "captionY": 0.78,
    "sfx": [
@@ -284,27 +293,6 @@
      "gain": -18
     }
    ]
-  },
-  {
-   "id": "reef-fish",
-   "duration": 2.5667,
-   "set": "studio",
-   "cast": [],
-   "flow": {
-    "clip": "flow/07/04.mp4",
-    "from": 4.0,
-    "clipDur": 8.043,
-    "zoomAt": [
-     0.2,
-     0.55
-    ],
-    "zoom": [
-     1.3,
-     1.3
-    ]
-   },
-   "captionY": 0.8,
-   "sfx": []
   },
   {
    "id": "puffed",
