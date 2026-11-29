@@ -1,4 +1,4 @@
-// Hidden Why palette — warm saffron-gold key, indigo-teal shadows, never pure black.
+// Vik vs Gus palette — warm saffron-gold key, indigo-teal shadows, never pure black.
 export const W = 1080;
 export const H = 1920;
 export const FPS = 30;

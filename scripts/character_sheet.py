@@ -84,7 +84,7 @@ def swatches(d, x, y, pal, cols, dx, dy):
         d.rectangle((cx, cy, cx + 58, cy + 58), fill=hx, outline=(0, 0, 0), width=2)
         d.text((cx + 64, cy + 4), nm, font=F4, fill=WH); d.text((cx + 64, cy + 28), hx.upper(), font=F4, fill=WH)
 sheet = Image.new("RGB", (W, 5400), BG); d = ImageDraw.Draw(sheet)
-d.text((30, 24), "Hidden Why: character model sheet", font=F1, fill=ACC)
+d.text((30, 24), "Vik vs Gus: character model sheet", font=F1, fill=ACC)
 d.text((30, 92), "Rendered from the production rigs (src/characters, src/sets/emus.tsx) by scripts/character_sheet.py. Flat 2D parts, 4 px ink outline, palette as in code. Rules: CHARACTERS.md", font=F4, fill=WH)
 y, pw, ph, eh = 140, 240, 400, 230
 for n in CAST:

@@ -1,9 +1,9 @@
 ---
 name: cartoon-3d-short
-description: Look-and-pipeline playbook for Hidden Why Shorts — flat 2D cast (Nik, Vik, Gus) inside lit, textured 3D toon sets, gliding cameras, bloom, light beams, particles and grain, rendered with three.js inside Remotion. Use when building or rebuilding any Hidden Why Short's visuals, or when asked to "use the cartoon short skill". Adapted from mromidev/claude-animated-shorts (MIT); CLAUDE.md rules always win.
+description: Look-and-pipeline playbook for Vik vs Gus Shorts — flat 2D cast (Nik, Vik, Gus) inside lit, textured 3D toon sets, gliding cameras, bloom, light beams, particles and grain, rendered with three.js inside Remotion. Use when building or rebuilding any Vik vs Gus Short's visuals, or when asked to "use the cartoon short skill". Adapted from mromidev/claude-animated-shorts (MIT); CLAUDE.md rules always win.
 ---
 
-# Cartoon 3D Short — Hidden Why edition
+# Cartoon 3D Short — Vik vs Gus edition
 
 Upstream: mromidev/claude-animated-shorts (MIT, see LICENSE). We keep its look
 targets and techniques, but **our cast, stories, audio rules and studio code**.

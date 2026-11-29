@@ -68,7 +68,7 @@ Waves and gulls ambience (01, 02, 09, from clip audio at −30 LUFS), salt spark
   The ocean holds enough salt to bury every continent under a layer taller than a skyscraper. So what happens if it all disappears?
 
   #whatif #ocean #science
-- **Tags:** what if the ocean had no salt, why is the ocean salty, ocean salt, ocean currents explained, thermohaline circulation, what if, science explained, animated what if, ocean facts, hidden why
+- **Tags:** what if the ocean had no salt, why is the ocean salty, ocean salt, ocean currents explained, thermohaline circulation, what if, science explained, animated what if, ocean facts, vik vs gus
 - **Settings:** Not made for kids · Education, Type: Concept overview · Altered or synthetic: No · Comments on
 - **Pinned comment:** "Would you still drink it? 🌊🧂"
 - **Thumbnail frame:** Vik on the frozen beach with his rock-hard ice cream

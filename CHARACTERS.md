@@ -1,4 +1,4 @@
-# CHARACTERS: the Hidden Why cast (model sheet + hard rules)
+# CHARACTERS: the Vik vs Gus cast (model sheet + hard rules)
 
 Read with CLAUDE.md and LESSONS.md before every Short. The model sheet is
 **public/characters/sheet.png**, rendered from the production rigs by

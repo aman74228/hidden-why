@@ -1,4 +1,4 @@
-# Hidden Why — motion studio
+# Vik vs Gus — motion studio
 
 One reusable Remotion + React Three Fiber studio (1080×1920, 30 fps). Rules: see `CLAUDE.md`.
 
