@@ -54,11 +54,14 @@ shot("scoop", 0.0, "01", 0.3, zoomRange=[Z0, 1.15], zoomOver=1.0, zoomAt=place((
 shot("hook", LEAD, "01", L1["from"], captionY=0.88, overlays=[{**HOOK, "until": 2.0 - LEAD, "pos": [0.5, 0.74]}])
 # 2 the bet, Vik's own voice: wide, then a punch-in on Vik and the cone at "Free drinking water"
 shot("bet", T(2), "02", L2["from"], captionY=0.86, sfx=[])
-shot("bet-cone", W("free", T(2)) - PRE, "02", None, zoom=1.3, zoomAt=origin((0.68, 0.38), 1.3), captionY=0.86)
+BETCARD = {"kind": "card", "label": "The bet", "word": "VIK'S ICE CREAM", "pos": [0.5, 0.9], "scale": 1.2}
+BET_IN = 5.0
+shot("bet-cone", W("free", T(2)) - PRE, "02", None, zoom=1.3, zoomAt=origin((0.68, 0.38), 1.3), captionY=0.66,
+     overlays=[{**BETCARD, "at": round(BET_IN - (W("free", T(2)) - PRE), 2)}])
 # 3 the cone close-up (02's tail): "Vik bets his ice cream it would be perfect."
 # the bet card sits low (under the cone): a top card would cover Vik's face in this close-up
 shot("icecream", T(3) - PRE, "02", None, holdZoom=0.04, zoomAt=[0.3, 0.45], captionY=0.66,
-     overlays=[{"kind": "card", "label": "The bet", "word": "VIK'S ICE CREAM", "at": 0.1, "pos": [0.5, 0.9], "scale": 1.2}])
+     overlays=[{**BETCARD, "at": 0.0, "noPop": True}])
 # 4 the salt on the land (03): cast tiny under the tower, the mound rising, the salt reaching the top
 SALT = {"kind": "card", "label": "Ocean salt on land", "word": "150 M+ DEEP", "pos": [0.5, 0.1], "scale": 0.95}
 shot("salt", T(4) - PRE, "03", 0.0, captionY=0.70, overlays=[{**SALT, "at": 0.25}], sfx=[{"name": "grit-trickle", "at": 1.4, "gain": -14}])
@@ -72,14 +75,16 @@ shot("reef-fish", W("and", T(5) + 2.4) - PRE, "04", 4.0, zoom=1.3, zoomAt=[0.2, 
 # 6 puffed-up, queasy fish (05)
 shot("puffed", T(6) - PRE, "05", 0.0, zoomRange=[1.0, 1.15], zoomAt=[0.45, 0.5], captionY=0.80, sfx=[{"name": "bubbles", "at": 0.6, "gain": -16}])
 # 7 the currents (new Flow clip 10; placeholder until it exists)
-if HAVE10:
+if HAVE10:  # the full 8 s, no hold: the next cut (Gus's demo) moves up to where the clip ends
     shot("currents", T(7) - PRE, "10", 0.0, captionY=0.80)
+    DEMO_T0 = T(7) - PRE + D["10"]
 else:
     shot("currents", T(7) - PRE, "04", 6.0, to=6.0 + FREEZE, holdZoom=0.06, zoomAt=[0.5, 0.5], captionY=0.80, placeholder="clip 10 (currents) not added yet")
+    DEMO_T0 = T(8) - PRE
 # 8 Gus's demo (06): salty blue plunges, fresh yellow drifts on top; labels for the two layers
-shot("demo", T(8) - PRE, "06", 0.3, captionY=0.66,
+shot("demo", DEMO_T0, "06", round(0.3 - (T(8) - PRE - DEMO_T0), 3), captionY=0.66,
      overlays=[{"kind": "label", "text": "SALTY", "at": 0.9, "scale": 1.9, "pos": [0.45, 0.87]},
-               {"kind": "label", "text": "FRESH", "at": round(W("fresh", T(8)) - (T(8) - PRE), 2), "scale": 1.9, "pos": [0.45, 0.41]}],
+               {"kind": "label", "text": "FRESH", "at": round(W("fresh", T(8)) - DEMO_T0, 2), "scale": 1.9, "pos": [0.45, 0.41]}],
      sfx=[{"name": "drip", "at": 0.4, "gain": -12}, {"name": "bubbles", "at": 1.2, "gain": -12}, {"name": "drip", "at": 2.4, "gain": -14}])
 # 9-10 the northern harbour (07): play, hold on the dark water under line 9's "much colder", then it freezes
 # hold at clip 2.4 s (dark open water, just before the ice) so the freeze lands on line 10
