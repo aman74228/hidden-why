@@ -1,0 +1,398 @@
+{
+ "slug": "08-no-oxygen",
+ "engine": "chatterbox/original",
+ "seed": 1750,
+ "cfg_weight": 0.3,
+ "stretch": 0.9,
+ "flow_lines": [
+  1,
+  2
+ ],
+ "total_s": 62.21,
+ "words": 184,
+ "wpm_overall": 177.5,
+ "wpm_speech_only": 197.8,
+ "render": [],
+ "lines": [
+  {
+   "n": 1,
+   "start_s": 0.0,
+   "seconds": 3.85,
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "try": "flow",
+   "wer": 0.0,
+   "diff": [],
+   "heard": "What if the world lost oxygen for 5 seconds?",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 2,
+   "start_s": 4.1,
+   "seconds": 1.85,
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "try": "flow",
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Easy! I'll just hold my breath.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 3,
+   "start_s": 6.2,
+   "seconds": 1.95,
+   "pause_after": 0.3,
+   "exaggeration": 0.7,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Vic bets his whole barbecue on it.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 4,
+   "start_s": 8.45,
+   "seconds": 7.83,
+   "pause_after": 0.3,
+   "exaggeration": 0.55,
+   "try": 2,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Oxygen is about a fifth of the air, so when it vanishes, the air pressure suddenly drops, like jumping two kilometers up a mountain in a blink.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "air.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.31,
+      "added": 0.04
+     }
+    ],
+    [
+     "vanishes,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.32,
+      "added": -0.14
+     }
+    ],
+    [
+     "drops,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.27,
+      "added": -0.09
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 5,
+   "start_s": 16.58,
+   "seconds": 1.84,
+   "pause_after": 0.3,
+   "exaggeration": 0.65,
+   "try": 3,
+   "wer": 0.143,
+   "diff": [
+    [
+     "ear",
+     "year"
+    ]
+   ],
+   "heard": "Every year on the planet goes pop.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 6,
+   "start_s": 18.72,
+   "seconds": 5.5,
+   "pause_after": 0.35,
+   "exaggeration": 0.65,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "and Vicks held breath, the air in his lungs swells by about a quarter and forces its way straight out.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "breath?",
+     "question",
+     0.4,
+     {
+      "natural": 0.37,
+      "added": 0.03
+     }
+    ],
+    [
+     "quarter,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 7,
+   "start_s": 24.57,
+   "seconds": 4.08,
+   "pause_after": 0.35,
+   "exaggeration": 0.5,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "That's why pilots are trained never to hold their breath when a cabin loses pressure.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 8,
+   "start_s": 29.0,
+   "seconds": 6.5,
+   "pause_after": 0.35,
+   "exaggeration": 0.6,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Then the fires go out. Fire needs oxygen, so every candle, stove, and grill on Earth dies at once.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "out.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.44,
+      "added": -0.09
+     }
+    ],
+    [
+     "oxygen,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ],
+    [
+     "candle,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 9,
+   "start_s": 35.85,
+   "seconds": 6.51,
+   "pause_after": 0.4,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Gus puts a glass jar over a candle. The flame eats the oxygen inside, shrinks, and goes out.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "candle.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.54,
+      "added": -0.19
+     }
+    ],
+    [
+     "inside,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.05,
+      "added": 0.13
+     }
+    ],
+    [
+     "shrinks…",
+     "ellipsis",
+     0.55,
+     {
+      "natural": 0.09,
+      "added": 0.46
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 10,
+   "start_s": 42.76,
+   "seconds": 4.83,
+   "pause_after": 0.35,
+   "exaggeration": 0.55,
+   "try": 2,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Car engines burn fuel with oxygen too, so on every road, they cough and stall.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "too,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.06,
+      "added": 0.12
+     }
+    ],
+    [
+     "road,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.08,
+      "added": 0.1
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 11,
+   "start_s": 47.94,
+   "seconds": 3.61,
+   "pause_after": 0.3,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Five seconds later, the oxygen is back. Ears pop again.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "later,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.04,
+      "added": 0.14
+     }
+    ],
+    [
+     "back.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.52,
+      "added": -0.17
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 12,
+   "start_s": 51.85,
+   "seconds": 1.98,
+   "pause_after": 0.55,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "but the flames don't relight themselves.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 13,
+   "start_s": 54.38,
+   "seconds": 5.12,
+   "pause_after": 0.4,
+   "exaggeration": 0.75,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "and Vic's barbecue, a cold grill, raw sausages, and he couldn't even hold his breath.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "barbecue?",
+     "question",
+     0.4,
+     {
+      "natural": 0.24,
+      "added": 0.16
+     }
+    ],
+    [
+     "grill,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.05,
+      "added": 0.13
+     }
+    ],
+    [
+     "sausages,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.07,
+      "added": 0.11
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 14,
+   "start_s": 59.9,
+   "seconds": 2.31,
+   "pause_after": 0.0,
+   "exaggeration": 0.6,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "So the next time you blow out a candle, ask.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "candle,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.04,
+      "added": 0.14
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  }
+ ]
+}

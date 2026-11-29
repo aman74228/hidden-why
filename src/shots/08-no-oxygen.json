@@ -1,0 +1,441 @@
+{
+ "slug": "08-no-oxygen",
+ "title": "What If the World Lost Oxygen for 5 Seconds?",
+ "audio": "vo/08-no-oxygen.mp3",
+ "kind": "flow",
+ "music": false,
+ "sfx": false,
+ "ambience": {
+  "file": "audio/08-no-oxygen.ambience.wav",
+  "lufs": -30.0
+ },
+ "payoffHold": 0.5,
+ "shots": [
+  {
+   "id": "puff",
+   "duration": 0.9,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/01.mp4",
+    "from": 0.35,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.85,
+     0.0
+    ],
+    "zoom": [
+     1.2,
+     1.2
+    ]
+   },
+   "captionY": 0.88,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "word": "NO OXYGEN FOR 5 SECONDS?",
+     "at": 0.0,
+     "noPop": true,
+     "scale": 1.12,
+     "pos": [
+      0.5,
+      0.78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hook",
+   "duration": 1.5667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/01.mp4",
+    "from": 4.1,
+    "clipDur": 8.043
+   },
+   "captionY": 0.9,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "word": "NO OXYGEN FOR 5 SECONDS?",
+     "at": 0.0,
+     "noPop": true,
+     "scale": 1.12,
+     "pos": [
+      0.5,
+      0.78
+     ],
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "id": "hook-close",
+   "duration": 1.6333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/01.mp4",
+    "from": 5.667,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.6929,
+     0.0371
+    ],
+    "zoom": [
+     1.35,
+     1.35
+    ]
+   },
+   "captionY": 0.86,
+   "sfx": []
+  },
+  {
+   "id": "bet",
+   "duration": 2.0333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/02.mp4",
+    "from": 1.45,
+    "clipDur": 8.043
+   },
+   "captionY": 0.62,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "The bet",
+     "word": "VIK'S BARBECUE",
+     "at": 0.45,
+     "pos": [
+      0.5,
+      0.92
+     ],
+     "scale": 1.15
+    }
+   ]
+  },
+  {
+   "id": "grill",
+   "duration": 2.2667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/02.mp4",
+    "from": 5.0,
+    "clipDur": 8.043,
+    "zoomAt": [
+     1.0,
+     1.0
+    ],
+    "zoom": [
+     1.65,
+     1.65
+    ]
+   },
+   "captionY": 0.62,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "The bet",
+     "word": "VIK'S BARBECUE",
+     "at": 0.0,
+     "pos": [
+      0.5,
+      0.92
+     ],
+     "scale": 1.15,
+     "noPop": true
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "duration": 2.2,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/03.mp4",
+    "from": 0.0,
+    "clipDur": 8.043
+   },
+   "captionY": 0.78,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "Oxygen",
+     "word": "= 21% OF AIR",
+     "at": 0.1,
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "scale": 1.05
+    }
+   ]
+  },
+  {
+   "id": "chips-swell",
+   "duration": 2.9333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/03.mp4",
+    "from": 1.6,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.2833,
+     0.9333
+    ],
+    "zoom": [
+     1.3,
+     1.3
+    ],
+    "freeze": {
+     "at": 3.2,
+     "dur": 1.333,
+     "zoom": 0.05
+    },
+    "to": 3.21
+   },
+   "captionY": 0.86,
+   "sfx": [
+    {
+     "name": "paper-rustle",
+     "at": 0.3,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "mountain",
+   "duration": 3.0,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/03.mp4",
+    "from": 3.45,
+    "clipDur": 8.043
+   },
+   "captionY": 0.82,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "Like jumping",
+     "word": "2 KM UP A MOUNTAIN",
+     "at": 0.1,
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "scale": 1.05
+    }
+   ]
+  },
+  {
+   "id": "ears",
+   "duration": 2.1333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/03.mp4",
+    "from": 6.45,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.5,
+     0.1914
+    ],
+    "zoom": [
+     1.35,
+     1.35
+    ],
+    "holdZoom": 0.05
+   },
+   "captionY": 0.84,
+   "sfx": [
+    {
+     "name": "pop-soft",
+     "at": 1.38,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "held",
+   "duration": 0.8333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/02.mp4",
+    "from": 6.0,
+    "clipDur": 8.043
+   },
+   "captionY": 0.64,
+   "sfx": []
+  },
+  {
+   "id": "burst",
+   "duration": 9.4333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/04.mp4",
+    "from": 0.0,
+    "clipDur": 8.043,
+    "freeze": {
+     "at": 5.6,
+     "dur": 3.833,
+     "zoom": 0.05
+    },
+    "to": 5.61
+   },
+   "captionY": 0.84,
+   "sfx": [
+    {
+     "name": "pop-soft",
+     "at": 3.3,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "flames",
+   "duration": 1.6,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/05.mp4",
+    "from": 0.55,
+    "clipDur": 8.043
+   },
+   "captionY": 0.84,
+   "sfx": [
+    {
+     "name": "drip",
+     "at": 1.2,
+     "gain": -21
+    },
+    {
+     "name": "drip",
+     "at": 1.4,
+     "gain": -21
+    },
+    {
+     "name": "drip",
+     "at": 1.65,
+     "gain": -21
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "duration": 5.2667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/05.mp4",
+    "from": 2.4,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.0,
+     1.0
+    ],
+    "zoom": [
+     1.35,
+     1.35
+    ]
+   },
+   "captionY": 0.62,
+   "sfx": []
+  },
+  {
+   "id": "jar",
+   "duration": 6.9,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/06.mp4",
+    "from": 0.0,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.62,
+     0.72
+    ],
+    "freeze": {
+     "at": 3.0,
+     "dur": 2.06,
+     "zoom": 0.06
+    }
+   },
+   "captionY": 0.88,
+   "sfx": [
+    {
+     "name": "plate-clink",
+     "at": 2.4,
+     "gain": -10
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "OXYGEN USED UP",
+     "at": 4.72,
+     "scale": 1.1,
+     "pos": [
+      0.62,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street",
+   "duration": 8.0333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/07.mp4",
+    "from": 0.0,
+    "clipDur": 8.043
+   },
+   "captionY": 0.84,
+   "sfx": []
+  },
+  {
+   "id": "payoff",
+   "duration": 9.1,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/08.mp4",
+    "from": 0.0,
+    "clipDur": 8.043,
+    "holdZoom": 0.05
+   },
+   "captionY": 0.7,
+   "sfx": [],
+   "payoff": true,
+   "payoffAt": 8.46
+  },
+  {
+   "id": "loop",
+   "duration": 2.3667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/08/09.mp4",
+    "from": 5.676,
+    "clipDur": 8.043
+   },
+   "captionY": 0.88,
+   "sfx": []
+  }
+ ]
+}

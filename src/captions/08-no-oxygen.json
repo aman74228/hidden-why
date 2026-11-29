@@ -1,0 +1,922 @@
+[
+ {
+  "word": "What",
+  "start": 0.0,
+  "end": 1.18
+ },
+ {
+  "word": "if",
+  "start": 1.18,
+  "end": 1.36
+ },
+ {
+  "word": "the",
+  "start": 1.36,
+  "end": 1.5
+ },
+ {
+  "word": "world",
+  "start": 1.5,
+  "end": 1.78
+ },
+ {
+  "word": "lost",
+  "start": 1.78,
+  "end": 2.14
+ },
+ {
+  "word": "oxygen",
+  "start": 2.14,
+  "end": 2.62
+ },
+ {
+  "word": "for",
+  "start": 2.62,
+  "end": 2.98
+ },
+ {
+  "word": "five",
+  "start": 2.98,
+  "end": 3.32
+ },
+ {
+  "word": "seconds?",
+  "start": 3.32,
+  "end": 3.56
+ },
+ {
+  "word": "Easy!",
+  "start": 4.1,
+  "end": 4.54
+ },
+ {
+  "word": "I'll",
+  "start": 4.92,
+  "end": 5.04
+ },
+ {
+  "word": "just",
+  "start": 5.04,
+  "end": 5.12
+ },
+ {
+  "word": "hold",
+  "start": 5.12,
+  "end": 5.32
+ },
+ {
+  "word": "my",
+  "start": 5.32,
+  "end": 5.48
+ },
+ {
+  "word": "breath!",
+  "start": 5.48,
+  "end": 5.72
+ },
+ {
+  "word": "Vik",
+  "start": 6.2,
+  "end": 6.48
+ },
+ {
+  "word": "bets",
+  "start": 6.48,
+  "end": 6.72
+ },
+ {
+  "word": "his",
+  "start": 6.72,
+  "end": 6.92
+ },
+ {
+  "word": "whole",
+  "start": 6.92,
+  "end": 7.18
+ },
+ {
+  "word": "barbecue",
+  "start": 7.18,
+  "end": 7.56
+ },
+ {
+  "word": "on",
+  "start": 7.56,
+  "end": 7.86
+ },
+ {
+  "word": "it.",
+  "start": 7.86,
+  "end": 8.04
+ },
+ {
+  "word": "Oxygen",
+  "start": 8.45,
+  "end": 9.03
+ },
+ {
+  "word": "is",
+  "start": 9.03,
+  "end": 9.23
+ },
+ {
+  "word": "about",
+  "start": 9.23,
+  "end": 9.43
+ },
+ {
+  "word": "a",
+  "start": 9.43,
+  "end": 9.57
+ },
+ {
+  "word": "fifth",
+  "start": 9.57,
+  "end": 9.73
+ },
+ {
+  "word": "of",
+  "start": 9.73,
+  "end": 9.91
+ },
+ {
+  "word": "the",
+  "start": 9.91,
+  "end": 10.05
+ },
+ {
+  "word": "air.",
+  "start": 10.05,
+  "end": 10.31
+ },
+ {
+  "word": "So",
+  "start": 10.67,
+  "end": 10.87
+ },
+ {
+  "word": "when",
+  "start": 10.87,
+  "end": 11.01
+ },
+ {
+  "word": "it",
+  "start": 11.01,
+  "end": 11.11
+ },
+ {
+  "word": "vanishes,",
+  "start": 11.11,
+  "end": 11.65
+ },
+ {
+  "word": "the",
+  "start": 12.01,
+  "end": 12.07
+ },
+ {
+  "word": "air",
+  "start": 12.07,
+  "end": 12.25
+ },
+ {
+  "word": "pressure",
+  "start": 12.25,
+  "end": 12.55
+ },
+ {
+  "word": "suddenly",
+  "start": 12.55,
+  "end": 12.95
+ },
+ {
+  "word": "drops,",
+  "start": 12.95,
+  "end": 13.31
+ },
+ {
+  "word": "like",
+  "start": 13.6,
+  "end": 13.78
+ },
+ {
+  "word": "jumping",
+  "start": 13.78,
+  "end": 14.04
+ },
+ {
+  "word": "two",
+  "start": 14.04,
+  "end": 14.34
+ },
+ {
+  "word": "kilometres",
+  "start": 14.34,
+  "end": 14.76
+ },
+ {
+  "word": "up",
+  "start": 14.76,
+  "end": 15.1
+ },
+ {
+  "word": "a",
+  "start": 15.1,
+  "end": 15.22
+ },
+ {
+  "word": "mountain",
+  "start": 15.22,
+  "end": 15.48
+ },
+ {
+  "word": "in",
+  "start": 15.48,
+  "end": 15.74
+ },
+ {
+  "word": "a",
+  "start": 15.74,
+  "end": 15.84
+ },
+ {
+  "word": "blink.",
+  "start": 15.84,
+  "end": 16.02
+ },
+ {
+  "word": "Every",
+  "start": 16.58,
+  "end": 16.88
+ },
+ {
+  "word": "ear",
+  "start": 16.88,
+  "end": 17.12
+ },
+ {
+  "word": "on",
+  "start": 17.12,
+  "end": 17.28
+ },
+ {
+  "word": "the",
+  "start": 17.28,
+  "end": 17.4
+ },
+ {
+  "word": "planet",
+  "start": 17.4,
+  "end": 17.66
+ },
+ {
+  "word": "goes",
+  "start": 17.66,
+  "end": 17.9
+ },
+ {
+  "word": "pop.",
+  "start": 17.9,
+  "end": 18.22
+ },
+ {
+  "word": "And",
+  "start": 18.72,
+  "end": 18.96
+ },
+ {
+  "word": "Vik's",
+  "start": 18.96,
+  "end": 19.2
+ },
+ {
+  "word": "held",
+  "start": 19.2,
+  "end": 19.36
+ },
+ {
+  "word": "breath?",
+  "start": 19.36,
+  "end": 19.66
+ },
+ {
+  "word": "The",
+  "start": 20.13,
+  "end": 20.27
+ },
+ {
+  "word": "air",
+  "start": 20.27,
+  "end": 20.43
+ },
+ {
+  "word": "in",
+  "start": 20.43,
+  "end": 20.59
+ },
+ {
+  "word": "his",
+  "start": 20.59,
+  "end": 20.73
+ },
+ {
+  "word": "lungs",
+  "start": 20.73,
+  "end": 21.05
+ },
+ {
+  "word": "swells",
+  "start": 21.05,
+  "end": 21.55
+ },
+ {
+  "word": "by",
+  "start": 21.55,
+  "end": 21.75
+ },
+ {
+  "word": "about",
+  "start": 21.75,
+  "end": 21.93
+ },
+ {
+  "word": "a",
+  "start": 21.93,
+  "end": 22.05
+ },
+ {
+  "word": "quarter,",
+  "start": 22.05,
+  "end": 22.33
+ },
+ {
+  "word": "and",
+  "start": 22.33,
+  "end": 22.85
+ },
+ {
+  "word": "forces",
+  "start": 22.85,
+  "end": 23.13
+ },
+ {
+  "word": "its",
+  "start": 23.13,
+  "end": 23.33
+ },
+ {
+  "word": "way",
+  "start": 23.33,
+  "end": 23.53
+ },
+ {
+  "word": "straight",
+  "start": 23.53,
+  "end": 23.77
+ },
+ {
+  "word": "out.",
+  "start": 23.77,
+  "end": 24.07
+ },
+ {
+  "word": "That's",
+  "start": 24.57,
+  "end": 24.89
+ },
+ {
+  "word": "why",
+  "start": 24.89,
+  "end": 25.03
+ },
+ {
+  "word": "pilots",
+  "start": 25.03,
+  "end": 25.41
+ },
+ {
+  "word": "are",
+  "start": 25.41,
+  "end": 25.65
+ },
+ {
+  "word": "trained",
+  "start": 25.65,
+  "end": 25.97
+ },
+ {
+  "word": "never",
+  "start": 25.97,
+  "end": 26.41
+ },
+ {
+  "word": "to",
+  "start": 26.41,
+  "end": 26.63
+ },
+ {
+  "word": "hold",
+  "start": 26.63,
+  "end": 26.81
+ },
+ {
+  "word": "their",
+  "start": 26.81,
+  "end": 27.01
+ },
+ {
+  "word": "breath",
+  "start": 27.01,
+  "end": 27.25
+ },
+ {
+  "word": "when",
+  "start": 27.25,
+  "end": 27.45
+ },
+ {
+  "word": "a",
+  "start": 27.45,
+  "end": 27.55
+ },
+ {
+  "word": "cabin",
+  "start": 27.55,
+  "end": 27.81
+ },
+ {
+  "word": "loses",
+  "start": 27.81,
+  "end": 28.03
+ },
+ {
+  "word": "pressure.",
+  "start": 28.03,
+  "end": 28.39
+ },
+ {
+  "word": "Then",
+  "start": 29.0,
+  "end": 29.18
+ },
+ {
+  "word": "the",
+  "start": 29.18,
+  "end": 29.3
+ },
+ {
+  "word": "fires",
+  "start": 29.3,
+  "end": 29.58
+ },
+ {
+  "word": "go",
+  "start": 29.58,
+  "end": 29.82
+ },
+ {
+  "word": "out.",
+  "start": 29.82,
+  "end": 30.22
+ },
+ {
+  "word": "Fire",
+  "start": 30.59,
+  "end": 30.77
+ },
+ {
+  "word": "needs",
+  "start": 30.77,
+  "end": 31.03
+ },
+ {
+  "word": "oxygen,",
+  "start": 31.03,
+  "end": 31.57
+ },
+ {
+  "word": "so",
+  "start": 31.99,
+  "end": 32.15
+ },
+ {
+  "word": "every",
+  "start": 32.15,
+  "end": 32.39
+ },
+ {
+  "word": "candle,",
+  "start": 32.39,
+  "end": 32.81
+ },
+ {
+  "word": "stove",
+  "start": 33.21,
+  "end": 33.41
+ },
+ {
+  "word": "and",
+  "start": 33.67,
+  "end": 33.75
+ },
+ {
+  "word": "grill",
+  "start": 33.75,
+  "end": 33.95
+ },
+ {
+  "word": "on",
+  "start": 33.95,
+  "end": 34.17
+ },
+ {
+  "word": "Earth",
+  "start": 34.17,
+  "end": 34.43
+ },
+ {
+  "word": "dies",
+  "start": 34.43,
+  "end": 34.75
+ },
+ {
+  "word": "at",
+  "start": 34.75,
+  "end": 34.93
+ },
+ {
+  "word": "once.",
+  "start": 34.93,
+  "end": 35.19
+ },
+ {
+  "word": "Gus",
+  "start": 35.85,
+  "end": 36.11
+ },
+ {
+  "word": "puts",
+  "start": 36.11,
+  "end": 36.35
+ },
+ {
+  "word": "a",
+  "start": 36.35,
+  "end": 36.51
+ },
+ {
+  "word": "glass",
+  "start": 36.51,
+  "end": 36.73
+ },
+ {
+  "word": "jar",
+  "start": 36.73,
+  "end": 37.03
+ },
+ {
+  "word": "over",
+  "start": 37.03,
+  "end": 37.31
+ },
+ {
+  "word": "a",
+  "start": 37.31,
+  "end": 37.49
+ },
+ {
+  "word": "candle.",
+  "start": 37.49,
+  "end": 37.79
+ },
+ {
+  "word": "The",
+  "start": 38.18,
+  "end": 38.36
+ },
+ {
+  "word": "flame",
+  "start": 38.36,
+  "end": 38.62
+ },
+ {
+  "word": "eats",
+  "start": 38.62,
+  "end": 38.92
+ },
+ {
+  "word": "the",
+  "start": 38.92,
+  "end": 39.1
+ },
+ {
+  "word": "oxygen",
+  "start": 39.1,
+  "end": 39.56
+ },
+ {
+  "word": "inside,",
+  "start": 39.56,
+  "end": 40.08
+ },
+ {
+  "word": "shrinks…",
+  "start": 40.51,
+  "end": 40.91
+ },
+ {
+  "word": "and",
+  "start": 41.63,
+  "end": 41.75
+ },
+ {
+  "word": "goes",
+  "start": 41.75,
+  "end": 41.93
+ },
+ {
+  "word": "out.",
+  "start": 41.93,
+  "end": 42.19
+ },
+ {
+  "word": "Car",
+  "start": 42.76,
+  "end": 42.96
+ },
+ {
+  "word": "engines",
+  "start": 42.96,
+  "end": 43.28
+ },
+ {
+  "word": "burn",
+  "start": 43.28,
+  "end": 43.6
+ },
+ {
+  "word": "fuel",
+  "start": 43.6,
+  "end": 43.86
+ },
+ {
+  "word": "with",
+  "start": 43.86,
+  "end": 44.02
+ },
+ {
+  "word": "oxygen",
+  "start": 44.02,
+  "end": 44.36
+ },
+ {
+  "word": "too,",
+  "start": 44.36,
+  "end": 44.82
+ },
+ {
+  "word": "so",
+  "start": 45.16,
+  "end": 45.34
+ },
+ {
+  "word": "on",
+  "start": 45.34,
+  "end": 45.48
+ },
+ {
+  "word": "every",
+  "start": 45.48,
+  "end": 45.78
+ },
+ {
+  "word": "road,",
+  "start": 45.78,
+  "end": 46.12
+ },
+ {
+  "word": "they",
+  "start": 46.4,
+  "end": 46.5
+ },
+ {
+  "word": "cough",
+  "start": 46.5,
+  "end": 46.72
+ },
+ {
+  "word": "and",
+  "start": 46.72,
+  "end": 47.06
+ },
+ {
+  "word": "stall.",
+  "start": 47.06,
+  "end": 47.36
+ },
+ {
+  "word": "Five",
+  "start": 47.94,
+  "end": 48.12
+ },
+ {
+  "word": "seconds",
+  "start": 48.12,
+  "end": 48.4
+ },
+ {
+  "word": "later,",
+  "start": 48.4,
+  "end": 48.74
+ },
+ {
+  "word": "the",
+  "start": 49.1,
+  "end": 49.14
+ },
+ {
+  "word": "oxygen",
+  "start": 49.14,
+  "end": 49.5
+ },
+ {
+  "word": "is",
+  "start": 49.5,
+  "end": 49.72
+ },
+ {
+  "word": "back.",
+  "start": 49.72,
+  "end": 50.04
+ },
+ {
+  "word": "Ears",
+  "start": 50.49,
+  "end": 50.69
+ },
+ {
+  "word": "pop",
+  "start": 50.69,
+  "end": 50.89
+ },
+ {
+  "word": "again.",
+  "start": 50.89,
+  "end": 51.25
+ },
+ {
+  "word": "But",
+  "start": 51.85,
+  "end": 51.99
+ },
+ {
+  "word": "the",
+  "start": 51.99,
+  "end": 52.11
+ },
+ {
+  "word": "flames",
+  "start": 52.11,
+  "end": 52.37
+ },
+ {
+  "word": "don't",
+  "start": 52.37,
+  "end": 52.73
+ },
+ {
+  "word": "relight",
+  "start": 52.73,
+  "end": 53.03
+ },
+ {
+  "word": "themselves.",
+  "start": 53.03,
+  "end": 53.43
+ },
+ {
+  "word": "And",
+  "start": 54.38,
+  "end": 54.82
+ },
+ {
+  "word": "Vik's",
+  "start": 54.82,
+  "end": 55.18
+ },
+ {
+  "word": "barbecue?",
+  "start": 55.18,
+  "end": 55.54
+ },
+ {
+  "word": "A",
+  "start": 56.14,
+  "end": 56.24
+ },
+ {
+  "word": "cold",
+  "start": 56.24,
+  "end": 56.46
+ },
+ {
+  "word": "grill,",
+  "start": 56.46,
+  "end": 56.76
+ },
+ {
+  "word": "raw",
+  "start": 57.25,
+  "end": 57.33
+ },
+ {
+  "word": "sausages,",
+  "start": 57.33,
+  "end": 57.83
+ },
+ {
+  "word": "and",
+  "start": 58.22,
+  "end": 58.3
+ },
+ {
+  "word": "he",
+  "start": 58.3,
+  "end": 58.42
+ },
+ {
+  "word": "couldn't",
+  "start": 58.42,
+  "end": 58.7
+ },
+ {
+  "word": "even",
+  "start": 58.7,
+  "end": 58.84
+ },
+ {
+  "word": "hold",
+  "start": 58.84,
+  "end": 59.06
+ },
+ {
+  "word": "his",
+  "start": 59.06,
+  "end": 59.2
+ },
+ {
+  "word": "breath.",
+  "start": 59.2,
+  "end": 59.38
+ },
+ {
+  "word": "So",
+  "start": 59.9,
+  "end": 60.06
+ },
+ {
+  "word": "the",
+  "start": 60.06,
+  "end": 60.16
+ },
+ {
+  "word": "next",
+  "start": 60.16,
+  "end": 60.34
+ },
+ {
+  "word": "time",
+  "start": 60.34,
+  "end": 60.54
+ },
+ {
+  "word": "you",
+  "start": 60.54,
+  "end": 60.72
+ },
+ {
+  "word": "blow",
+  "start": 60.72,
+  "end": 60.9
+ },
+ {
+  "word": "out",
+  "start": 60.9,
+  "end": 61.1
+ },
+ {
+  "word": "a",
+  "start": 61.1,
+  "end": 61.16
+ },
+ {
+  "word": "candle,",
+  "start": 61.16,
+  "end": 61.48
+ },
+ {
+  "word": "ask…",
+  "start": 61.92,
+  "end": 61.98
+ }
+]
