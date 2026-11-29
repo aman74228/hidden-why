@@ -2,5 +2,46 @@
  "frames": 126,
  "fixed_shots": {},
  "hands_per_shot": {},
- "flagged": {}
+ "flagged": {
+  "30.0s (unlit)": [
+   "dark (mean 0.12, 73% near-black)"
+  ],
+  "30.5s (unlit)": [
+   "dark (mean 0.12, 74% near-black)"
+  ],
+  "31.0s (unlit)": [
+   "dark (mean 0.12, 74% near-black)"
+  ],
+  "31.5s (unlit)": [
+   "dark (mean 0.12, 75% near-black)"
+  ],
+  "32.0s (unlit-mid)": [
+   "dark (mean 0.13, 72% near-black)"
+  ],
+  "32.5s (unlit-mid)": [
+   "dark (mean 0.13, 73% near-black)",
+   "low-detail 40% (haze/sky/flat ground)"
+  ],
+  "33.0s (unlit-mid)": [
+   "dark (mean 0.13, 74% near-black)",
+   "low-detail 44% (haze/sky/flat ground)"
+  ],
+  "33.5s (unlit-mid)": [
+   "dark (mean 0.12, 75% near-black)",
+   "low-detail 46% (haze/sky/flat ground)"
+  ],
+  "34.0s (unlit-close)": [
+   "dark (mean 0.14, 69% near-black)"
+  ],
+  "34.5s (unlit-close)": [
+   "dark (mean 0.14, 69% near-black)"
+  ],
+  "35.0s (unlit-close)": [
+   "dark (mean 0.14, 69% near-black)"
+  ],
+  "35.5s (unlit-close)": [
+   "dark (mean 0.14, 69% near-black)",
+   "low-detail 48% (haze/sky/flat ground)"
+  ]
+ }
 }
