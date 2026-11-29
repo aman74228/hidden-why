@@ -13,7 +13,7 @@ reads  audio/<slug>.lines.json  ({text, spoken?, exaggeration, pause_after} per 
 "stretch": 0.90 (top level, 0.88-0.92): every Chatterbox take is slowed with a pitch-preserving
    time-stretch (ffmpeg rubberband, else atempo) BEFORE the pause insertion and the whisper timing.
    Never below 1x duration (never sped up).
-[FLOW] lines ("flow": {"clip": "flow/06/01.mp4", "from": s, "to": s}): spoken inside a Google Flow clip;
+[FLOW] lines ("flow": {"clip": "flow/06/01.mp4", "from": s, "to": s, "lead": s?}): spoken inside a Google Flow clip;
    not rendered: that excerpt of the clip's own audio is used (no stretch), whisper-timed for captions.
 writes audio/<slug>.mp3, audio/<slug>.vo.json (report), captions via scripts/align.py
 usage: vo_lines.py <slug> [--min 52] [--max 60]"""
@@ -32,7 +32,7 @@ spec = json.loads((ROOT / "audio" / f"{a.slug}.lines.json").read_text())
 lines = spec["lines"]
 work = ROOT / "audio" / "takes" / f"{a.slug}-lines"; work.mkdir(parents=True, exist_ok=True)
 SAME = {"vic": "vik", "vick": "vik", "vics": "viks", "vicks": "viks", "dadda": "dada", "data": "dada", "darda": "dada", "guss": "gus", "gust": "gus", "gas": "gus", "goose": "gus", "emu's": "emus", "nick": "nik", "nicks": "niks", "favorite": "favourite", "kilometers": "kilometres"}
-NUM = {"1750": ["seventeen", "fifty"], "50s": ["fifties"], "20000": ["twenty", "thousand"], "1000": ["a", "thousand"], "12": ["twelve"], "50": ["fifty"], "3": ["three"], "2": ["two"], "1": ["one"], "4": ["four"], "10": ["ten"], "2001": ["two", "thousand", "and", "one"], "10000": ["ten", "thousand"], "20": ["twenty"], "25": ["two", "and", "a", "half"]}
+NUM = {"1750": ["seventeen", "fifty"], "50s": ["fifties"], "20000": ["twenty", "thousand"], "1000": ["a", "thousand"], "12": ["twelve"], "50": ["fifty"], "3": ["three"], "2": ["two"], "1": ["one"], "4": ["four"], "10": ["ten"], "2001": ["two", "thousand", "and", "one"], "10000": ["ten", "thousand"], "20": ["twenty"], "25": ["two", "and", "a", "half"], "40": ["forty"]}
 
 def words(s):
     out = []
@@ -41,6 +41,8 @@ def words(s):
     s = re.sub(r"\$(\d[\d,]*)", r"\1 dollars", s)  # "$10,000" -> "10000 dollars"
     s = re.sub(r"(?i)\b(water)(hole)\b", r"\1 \2", s)  # compound written as one word
     s = re.sub(r"(?i)\bclean[- ]up\b", "cleanup", s)  # "clean-up" / "clean up"
+    s = re.sub(r"(?<=\w)-(?=\w)", " ", s)  # "forty-storey" / "40-story"
+    s = re.sub(r"(?i)\bstorey\b", "story", s)
     for w in s.split():
         n = re.sub(r"[^a-z0-9']", "", w.lower()).replace("'", "")
         out += NUM.get(n, [SAME.get(n, n)]) if n else []
@@ -142,7 +144,10 @@ for round_ in range(2):
     for i, ln in enumerate(lines):
         outp = work / f"line{i+1:02d}-final.wav"
         if i in FLOWL:  # verbatim excerpt (lip sync): no trim, no pause insertion
-            x = vp.load(best[i]["file"]); vp.save(x, outp)
+            x = vp.load(best[i]["file"])
+            lead = float(ln["flow"].get("lead", 0))  # seconds of silence first (picture before the line, e.g. a 1 s scoop)
+            if lead: x = np.concatenate([np.zeros(int(round(lead * vp.SR)), np.float32), x])
+            vp.save(x, outp)
             w = vp.words_of(x)
             info = {"seconds": round(len(x) / vp.SR, 2), "speech_seconds": round((w[-1][2] - w[0][1]) if w else len(x) / vp.SR, 2),
                     "words": w, "pauses": [], "unmatched_punct": []}

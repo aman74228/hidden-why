@@ -1,0 +1,877 @@
+[
+ {
+  "word": "What",
+  "start": 1.2,
+  "end": 1.7
+ },
+ {
+  "word": "if",
+  "start": 1.7,
+  "end": 1.86
+ },
+ {
+  "word": "the",
+  "start": 1.86,
+  "end": 2.0
+ },
+ {
+  "word": "ocean",
+  "start": 2.0,
+  "end": 2.28
+ },
+ {
+  "word": "had",
+  "start": 2.28,
+  "end": 2.56
+ },
+ {
+  "word": "no",
+  "start": 2.56,
+  "end": 2.78
+ },
+ {
+  "word": "salt?",
+  "start": 2.78,
+  "end": 3.08
+ },
+ {
+  "word": "Great!",
+  "start": 3.5,
+  "end": 4.38
+ },
+ {
+  "word": "Free",
+  "start": 4.82,
+  "end": 5.16
+ },
+ {
+  "word": "drinking",
+  "start": 5.16,
+  "end": 5.48
+ },
+ {
+  "word": "water",
+  "start": 5.48,
+  "end": 5.86
+ },
+ {
+  "word": "for",
+  "start": 5.86,
+  "end": 6.16
+ },
+ {
+  "word": "everyone!",
+  "start": 6.16,
+  "end": 6.54
+ },
+ {
+  "word": "Vik",
+  "start": 7.1,
+  "end": 7.42
+ },
+ {
+  "word": "bets",
+  "start": 7.42,
+  "end": 7.6
+ },
+ {
+  "word": "his",
+  "start": 7.6,
+  "end": 7.8
+ },
+ {
+  "word": "ice",
+  "start": 7.8,
+  "end": 7.96
+ },
+ {
+  "word": "cream",
+  "start": 7.96,
+  "end": 8.2
+ },
+ {
+  "word": "it",
+  "start": 8.2,
+  "end": 8.34
+ },
+ {
+  "word": "would",
+  "start": 8.34,
+  "end": 8.44
+ },
+ {
+  "word": "be",
+  "start": 8.44,
+  "end": 8.6
+ },
+ {
+  "word": "perfect.",
+  "start": 8.6,
+  "end": 8.92
+ },
+ {
+  "word": "But",
+  "start": 9.56,
+  "end": 9.74
+ },
+ {
+  "word": "the",
+  "start": 9.74,
+  "end": 9.9
+ },
+ {
+  "word": "sea",
+  "start": 9.9,
+  "end": 10.12
+ },
+ {
+  "word": "holds",
+  "start": 10.12,
+  "end": 10.38
+ },
+ {
+  "word": "so",
+  "start": 10.38,
+  "end": 10.64
+ },
+ {
+  "word": "much",
+  "start": 10.64,
+  "end": 10.82
+ },
+ {
+  "word": "salt",
+  "start": 10.82,
+  "end": 11.2
+ },
+ {
+  "word": "that,",
+  "start": 11.2,
+  "end": 11.6
+ },
+ {
+  "word": "spread",
+  "start": 11.82,
+  "end": 12.08
+ },
+ {
+  "word": "over",
+  "start": 12.08,
+  "end": 12.3
+ },
+ {
+  "word": "all",
+  "start": 12.3,
+  "end": 12.54
+ },
+ {
+  "word": "the",
+  "start": 12.54,
+  "end": 12.7
+ },
+ {
+  "word": "land,",
+  "start": 12.7,
+  "end": 13.02
+ },
+ {
+  "word": "it",
+  "start": 13.37,
+  "end": 13.39
+ },
+ {
+  "word": "would",
+  "start": 13.39,
+  "end": 13.51
+ },
+ {
+  "word": "stand",
+  "start": 13.51,
+  "end": 13.79
+ },
+ {
+  "word": "taller",
+  "start": 13.79,
+  "end": 14.15
+ },
+ {
+  "word": "than",
+  "start": 14.15,
+  "end": 14.39
+ },
+ {
+  "word": "a",
+  "start": 14.39,
+  "end": 14.53
+ },
+ {
+  "word": "forty-storey",
+  "start": 14.53,
+  "end": 15.01
+ },
+ {
+  "word": "building.",
+  "start": 15.01,
+  "end": 15.37
+ },
+ {
+  "word": "So",
+  "start": 16.01,
+  "end": 16.17
+ },
+ {
+  "word": "when",
+  "start": 16.17,
+  "end": 16.31
+ },
+ {
+  "word": "it",
+  "start": 16.31,
+  "end": 16.41
+ },
+ {
+  "word": "vanishes,",
+  "start": 16.41,
+  "end": 16.85
+ },
+ {
+  "word": "the",
+  "start": 17.3,
+  "end": 17.34
+ },
+ {
+  "word": "water",
+  "start": 17.34,
+  "end": 17.54
+ },
+ {
+  "word": "turns",
+  "start": 17.54,
+  "end": 17.9
+ },
+ {
+  "word": "crystal",
+  "start": 17.9,
+  "end": 18.34
+ },
+ {
+  "word": "clear…",
+  "start": 18.34,
+  "end": 18.62
+ },
+ {
+  "word": "and",
+  "start": 18.62,
+  "end": 19.63
+ },
+ {
+  "word": "the",
+  "start": 19.63,
+  "end": 19.73
+ },
+ {
+  "word": "fish",
+  "start": 19.73,
+  "end": 19.93
+ },
+ {
+  "word": "start",
+  "start": 19.93,
+  "end": 20.17
+ },
+ {
+  "word": "to",
+  "start": 20.17,
+  "end": 20.35
+ },
+ {
+  "word": "panic.",
+  "start": 20.35,
+  "end": 20.61
+ },
+ {
+  "word": "Their",
+  "start": 21.2,
+  "end": 21.4
+ },
+ {
+  "word": "bodies",
+  "start": 21.4,
+  "end": 21.7
+ },
+ {
+  "word": "are",
+  "start": 21.7,
+  "end": 21.94
+ },
+ {
+  "word": "built",
+  "start": 21.94,
+  "end": 22.1
+ },
+ {
+  "word": "for",
+  "start": 22.1,
+  "end": 22.34
+ },
+ {
+  "word": "salt.",
+  "start": 22.34,
+  "end": 22.66
+ },
+ {
+  "word": "In",
+  "start": 23.11,
+  "end": 23.23
+ },
+ {
+  "word": "fresh",
+  "start": 23.23,
+  "end": 24.03
+ },
+ {
+  "word": "water,",
+  "start": 23.23,
+  "end": 24.03
+ },
+ {
+  "word": "most",
+  "start": 24.03,
+  "end": 24.13
+ },
+ {
+  "word": "sea",
+  "start": 24.13,
+  "end": 24.41
+ },
+ {
+  "word": "creatures",
+  "start": 24.41,
+  "end": 24.75
+ },
+ {
+  "word": "soak",
+  "start": 24.75,
+  "end": 25.09
+ },
+ {
+  "word": "up",
+  "start": 25.09,
+  "end": 25.25
+ },
+ {
+  "word": "too",
+  "start": 25.25,
+  "end": 25.47
+ },
+ {
+  "word": "much",
+  "start": 25.47,
+  "end": 25.65
+ },
+ {
+  "word": "water",
+  "start": 25.65,
+  "end": 25.97
+ },
+ {
+  "word": "and",
+  "start": 25.97,
+  "end": 26.23
+ },
+ {
+  "word": "can't",
+  "start": 26.23,
+  "end": 26.57
+ },
+ {
+  "word": "cope.",
+  "start": 26.57,
+  "end": 26.79
+ },
+ {
+  "word": "Then",
+  "start": 27.35,
+  "end": 27.69
+ },
+ {
+  "word": "the",
+  "start": 27.69,
+  "end": 27.99
+ },
+ {
+  "word": "currents",
+  "start": 27.99,
+  "end": 28.23
+ },
+ {
+  "word": "stall.",
+  "start": 28.23,
+  "end": 28.59
+ },
+ {
+  "word": "Salt",
+  "start": 29.18,
+  "end": 29.26
+ },
+ {
+  "word": "makes",
+  "start": 29.26,
+  "end": 29.48
+ },
+ {
+  "word": "cold",
+  "start": 29.48,
+  "end": 29.74
+ },
+ {
+  "word": "water",
+  "start": 29.74,
+  "end": 30.02
+ },
+ {
+  "word": "heavy,",
+  "start": 30.02,
+  "end": 30.26
+ },
+ {
+  "word": "so",
+  "start": 30.72,
+  "end": 30.82
+ },
+ {
+  "word": "it",
+  "start": 30.82,
+  "end": 30.98
+ },
+ {
+  "word": "sinks,",
+  "start": 30.98,
+  "end": 31.2
+ },
+ {
+  "word": "and",
+  "start": 31.57,
+  "end": 31.69
+ },
+ {
+  "word": "that",
+  "start": 31.69,
+  "end": 31.83
+ },
+ {
+  "word": "sinking",
+  "start": 31.83,
+  "end": 32.11
+ },
+ {
+  "word": "drives",
+  "start": 32.11,
+  "end": 32.43
+ },
+ {
+  "word": "a",
+  "start": 32.43,
+  "end": 32.69
+ },
+ {
+  "word": "giant",
+  "start": 32.69,
+  "end": 32.99
+ },
+ {
+  "word": "conveyor",
+  "start": 32.99,
+  "end": 33.49
+ },
+ {
+  "word": "belt",
+  "start": 33.49,
+  "end": 33.65
+ },
+ {
+  "word": "of",
+  "start": 33.65,
+  "end": 33.83
+ },
+ {
+  "word": "water",
+  "start": 33.83,
+  "end": 34.09
+ },
+ {
+  "word": "around",
+  "start": 34.09,
+  "end": 34.47
+ },
+ {
+  "word": "the",
+  "start": 34.47,
+  "end": 34.67
+ },
+ {
+  "word": "planet.",
+  "start": 34.67,
+  "end": 34.91
+ },
+ {
+  "word": "Gus",
+  "start": 35.505,
+  "end": 35.785
+ },
+ {
+  "word": "pours",
+  "start": 35.785,
+  "end": 36.165
+ },
+ {
+  "word": "salty",
+  "start": 36.165,
+  "end": 36.445
+ },
+ {
+  "word": "water",
+  "start": 36.445,
+  "end": 36.705
+ },
+ {
+  "word": "into",
+  "start": 36.705,
+  "end": 37.005
+ },
+ {
+  "word": "a",
+  "start": 37.005,
+  "end": 37.185
+ },
+ {
+  "word": "tank.",
+  "start": 37.185,
+  "end": 37.425
+ },
+ {
+  "word": "It",
+  "start": 37.865,
+  "end": 37.965
+ },
+ {
+  "word": "plunges",
+  "start": 37.965,
+  "end": 38.385
+ },
+ {
+  "word": "straight",
+  "start": 38.385,
+  "end": 38.565
+ },
+ {
+  "word": "to",
+  "start": 38.565,
+  "end": 38.725
+ },
+ {
+  "word": "the",
+  "start": 38.725,
+  "end": 38.825
+ },
+ {
+  "word": "bottom.",
+  "start": 38.825,
+  "end": 39.125
+ },
+ {
+  "word": "Fresh",
+  "start": 39.615,
+  "end": 39.775
+ },
+ {
+  "word": "water?",
+  "start": 39.775,
+  "end": 40.115
+ },
+ {
+  "word": "It",
+  "start": 40.605,
+  "end": 40.705
+ },
+ {
+  "word": "just",
+  "start": 40.705,
+  "end": 40.845
+ },
+ {
+  "word": "drifts",
+  "start": 40.845,
+  "end": 41.125
+ },
+ {
+  "word": "near",
+  "start": 41.125,
+  "end": 41.285
+ },
+ {
+  "word": "the",
+  "start": 41.285,
+  "end": 41.425
+ },
+ {
+  "word": "top.",
+  "start": 41.425,
+  "end": 41.625
+ },
+ {
+  "word": "Without",
+  "start": 42.095,
+  "end": 42.395
+ },
+ {
+  "word": "that",
+  "start": 42.395,
+  "end": 42.635
+ },
+ {
+  "word": "conveyor,",
+  "start": 42.635,
+  "end": 43.175
+ },
+ {
+  "word": "warm",
+  "start": 43.575,
+  "end": 43.695
+ },
+ {
+  "word": "water",
+  "start": 43.695,
+  "end": 43.955
+ },
+ {
+  "word": "stops",
+  "start": 43.955,
+  "end": 44.315
+ },
+ {
+  "word": "flowing",
+  "start": 44.315,
+  "end": 44.655
+ },
+ {
+  "word": "north,",
+  "start": 44.655,
+  "end": 44.955
+ },
+ {
+  "word": "so",
+  "start": 45.295,
+  "end": 45.455
+ },
+ {
+  "word": "some",
+  "start": 45.455,
+  "end": 45.715
+ },
+ {
+  "word": "northern",
+  "start": 45.715,
+  "end": 45.995
+ },
+ {
+  "word": "coasts",
+  "start": 45.995,
+  "end": 46.375
+ },
+ {
+  "word": "get",
+  "start": 46.375,
+  "end": 46.655
+ },
+ {
+  "word": "much",
+  "start": 46.655,
+  "end": 46.835
+ },
+ {
+  "word": "colder.",
+  "start": 46.835,
+  "end": 47.115
+ },
+ {
+  "word": "And",
+  "start": 47.805,
+  "end": 48.025
+ },
+ {
+  "word": "fresh",
+  "start": 48.025,
+  "end": 48.465
+ },
+ {
+  "word": "water",
+  "start": 48.025,
+  "end": 48.465
+ },
+ {
+  "word": "freezes",
+  "start": 48.465,
+  "end": 48.945
+ },
+ {
+  "word": "before",
+  "start": 48.945,
+  "end": 49.425
+ },
+ {
+  "word": "salty",
+  "start": 49.425,
+  "end": 49.765
+ },
+ {
+  "word": "water",
+  "start": 49.765,
+  "end": 50.045
+ },
+ {
+  "word": "does,",
+  "start": 50.045,
+  "end": 50.425
+ },
+ {
+  "word": "so",
+  "start": 50.425,
+  "end": 50.945
+ },
+ {
+  "word": "the",
+  "start": 50.945,
+  "end": 51.085
+ },
+ {
+  "word": "sea",
+  "start": 51.085,
+  "end": 51.305
+ },
+ {
+  "word": "starts",
+  "start": 51.305,
+  "end": 51.645
+ },
+ {
+  "word": "to",
+  "start": 51.645,
+  "end": 51.845
+ },
+ {
+  "word": "ice",
+  "start": 51.845,
+  "end": 52.025
+ },
+ {
+  "word": "over.",
+  "start": 52.025,
+  "end": 52.325
+ },
+ {
+  "word": "And",
+  "start": 53.025,
+  "end": 53.525
+ },
+ {
+  "word": "Vik's",
+  "start": 53.525,
+  "end": 53.945
+ },
+ {
+  "word": "ice",
+  "start": 53.945,
+  "end": 54.085
+ },
+ {
+  "word": "cream?",
+  "start": 54.085,
+  "end": 54.545
+ },
+ {
+  "word": "Frozen",
+  "start": 55.185,
+  "end": 55.325
+ },
+ {
+  "word": "solid,",
+  "start": 55.325,
+  "end": 55.905
+ },
+ {
+  "word": "on",
+  "start": 55.905,
+  "end": 56.145
+ },
+ {
+  "word": "a",
+  "start": 56.145,
+  "end": 56.245
+ },
+ {
+  "word": "frozen",
+  "start": 56.245,
+  "end": 56.445
+ },
+ {
+  "word": "beach.",
+  "start": 56.445,
+  "end": 56.745
+ },
+ {
+  "word": "So",
+  "start": 57.365,
+  "end": 57.665
+ },
+ {
+  "word": "next",
+  "start": 57.945,
+  "end": 58.065
+ },
+ {
+  "word": "time",
+  "start": 58.065,
+  "end": 58.285
+ },
+ {
+  "word": "you",
+  "start": 58.285,
+  "end": 58.425
+ },
+ {
+  "word": "get",
+  "start": 58.425,
+  "end": 58.545
+ },
+ {
+  "word": "a",
+  "start": 58.545,
+  "end": 58.645
+ },
+ {
+  "word": "mouthful",
+  "start": 58.645,
+  "end": 59.005
+ },
+ {
+  "word": "of",
+  "start": 59.005,
+  "end": 59.145
+ },
+ {
+  "word": "sea",
+  "start": 59.145,
+  "end": 59.865
+ },
+ {
+  "word": "water,",
+  "start": 59.145,
+  "end": 59.865
+ },
+ {
+  "word": "ask…",
+  "start": 59.865,
+  "end": 60.185
+ }
+]

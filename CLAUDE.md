@@ -1,5 +1,5 @@
-# Hidden Why — Studio Rules (read every session)
-Channel: Hidden Why — ancient engineering and everyday mysteries, explained in a minute.
+# Vik vs Gus — Studio Rules (read every session)
+Channel: **Vik vs Gus** (formerly Hidden Why) — animated "What if…" Shorts for a global audience: Nik asks, Vik bets and always loses, Gus shows the answer in the world.
 ONE reusable studio. Never create a new project per Short. Each Short = a brief in /briefs + its voiceover in /audio.
 **Before starting any Short, read LESSONS.md** (everything fixed on Short #1: hook, no voids/flat frames, inserts, mix levels, render pitfalls, partial re-render, script & story rules). Check against it before showing stills.
 

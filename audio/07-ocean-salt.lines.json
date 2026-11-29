@@ -1,0 +1,91 @@
+{
+ "slug": "07-ocean-salt",
+ "cfg_weight": 0.3,
+ "stretch": 0.9,
+ "note": "brief #7: [FLOW] lines 1-2 are the clips' own speech (verbatim); line 1 has a 1 s lead (Nik's scoop, approved) before his line; narration slowed 0.90; line 12 loops into line 1",
+ "lines": [
+  {
+   "n": 1,
+   "text": "What if the ocean had no salt?",
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "flow": {
+    "clip": "flow/07/01.mp4",
+    "from": 5.2,
+    "to": 7.45,
+    "lead": 1.0
+   }
+  },
+  {
+   "n": 2,
+   "text": "Great! Free drinking water for everyone!",
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "flow": {
+    "clip": "flow/07/02.mp4",
+    "from": 2.35,
+    "to": 5.7
+   }
+  },
+  {
+   "n": 3,
+   "text": "Vik bets his ice cream it would be perfect.",
+   "pause_after": 0.3,
+   "exaggeration": 0.7
+  },
+  {
+   "n": 4,
+   "text": "But the sea holds so much salt that, spread over all the land, it would stand taller than a forty-storey building.",
+   "pause_after": 0.3,
+   "exaggeration": 0.55
+  },
+  {
+   "n": 5,
+   "text": "So when it vanishes, the water turns crystal clear… and the fish start to panic.",
+   "pause_after": 0.35,
+   "exaggeration": 0.6
+  },
+  {
+   "n": 6,
+   "text": "Their bodies are built for salt. In fresh water, most sea creatures soak up too much water and can't cope.",
+   "pause_after": 0.35,
+   "exaggeration": 0.55
+  },
+  {
+   "n": 7,
+   "text": "Then the currents stall. Salt makes cold water heavy, so it sinks, and that sinking drives a giant conveyor belt of water around the planet.",
+   "pause_after": 0.35,
+   "exaggeration": 0.55
+  },
+  {
+   "n": 8,
+   "text": "Gus pours salty water into a tank. It plunges straight to the bottom. Fresh water? It just drifts near the top.",
+   "pause_after": 0.4,
+   "exaggeration": 0.6
+  },
+  {
+   "n": 9,
+   "text": "Without that conveyor, warm water stops flowing north, so some northern coasts get much colder.",
+   "pause_after": 0.35,
+   "exaggeration": 0.5
+  },
+  {
+   "n": 10,
+   "text": "And fresh water freezes before salty water does, so the sea starts to ice over.",
+   "pause_after": 0.55,
+   "exaggeration": 0.55
+  },
+  {
+   "n": 11,
+   "text": "And Vik's ice cream? Frozen solid, on a frozen beach.",
+   "pause_after": 0.4,
+   "exaggeration": 0.75
+  },
+  {
+   "n": 12,
+   "text": "So next time you get a mouthful of sea water, ask…",
+   "pause_after": 0.0,
+   "exaggeration": 0.6
+  }
+ ]
+}
