@@ -119,7 +119,7 @@ export const FlowScene: React.FC<{shot: Shot; frames: number}> = ({shot, frames}
   if (qaHands) return <AbsoluteFill style={{background: '#000'}} />;
   const cards = shot.titleCards ?? (shot.titleCard ? [shot.titleCard] : []);
   return (
-    <AbsoluteFill style={{background: C.indigoDeep, overflow: 'hidden', filter: fl.grade ? `brightness(${fl.grade})` : undefined}}>
+    <AbsoluteFill style={{background: C.indigoDeep, overflow: 'hidden', filter: fl.grade || fl.contrast ? `brightness(${fl.grade ?? 1}) contrast(${fl.contrast ?? 1})` : undefined}}>
       <AbsoluteFill
         style={
           inCut

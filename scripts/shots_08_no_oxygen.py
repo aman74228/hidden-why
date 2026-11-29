@@ -86,10 +86,10 @@ shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
 def below(z, cx, top=0.652):
     return [round(min(1.0, max(0.0, (0.5 - cx * z) / (1 - z))), 4), round(min(1.0, max(0.0, (0 - top * z) / (1 - z))), 4)]
 U = (W("go", T(8)), W("so", T(8) + 2.0) - PRE, W("grill", T(8)) - PRE)
-shot("unlit", round(U[0], 3), "08", 0.0, to=0.05, zoom=2.8, zoomAt=below(2.8, 0.47), grade=1.3, captionY=0.72,
+shot("unlit", round(U[0], 3), "08", 0.0, to=0.05, zoom=2.8, zoomAt=below(2.8, 0.47), grade=1.3, contrast=0.85, captionY=0.72,
      sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
-shot("unlit-mid", round(U[1], 3), "08", 0.0, to=0.05, zoom=3.2, zoomAt=below(3.2, 0.46), grade=1.3, captionY=0.72)
-shot("unlit-close", round(U[2], 3), "08", 0.0, to=0.05, zoom=3.6, zoomAt=below(3.6, 0.44), holdZoom=0.0, grade=1.3, captionY=0.72)
+shot("unlit-mid", round(U[1], 3), "08", 0.0, to=0.05, zoom=3.2, zoomAt=below(3.2, 0.46), grade=1.3, contrast=0.85, captionY=0.72)
+shot("unlit-close", round(U[2], 3), "08", 0.0, to=0.05, zoom=3.6, zoomAt=below(3.6, 0.44), holdZoom=0.0, grade=1.3, contrast=0.85, captionY=0.72)
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
 J0 = T(9) - PRE
@@ -119,7 +119,7 @@ for i, s in enumerate(S):
         p = shots[-1]["flow"]
         frm = round(p["from"] + shots[-1]["duration"], 3)
     fl = {"clip": f"flow/08/{clip}.mp4", "from": frm, "clipDur": D[clip]}
-    for k in ("zoomAt", "zoomOver", "holdZoom", "to", "grade"):
+    for k in ("zoomAt", "zoomOver", "holdZoom", "to", "grade", "contrast"):
         if k in s: fl[k] = s[k]
     if "zoom" in s: fl["zoom"] = [s["zoom"], s["zoom"]]
     if "zoomRange" in s: fl["zoom"] = s["zoomRange"]
