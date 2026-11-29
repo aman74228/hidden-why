@@ -57,6 +57,19 @@ const Overlay: React.FC<{o: FlowOverlay; frame: number; fps: number}> = ({o, fra
       </div>
     );
   }
+  if (o.kind === 'mask') {
+    // tracked soft patch that blurs + darkens what is behind it (e.g. a flame that must not show)
+    const [mw, mh] = o.size ?? [0.2, 0.15];
+    return (
+      <div
+        style={{
+          position: 'absolute', left: `${(x - mw / 2) * 100}%`, top: `${(y - mh / 2) * 100}%`, width: `${mw * 100}%`, height: `${mh * 100}%`,
+          backdropFilter: `blur(${o.blur ?? 14}px) brightness(${o.dim ?? 0.3})`, WebkitBackdropFilter: `blur(${o.blur ?? 14}px) brightness(${o.dim ?? 0.3})`,
+          WebkitMaskImage: 'radial-gradient(ellipse closest-side, #000 55%, transparent 100%)', maskImage: 'radial-gradient(ellipse closest-side, #000 55%, transparent 100%)',
+        }}
+      />
+    );
+  }
   if (o.kind === 'label') {
     // small indigo pill with a saffron border (e.g. under a pot in a demo)
     return (

@@ -63,10 +63,10 @@ shot("chips", T(4) - PRE, "03", 0.0, captionY=0.78, overlays=[AIR])
 shot("chips-swell", SO, "03", 1.6, zoom=1.3, zoomAt=origin((0.45, 0.6), 1.3), freeze={"at": 3.2, "zoom": 0.05}, captionY=0.86,
      sfx=[{"name": "paper-rustle", "at": 0.3, "gain": -10}])
 # like jumping 2 km up a mountain: Nik on the lawn, the leaves lift, his hands go to his ears
-shot("mountain", LIKE, "03", 3.45, captionY=0.82,
+shot("mountain", LIKE, "03", 3.45, freeze={"at": 4.35, "zoom": 0.05}, captionY=0.82,  # held on his startled look; the ear-grab is saved for line 5
      overlays=[card("Like jumping", "2 KM UP A MOUNTAIN", 0.1, [0.5, 0.1], 1.05)])
 # 5 every ear goes pop: punch-in on Nik clutching his ears
-shot("ears", T(5) - PRE, "03", None, zoom=1.35, zoomAt=origin((0.5, 0.42), 1.35), captionY=0.84,
+shot("ears", T(5) - PRE, "03", 4.4, zoom=1.25, zoomAt=origin((0.5, 0.42), 1.25), captionY=0.84,  # Nik clutching his ears (03 4.4-6.5 s)
      sfx=[{"name": "pop-soft", "at": round(W("pop", T(5)) - (T(5) - PRE), 2), "gain": -8}])
 # --- after 15 s ---------------------------------------------------------------------------------
 # 6 "And Vik's held breath?" on 02's tail (cheeks full), then 04: cheeks swell, the burst on "forces"
@@ -81,8 +81,15 @@ shot("burst", B04, "04", 0.0, freeze={"at": 5.6, "zoom": 0.05}, captionY=0.84,
 # (the lit candles behind are out of frame), held with a slow push-in through "...dies at once."
 GO = round(W("go", T(8)), 3)
 shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
-shot("unlit", GO, "08", 0.0, to=0.05, zoom=2.2, zoomAt=origin((0.42, 0.73), 2.2), holdZoom=0.06, grade=1.3, captionY=0.64,
+# three framings of the cold grill (~2 s each, all under 3 s), pushing in on the raw sausages; every window
+# starts below y 0.65 of 08's first frame, so Vik's hands, tongs and jacket stay out
+def below(z, cx, top=0.652):
+    return [round(min(1.0, max(0.0, (0.5 - cx * z) / (1 - z))), 4), round(min(1.0, max(0.0, (0 - top * z) / (1 - z))), 4)]
+U = (W("go", T(8)), W("so", T(8) + 2.0) - PRE, W("grill", T(8)) - PRE)
+shot("unlit", round(U[0], 3), "08", 0.0, to=0.05, zoom=2.8, zoomAt=below(2.8, 0.47), grade=1.3, captionY=0.72,
      sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
+shot("unlit-mid", round(U[1], 3), "08", 0.0, to=0.05, zoom=3.2, zoomAt=below(3.2, 0.46), grade=1.3, captionY=0.72)
+shot("unlit-close", round(U[2], 3), "08", 0.0, to=0.05, zoom=3.6, zoomAt=below(3.6, 0.44), holdZoom=0.0, grade=1.3, captionY=0.72)
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
 J0 = T(9) - PRE
@@ -92,7 +99,10 @@ shot("jar", J0, "06", 0.0, freeze={"at": 3.0, "dur": round((OUT - J0) - 3.9, 3),
 # 10-11 the city street (07): engines cough, the traffic stalls
 shot("street", T(10) - PRE, "07", 0.0, captionY=0.84)
 # 12-13 payoff (08): Vik at his dead grill, raw sausages, slumps; ding on his defeated face on "breath"
-shot("payoff", T(10) - PRE + D["07"], "08", 0.0, captionY=0.70, payoff=True, payoffWord="breath")
+CANDLES = [[0.0, 0.18, 0.5], [1.5, 0.16, 0.505], [2.0, 0.145, 0.515], [2.5, 0.12, 0.535], [3.0, 0.095, 0.56], [3.5, 0.065, 0.585],
+           [4.0, 0.065, 0.61], [4.5, 0.058, 0.635], [5.0, 0.055, 0.64], [9.5, 0.055, 0.64]]  # flame-pixel centres in 08 (clip time = shot time)
+shot("payoff", T(10) - PRE + D["07"], "08", 0.0, captionY=0.70, payoff=True, payoffWord="breath",
+     overlays=[{"kind": "mask", "at": 0.0, "pos": CANDLES, "size": [0.24, 0.17], "blur": 16, "dim": 0.22}])
 # 14 loop: 09's tail, Nik on the lawn facing camera, finger raised; cuts to frame 0
 shot("loop", T(14) - PRE, "09", "END", captionY=0.88)  # new 09 (Nov 29): ends mid-puff, balloon at his lips = frame 0
 
