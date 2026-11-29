@@ -1,0 +1,381 @@
+{
+ "slug": "07-ocean-salt",
+ "engine": "chatterbox/original",
+ "seed": 1750,
+ "cfg_weight": 0.3,
+ "stretch": 0.9,
+ "flow_lines": [
+  1,
+  2
+ ],
+ "total_s": 60.2,
+ "words": 175,
+ "wpm_overall": 174.4,
+ "wpm_speech_only": 198.6,
+ "render": [
+  {
+   "load_s": 159.5,
+   "render_s": 166.6,
+   "parts": 10,
+   "sr": 24000
+  },
+  {
+   "load_s": 11.2,
+   "render_s": 92.2,
+   "parts": 6,
+   "sr": 24000
+  },
+  {
+   "load_s": 11.2,
+   "render_s": 75.4,
+   "parts": 5,
+   "sr": 24000
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "start_s": 0.0,
+   "seconds": 3.25,
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "try": "flow",
+   "wer": 0.0,
+   "diff": [],
+   "heard": "What if the ocean had no salt?",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 2,
+   "start_s": 3.5,
+   "seconds": 3.35,
+   "pause_after": 0.25,
+   "exaggeration": null,
+   "try": "flow",
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Great! Free drinking water for everyone!",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 3,
+   "start_s": 7.1,
+   "seconds": 2.16,
+   "pause_after": 0.3,
+   "exaggeration": 0.7,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Vic bets his ice cream it would be perfect.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": []
+  },
+  {
+   "n": 4,
+   "start_s": 9.56,
+   "seconds": 6.15,
+   "pause_after": 0.3,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "But the sea holds so much salt that, spread over all the land, it would stand taller than a 40 -story building.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "that,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.4,
+      "added": -0.22
+     }
+    ],
+    [
+     "land,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.23,
+      "added": -0.05
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 5,
+   "start_s": 16.01,
+   "seconds": 4.84,
+   "pause_after": 0.35,
+   "exaggeration": 0.6,
+   "try": 2,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "So when it vanishes, the water turns crystal clear and the fish start to panic.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "vanishes,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.07,
+      "added": 0.11
+     }
+    ],
+    [
+     "clear…",
+     "ellipsis",
+     0.55,
+     {
+      "natural": 0.0,
+      "added": 0.55
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 6,
+   "start_s": 21.2,
+   "seconds": 5.8,
+   "pause_after": 0.35,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.1,
+   "diff": [
+    [
+     "fresh water",
+     "freshwater"
+    ]
+   ],
+   "heard": "Their bodies are built for salt. In freshwater, most sea creatures soak up too much water and can't cope.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "salt.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.34,
+      "added": 0.01
+     }
+    ]
+   ],
+   "unmatched_punct": [
+    "water,"
+   ]
+  },
+  {
+   "n": 7,
+   "start_s": 27.35,
+   "seconds": 7.8,
+   "pause_after": 0.35,
+   "exaggeration": 0.55,
+   "try": 1,
+   "wer": 0.04,
+   "diff": [
+    [
+     "currents",
+     "current"
+    ]
+   ],
+   "heard": "Then the current stall. Salt makes cold water heavy, so it sinks, and that sinking drives a giant conveyor belt of water around the planet.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "stall.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.44,
+      "added": -0.09
+     }
+    ],
+    [
+     "heavy,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ],
+    [
+     "sinks,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.29,
+      "added": -0.11
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 8,
+   "start_s": 35.505,
+   "seconds": 6.19,
+   "pause_after": 0.4,
+   "exaggeration": 0.6,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Gus pours salty water into a tank. It plunges straight to the bottom. Fresh water, it just drifts near the top.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "tank.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.19,
+      "added": 0.16
+     }
+    ],
+    [
+     "bottom.",
+     "stop",
+     0.35,
+     {
+      "natural": 0.2,
+      "added": 0.15
+     }
+    ],
+    [
+     "water?",
+     "question",
+     0.4,
+     {
+      "natural": 0.11,
+      "added": 0.29
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 9,
+   "start_s": 42.095,
+   "seconds": 5.36,
+   "pause_after": 0.35,
+   "exaggeration": 0.5,
+   "try": 1,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "Without that conveyor, warm water stops flowing north, so some northern coasts get much colder.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "conveyor,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.02,
+      "added": 0.16
+     }
+    ],
+    [
+     "north,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.1,
+      "added": 0.08
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 10,
+   "start_s": 47.805,
+   "seconds": 4.67,
+   "pause_after": 0.55,
+   "exaggeration": 0.55,
+   "try": 3,
+   "wer": 0.0,
+   "diff": [],
+   "heard": "And fresh water freezes before salty water does, so the sea starts to ice over.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "does,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 11,
+   "start_s": 53.025,
+   "seconds": 3.94,
+   "pause_after": 0.4,
+   "exaggeration": 0.75,
+   "try": 1,
+   "wer": 0.1,
+   "diff": [
+    [
+     "viks",
+     "vikes"
+    ]
+   ],
+   "heard": "And, Vike's ice cream, frozen solid on a frozen beach.",
+   "median_pitch_hz": null,
+   "punct_pauses": [
+    [
+     "cream?",
+     "question",
+     0.4,
+     {
+      "natural": 0.18,
+      "added": 0.22
+     }
+    ],
+    [
+     "solid,",
+     "comma",
+     0.18,
+     {
+      "natural": 0.0,
+      "added": 0.18
+     }
+    ]
+   ],
+   "unmatched_punct": []
+  },
+  {
+   "n": 12,
+   "start_s": 57.365,
+   "seconds": 2.84,
+   "pause_after": 0.0,
+   "exaggeration": 0.6,
+   "try": 3,
+   "wer": 0.182,
+   "diff": [
+    [
+     "sea water",
+     "seawater"
+    ]
+   ],
+   "heard": "So next time you get a mouthful of seawater, ask.",
+   "median_pitch_hz": null,
+   "punct_pauses": [],
+   "unmatched_punct": [
+    "water,"
+   ]
+  }
+ ]
+}
