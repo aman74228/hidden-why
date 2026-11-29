@@ -329,16 +329,17 @@
     "clipDur": 8.043,
     "zoomAt": [
      0.3533,
-     1.0
+     0.9217
     ],
     "holdZoom": 0.06,
     "to": 0.05,
+    "grade": 1.3,
     "zoom": [
      2.2,
      2.2
     ]
    },
-   "captionY": 0.4,
+   "captionY": 0.64,
    "sfx": [
     {
      "name": "pop-soft",

@@ -81,7 +81,7 @@ shot("burst", B04, "04", 0.0, freeze={"at": 5.6, "zoom": 0.05}, captionY=0.84,
 # (the lit candles behind are out of frame), held with a slow push-in through "...dies at once."
 GO = round(W("go", T(8)), 3)
 shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
-shot("unlit", GO, "08", 0.0, to=0.05, zoom=2.2, zoomAt=origin((0.42, 0.79), 2.2), holdZoom=0.06, captionY=0.40,
+shot("unlit", GO, "08", 0.0, to=0.05, zoom=2.2, zoomAt=origin((0.42, 0.73), 2.2), holdZoom=0.06, grade=1.3, captionY=0.64,
      sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
@@ -109,7 +109,7 @@ for i, s in enumerate(S):
         p = shots[-1]["flow"]
         frm = round(p["from"] + shots[-1]["duration"], 3)
     fl = {"clip": f"flow/08/{clip}.mp4", "from": frm, "clipDur": D[clip]}
-    for k in ("zoomAt", "zoomOver", "holdZoom", "to"):
+    for k in ("zoomAt", "zoomOver", "holdZoom", "to", "grade"):
         if k in s: fl[k] = s[k]
     if "zoom" in s: fl["zoom"] = [s["zoom"], s["zoom"]]
     if "zoomRange" in s: fl["zoom"] = s["zoomRange"]
