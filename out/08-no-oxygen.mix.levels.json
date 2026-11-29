@@ -11,20 +11,18 @@
   "true_peak_dbtp": -14.8
  },
  "sfx": {
-  "stem_lufs": -29.5,
+  "stem_lufs": -29.4,
   "stem_max_momentary_lufs": -21.0,
   "true_peak_dbtp": -10.5,
   "per_cue_max_momentary_lufs": {
    "paper-rustle": -32.1,
-   "pop-soft": -31.5,
-   "drip": -43.9,
+   "pop-soft": -33.2,
    "plate-clink": -31.0,
    "ding": -21.0
   },
   "files": {
    "paper-rustle": "paper-rustle.mp3",
    "pop-soft": "pop-soft.mp3",
-   "drip": "drip.mp3",
    "plate-clink": "plate-clink.mp3",
    "ding": "ding.mp3"
   },
@@ -36,7 +34,7 @@
  },
  "ambience": {
   "file": "audio/08-no-oxygen.ambience.wav",
-  "lufs": -31.5,
+  "lufs": -31.3,
   "true_peak_dbtp": -16.2
  },
  "checks_offending_seconds": [],

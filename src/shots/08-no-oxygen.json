@@ -21,12 +21,12 @@
     "from": 0.35,
     "clipDur": 8.043,
     "zoomAt": [
-     0.85,
-     0.0
+     0.83,
+     0.2
     ],
     "zoom": [
-     1.2,
-     1.2
+     1.5,
+     1.5
     ]
    },
    "captionY": 0.88,
@@ -307,53 +307,45 @@
   },
   {
    "id": "flames",
-   "duration": 1.6,
+   "duration": 0.6333,
    "set": "studio",
    "cast": [],
    "flow": {
     "clip": "flow/08/05.mp4",
-    "from": 0.55,
+    "from": 0.0,
     "clipDur": 8.043
    },
    "captionY": 0.84,
-   "sfx": [
-    {
-     "name": "drip",
-     "at": 1.2,
-     "gain": -21
-    },
-    {
-     "name": "drip",
-     "at": 1.4,
-     "gain": -21
-    },
-    {
-     "name": "drip",
-     "at": 1.65,
-     "gain": -21
-    }
-   ]
+   "sfx": []
   },
   {
-   "id": "smoke",
-   "duration": 5.2667,
+   "id": "unlit",
+   "duration": 6.2333,
    "set": "studio",
    "cast": [],
    "flow": {
-    "clip": "flow/08/05.mp4",
-    "from": 2.4,
+    "clip": "flow/08/08.mp4",
+    "from": 0.0,
     "clipDur": 8.043,
     "zoomAt": [
-     0.0,
+     0.3533,
      1.0
     ],
+    "holdZoom": 0.06,
+    "to": 0.05,
     "zoom": [
-     1.35,
-     1.35
+     2.2,
+     2.2
     ]
    },
-   "captionY": 0.62,
-   "sfx": []
+   "captionY": 0.4,
+   "sfx": [
+    {
+     "name": "pop-soft",
+     "at": 0.0,
+     "gain": -10
+    }
+   ]
   },
   {
    "id": "jar",

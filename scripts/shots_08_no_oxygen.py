@@ -44,8 +44,8 @@ def card(label, word, at, pos, scale=1.0, **kw):
 HOOK = {"kind": "card", "word": "NO OXYGEN FOR 5 SECONDS?", "at": 0.0, "noPop": True, "scale": 1.12, "pos": [0.5, 0.78]}
 # --- first 15 s: every framing <= 3 s ---------------------------------------------------------
 # 1a frame 0: Nik mid-puff, the balloon growing; 1.2x so his face sits where 09's last frame has it
-Z0 = 1.2
-shot("puff", 0.0, "01", 0.35, zoom=Z0, zoomAt=place((0.5, 0.25), (0.43, 0.3), Z0), captionY=0.88, overlays=[HOOK])
+Z0 = 1.5  # Nik's head the size and place of 09's last frame (the loop end)
+shot("puff", 0.0, "01", 0.35, zoom=Z0, zoomAt=place((0.45, 0.24), (0.26, 0.26), Z0), captionY=0.88, overlays=[HOOK])
 # 1b his line in his own voice (clip 4.1 s at 0.9 s), then a punch-in on him for the second half
 HOOK_B = 2.45
 shot("hook", LEAD, "01", L1["from"], captionY=0.9, overlays=[{**HOOK, "until": 2.0 - LEAD}])
@@ -76,8 +76,13 @@ shot("held", T(6) - PRE, "02", 6.0, captionY=0.64)
 shot("burst", B04, "04", 0.0, freeze={"at": 5.6, "zoom": 0.05}, captionY=0.84,
      sfx=[{"name": "pop-soft", "at": 3.3, "gain": -8}])  # held on his stunned gasp (he relaxes into a smile after 6 s)
 # 8 every flame dies (05): the yard dims, the candles smoke
-shot("flames", T(8) - PRE, "05", 0.55, captionY=0.84, sfx=[{"name": "drip", "at": t, "gain": -21} for t in (1.2, 1.4, 1.65)])
-shot("smoke", W("fire", T(8)) - PRE, "05", 2.4, zoom=1.35, zoomAt=[0.0, 1.0], captionY=0.62)
+# clip 05's flames never go out, so the dying is a hard cut: 05 fully lit up to "Then the fires", then
+# exactly on "go" an unlit shot, clip 08's first frame cropped tight on the cold grill and raw sausages
+# (the lit candles behind are out of frame), held with a slow push-in through "...dies at once."
+GO = round(W("go", T(8)), 3)
+shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
+shot("unlit", GO, "08", 0.0, to=0.05, zoom=2.2, zoomAt=origin((0.42, 0.79), 2.2), holdZoom=0.06, captionY=0.40,
+     sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
 J0 = T(9) - PRE
@@ -89,7 +94,7 @@ shot("street", T(10) - PRE, "07", 0.0, captionY=0.84)
 # 12-13 payoff (08): Vik at his dead grill, raw sausages, slumps; ding on his defeated face on "breath"
 shot("payoff", T(10) - PRE + D["07"], "08", 0.0, captionY=0.70, payoff=True, payoffWord="breath")
 # 14 loop: 09's tail, Nik on the lawn facing camera, finger raised; cuts to frame 0
-shot("loop", T(14) - PRE, "09", "END", captionY=0.88)
+shot("loop", T(14) - PRE, "09", "END", captionY=0.88)  # new 09 (Nov 29): ends mid-puff, balloon at his lips = frame 0
 
 END = VO["total_s"]
 fr = [round(s["t0"] * FPS) for s in S] + [round(END * FPS)]
