@@ -1,0 +1,56 @@
+{
+ "flow/07/01.mp4": {
+  "seconds": 8.04,
+  "speech_removed": [
+   [
+    5.36,
+    7.36,
+    "What if the ocean had no salt?"
+   ]
+  ]
+ },
+ "flow/07/02.mp4": {
+  "seconds": 8.04,
+  "speech_removed": [
+   [
+    2.48,
+    5.98,
+    "Great! Free drinking water for everyone!"
+   ]
+  ]
+ },
+ "flow/07/03.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ },
+ "flow/07/04.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ },
+ "flow/07/05.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ },
+ "flow/07/06.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ },
+ "flow/07/07.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ },
+ "flow/07/08.mp4": {
+  "seconds": 8.04,
+  "speech_removed": [
+   [
+    6.06,
+    8.06,
+    "Oh"
+   ]
+  ]
+ },
+ "flow/07/09.mp4": {
+  "seconds": 8.04,
+  "speech_removed": []
+ }
+}

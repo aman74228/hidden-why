@@ -1,0 +1,457 @@
+{
+ "slug": "07-ocean-salt",
+ "title": "What If the Ocean Had No Salt?",
+ "audio": "vo/07-ocean-salt.mp3",
+ "kind": "flow",
+ "music": false,
+ "sfx": false,
+ "ambience": {
+  "file": "audio/07-ocean-salt.ambience.wav",
+  "lufs": -30.0
+ },
+ "payoffHold": 0.5,
+ "shots": [
+  {
+   "id": "scoop",
+   "duration": 1.0,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/01.mp4",
+    "from": 0.3,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.65,
+     0.3
+    ],
+    "zoomOver": 1.0,
+    "zoom": [
+     2.0,
+     1.15
+    ]
+   },
+   "captionY": 0.86,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "word": "NO SALT IN THE SEA?",
+     "at": 0.0,
+     "noPop": true,
+     "scale": 1.75,
+     "pos": [
+      0.5,
+      0.74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hook",
+   "duration": 2.5,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/01.mp4",
+    "from": 5.2,
+    "clipDur": 8.043
+   },
+   "captionY": 0.88,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "word": "NO SALT IN THE SEA?",
+     "at": 0.0,
+     "noPop": true,
+     "scale": 1.75,
+     "until": 1.0,
+     "pos": [
+      0.5,
+      0.74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bet",
+   "duration": 1.2667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/02.mp4",
+    "from": 2.35,
+    "clipDur": 8.043
+   },
+   "captionY": 0.86,
+   "sfx": []
+  },
+  {
+   "id": "bet-cone",
+   "duration": 2.2667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/02.mp4",
+    "from": 3.617,
+    "clipDur": 8.043,
+    "zoomAt": [
+     1.0,
+     0.0
+    ],
+    "zoom": [
+     1.3,
+     1.3
+    ]
+   },
+   "captionY": 0.86,
+   "sfx": []
+  },
+  {
+   "id": "icecream",
+   "duration": 2.4667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/02.mp4",
+    "from": 5.884,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.3,
+     0.45
+    ],
+    "holdZoom": 0.04
+   },
+   "captionY": 0.66,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "The bet",
+     "word": "VIK'S ICE CREAM",
+     "at": 0.1,
+     "pos": [
+      0.5,
+      0.9
+     ],
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "id": "salt",
+   "duration": 2.2667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/03.mp4",
+    "from": 0.0,
+    "clipDur": 8.043
+   },
+   "captionY": 0.7,
+   "sfx": [
+    {
+     "name": "grit-trickle",
+     "at": 1.4,
+     "gain": -14
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "Ocean salt on land",
+     "word": "150 M+ DEEP",
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "scale": 0.95,
+     "at": 0.25
+    }
+   ]
+  },
+  {
+   "id": "salt-mound",
+   "duration": 1.5333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/03.mp4",
+    "from": 2.3,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.5,
+     1.0
+    ],
+    "zoom": [
+     1.35,
+     1.35
+    ]
+   },
+   "captionY": 0.62,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "Ocean salt on land",
+     "word": "150 M+ DEEP",
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "scale": 0.95,
+     "at": 0.0,
+     "noPop": true
+    }
+   ]
+  },
+  {
+   "id": "salt-tower",
+   "duration": 2.6667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/03.mp4",
+    "from": 5.376,
+    "clipDur": 8.043
+   },
+   "captionY": 0.7,
+   "sfx": [],
+   "overlays": [
+    {
+     "kind": "card",
+     "label": "Ocean salt on land",
+     "word": "150 M+ DEEP",
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "scale": 0.95,
+     "at": 0.0,
+     "noPop": true
+    }
+   ]
+  },
+  {
+   "id": "reef",
+   "duration": 2.6,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/04.mp4",
+    "from": 0.3,
+    "clipDur": 8.043
+   },
+   "captionY": 0.78,
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 0.5,
+     "gain": -16
+    },
+    {
+     "name": "pop-soft",
+     "at": 0.9,
+     "gain": -15
+    },
+    {
+     "name": "pop-soft",
+     "at": 1.3,
+     "gain": -15
+    },
+    {
+     "name": "pop-soft",
+     "at": 1.7,
+     "gain": -15
+    },
+    {
+     "name": "bubbles",
+     "at": 1.0,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "reef-fish",
+   "duration": 2.5667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/04.mp4",
+    "from": 4.0,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.2,
+     0.55
+    ],
+    "zoom": [
+     1.3,
+     1.3
+    ]
+   },
+   "captionY": 0.8,
+   "sfx": []
+  },
+  {
+   "id": "puffed",
+   "duration": 6.1667,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/05.mp4",
+    "from": 0.0,
+    "clipDur": 8.043,
+    "zoomAt": [
+     0.45,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.15
+    ]
+   },
+   "captionY": 0.8,
+   "sfx": [
+    {
+     "name": "bubbles",
+     "at": 0.6,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "currents",
+   "duration": 8.1333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/04.mp4",
+    "from": 6.0,
+    "clipDur": 8.043,
+    "to": 6.05,
+    "zoomAt": [
+     0.5,
+     0.5
+    ],
+    "holdZoom": 0.06
+   },
+   "captionY": 0.8,
+   "sfx": [],
+   "placeholder": "clip 10 (currents) not added yet"
+  },
+  {
+   "id": "demo",
+   "duration": 6.6,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/06.mp4",
+    "from": 0.3,
+    "clipDur": 8.043
+   },
+   "captionY": 0.66,
+   "sfx": [
+    {
+     "name": "drip",
+     "at": 0.4,
+     "gain": -12
+    },
+    {
+     "name": "bubbles",
+     "at": 1.2,
+     "gain": -12
+    },
+    {
+     "name": "drip",
+     "at": 2.4,
+     "gain": -14
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "SALTY",
+     "at": 0.9,
+     "scale": 1.9,
+     "pos": [
+      0.45,
+      0.87
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "FRESH",
+     "at": 4.17,
+     "scale": 1.9,
+     "pos": [
+      0.45,
+      0.41
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harbour",
+   "duration": 10.9333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/07.mp4",
+    "from": 0.0,
+    "clipDur": 8.043,
+    "freeze": {
+     "at": 2.4,
+     "dur": 2.89,
+     "zoom": 0.05
+    }
+   },
+   "captionY": 0.8,
+   "sfx": [
+    {
+     "name": "farm-wind",
+     "at": 0.0,
+     "gain": -14
+    },
+    {
+     "name": "cabin-creak",
+     "at": 6.4,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "duration": 4.3333,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/08.mp4",
+    "from": 2.0,
+    "clipDur": 8.043
+   },
+   "captionY": 0.84,
+   "sfx": [
+    {
+     "name": "press-thump",
+     "at": 0.85,
+     "gain": -10
+    }
+   ],
+   "payoff": true,
+   "payoffAt": 3.48
+  },
+  {
+   "id": "loop",
+   "duration": 2.9,
+   "set": "studio",
+   "cast": [],
+   "flow": {
+    "clip": "flow/07/09.mp4",
+    "from": 5.143,
+    "clipDur": 8.043
+   },
+   "captionY": 0.84,
+   "sfx": []
+  }
+ ]
+}
