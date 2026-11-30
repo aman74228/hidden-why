@@ -89,10 +89,11 @@ CANDLE_END = round(W("stove", T(8)) - 0.39, 3)  # in the comma pause after "cand
 shot("flames", T(8) - PRE, "05", 0.0, captionY=0.84)
 # b) clip 05 after its dim, every flame baked out (scripts/flow_unlit.py: masked flames, dimmed glow, bluer),
 #    slow push-in along the table; lanterns and grill stay out of frame
-shot("unlit-table", OUT8, "derived/05-unlit", 0.6, zoomRange=[1.2, 1.38], zoomAt=[0.0, 1.0], captionY=0.62,
+shot("unlit-table", OUT8, "derived/05-unlit", 0.6, zoomRange=[1.2, 1.38], zoomAt=[0.0, 1.0], grade=1.12, captionY=0.62,
      sfx=[{"name": "pop-soft", "at": 0.0, "gain": -10}])
-# c) one cold-grill framing from clip 08 (widest crop below Vik's hands)
-shot("unlit-grill", CANDLE_END, "08", 0.0, to=0.05, zoom=2.9, zoomAt=below(2.9, 0.47, 0.65), grade=1.3, contrast=0.85, captionY=0.72)
+# c) 2nd framing of the baked unlit table (Aman, Nov 30: the clip-08 cold grill is >40% flat): a closer push
+#    on the smoking jars with the dead gas grill behind (its flame is baked out too)
+shot("unlit-close", CANDLE_END, "derived/05-unlit", None, zoomRange=[1.55, 1.7], zoomAt=origin((0.58, 0.58), 1.55), grade=1.12, captionY=0.80)
 # 9 Gus's demo (06): the jar goes over the candle, hold on the shrinking flame, it goes out on "goes out"
 OUT = W("goes", T(9) + 5.0)
 J0 = T(9) - PRE
