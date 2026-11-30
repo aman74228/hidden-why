@@ -14,3 +14,4 @@ out/qa/*/hands/
 out/*.mix.wav
 out/render.log
 public/flow/*/hd/
+public/flow/**/hd/
