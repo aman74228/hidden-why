@@ -46,7 +46,7 @@ const defaultHands: Record<PegPose, PegHands> = {
   idle: 'none', talk: 'none', puffed: 'none', shock: 'none', smug: 'none', slump: 'none', ears: 'ears',
 };
 
-const Mitten: React.FC<{x: number; y: number; r: number; rot?: number; skin: string; shade: string; flip?: boolean}> = ({x, y, r, rot = 0, skin, shade, flip}) => (
+export const Mitten: React.FC<{x: number; y: number; r: number; rot?: number; skin: string; shade: string; flip?: boolean}> = ({x, y, r, rot = 0, skin, shade, flip}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)`}>
     <ellipse cx={0} cy={0} rx={r} ry={r * 1.12} fill={skin} />
     <ellipse cx={r * 0.25} cy={r * 0.15} rx={r * 0.7} ry={r * 0.9} fill={shade} opacity={0.45} />

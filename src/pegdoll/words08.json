@@ -1,0 +1,338 @@
+[
+ {
+  "word": "What",
+  "start": 0.66,
+  "end": 1.18,
+  "line": 1
+ },
+ {
+  "word": "if",
+  "start": 1.18,
+  "end": 1.36,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 1.36,
+  "end": 1.5,
+  "line": 1
+ },
+ {
+  "word": "world",
+  "start": 1.5,
+  "end": 1.8,
+  "line": 1
+ },
+ {
+  "word": "lost",
+  "start": 1.8,
+  "end": 2.16,
+  "line": 1
+ },
+ {
+  "word": "oxygen",
+  "start": 2.16,
+  "end": 2.62,
+  "line": 1
+ },
+ {
+  "word": "for",
+  "start": 2.62,
+  "end": 2.98,
+  "line": 1
+ },
+ {
+  "word": "five",
+  "start": 2.98,
+  "end": 3.3,
+  "line": 1
+ },
+ {
+  "word": "seconds?",
+  "start": 3.3,
+  "end": 3.72,
+  "line": 1
+ },
+ {
+  "word": "Easy!",
+  "start": 4.38,
+  "end": 4.48,
+  "line": 2
+ },
+ {
+  "word": "I'll",
+  "start": 4.9,
+  "end": 5.04,
+  "line": 2
+ },
+ {
+  "word": "just",
+  "start": 5.04,
+  "end": 5.16,
+  "line": 2
+ },
+ {
+  "word": "hold",
+  "start": 5.16,
+  "end": 5.32,
+  "line": 2
+ },
+ {
+  "word": "my",
+  "start": 5.32,
+  "end": 5.5,
+  "line": 2
+ },
+ {
+  "word": "breath!",
+  "start": 5.5,
+  "end": 5.82,
+  "line": 2
+ },
+ {
+  "word": "Vik",
+  "start": 5.82,
+  "end": 6.14,
+  "line": 3
+ },
+ {
+  "word": "bets",
+  "start": 6.46,
+  "end": 6.72,
+  "line": 3
+ },
+ {
+  "word": "his",
+  "start": 6.72,
+  "end": 6.94,
+  "line": 3
+ },
+ {
+  "word": "whole",
+  "start": 6.94,
+  "end": 7.2,
+  "line": 3
+ },
+ {
+  "word": "barbecue",
+  "start": 7.2,
+  "end": 7.58,
+  "line": 3
+ },
+ {
+  "word": "on",
+  "start": 7.58,
+  "end": 7.88,
+  "line": 3
+ },
+ {
+  "word": "it.",
+  "start": 7.88,
+  "end": 8.22,
+  "line": 3
+ },
+ {
+  "word": "Oxygen",
+  "start": 8.54,
+  "end": 9.02,
+  "line": 4
+ },
+ {
+  "word": "is",
+  "start": 9.02,
+  "end": 9.24,
+  "line": 4
+ },
+ {
+  "word": "about",
+  "start": 9.24,
+  "end": 9.44,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 9.44,
+  "end": 9.58,
+  "line": 4
+ },
+ {
+  "word": "fifth",
+  "start": 9.58,
+  "end": 9.72,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 9.72,
+  "end": 9.92,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 9.92,
+  "end": 10.06,
+  "line": 4
+ },
+ {
+  "word": "air.",
+  "start": 10.06,
+  "end": 10.3,
+  "line": 4
+ },
+ {
+  "word": "So",
+  "start": 10.72,
+  "end": 10.88,
+  "line": 4
+ },
+ {
+  "word": "when",
+  "start": 10.88,
+  "end": 11.02,
+  "line": 4
+ },
+ {
+  "word": "it",
+  "start": 11.02,
+  "end": 11.12,
+  "line": 4
+ },
+ {
+  "word": "vanishes,",
+  "start": 11.12,
+  "end": 11.64,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 12.02,
+  "end": 12.08,
+  "line": 4
+ },
+ {
+  "word": "air",
+  "start": 12.08,
+  "end": 12.28,
+  "line": 4
+ },
+ {
+  "word": "pressure",
+  "start": 12.28,
+  "end": 12.56,
+  "line": 4
+ },
+ {
+  "word": "suddenly",
+  "start": 12.56,
+  "end": 13.0,
+  "line": 4
+ },
+ {
+  "word": "drops,",
+  "start": 13.0,
+  "end": 13.34,
+  "line": 4
+ },
+ {
+  "word": "like",
+  "start": 13.7,
+  "end": 13.8,
+  "line": 4
+ },
+ {
+  "word": "jumping",
+  "start": 13.8,
+  "end": 14.08,
+  "line": 4
+ },
+ {
+  "word": "two",
+  "start": 14.08,
+  "end": 14.36,
+  "line": 4
+ },
+ {
+  "word": "kilometres",
+  "start": 14.36,
+  "end": 14.58,
+  "line": 4
+ },
+ {
+  "word": "up",
+  "start": 14.8,
+  "end": 15.14,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 15.14,
+  "end": 15.28,
+  "line": 4
+ },
+ {
+  "word": "mountain",
+  "start": 15.28,
+  "end": 15.54,
+  "line": 4
+ },
+ {
+  "word": "in",
+  "start": 15.54,
+  "end": 15.78,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 15.78,
+  "end": 15.88,
+  "line": 4
+ },
+ {
+  "word": "blink.",
+  "start": 15.88,
+  "end": 16.12,
+  "line": 4
+ },
+ {
+  "word": "Every",
+  "start": 16.64,
+  "end": 16.88,
+  "line": 5
+ },
+ {
+  "word": "ear",
+  "start": 16.88,
+  "end": 17.01,
+  "line": 5
+ },
+ {
+  "word": "on",
+  "start": 17.14,
+  "end": 17.3,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 17.3,
+  "end": 17.4,
+  "line": 5
+ },
+ {
+  "word": "planet",
+  "start": 17.4,
+  "end": 17.64,
+  "line": 5
+ },
+ {
+  "word": "goes",
+  "start": 17.64,
+  "end": 17.94,
+  "line": 5
+ },
+ {
+  "word": "pop.",
+  "start": 17.94,
+  "end": 18.22,
+  "line": 5
+ }
+]
