@@ -26,7 +26,7 @@ export const PUPIL = '#1E1A3C';
 export const TEETH = '#FFF6EA';
 export const TONGUE = '#E98A86';
 
-const ALL = Array.from(new Set([...Object.values(PAL).flatMap((p) => Object.values(p)), EYE_WHITE, '#C9CED6', '#E5533D', '#F5C33B', '#B5753F']));
+export const ALL = Array.from(new Set([...Object.values(PAL).flatMap((p) => Object.values(p)), EYE_WHITE, '#C9CED6', '#E5533D', '#F5C33B', '#B5753F', '#455A82', '#2F3F5E', '#8E5735', '#5E9A5C', '#D89C63', '#B5503A', '#F5992E', '#1F938F']));
 
 // gradient id for a colour: light (upper-left, saffron key) -> base -> indigo-tinted shade
 export const g = (c: string) => `url(#fg${hex(c)})`;
@@ -53,7 +53,7 @@ export const FlatDefs: React.FC<{extra?: string[]}> = ({extra = []}) => (
 export const Shape: React.FC<{d: string; c: string; rim?: number; rimO?: number; flat?: boolean; opacity?: number}> = ({d, c, rim = 3, rimO = 0.55, flat, opacity}) => (
   <g opacity={opacity}>
     {rim ? <path d={d} fill={RIM} opacity={rimO} transform={`translate(${-rim} ${-rim})`} /> : null}
-    <path d={d} fill={flat ? c : g(c)} />
+    <path d={d} fill={flat || !ALL.includes(c) ? c : g(c)} />
   </g>
 );
 

@@ -151,31 +151,38 @@ export const MouthShape: React.FC<{m: Mouth; s: number; col: string; skin: strin
 export const HandShape: React.FC<{h: Hand; r: number; c: string; mirror?: boolean}> = ({h, r, c, mirror}) => {
   const f = mirror ? -1 : 1;
   const crease = mix(c, SHADOW, 0.32);
+  const shade = mix(c, SHADOW, 0.12);
+  const knuckles = (xs: number[], y: number) =>
+    xs.map((x) => <Shape key={x} d={circleD(x * r, y * r, 0.17 * r)} c={c} rim={0} />);
   if (h === 'open') {
+    // mitten, thumb ~40 deg off the hand axis
     return (
       <g transform={`scale(${f} 1)`}>
-        <Shape d={limbD([0.42 * r, 0.3 * r], [0.85 * r, 0.62 * r], [1.2 * r, 0.98 * r], 0.5 * r, 0.4 * r)} c={c} rim={0} />
-        <Shape d={rrectD(-0.66 * r, -0.3 * r, 1.32 * r, 2.0 * r, 0.66 * r)} c={c} rim={2} rimO={0.3} />
-        <path d={`M ${-0.1 * r} ${1.0 * r} L ${-0.1 * r} ${1.45 * r}`} stroke={crease} strokeWidth={0.07 * r} strokeLinecap="round" />
+        <Shape d={rrectD(-0.6 * r, -0.3 * r, 1.2 * r, 2.0 * r, 0.6 * r)} c={c} rim={2} rimO={0.3} />
+        {[-0.2, 0.12].map((x) => <path key={x} d={`M ${x * r} ${1.15 * r} L ${x * r} ${1.6 * r}`} stroke={crease} strokeWidth={0.07 * r} strokeLinecap="round" />)}
+        <Shape d={limbD([0.42 * r, 0.25 * r], [0.73 * r, 0.6 * r], [1.0 * r, 0.93 * r], 0.46 * r, 0.34 * r)} c={shade} rim={0} />
       </g>
     );
   }
   if (h === 'point') {
+    // closed mitten with three curled fingers + a separate tapered index finger
     return (
       <g transform={`scale(${f} 1)`}>
-        <Shape d={limbD([-0.2 * r, 0.6 * r], [-0.2 * r, 1.3 * r], [-0.2 * r, 2.05 * r], 0.5 * r, 0.42 * r)} c={c} rim={0} />
-        <Shape d={rrectD(-0.62 * r, -0.28 * r, 1.24 * r, 1.25 * r, 0.5 * r)} c={c} rim={2} rimO={0.3} />
-        <Shape d={limbD([0.55 * r, 0.25 * r], [0.25 * r, 0.42 * r], [-0.05 * r, 0.5 * r], 0.36 * r, 0.32 * r)} c={mix(c, SHADOW, 0.06)} rim={0} />
-        <path d={`M ${0.08 * r} ${0.88 * r} Q ${0.3 * r} ${0.98 * r} ${0.5 * r} ${0.85 * r}`} stroke={crease} strokeWidth={0.07 * r} strokeLinecap="round" fill="none" />
+        <Shape d={rrectD(-0.6 * r, -0.3 * r, 1.2 * r, 1.12 * r, 0.45 * r)} c={c} rim={2} rimO={0.3} />
+        {knuckles([0.02, 0.26, 0.48], 0.8)}
+        <path d={`M ${-0.1 * r} ${0.84 * r} Q ${0.25 * r} ${1.02 * r} ${0.6 * r} ${0.84 * r}`} stroke={crease} strokeWidth={0.06 * r} strokeLinecap="round" fill="none" />
+        <Shape d={limbD([-0.36 * r, 0.5 * r], [-0.37 * r, 1.25 * r], [-0.38 * r, 1.98 * r], 0.48 * r, 0.32 * r)} c={c} rim={1} rimO={0.3} />
+        <path d={`M ${-0.12 * r} ${0.7 * r} L ${-0.15 * r} ${1.3 * r}`} stroke={crease} strokeWidth={0.06 * r} strokeLinecap="round" />
+        <Shape d={limbD([0.64 * r, 0.04 * r], [0.38 * r, 0.3 * r], [0.08 * r, 0.42 * r], 0.36 * r, 0.3 * r)} c={shade} rim={0} />
       </g>
     );
   }
   return (
     <g transform={`scale(${f} 1)`}>
-      <Shape d={rrectD(-0.68 * r, -0.28 * r, 1.36 * r, 1.36 * r, 0.52 * r)} c={c} rim={2} rimO={0.3} />
-      <path d={`M ${-0.5 * r} ${0.8 * r} Q 0 ${0.92 * r} ${0.5 * r} ${0.8 * r}`} stroke={crease} strokeWidth={0.11 * r} strokeLinecap="round" fill="none" />
-      {[-0.2, 0.16].map((x) => <path key={x} d={`M ${x * r} ${0.84 * r} L ${x * r} ${1.02 * r}`} stroke={crease} strokeWidth={0.06 * r} strokeLinecap="round" />)}
-      <Shape d={limbD([0.62 * r, 0.2 * r], [0.25 * r, 0.42 * r], [-0.15 * r, 0.46 * r], 0.38 * r, 0.34 * r)} c={mix(c, SHADOW, 0.06)} rim={0} />
+      <Shape d={rrectD(-0.62 * r, -0.3 * r, 1.24 * r, 1.25 * r, 0.5 * r)} c={c} rim={2} rimO={0.3} />
+      {knuckles([-0.44, -0.15, 0.15, 0.44], 0.9)}
+      <path d={`M ${-0.55 * r} ${0.78 * r} Q 0 ${0.9 * r} ${0.55 * r} ${0.78 * r}`} stroke={crease} strokeWidth={0.08 * r} strokeLinecap="round" fill="none" />
+      <Shape d={limbD([0.68 * r, 0.06 * r], [0.4 * r, 0.34 * r], [0.05 * r, 0.48 * r], 0.38 * r, 0.32 * r)} c={shade} rim={0} />
     </g>
   );
 };
@@ -391,22 +398,11 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   );
 };
 
-// ---------- full puppet ----------
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL}) => {
+// arm joint positions in body space (shared by the renderer and by scenes that need hand positions)
+export const armGeom = (who: Who, th: number, side: -1 | 1, a: Arm) => {
   const S = SPEC[who];
-  const pal = PAL[who] as Record<string, string>;
-  const th = pose.turn ?? 0;
-  const sq = pose.squash ?? 1;
-  const back = Math.cos(th) < -0.2;
-  const br = 1 + 0.03 * (pose.breathe ?? 0);
-
-  // limb geometry in body space
-  const side3 = (side: number) => ({x: Math.sin(side * Math.PI / 2 + th), z: Math.cos(side * Math.PI / 2 + th)});
-  const widthK = 0.62 + 0.38 * Math.abs(Math.cos(th));
-
-  const arm = (side: -1 | 1, a: Arm = {sh: 8, el: 6}) => {
-    const s3 = side3(side);
-    const sp: P = [S.shX * s3.x * (0.55 + 0.45 * Math.abs(Math.cos(th))), S.shY];
+  const s3x = Math.sin(side * Math.PI / 2 + th);
+    const sp: P = [S.shX * s3x * (0.55 + 0.45 * Math.abs(Math.cos(th))), S.shY];
     let el: P;
     let wr: P;
     let d2: P;
@@ -429,6 +425,33 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
       d2 = dirOut((a.sh ?? 8) + (a.el ?? 6), side);
       wr = [el[0] + d2[0] * S.fore, el[1] + d2[1] * S.fore];
     }
+  return {sp, el, wr, d2};
+};
+
+// hand centre in body space (ignores lean / squash)
+export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
+  const a = (side === -1 ? pose.armL : pose.armR) ?? {sh: 8, el: 6};
+  const {wr, d2} = armGeom(who, pose.turn ?? 0, side, a);
+  const r = SPEC[who].handR;
+  return [wr[0] + d2[0] * r * 1.4, wr[1] + d2[1] * r * 1.4];
+};
+
+// ---------- full puppet ----------
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL}) => {
+  const S = SPEC[who];
+  const pal = PAL[who] as Record<string, string>;
+  const th = pose.turn ?? 0;
+  const sq = pose.squash ?? 1;
+  const back = Math.cos(th) < -0.2;
+  const br = 1 + 0.03 * (pose.breathe ?? 0);
+
+  // limb geometry in body space
+  const side3 = (side: number) => ({x: Math.sin(side * Math.PI / 2 + th), z: Math.cos(side * Math.PI / 2 + th)});
+  const widthK = 0.62 + 0.38 * Math.abs(Math.cos(th));
+
+  const arm = (side: -1 | 1, a: Arm = {sh: 8, el: 6}) => {
+    const s3 = side3(side);
+    const {sp, el, wr, d2} = armGeom(who, th, side, a);
     const handAng = Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90 + side * (a.wr ?? 0);
     const sleeve = who === 'nik' ? pal.kurta : who === 'vik' ? pal.blazer : pal.skin;
     const limb = limbD(sp, el, wr, S.armW0, S.armW1);
