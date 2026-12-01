@@ -462,10 +462,10 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
         <g key={`arm${side}`}>
           <Shape d={limb} c={sleeve} rim={2} />
           {who === 'gus' ? <Shape d={limbD(sp, [(sp[0] + el[0]) / 2, (sp[1] + el[1]) / 2], el, S.armW0 + 6, S.armW0 + 2)} c={pal.shirt} rim={0} /> : null}
-          {who === 'vik' ? <path d={circleD(wr[0] - d2[0] * 6, wr[1] - d2[1] * 6, S.armW1 * 0.62)} fill={pal.shirt} /> : null}
+          {who === 'vik' ? <path d={circleD(wr[0] - d2[0] * 8, wr[1] - d2[1] * 8, S.armW1 * 0.48)} fill={pal.shirt} /> : null}
           {who === 'nik' ? <path d={circleD(wr[0] - d2[0] * 5, wr[1] - d2[1] * 5, S.armW1 * 0.6)} fill={pal.trim} /> : null}
           <g transform={`translate(${wr[0] + d2[0] * S.handR * 0.7} ${wr[1] + d2[1] * S.handR * 0.7}) rotate(${handAng})`}>
-            <HandShape h={hand} r={S.handR} c={pal.skin} mirror={side === 1} />
+            <HandShape h={hand} r={S.handR} c={mix(pal.skin, SHADOW, 0.1)} mirror={side === 1} />
             {side === 1 ? holdR : holdL}
           </g>
         </g>
