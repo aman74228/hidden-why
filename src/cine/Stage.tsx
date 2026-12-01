@@ -51,7 +51,7 @@ export const Plane: React.FC<{d: number; name: string; children: React.ReactNode
   const {cam, sun, id} = useStage();
   const s = scaleAt(cam, d);
   const b = noDof ? 0 : blur ?? blurAt(cam, d);
-  const hz = haze ?? hazeAt(d);
+  const hz = haze ?? hazeAt(d) * (cam.haze ?? 1);
   const fid = `${id}-${name}`;
   const useF = b > 0.35 || hz > 0.005;
   const o = project(cam, 0, 0, d);

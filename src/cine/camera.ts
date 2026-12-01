@@ -21,6 +21,8 @@ export type Cam3 = {
   focus: number; // depth of the focus plane (d)
   N: number; // f-stop
   roll: number; // degrees
+  dof?: number; // DOF strength multiplier (v3: 0.5)
+  haze?: number; // aerial-perspective multiplier (v3: 0.4)
 };
 
 export const fpx = (mm: number) => (mm / SENSOR_MM) * W;
@@ -37,7 +39,7 @@ export const blurAt = (c: Cam3, d: number) => {
   const dist = c.D + d;
   const fd = c.D + c.focus;
   if (dist <= 1) return 40;
-  return Math.min(40, (DOF_K * F * F * Math.abs(1 / fd - 1 / dist)) / c.N);
+  return Math.min(40, ((c.dof ?? 1) * DOF_K * F * F * Math.abs(1 / fd - 1 / dist)) / c.N);
 };
 
 // Aerial perspective: fraction of sky colour mixed into a layer at depth d
@@ -84,9 +86,11 @@ export const mixCam = (a: Cam3, b: Cam3, k: number): Cam3 => ({
   focus: lerp(a.focus, b.focus, k),
   N: lerp(a.N, b.N, k),
   roll: lerp(a.roll, b.roll, k),
+  dof: a.dof,
+  haze: a.haze,
 });
 
-export const camAt = (keys: CamKey[], t: number, ease = easeIO): Cam3 => {
+export const camAt = (keys: CamKey[], t: number, ease: (k: number) => number = easeIO): Cam3 => {
   if (t <= keys[0][0]) return keys[0][1];
   for (let i = 0; i < keys.length - 1; i++) {
     const [t0, a] = keys[i];
