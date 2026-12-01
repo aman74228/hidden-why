@@ -25,6 +25,8 @@ export type Pose = {
   look?: [number, number]; // pupil offset -1..1
   eyes?: Eyes;
   lid?: number; // extra lid (blink 0..1)
+  lidL?: number; // per-eye lid override (asymmetric smug)
+  lidR?: number;
   browL?: Brow; // screen-left brow
   browR?: Brow;
   mouth?: Mouth;
@@ -54,7 +56,7 @@ export const SPEC: Record<Who, Spec> = {
     shX: 40, shY: -178, upper: 52, fore: 46, armW0: 28, armW1: 21, handR: 15,
     hipX: 20, hipY: -86, thigh: 44, shin: 40, legW0: 26, legW1: 20,
     eyePhi: 0.38, eyeY: -0.02, eyeRx: 0.2, eyeRy: 0.25, pupil: 0.12, browY: -0.4, browLen: 0.3, browW: 0.085,
-    mouthY: 0.45, mouthS: 0.24, earR: 0.17,
+    mouthY: 0.4, mouthS: 0.24, earR: 0.17,
   },
   vik: {
     headR: 52, headRy: 58, neckY: -392, headUp: 62,
@@ -62,15 +64,15 @@ export const SPEC: Record<Who, Spec> = {
     shX: 50, shY: -380, upper: 102, fore: 96, armW0: 26, armW1: 17, handR: 15,
     hipX: 22, hipY: -238, thigh: 122, shin: 116, legW0: 30, legW1: 20,
     eyePhi: 0.4, eyeY: -0.02, eyeRx: 0.18, eyeRy: 0.17, pupil: 0.11, browY: -0.34, browLen: 0.32, browW: 0.08,
-    mouthY: 0.5, mouthS: 0.26, earR: 0.16,
+    mouthY: 0.45, mouthS: 0.26, earR: 0.16,
   },
   gus: {
     headR: 62, headRy: 60, neckY: -182, headUp: 50,
     torsoTop: -188, torsoBot: -54, torsoWT: 128, torsoWB: 154,
     shX: 62, shY: -168, upper: 50, fore: 44, armW0: 32, armW1: 24, handR: 17,
     hipX: 30, hipY: -64, thigh: 34, shin: 30, legW0: 36, legW1: 30,
-    eyePhi: 0.36, eyeY: -0.06, eyeRx: 0.15, eyeRy: 0.17, pupil: 0.1, browY: -0.34, browLen: 0.3, browW: 0.1,
-    mouthY: 0.48, mouthS: 0.2, earR: 0.17,
+    eyePhi: 0.42, eyeY: -0.08, eyeRx: 0.24, eyeRy: 0.26, pupil: 0.14, browY: -0.5, browLen: 0.3, browW: 0.1,
+    mouthY: 0.4, mouthS: 0.2, earR: 0.17,
   },
 };
 
@@ -78,92 +80,102 @@ const rad = (d: number) => (d * Math.PI) / 180;
 const dirOut = (deg: number, side: number): P => [side * Math.sin(rad(deg)), Math.cos(rad(deg))];
 
 // ---------- mouth ----------
+// Interior: deep indigo-maroon (never black). Units of s (mouth scale).
+export const MOUTH_IN = '#3B1838';
 export const MouthShape: React.FC<{m: Mouth; s: number; col: string; skin: string; id: string}> = ({m, s, col, skin, id}) => {
-  const lip = mix(col, skin, 0.45);
+  const lip = mix(col, skin, 0.35);
   const cid = `mc${id}`;
-  const open = (d: string, teethTop: boolean, tongue: boolean, teethBot = false) => (
+  const P = (pts: string) => pts.replace(/(-?\d*\.?\d+)/g, (v) => (parseFloat(v) * s).toFixed(1));
+  const open = (d: string, teethTop: number, tongue: [number, number, number, number] | null, teethBot = 0) => (
     <g>
       <clipPath id={cid}>
         <path d={d} />
       </clipPath>
       <path d={d} fill={col} />
       <g clipPath={`url(#${cid})`}>
-        {teethTop ? <rect x={-s} y={-s} width={2 * s} height={s * 0.86} fill={TEETH} /> : null}
-        {teethBot ? <rect x={-s} y={s * 0.32} width={2 * s} height={s} fill={TEETH} /> : null}
-        {tongue ? <ellipse cx={0} cy={s * 0.95} rx={s * 0.55} ry={s * 0.42} fill={TONGUE} /> : null}
+        {tongue ? <path d={ellipseD(tongue[0] * s, tongue[1] * s, tongue[2] * s, tongue[3] * s)} fill={TONGUE} /> : null}
+        {teethTop ? <rect x={-s} y={-s} width={2 * s} height={s + teethTop * s} fill={TEETH} /> : null}
+        {teethBot ? <rect x={-s} y={teethBot * s} width={2 * s} height={s} fill={TEETH} /> : null}
       </g>
     </g>
   );
   switch (m) {
     case 'AI':
-      return open(`M ${-0.7 * s} ${-0.15 * s} Q 0 ${-0.3 * s} ${0.7 * s} ${-0.15 * s} Q ${0.62 * s} ${0.95 * s} 0 ${s} Q ${-0.62 * s} ${0.95 * s} ${-0.7 * s} ${-0.15 * s} Z`, true, true);
+      return open(P('M -0.62 -0.12 Q 0 -0.22 0.62 -0.12 Q 0.55 0.72 0 0.76 Q -0.55 0.72 -0.62 -0.12 Z'), 0.02, [0, 0.64, 0.4, 0.26]);
     case 'E':
-      return open(`M ${-0.9 * s} ${-0.12 * s} Q 0 ${-0.24 * s} ${0.9 * s} ${-0.12 * s} Q ${0.72 * s} ${0.5 * s} 0 ${0.5 * s} Q ${-0.72 * s} ${0.5 * s} ${-0.9 * s} ${-0.12 * s} Z`, true, false, true);
+      return open(P('M -0.8 -0.08 Q 0 -0.16 0.8 -0.08 Q 0.62 0.38 0 0.4 Q -0.62 0.38 -0.8 -0.08 Z'), 0.04, [0, 0.38, 0.36, 0.13]);
     case 'O':
-      return open(ellipseD(0, 0.2 * s, 0.38 * s, 0.5 * s), false, true);
+      return open(ellipseD(0, 0.16 * s, 0.3 * s, 0.4 * s), 0, [0, 0.48, 0.2, 0.14]);
     case 'MBP':
       return (
         <g>
-          <path d={rrectD(-0.55 * s, -0.08 * s, 1.1 * s, 0.22 * s, 0.11 * s)} fill={lip} />
-          <path d={rrectD(-0.5 * s, 0.0 * s, 1.0 * s, 0.06 * s, 0.03 * s)} fill={col} />
+          <path d={rrectD(-0.52 * s, -0.14 * s, 1.04 * s, 0.34 * s, 0.17 * s)} fill={lip} />
+          <path d={rrectD(-0.48 * s, -0.01 * s, 0.96 * s, 0.09 * s, 0.045 * s)} fill={col} />
         </g>
       );
     case 'FV':
       return (
         <g>
-          {open(ellipseD(0, 0.12 * s, 0.6 * s, 0.3 * s), true, false)}
-          <path d={ellipseD(0, 0.36 * s, 0.52 * s, 0.14 * s)} fill={lip} />
+          {open(ellipseD(0, 0.08 * s, 0.5 * s, 0.2 * s), 0.12, null)}
+          <path d={ellipseD(0, 0.27 * s, 0.44 * s, 0.11 * s)} fill={lip} />
         </g>
       );
     case 'smirk':
-      return <path d={`M ${-0.55 * s} ${0.12 * s} Q ${0.1 * s} ${0.42 * s} ${0.78 * s} ${-0.32 * s} Q ${0.12 * s} ${0.22 * s} ${-0.55 * s} ${0.12 * s} Z`} fill={col} />;
-    case 'frown':
-      return <path d={`M ${-0.6 * s} ${0.3 * s} Q 0 ${-0.25 * s} ${0.6 * s} ${0.3 * s} Q 0 ${-0.05 * s} ${-0.6 * s} ${0.3 * s} Z`} fill={col} />;
-    case 'grimace': {
-      const d = rrectD(-0.85 * s, -0.18 * s, 1.7 * s, 0.5 * s, 0.18 * s);
       return (
         <g>
-          <path d={d} fill={TEETH} />
-          {[-0.45, 0, 0.45].map((x) => <rect key={x} x={x * s - 0.03 * s} y={-0.18 * s} width={0.06 * s} height={0.5 * s} fill={mix(TEETH, SHADOW, 0.25)} />)}
-          <rect x={-0.85 * s} y={0.05 * s} width={1.7 * s} height={0.04 * s} fill={mix(TEETH, SHADOW, 0.25)} />
+          <path d={P('M -0.44 0.08 Q 0.12 0.2 0.58 -0.34 Q 0.68 -0.4 0.72 -0.28 Q 0.26 0.3 -0.42 0.22 Q -0.5 0.15 -0.44 0.08 Z')} fill={col} />
+          <path d={P('M 0.74 -0.42 Q 0.8 -0.3 0.74 -0.18')} stroke={mix(skin, '#24205A', 0.35)} strokeWidth={0.05 * s} strokeLinecap="round" fill="none" />
+        </g>
+      );
+    case 'frown':
+      return <path d={P('M -0.52 0.3 Q 0 -0.16 0.52 0.3 Q 0.55 0.38 0.46 0.38 Q 0 0.08 -0.46 0.38 Q -0.55 0.38 -0.52 0.3 Z')} fill={col} />;
+    case 'grimace': {
+      const d = rrectD(-0.72 * s, -0.18 * s, 1.44 * s, 0.48 * s, 0.16 * s);
+      return (
+        <g>
+          <path d={d} fill={col} />
+          <path d={rrectD(-0.64 * s, -0.12 * s, 1.28 * s, 0.36 * s, 0.1 * s)} fill={TEETH} />
+          {[-0.32, 0, 0.32].map((x) => <rect key={x} x={x * s - 0.025 * s} y={-0.12 * s} width={0.05 * s} height={0.36 * s} fill={mix(TEETH, '#24205A', 0.3)} />)}
+          <rect x={-0.64 * s} y={0.04 * s} width={1.28 * s} height={0.04 * s} fill={mix(TEETH, '#24205A', 0.3)} />
         </g>
       );
     }
     case 'puffed':
-      return <path d={ellipseD(0, 0.05 * s, 0.17 * s, 0.15 * s)} fill={col} />;
+      return <path d={ellipseD(0, 0.05 * s, 0.13 * s, 0.11 * s)} fill={col} />;
     default:
-      return <path d={`M ${-0.6 * s} ${-0.02 * s} Q 0 ${0.46 * s} ${0.6 * s} ${-0.02 * s} Q 0 ${0.24 * s} ${-0.6 * s} ${-0.02 * s} Z`} fill={col} />;
+      return <path d={P('M -0.56 -0.06 Q 0 0.42 0.56 -0.06 Q 0.6 0.02 0.52 0.07 Q 0 0.2 -0.52 0.07 Q -0.6 0.02 -0.56 -0.06 Z')} fill={col} />;
   }
 };
 
-// ---------- hands (local: pointing along +y, i.e. down the forearm) ----------
+// ---------- hands: mittens (local: pointing along +y, down the forearm; thumb on +x) ----------
 export const HandShape: React.FC<{h: Hand; r: number; c: string; mirror?: boolean}> = ({h, r, c, mirror}) => {
   const f = mirror ? -1 : 1;
+  const crease = mix(c, SHADOW, 0.32);
   if (h === 'open') {
     return (
       <g transform={`scale(${f} 1)`}>
-        {[-0.55, -0.18, 0.18, 0.52].map((x, i) => (
-          <Shape key={i} d={rrectD(x * r - 0.2 * r, 0.2 * r, 0.4 * r, (1.25 - Math.abs(x) * 0.5) * r, 0.2 * r)} c={c} rim={0} />
-        ))}
-        <Shape d={rrectD(-1.25 * r, -0.35 * r, 0.9 * r, 0.42 * r, 0.21 * r)} c={c} rim={0} />
-        <Shape d={circleD(0, 0.15 * r, 0.82 * r)} c={c} rim={2} />
+        <Shape d={limbD([0.42 * r, 0.3 * r], [0.85 * r, 0.62 * r], [1.2 * r, 0.98 * r], 0.5 * r, 0.4 * r)} c={c} rim={0} />
+        <Shape d={rrectD(-0.66 * r, -0.3 * r, 1.32 * r, 2.0 * r, 0.66 * r)} c={c} rim={2} rimO={0.3} />
+        <path d={`M ${-0.1 * r} ${1.0 * r} L ${-0.1 * r} ${1.45 * r}`} stroke={crease} strokeWidth={0.07 * r} strokeLinecap="round" />
       </g>
     );
   }
   if (h === 'point') {
     return (
       <g transform={`scale(${f} 1)`}>
-        <Shape d={rrectD(-0.2 * r, 0.1 * r, 0.42 * r, 1.9 * r, 0.21 * r)} c={c} rim={0} />
-        <Shape d={circleD(0, 0, 0.85 * r)} c={c} rim={2} />
-        <path d={ellipseD(-0.55 * r, 0.05 * r, 0.32 * r, 0.22 * r)} fill={mix(c, SHADOW, 0.12)} />
+        <Shape d={limbD([-0.2 * r, 0.6 * r], [-0.2 * r, 1.3 * r], [-0.2 * r, 2.05 * r], 0.5 * r, 0.42 * r)} c={c} rim={0} />
+        <Shape d={rrectD(-0.62 * r, -0.28 * r, 1.24 * r, 1.25 * r, 0.5 * r)} c={c} rim={2} rimO={0.3} />
+        <Shape d={limbD([0.55 * r, 0.25 * r], [0.25 * r, 0.42 * r], [-0.05 * r, 0.5 * r], 0.36 * r, 0.32 * r)} c={mix(c, SHADOW, 0.06)} rim={0} />
+        <path d={`M ${0.08 * r} ${0.88 * r} Q ${0.3 * r} ${0.98 * r} ${0.5 * r} ${0.85 * r}`} stroke={crease} strokeWidth={0.07 * r} strokeLinecap="round" fill="none" />
       </g>
     );
   }
   return (
     <g transform={`scale(${f} 1)`}>
-      <Shape d={circleD(0, 0.1 * r, 0.92 * r)} c={c} rim={2} />
-      <path d={rrectD(-0.75 * r, 0.05 * r, 1.1 * r, 0.34 * r, 0.17 * r)} fill={mix(c, SHADOW, 0.12)} />
-      <path d={`M ${-0.6 * r} ${0.5 * r} L ${0.6 * r} ${0.5 * r}`} stroke={mix(c, SHADOW, 0.18)} strokeWidth={0.12 * r} strokeLinecap="round" />
+      <Shape d={rrectD(-0.68 * r, -0.28 * r, 1.36 * r, 1.36 * r, 0.52 * r)} c={c} rim={2} rimO={0.3} />
+      <path d={`M ${-0.5 * r} ${0.8 * r} Q 0 ${0.92 * r} ${0.5 * r} ${0.8 * r}`} stroke={crease} strokeWidth={0.11 * r} strokeLinecap="round" fill="none" />
+      {[-0.2, 0.16].map((x) => <path key={x} d={`M ${x * r} ${0.84 * r} L ${x * r} ${1.02 * r}`} stroke={crease} strokeWidth={0.06 * r} strokeLinecap="round" />)}
+      <Shape d={limbD([0.62 * r, 0.2 * r], [0.25 * r, 0.42 * r], [-0.15 * r, 0.46 * r], 0.38 * r, 0.34 * r)} c={mix(c, SHADOW, 0.06)} rim={0} />
     </g>
   );
 };
@@ -185,12 +197,14 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   const look = pose.look ?? [0, 0];
   const eyes = pose.eyes ?? (who === 'vik' ? 'half' : 'open');
   const baseLid = eyes === 'half' ? 0.5 : 0;
-  const lid = Math.max(baseLid, pose.lid ?? 0);
+  const lidBoth = Math.max(baseLid, pose.lid ?? 0);
 
   const eye = (side: -1 | 1) => {
     const phi = side * S.eyePhi;
     const v = vis(phi);
     if (v < 0.08 || back) return null;
+    const lidS = side === -1 ? pose.lidL : pose.lidR;
+    const lid = lidS !== undefined ? Math.max(lidS, pose.lid ?? 0) : lidBoth;
     const ex = fx(phi);
     const ey = S.eyeY * R;
     const wide = eyes === 'wide' ? 1.22 : 1;
@@ -244,7 +258,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   const mouthX = fx(0) * 0.92;
   const mouthEl = back ? null : (
     <g transform={`translate(${mouthX} ${S.mouthY * R}) scale(${Math.max(0.45, vis(0))} 1)`}>
-      <MouthShape m={pose.mouth ?? 'rest'} s={S.mouthS * R * 1.5} col={pal.mouth} skin={skin} id={id} />
+      <MouthShape m={pose.mouth ?? 'rest'} s={S.mouthS * R * 1.5 * 1.7} col={MOUTH_IN} skin={skin} id={id} />
     </g>
   );
 
@@ -294,7 +308,6 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
     );
     hairFront = (
       <g>
-        {!back ? <ellipse cx={-R * 0.35 + hs} cy={-Ry * 0.62} rx={R * 0.25} ry={R * 0.11} fill="#FFF1DC" opacity={0.55} transform={`rotate(-25 ${-R * 0.35 + hs} ${-Ry * 0.62})`} /> : null}
         {Math.cos(th + Math.PI / 2) > -0.6 || back ? tuft(-1) : null}
         {Math.cos(th - Math.PI / 2) > -0.6 || back ? tuft(1) : null}
       </g>
@@ -327,16 +340,14 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
     </g>
   );
 
-  const nose = back ? null : <path d={ellipseD(fx(0) * 1.02, R * 0.2, R * 0.1 * Math.max(0.6, vis(0)), R * 0.075)} fill={skinDark} />;
+  const nose = back ? null : <path d={ellipseD(fx(0) * 1.02, R * 0.1, R * 0.1 * Math.max(0.6, vis(0)), R * 0.075)} fill={skinDark} />;
 
   const beard =
     who === 'gus' && !back ? (
       <g>
-        {[[-0.62, 0.42, 0.26], [0.62, 0.42, 0.26], [-0.42, 0.72, 0.3], [0.42, 0.72, 0.3], [0, 0.85, 0.36], [-0.18, 1.12, 0.26], [0.18, 1.12, 0.26], [0, 1.32, 0.2], [-0.75, 0.12, 0.18], [0.75, 0.12, 0.18]].map(([x, y, r], i) => (
-          <Shape key={i} d={circleD(x * R + hs * 0.6, y * R, r * R)} c={pal.beard} rim={i < 2 ? 2 : 0} />
+        {[[-0.72, 0.4, 0.2], [0.72, 0.4, 0.2], [-0.55, 0.74, 0.25], [0.55, 0.74, 0.25], [-0.28, 1.0, 0.27], [0.28, 1.0, 0.27], [0, 1.12, 0.3], [-0.12, 1.36, 0.22], [0.12, 1.36, 0.22], [0, 1.52, 0.18], [-0.82, 0.12, 0.16], [0.82, 0.12, 0.16]].map(([x, y, r], i) => (
+          <Shape key={i} d={circleD(x * R + hs * 0.6, y * R, r * R)} c={pal.beard} rim={i < 2 ? 2 : 0} rimO={0.3} />
         ))}
-        <Shape d={ellipseD(mouthX - R * 0.17, S.mouthY * R - R * 0.12, R * 0.22, R * 0.1)} c={pal.beard} rim={0} />
-        <Shape d={ellipseD(mouthX + R * 0.17, S.mouthY * R - R * 0.12, R * 0.22, R * 0.1)} c={pal.beard} rim={0} />
       </g>
     ) : null;
 
@@ -346,9 +357,9 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
         {([-1, 1] as const).map((side) => {
           const phi = side * S.eyePhi;
           if (vis(phi) < 0.08) return null;
-          return <ellipse key={side} cx={fx(phi)} cy={S.eyeY * R} rx={R * 0.21 * Math.max(0.3, vis(phi))} ry={R * 0.21} />;
+          return <ellipse key={side} cx={fx(phi)} cy={S.eyeY * R} rx={R * 0.31 * Math.max(0.3, vis(phi))} ry={R * 0.31} />;
         })}
-        {vis(0) > 0.3 ? <path d={`M ${fx(-S.eyePhi) + R * 0.2} ${S.eyeY * R - R * 0.03} Q ${fx(0)} ${S.eyeY * R - R * 0.12} ${fx(S.eyePhi) - R * 0.2} ${S.eyeY * R - R * 0.03}`} fill="none" /> : null}
+        {vis(0) > 0.3 ? <path d={`M ${fx(-S.eyePhi) + R * 0.3} ${S.eyeY * R - R * 0.04} Q ${fx(0)} ${S.eyeY * R - R * 0.1} ${fx(S.eyePhi) - R * 0.3} ${S.eyeY * R - R * 0.04}`} fill="none" /> : null}
       </g>
     ) : null;
 
@@ -357,7 +368,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       {hairBack}
       {ear(-1)}
       {ear(1)}
-      <Shape d={ellipseD(0, 0, R, Ry)} c={skin} />
+      <Shape d={ellipseD(0, 0, R, Ry)} c={skin} rim={2} rimO={0.3} />
       {/* soft form shadow on the shade side */}
       <path d={ellipseD(R * 0.35 - Math.sin(th) * R * 0.75, R * 0.15, R * 0.75, Ry * 0.85)} fill={SHADOW} opacity={back ? 0 : 0.08} />
       {cheeks}
@@ -366,6 +377,12 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       {eye(1)}
       {beard}
       {mouthEl}
+      {who === 'gus' && !back ? (
+        <g>
+          <Shape d={ellipseD(mouthX - R * 0.15, S.mouthY * R - R * 0.2, R * 0.19, R * 0.075)} c={pal.beard} rim={0} />
+          <Shape d={ellipseD(mouthX + R * 0.15, S.mouthY * R - R * 0.2, R * 0.19, R * 0.075)} c={pal.beard} rim={0} />
+        </g>
+      ) : null}
       {specs}
       {brow(-1, pose.browL)}
       {brow(1, pose.browR)}

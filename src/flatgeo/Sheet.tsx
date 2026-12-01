@@ -11,7 +11,7 @@ export const FG_SHEET_H = 3000;
 const MOUTHS: Mouth[] = ['rest', 'AI', 'E', 'O', 'MBP', 'FV', 'smirk', 'frown', 'grimace', 'puffed'];
 const EXPR: {label: string; pose: Pose}[] = [
   {label: 'open', pose: {eyes: 'open'}},
-  {label: 'smug', pose: {eyes: 'half', browR: {lift: 0.12, tilt: -6}, browL: {tilt: -8}, mouth: 'smirk', look: [0.4, 0]}},
+  {label: 'smug', pose: {eyes: 'half', lidL: 0.68, lidR: 0.38, browR: {lift: 0.2, tilt: -4}, browL: {lift: -0.06, tilt: -14}, mouth: 'smirk', look: [0.4, 0]}},
   {label: 'shock', pose: {eyes: 'wide', browL: {lift: 0.14, tilt: 10}, browR: {lift: 0.14, tilt: 10}, mouth: 'O'}},
   {label: 'shut / blink', pose: {eyes: 'shut', mouth: 'rest'}},
   {label: 'squeezed', pose: {eyes: 'squeeze', browL: {tilt: -18, lift: -0.04}, browR: {tilt: -18, lift: -0.04}, mouth: 'grimace'}},
@@ -30,7 +30,7 @@ const samplePoses = (who: Who): {label: string; pose: Pose}[] => {
     ];
   if (who === 'vik')
     return [
-      {label: 'smug brow', pose: {eyes: 'half', mouth: 'smirk', browR: {lift: 0.14, tilt: -4}, browL: {tilt: -8}, headTilt: 6, armL: {target: [-58, -250], hand: 'fist'}, armR: {sh: 10, el: 4}, look: [0.5, 0]}},
+      {label: 'smug brow', pose: {eyes: 'half', lidL: 0.68, lidR: 0.38, mouth: 'smirk', browR: {lift: 0.2, tilt: -4}, browL: {lift: -0.06, tilt: -14}, headTilt: 6, armL: {target: [-58, -250], hand: 'fist'}, armR: {sh: 10, el: 4}, look: [0.5, 0]}},
       {label: 'talk + gesture', pose: {eyes: 'half', mouth: 'E', browR: {lift: 0.16}, armR: {sh: 70, el: 50, hand: 'open', wr: -20}, armL: {sh: 8, el: 4}}},
       {label: 'puffed + nose pinch', pose: {eyes: 'wide', mouth: 'puffed', puff: 1, browL: {lift: 0.1, tilt: 6}, browR: {lift: 0.1, tilt: 6}, armR: {target: [hx + 14, hy + 24], hand: 'fist', elbowDown: true}, squash: 1.04}},
       {label: 'defeated slump', pose: {eyes: 'half', lid: 0.6, mouth: 'frown', browL: {tilt: 18}, browR: {tilt: 18}, headTilt: 10, headNod: 8, lean: 4, squash: 0.94, armL: {sh: 4, el: 2}, armR: {sh: 4, el: 2}, look: [0, 0.6]}},

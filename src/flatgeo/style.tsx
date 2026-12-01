@@ -35,7 +35,7 @@ export const FlatDefs: React.FC<{extra?: string[]}> = ({extra = []}) => (
   <defs>
     {[...ALL, ...extra].map((c) => (
       <linearGradient key={c} id={`fg${hex(c)}`} x1="0.15" y1="0" x2="0.75" y2="1">
-        <stop offset="0" stopColor={mix(c, '#FFE9B8', 0.22)} />
+        <stop offset="0" stopColor={mix(c, '#FFE9B8', 0.14)} />
         <stop offset="0.5" stopColor={c} />
         <stop offset="1" stopColor={mix(c, SHADOW, 0.22)} />
       </linearGradient>
@@ -50,9 +50,9 @@ export const FlatDefs: React.FC<{extra?: string[]}> = ({extra = []}) => (
 );
 
 // A shape with a rim light: the same path in RIM, nudged up-left, behind the gradient fill.
-export const Shape: React.FC<{d: string; c: string; rim?: number; flat?: boolean; opacity?: number}> = ({d, c, rim = 3, flat, opacity}) => (
+export const Shape: React.FC<{d: string; c: string; rim?: number; rimO?: number; flat?: boolean; opacity?: number}> = ({d, c, rim = 3, rimO = 0.55, flat, opacity}) => (
   <g opacity={opacity}>
-    {rim ? <path d={d} fill={RIM} opacity={0.75} transform={`translate(${-rim} ${-rim})`} /> : null}
+    {rim ? <path d={d} fill={RIM} opacity={rimO} transform={`translate(${-rim} ${-rim})`} /> : null}
     <path d={d} fill={flat ? c : g(c)} />
   </g>
 );
