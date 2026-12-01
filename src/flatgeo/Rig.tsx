@@ -2,14 +2,14 @@
 // Limbs are tapered curves through the joint, so they bend smoothly. Face: eyes,
 // separate brows, 6 lip-sync mouths + smirk/frown/grimace/puffed, 3 hand shapes.
 // Origin = between the feet on the ground; units = px at scale 1.
-import React, {useId} from 'react';
+import React, {useContext, useId} from 'react';
 import {
-  ContactShadow, EYE_WHITE, P, PAL, PUPIL, RIM, SHADOW, Shape, TEETH, TONGUE, Who, circleD, ellipseD, limbD, mix, rrectD,
+  ContactShadow, ShapeRimCtx, EYE_WHITE, P, PAL, PUPIL, RIM, SHADOW, Shape, TEETH, TONGUE, Who, circleD, ellipseD, limbD, mix, rrectD,
 } from './style';
 
 export type Mouth = 'rest' | 'AI' | 'E' | 'O' | 'MBP' | 'FV' | 'smirk' | 'frown' | 'grimace' | 'puffed';
 export type Eyes = 'open' | 'half' | 'wide' | 'shut' | 'squeeze';
-export type Hand = 'open' | 'point' | 'fist';
+export type Hand = 'open' | 'point' | 'fist' | 'pinch';
 export type Brow = {lift?: number; tilt?: number}; // lift in R-fractions, tilt deg (+ = inner end up)
 // FK: sh/el in deg (0 = hanging down, + = out/up). IK: `target` (body space) solves shoulder+elbow.
 export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand};
@@ -164,6 +164,16 @@ export const HandShape: React.FC<{h: Hand; r: number; c: string; mirror?: boolea
       </g>
     );
   }
+  if (h === 'pinch') {
+    return (
+      <g transform={`scale(${f} 1)`}>
+        <Shape d={limbD([-0.22 * r, 0.3 * r], [-0.2 * r, 1.4 * r], [-0.08 * r, 2.45 * r], 0.42 * r, 0.3 * r)} c={c} rim={0} />
+        <Shape d={limbD([0.34 * r, 0.25 * r], [0.3 * r, 1.35 * r], [0.06 * r, 2.4 * r], 0.4 * r, 0.3 * r)} c={shade} rim={0} />
+        <Shape d={rrectD(-0.5 * r, -0.3 * r, 1.0 * r, 0.95 * r, 0.4 * r)} c={c} rim={0} />
+        {knuckles([-0.2, 0.15], 0.62)}
+      </g>
+    );
+  }
   if (h === 'point') {
     // closed mitten with three curled fingers + a separate tapered index finger
     return (
@@ -190,6 +200,7 @@ export const HandShape: React.FC<{h: Hand; r: number; c: string; mirror?: boolea
 // ---------- head ----------
 export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const bakedShade = useContext(ShapeRimCtx);
   const S = SPEC[who];
   const pal = PAL[who] as Record<string, string>;
   const R = S.headR;
@@ -377,7 +388,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       {ear(1)}
       <Shape d={ellipseD(0, 0, R, Ry)} c={skin} rim={2} rimO={0.3} />
       {/* soft form shadow on the shade side */}
-      <path d={ellipseD(R * 0.35 - Math.sin(th) * R * 0.75, R * 0.15, R * 0.75, Ry * 0.85)} fill={SHADOW} opacity={back ? 0 : 0.08} />
+      {bakedShade ? <path d={ellipseD(R * 0.35 - Math.sin(th) * R * 0.75, R * 0.15, R * 0.75, Ry * 0.85)} fill={SHADOW} opacity={back ? 0 : 0.08} /> : null}
       {cheeks}
       {nose}
       {eye(-1)}
@@ -462,9 +473,18 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
         <g key={`arm${side}`}>
           <Shape d={limb} c={sleeve} rim={2} />
           {who === 'gus' ? <Shape d={limbD(sp, [(sp[0] + el[0]) / 2, (sp[1] + el[1]) / 2], el, S.armW0 + 6, S.armW0 + 2)} c={pal.shirt} rim={0} /> : null}
-          {who === 'vik' ? <path d={circleD(wr[0] - d2[0] * 8, wr[1] - d2[1] * 8, S.armW1 * 0.48)} fill={pal.shirt} /> : null}
-          {who === 'nik' ? <path d={circleD(wr[0] - d2[0] * 5, wr[1] - d2[1] * 5, S.armW1 * 0.6)} fill={pal.trim} /> : null}
+          {/* cuff: a band that is part of the sleeve, ending at the wrist */}
+          {who !== 'gus' ? (
+            <Shape
+              d={limbD([wr[0] - d2[0] * S.armW1 * 0.9, wr[1] - d2[1] * S.armW1 * 0.9], [wr[0] - d2[0] * S.armW1 * 0.45, wr[1] - d2[1] * S.armW1 * 0.45], [wr[0], wr[1]], S.armW1 * 1.04, S.armW1 * 1.0)}
+              c={who === 'vik' ? pal.shirt : pal.trim}
+              rim={0}
+            />
+          ) : null}
           <g transform={`translate(${wr[0] + d2[0] * S.handR * 0.7} ${wr[1] + d2[1] * S.handR * 0.7}) rotate(${handAng})`}>
+            <g opacity={0.28} transform={`translate(${S.handR * 0.12} ${S.handR * 0.18})`}>
+              <HandShape h={hand} r={S.handR} c={SHADOW} mirror={side === 1} />
+            </g>
             <HandShape h={hand} r={S.handR} c={mix(pal.skin, SHADOW, 0.1)} mirror={side === 1} />
             {side === 1 ? holdR : holdL}
           </g>

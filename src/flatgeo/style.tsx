@@ -1,6 +1,9 @@
 // Flat-geometric style kit: palettes, one soft gradient per colour, rim light,
 // tapered bending limbs, contact shadows. No outlines anywhere.
-import React from 'react';
+import React, {createContext, useContext} from 'react';
+
+// Set to false (e.g. by a lighting rig that adds its own sun-side rim) to drop the baked-in rim.
+export const ShapeRimCtx = createContext(true);
 
 export const SHADOW = '#24205A';
 export const RIM = '#FFE3A6';
@@ -50,12 +53,15 @@ export const FlatDefs: React.FC<{extra?: string[]}> = ({extra = []}) => (
 );
 
 // A shape with a rim light: the same path in RIM, nudged up-left, behind the gradient fill.
-export const Shape: React.FC<{d: string; c: string; rim?: number; rimO?: number; flat?: boolean; opacity?: number}> = ({d, c, rim = 3, rimO = 0.55, flat, opacity}) => (
-  <g opacity={opacity}>
-    {rim ? <path d={d} fill={RIM} opacity={rimO} transform={`translate(${-rim} ${-rim})`} /> : null}
-    <path d={d} fill={flat || !ALL.includes(c) ? c : g(c)} />
-  </g>
-);
+export const Shape: React.FC<{d: string; c: string; rim?: number; rimO?: number; flat?: boolean; opacity?: number}> = ({d, c, rim = 3, rimO = 0.55, flat, opacity}) => {
+  const rimOn = useContext(ShapeRimCtx);
+  return (
+    <g opacity={opacity}>
+      {rim && rimOn ? <path d={d} fill={RIM} opacity={rimO} transform={`translate(${-rim} ${-rim})`} /> : null}
+      <path d={d} fill={flat || !ALL.includes(c) ? c : g(c)} />
+    </g>
+  );
+};
 
 // path helpers
 export const circleD = (cx: number, cy: number, r: number) => `M ${cx - r} ${cy} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;

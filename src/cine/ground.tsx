@@ -2,7 +2,7 @@
 // and grass tufts / flowers placed in depth (they shrink, haze and blur with distance).
 import React from 'react';
 import {H, W, blurAt, hazeAt, project, scaleAt} from './camera';
-import {PlaneFilter, useStage} from './Stage';
+import {PlaneFilter, PlaneScale, useStage} from './Stage';
 
 const mixHex = (a: string, b: string, k: number) => {
   const A = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
@@ -17,8 +17,8 @@ const rnd = (i: number) => {
 
 export type GroundLook = {near: string; far: string; band: string; tuft: string[]; flowers: string[]};
 export const SAGE: GroundLook = {
-  near: '#6E8A4E',
-  far: '#A7AE78',
+  near: '#7A8A4C',
+  far: '#C9B77C',
   band: '#FFFFFF',
   tuft: ['#5E7A44', '#6F8B4F', '#81985A', '#56703F'],
   flowers: ['#F6F1E6', '#FFD36B', '#F2A0A8'],
@@ -49,13 +49,13 @@ export const Ground: React.FC<{look?: GroundLook; dFar?: number}> = ({look = SAG
   return (
     <g>
       <defs>
-        <filter id="cineGroundSoft" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id="cineGroundSoft" filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600}>
           <feGaussianBlur stdDeviation={6} />
         </filter>
       </defs>
       {strips}
       {/* sheen toward the sun along the far lawn */}
-      <ellipse cx={sun.sx + 120} cy={horizon + 40} rx={W * 0.9} ry={160} fill={sun.color} opacity={0.16 * sun.intensity} style={{mixBlendMode: 'screen'}} />
+      <ellipse cx={sun.sx + 160} cy={horizon + 60} rx={W * 1.1} ry={260} fill={sun.color} opacity={0.3 * sun.intensity} style={{mixBlendMode: 'screen'}} filter="url(#cineGroundSoft)" />
     </g>
   );
 };
@@ -187,7 +187,9 @@ export const FgPlane: React.FC<{d: number; children: React.ReactNode}> = ({d, ch
         <PlaneFilter id={fid} blur={b} haze={0} sky={sun.sky} />
       </defs>
       <g filter={`url(#${fid})`}>
-        <g transform={`translate(${o.x} ${o.y}) scale(${s})`}>{children}</g>
+        <g transform={`translate(${o.x} ${o.y}) scale(${s})`}>
+          <PlaneScale.Provider value={s}>{children}</PlaneScale.Provider>
+        </g>
       </g>
     </g>
   );

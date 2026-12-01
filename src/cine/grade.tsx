@@ -37,6 +37,16 @@ export const Grade: React.FC<{script: ColorScript; frame: number; grain?: number
         }}
       />
     ) : null}
+    {/* dither: fine static noise breaks gradient banding before 8-bit encoding */}
+    <AbsoluteFill style={{mixBlendMode: 'soft-light', opacity: 0.18, pointerEvents: 'none'}}>
+      <svg width="100%" height="100%">
+        <filter id="cineDither">
+          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves={1} seed={(frame % 7) + 3} />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#cineDither)" />
+      </svg>
+    </AbsoluteFill>
     <Grain frame={frame} opacity={grain} />
   </>
 );

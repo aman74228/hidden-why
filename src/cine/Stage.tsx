@@ -16,6 +16,8 @@ export type Sun = {
 
 type Ctx = {cam: Cam3; sun: Sun; t: number; id: string};
 const StageCtx = createContext<Ctx | null>(null);
+// on-screen scale of the plane being drawn (lets lights size effects in screen px)
+export const PlaneScale = createContext(1);
 export const useStage = () => {
   const c = useContext(StageCtx);
   if (!c) throw new Error('useStage outside <Stage>');
@@ -33,7 +35,7 @@ export const PlaneFilter: React.FC<{id: string; blur: number; haze: number; sky:
   const [r, g, b] = hexRgb(sky);
   const k = 1 - haze;
   return (
-    <filter id={id} x="-15%" y="-15%" width="130%" height="130%" colorInterpolationFilters="sRGB">
+    <filter id={id} filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600} colorInterpolationFilters="sRGB">
       {haze > 0.005 ? (
         <feColorMatrix type="matrix" values={`${k} 0 0 0 ${haze * r}  0 ${k} 0 0 ${haze * g}  0 0 ${k} 0 ${haze * b}  0 0 0 1 0`} result="hz" />
       ) : null}
@@ -61,7 +63,9 @@ export const Plane: React.FC<{d: number; name: string; children: React.ReactNode
         </defs>
       ) : null}
       <g filter={useF ? `url(#${fid})` : undefined}>
-        <g transform={`translate(${o.x} ${o.y}) scale(${s})`}>{children}</g>
+        <g transform={`translate(${o.x} ${o.y}) scale(${s})`}>
+          <PlaneScale.Provider value={s}>{children}</PlaneScale.Provider>
+        </g>
       </g>
     </g>
   );

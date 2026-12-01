@@ -1,8 +1,8 @@
 // Lighting rig: one sun (rim on the sun side, core shadow on the far side, long cast
 // shadows), cool bounce fill, practical glows with falloff, god rays and dust motes.
-import React from 'react';
+import React, {useContext, useId} from 'react';
 import {H, W, blurAt, project, scaleAt} from './camera';
-import {Sun, useStage} from './Stage';
+import {PlaneScale, Sun, useStage} from './Stage';
 
 // Filter defs for the rig — render once inside the Stage's <svg>.
 export const LightDefs: React.FC<{rimW?: number; coreW?: number}> = ({rimW = 3.2, coreW = 16}) => {
@@ -28,7 +28,7 @@ export const LightDefs: React.FC<{rimW?: number; coreW?: number}> = ({rimW = 3.2
           <feMergeNode in="rim" />
         </feMerge>
       </filter>
-      <filter id="cineCast" x="-30%" y="-30%" width="160%" height="160%">
+      <filter id="cineCast" x="-40%" y="-40%" width="180%" height="180%">
         <feFlood floodColor="#2A2660" />
         <feComposite in2="SourceAlpha" operator="in" />
         <feGaussianBlur stdDeviation={5} />
@@ -40,8 +40,40 @@ export const LightDefs: React.FC<{rimW?: number; coreW?: number}> = ({rimW = 3.2
   );
 };
 
-// Wrap a character / prop (drawn in world units, feet at y = 0) to light it.
-export const Lit: React.FC<{children: React.ReactNode}> = ({children}) => <g filter="url(#cineLit)">{children}</g>;
+// Wrap a character / prop (drawn in world units, feet at y = 0) to light it: a thin (2–4 px on screen)
+// rim on the sun-facing edges only (inside the silhouette, no halo) + a soft core shadow on the far side.
+export const Lit: React.FC<{children: React.ReactNode; rimPx?: number; core?: number}> = ({children, rimPx = 3, core = 16}) => {
+  const {sun} = useStage();
+  const s = useContext(PlaneScale);
+  const fid = 'lit' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  const [ux, uy] = sun.dir;
+  const rw = rimPx / s;
+  return (
+    <g>
+      <defs>
+        <filter id={fid} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+          <feOffset in="SourceAlpha" dx={ux * rw} dy={uy * rw} result="ro" />
+          <feComposite in="SourceAlpha" in2="ro" operator="out" result="rimA" />
+          <feGaussianBlur in="rimA" stdDeviation={0.45 / s} result="rimB" />
+          <feFlood floodColor={sun.color} floodOpacity={Math.min(1, 0.95 * sun.intensity)} />
+          <feComposite in2="rimB" operator="in" result="rim" />
+          <feOffset in="SourceAlpha" dx={-ux * core} dy={-uy * core} result="co" />
+          <feComposite in="SourceAlpha" in2="co" operator="out" result="coreA" />
+          <feGaussianBlur in="coreA" stdDeviation={core * 0.45} result="coreB" />
+          <feComposite in="coreB" in2="SourceAlpha" operator="in" result="coreC" />
+          <feFlood floodColor={sun.fill} floodOpacity={0.4} />
+          <feComposite in2="coreC" operator="in" result="core" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="core" />
+            <feMergeNode in="rim" />
+          </feMerge>
+        </filter>
+      </defs>
+      <g filter={`url(#${fid})`}>{children}</g>
+    </g>
+  );
+};
 
 // Long golden-hour shadow: the silhouette flattened onto the ground, skewed away from the sun.
 export const CastShadow: React.FC<{children: React.ReactNode; scale?: number}> = ({children, scale = 1}) => {
@@ -85,7 +117,7 @@ export const GodRays: React.FC<{n?: number; o?: number; len?: number}> = ({n = 7
           <stop offset="0.5" stopColor={sun.color} stopOpacity={0.35} />
           <stop offset="1" stopColor={sun.color} stopOpacity={0} />
         </linearGradient>
-        <filter id={`${id}-rayblur`} x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={`${id}-rayblur`} filterUnits="userSpaceOnUse" x={-600} y={-600} width={W + 1200} height={H + 1200}>
           <feGaussianBlur stdDeviation={14} />
         </filter>
       </defs>
