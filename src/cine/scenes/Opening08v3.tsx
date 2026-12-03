@@ -311,7 +311,12 @@ const MountainScene: React.FC<{t: number; frame: number; mc: MCam; sun: Sun; sho
 // `shift` re-centres the motion-blur shutter: CameraMotionBlur samples frames +0.5…+0.9 ahead of
 // the current frame, so blurred frames are rendered 0.7 frame earlier → samples span −0.2…+0.2.
 const Frame: React.FC<{shift?: number}> = ({shift = 0}) => {
-  const f = useCurrentFrame() + shift;
+  let f = useCurrentFrame() + shift;
+  // a blur sample never crosses a cut: clamp it into the shot of the frame it belongs to
+  if (shift) {
+    const own = shot3At(Math.round(f) / FPS);
+    f = Math.min(Math.max(f, own.from * FPS + 1e-3), own.to * FPS - 1e-3);
+  }
   const t = f / FPS;
   const frame = Math.floor(f + 1e-6);
   const shot = shot3At(t);

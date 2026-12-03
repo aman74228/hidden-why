@@ -88,7 +88,7 @@ export const CUTS3 = SHOTS3.slice(1).map((s) => Math.round(s.from * FPS));
 // fast actions get multi-sample motion blur (180° shutter); everything else renders once
 export const FAST3: [number, number][] = [
   [0.58, 0.86], [3.72, 3.95], [4.08, 4.45], [6.2, 6.45], [BT.vanishes - 0.02, BT.vanishes + 0.2], [BT.drops - 0.22, BT.drops + 0.12],
-  [TOWER_T0, 14.62], [BT.blink - 0.02, BT.blink + 0.08], [BT.ear - 0.08, BT.ear + 0.08], [BT.pop - 0.02, BT.pop + 0.08],
+  [TOWER_T0, 14.62], [BT.blink - 0.02, BT.blink + 0.08], [BT.ear - 0.08, BT.ear + 0.2], [BT.pop - 0.02, BT.pop + 0.08],
 ];
 export const isFast = (t: number) => FAST3.some(([a, b]) => t >= a && t < b);
 // scripted pops (frames the motion QA should not flag)
