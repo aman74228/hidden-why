@@ -11,11 +11,16 @@ import matplotlib.pyplot as plt
 ap = argparse.ArgumentParser()
 ap.add_argument('video'); ap.add_argument('out')
 ap.add_argument('--cuts', default=''); ap.add_argument('--scripted', default=''); ap.add_argument('--title', default='')
+ap.add_argument('--mask', default='', help='y-bands to ignore, as fractions: 0.62-0.86,...  (caption band)')
 a = ap.parse_args()
 W, H = 270, 480
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
-diff = np.concatenate([[0], np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))])
+keep = np.ones(H, bool)
+for band in [b for b in a.mask.split(',') if b]:
+    y0, y1 = (float(v) for v in band.split('-'))
+    keep[int(y0 * H):int(y1 * H)] = False
+diff = np.concatenate([[0], np.abs(np.diff(fr[:, keep, :], axis=0)).mean(axis=(1, 2))])
 cuts = sorted(int(x) for x in a.cuts.split(',') if x)
 scripted = {int(x) for x in a.scripted.split(',') if x}
 bounds = [0] + cuts + [len(diff)]
