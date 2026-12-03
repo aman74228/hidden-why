@@ -1,11 +1,23 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {CH, CW, CacheRender} from './cache';
 import {Opening08, V2_FRAMES} from './scenes/Opening08';
 import {MT_FRAMES, MotionTest08} from './scenes/MotionTest08';
+import {Opening08v3} from './scenes/Opening08v3';
+import {SHOTS3, SUN_BASE, V3_FRAMES} from './scenes/plan08';
+
+const resolve3 = (id: string) => {
+  const s = SHOTS3.find((x) => x.id === id)!;
+  const t = (s.from + s.to) / 2;
+  return {cam: s.cam!(t), sun: {...SUN_BASE, ...s.sun}, t};
+};
+const Cache08: React.FC = () => <CacheRender resolve={resolve3} />;
 
 export const CineRoot: React.FC = () => (
   <>
     <Composition id="FlatGeoV2Test08" component={Opening08} width={1080} height={1920} fps={30} durationInFrames={V2_FRAMES} />
     <Composition id="V3MotionTest" component={MotionTest08} width={1080} height={1920} fps={30} durationInFrames={MT_FRAMES} />
+    <Composition id="FlatGeoV3Test08" component={Opening08v3} width={1080} height={1920} fps={30} durationInFrames={V3_FRAMES} />
+    <Composition id="CineCache08" component={Cache08} width={CW} height={CH} fps={30} durationInFrames={1} />
   </>
 );

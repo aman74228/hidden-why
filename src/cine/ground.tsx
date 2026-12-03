@@ -70,7 +70,7 @@ export const Tufts: React.FC<{count?: number; dMin?: number; dMax?: number; xSpa
     const d = dMin + (dMax - dMin) * Math.pow(rnd(i * 3 + seed), 1.6);
     if (cam.D + d < 60) continue;
     const s = scaleAt(cam, d);
-    const p = project(cam, cam.cx + (rnd(i * 3 + 1 + seed) - 0.5) * 2 * xSpan * (1 + (cam.D + d) / 2500), 0, d);
+    const p = project(cam, (rnd(i * 3 + 1 + seed) - 0.5) * 2 * xSpan * (1 + Math.max(0, d) / 2500), 0, d); // world-fixed (no sliding)
     const sz = (0.8 + rnd(i * 7 + seed) * 0.9) * size * s;
     if (sz < 1.2 || p.x < -200 || p.x > W + 200 || p.y < -50 || p.y - 50 * sz > H + 200) continue;
     const b = Math.round(blurAt(cam, d) / 2.5) * 2.5;
@@ -152,15 +152,16 @@ export const GroundPatches: React.FC<{count?: number; seed?: number}> = ({count 
   const els: React.ReactNode[] = [];
   for (let i = 0; i < count; i++) {
     const d = -900 + Math.pow(rnd(i * 5 + seed), 1.4) * 5000;
-    if (cam.D + d < 150) continue;
-    const x = cam.cx + (rnd(i * 5 + 1 + seed) - 0.5) * 2 * (1400 + (cam.D + d) * 0.6);
     const r = 120 + rnd(i * 5 + 2 + seed) * 260;
+    if (cam.D + d - r < 400) continue; // too close to the lens: would project as a giant ellipse
+    const x = (rnd(i * 5 + 1 + seed) - 0.5) * 2 * (2600 + Math.max(0, d) * 0.6); // world-fixed
     const p = project(cam, x, 0, d);
     const yA = project(cam, x, 0, d - r).y;
     const yB = project(cam, x, 0, d + r).y;
     const rx = r * p.s;
     const ry = Math.abs(yA - yB) / 2;
     if (p.x + rx < -100 || p.x - rx > W + 100 || p.y - ry > H + 100 || p.y + ry < -100) continue;
+    if (rx > W * 0.9 || ry > H * 0.25) continue;
     const kind = rnd(i * 5 + 3 + seed);
     const hz = hazeAt(d);
     if (kind < 0.4) els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx} ry={ry} fill={mixHex('#4F6B3C', sun.sky, hz * 0.8)} opacity={0.35} />);

@@ -43,7 +43,7 @@ export const VIK_KEYS: Key[] = [
   K(0, {
     'root.turn': 0.95, 'root.lean': 2, 'root.squash': 1, 'spine.bend': 4, 'head.turn': 0.95, 'head.tilt': 0, 'head.nod': 0,
     'armR.sh': FLIP_REST.sh, 'armR.el': FLIP_REST.el, 'armL.sh': 10, 'armL.el': 14,
-    'face.browRl': 0, 'face.browRt': 0, 'face.browLl': 0, 'face.browLt': 0, 'face.lidL': 0.5, 'face.lidR': 0.5, 'face.puff': 0, 'face.breathe': 0,
+    'face.browRl': 0, 'face.browRt': 0, 'face.browLl': 0, 'face.browLt': 0, 'face.lidL': 0.5, 'face.lidR': 0.5, 'face.puff': 0, 'face.breathe': 0, 'face.shrug': 0,
   }),
   K(3.5, {'armR.sh': FLIP_DOWN.sh, 'armR.el': FLIP_DOWN.el, 'head.nod': 2}, EASE.out, 0.2), // wind-up
   K(3.72, {'armR.sh': FLIP_UP.sh, 'armR.el': FLIP_UP.el, 'head.nod': -2}, EASE.snap, 0.18), // flick
@@ -66,11 +66,14 @@ export const VIK_KEYS: Key[] = [
   K(VT.breath - 0.06, {'head.nod': 3.5, 'head.tilt': 8}, EASE.aosSoft, 0.16),
   K(VT.breath + 0.12, {'head.nod': 0, 'head.tilt': 6}, EASE.inOut, 0.26),
   // the big inhale: dip (anticipation) → chest and head rise
-  K(VT.breathEnd - 0.06, {'head.nod': 3, 'root.squash': 0.988}, EASE.inOut, 0.18),
-  K(VT.breathEnd + 0.1, {'head.nod': -7, 'head.tilt': -3, 'root.squash': 1.03, 'root.lean': -2.5, 'spine.bend': -2.5, 'face.breathe': 1, 'face.browRl': 0.16, 'face.browRt': 4, 'face.browLl': 0.12, 'face.browLt': 6, 'face.lidL': 0, 'face.lidR': 0}, EASE.aosSoft, 0.45),
+  K(VT.breathEnd - 0.06, {'head.nod': 3, 'root.squash': 0.988, 'face.shrug': -3}, EASE.inOut, 0.18),
+  // shoulders and chest rise first (anticipation for the puff)
+  K(VT.breathEnd + 0.04, {'face.shrug': 18}, EASE.aosSoft, 0.55),
+  K(VT.breathEnd + 0.1, {'head.nod': -7, 'head.tilt': -3, 'root.squash': 1.03, 'root.lean': -2.5, 'spine.bend': -2.5, 'face.breathe': 1, 'face.browRl': 0.16, 'face.browRt': 4, 'face.browLl': 0.12, 'face.browLt': 6, 'face.lidL': 0, 'face.lidR': 0}, EASE.aosSoft, 0.55),
   // cheeks puff, the hand comes up from below and pinches the nose
   K(VT.breathEnd + 0.4, {'face.puff': 1}, EASE.snap, 0.14),
   K(VT.breathEnd + 0.4, {'root.squash': 1.02}, EASE.inOut, 0.3),
+  K(VT.breathEnd + 0.7, {'face.shrug': 8}, EASE.inOut, 0.5),
   K(VT.breathEnd + 0.42, {'head.nod': -3}, EASE.aosSoft, 0.3),
   K(VT.breathEnd + 0.38, {'armL.sh': PINCH.sh, 'armL.el': PINCH.el}, EASE.aos, 0.34),
   K(VT.breathEnd + 0.75, {'head.nod': 0, 'head.tilt': 2, 'root.lean': -1, 'spine.bend': -1}, EASE.inOut, 0.5),
@@ -108,6 +111,7 @@ export const vikPoseV3 = (t: number, frame: number): Pose => {
     headTilt: ch('head.tilt', t) + trem,
     headNod: ch('head.nod', t),
     breathe: Math.max(id.breathe * 0.6, ch('face.breathe', t)),
+    shrug: ch('face.shrug', t),
     puff: ch('face.puff', t),
     eyes: tw >= VT.breathEnd ? 'wide' : 'half',
     lid: blinkLid(frame, BLINKS_VIK),

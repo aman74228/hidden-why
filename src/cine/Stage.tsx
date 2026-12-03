@@ -31,13 +31,13 @@ export const Stage: React.FC<{cam: Cam3; sun: Sun; t: number; id?: string; child
 const hexRgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
 
 // one filter per plane: DOF blur + aerial haze toward the sky colour (lighter, lower contrast)
-export const PlaneFilter: React.FC<{id: string; blur: number; haze: number; sky: string}> = ({id, blur, haze, sky}) => {
+export const PlaneFilter: React.FC<{id: string; blur: number; haze: number; sky: string; dim?: number}> = ({id, blur, haze, sky, dim = 0}) => {
   const [r, g, b] = hexRgb(sky);
-  const k = 1 - haze;
+  const k = (1 - haze) * (1 - dim);
   return (
-    <filter id={id} filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600} colorInterpolationFilters="sRGB">
-      {haze > 0.005 ? (
-        <feColorMatrix type="matrix" values={`${k} 0 0 0 ${haze * r}  0 ${k} 0 0 ${haze * g}  0 0 ${k} 0 ${haze * b}  0 0 0 1 0`} result="hz" />
+    <filter id={id} filterUnits="userSpaceOnUse" x={-700} y={-1000} width={W + 1400} height={H + 2000} colorInterpolationFilters="sRGB">
+      {haze > 0.005 || dim > 0.005 ? (
+        <feColorMatrix type="matrix" values={`${k} 0 0 0 ${haze * r * (1 - dim)}  0 ${k} 0 0 ${haze * g * (1 - dim)}  0 0 ${k} 0 ${haze * b * (1 - dim)}  0 0 0 1 0`} result="hz" />
       ) : null}
       {blur > 0.35 ? <feGaussianBlur stdDeviation={blur / 2} /> : null}
     </filter>
@@ -53,13 +53,14 @@ export const Plane: React.FC<{d: number; name: string; children: React.ReactNode
   const b = noDof ? 0 : blur ?? blurAt(cam, d);
   const hz = haze ?? hazeAt(d) * (cam.haze ?? 1);
   const fid = `${id}-${name}`;
-  const useF = b > 0.35 || hz > 0.005;
+  const dim = d > 900 ? cam.bgDim ?? 0 : 0;
+  const useF = b > 0.35 || hz > 0.005 || dim > 0.005;
   const o = project(cam, 0, 0, d);
   return (
     <g opacity={opacity}>
       {useF ? (
         <defs>
-          <PlaneFilter id={fid} blur={b} haze={hz} sky={sun.sky} />
+          <PlaneFilter id={fid} blur={b} haze={hz} sky={sun.sky} dim={dim} />
         </defs>
       ) : null}
       <g filter={useF ? `url(#${fid})` : undefined}>

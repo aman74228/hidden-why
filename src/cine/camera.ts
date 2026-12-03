@@ -23,6 +23,7 @@ export type Cam3 = {
   roll: number; // degrees
   dof?: number; // DOF strength multiplier (v3: 0.5)
   haze?: number; // aerial-perspective multiplier (v3: 0.4)
+  bgDim?: number; // darken layers beyond 9 units for value separation (v3: 0.12)
 };
 
 export const fpx = (mm: number) => (mm / SENSOR_MM) * W;
@@ -88,6 +89,7 @@ export const mixCam = (a: Cam3, b: Cam3, k: number): Cam3 => ({
   roll: lerp(a.roll, b.roll, k),
   dof: a.dof,
   haze: a.haze,
+  bgDim: a.bgDim,
 });
 
 export const camAt = (keys: CamKey[], t: number, ease: (k: number) => number = easeIO): Cam3 => {

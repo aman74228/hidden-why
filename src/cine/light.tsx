@@ -106,7 +106,7 @@ export const Glow: React.FC<{x: number; y: number; d: number; r: number; color: 
 };
 
 // Volumetric god rays from the sun through the trees (screen space, slow drift)
-export const GodRays: React.FC<{n?: number; o?: number; len?: number}> = ({n = 7, o = 0.14, len = 2600}) => {
+export const GodRays: React.FC<{n?: number; o?: number; len?: number; still?: boolean}> = ({n = 7, o = 0.14, len = 2600, still}) => {
   const {sun, t, id} = useStage();
   const base = Math.atan2(sun.dir[1], sun.dir[0]);
   return (
@@ -118,16 +118,16 @@ export const GodRays: React.FC<{n?: number; o?: number; len?: number}> = ({n = 7
           <stop offset="1" stopColor={sun.color} stopOpacity={0} />
         </linearGradient>
         <filter id={`${id}-rayblur`} filterUnits="userSpaceOnUse" x={-600} y={-600} width={W + 1200} height={H + 1200}>
-          <feGaussianBlur stdDeviation={14} />
+          <feGaussianBlur stdDeviation={22} />
         </filter>
       </defs>
       <g filter={`url(#${id}-rayblur)`} opacity={o * sun.intensity}>
         {Array.from({length: n}).map((_, i) => {
-          const a = base + (i - (n - 1) / 2) * 0.11 + Math.sin(t * 0.3 + i * 1.7) * 0.012;
+          const a = base + (i - (n - 1) / 2) * 0.11 + (still ? 0 : Math.sin(t * 0.3 + i * 1.7) * 0.012);
           const wdt = 0.018 + 0.02 * ((i * 37) % 5) / 5;
           const p1 = [sun.sx + Math.cos(a - wdt) * len, sun.sy + Math.sin(a - wdt) * len];
           const p2 = [sun.sx + Math.cos(a + wdt) * len, sun.sy + Math.sin(a + wdt) * len];
-          const flick = 0.6 + 0.4 * Math.sin(t * 0.7 + i * 2.3);
+          const flick = still ? 0.75 : 0.6 + 0.4 * Math.sin(t * 0.7 + i * 2.3);
           return <path key={i} d={`M ${sun.sx} ${sun.sy} L ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]} Z`} fill={`url(#${id}-ray)`} opacity={flick} />;
         })}
       </g>
@@ -160,7 +160,7 @@ const rnd = (i: number) => {
 
 // Dust motes floating in sunlight: sparse 3D particles, DOF-blurred, slow drift.
 export const Dust: React.FC<{n?: number; dMin?: number; dMax?: number; yMin?: number; yMax?: number; xSpan?: number}> = ({
-  n = 40, dMin = -300, dMax = 900, yMin = -900, yMax = -60, xSpan = 900,
+  n = 90, dMin = -300, dMax = 900, yMin = -900, yMax = -60, xSpan = 900,
 }) => {
   const {cam, sun, t, id} = useStage();
   return (
@@ -168,7 +168,7 @@ export const Dust: React.FC<{n?: number; dMin?: number; dMax?: number; yMin?: nu
       {Array.from({length: n}).map((_, i) => {
         const d = dMin + rnd(i) * (dMax - dMin);
         if (cam.D + d < 80) return null;
-        const x = cam.cx + (rnd(i + 100) - 0.5) * 2 * xSpan + Math.sin(t * 0.25 + i) * 30;
+        const x = (rnd(i + 100) - 0.5) * 2 * xSpan * 2.4 + Math.sin(t * 0.25 + i) * 30; // world-fixed
         const y = yMin + ((rnd(i + 200) * (yMax - yMin) - t * 12 * (0.5 + rnd(i + 300))) % (yMax - yMin) + (yMax - yMin)) % (yMax - yMin);
         const p = project(cam, x, y, d);
         if (p.x < -50 || p.x > W + 50 || p.y < -50 || p.y > H + 50) return null;

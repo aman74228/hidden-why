@@ -286,7 +286,7 @@ const Character: React.FC<{who: Who; x: number; d: number; pose: Pose; name: str
   </Plane>
 );
 
-const balloonGrad = (
+export const balloonGrad = (
   <defs>
     <linearGradient id="cineSausage" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor="#E07A54" stopOpacity={0.9} />
@@ -306,7 +306,7 @@ const balloonGrad = (
   </defs>
 );
 // translucent balloon with the sun through it (front view = round; side view = teardrop)
-const Balloon: React.FC<{r: number; front: number}> = ({r, front}) => (
+export const Balloon: React.FC<{r: number; front: number}> = ({r, front}) => (
   <g>
     <path d={ellipseD(0, 0, r * (0.9 + 0.1 * front), r * 1.06)} fill="url(#cineBalloon)" />
     <path d={ellipseD(-r * 0.18, -r * 0.22, r * 0.5, r * 0.55)} fill="url(#cineBalloonGlow)" style={{mixBlendMode: 'screen'}} />
@@ -422,7 +422,7 @@ const Swirl: React.FC<{t: number; cam: Cam3}> = ({t, cam}) => {
 };
 
 // S5 insert: the grate seen from above with sausages lying on the bars, blue flame glow, sparks
-const GrateTop: React.FC<{t: number}> = ({t}) => {
+export const GrateTop: React.FC<{t: number}> = ({t}) => {
   const bars = Array.from({length: 11}).map((_, i) => -165 + i * 33);
   return (
     <g>
@@ -451,7 +451,7 @@ const GrateTop: React.FC<{t: number}> = ({t}) => {
     </g>
   );
 };
-const InsertSausages: React.FC<{t: number}> = ({t}) => (
+export const InsertSausages: React.FC<{t: number}> = ({t}) => (
   <g>
     {[
       {x: -95, y: -48, sc: 0.84}, {x: 20, y: -50, sc: 0.84}, {x: 120, y: -46, sc: 0.85},
@@ -472,7 +472,7 @@ const InsertSausages: React.FC<{t: number}> = ({t}) => (
     })}
   </g>
 );
-const Sparks: React.FC<{t: number}> = ({t}) => (
+export const Sparks: React.FC<{t: number}> = ({t}) => (
   <g style={{mixBlendMode: 'screen'}}>
     {Array.from({length: 14}).map((_, i) => {
       const k = (t * (0.9 + (i % 4) * 0.2) + i * 0.137) % 1;

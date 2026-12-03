@@ -38,6 +38,7 @@ export type Pose = {
   legR?: Leg;
   hairSway?: number; // deg, follow-through
   spine?: number; // deg, torso bend about the hips (carries neck, head and arms)
+  shrug?: number; // px, shoulders (and chest, neck) rise — e.g. a big inhale
   headTurn?: number; // radians, lets the head lead the body's turn
   tieSway?: number; // deg, tie pendulum
   mouthFrom?: Mouth; // previous mouth, cross-blended for one frame
@@ -297,8 +298,10 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   let hairBack: React.ReactNode = null;
   let hairFront: React.ReactNode = null;
   const hs = Math.sin(th) * R * 0.25;
+  const st = back ? 0 : Math.sin(th); // signed turn amount: + faces screen right
+  const ast = Math.abs(st);
   if (who === 'nik') {
-    hairBack = <Shape d={ellipseD(0, -R * 0.12, R * 1.04, Ry * 0.98)} c={pal.hair} rim={0} />;
+    hairBack = <Shape d={ellipseD(-st * R * 0.3, -R * 0.12, R * (1.04 + 0.1 * ast), Ry * 0.98)} c={pal.hair} rim={0} />;
     const cow = limbD([hs * 0.5, -Ry * 0.95], [hs * 0.5 + 8 + sway * 0.6, -Ry * 1.28], [hs * 0.5 + 28 + sway * 1.2, -Ry * 1.32 + Math.abs(sway) * 0.2], 13, 6);
     hairFront = back ? (
       <g>
@@ -315,7 +318,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       </g>
     );
   } else if (who === 'vik') {
-    hairBack = <Shape d={ellipseD(0, -Ry * 0.15, R * 1.04, Ry * 0.95)} c={pal.hair} rim={0} />;
+    hairBack = <Shape d={ellipseD(-st * R * 0.3, -Ry * 0.15, R * (1.04 + 0.12 * ast), Ry * 0.95)} c={pal.hair} rim={0} />;
     hairFront = back ? (
       <Shape d={ellipseD(0, -Ry * 0.1, R * 1.04, Ry * 1.0)} c={pal.hair} />
     ) : (
@@ -336,6 +339,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
         ))}
       </g>
     );
+    hairBack = ast > 0.05 ? <Shape d={ellipseD(-st * R * 0.28, -R * 0.06, R * (1.0 + 0.1 * ast), Ry * 0.97)} c={skin} rim={0} /> : null;
     hairFront = (
       <g>
         {Math.cos(th + Math.PI / 2) > -0.6 || back ? tuft(-1) : null}
@@ -370,7 +374,19 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
     </g>
   );
 
-  const nose = back ? null : <path d={ellipseD(fx(0) * 1.02, R * 0.1, R * 0.1 * Math.max(0.6, vis(0)), R * 0.075)} fill={skinDark} />;
+  // nose: a soft front shape that fades as the head turns, and a profile nose that grows past the silhouette
+  const nose = back ? null : (
+    <g>
+      <path d={ellipseD(fx(0) * 1.02, R * 0.1, R * 0.1 * Math.max(0.6, vis(0)), R * 0.075)} fill={skinDark} opacity={1 - 0.7 * ast} />
+      {ast > 0.12 ? (
+        <path
+          d={`M ${fx(0) - st * R * 0.06} ${-R * 0.02} Q ${fx(0) + st * R * (0.08 + 0.2 * ast)} ${R * 0.06} ${fx(0) + st * R * (0.06 + 0.16 * ast)} ${R * 0.16} Q ${fx(0) + st * R * 0.02} ${R * 0.2} ${fx(0) - st * R * 0.08} ${R * 0.15} Z`}
+          fill={skin}
+        />
+      ) : null}
+      {ast > 0.12 ? <path d={ellipseD(fx(0) + st * R * (0.02 + 0.08 * ast), R * 0.16, R * 0.05 * ast, R * 0.025)} fill={skinDark} /> : null}
+    </g>
+  );
 
   const beard =
     who === 'gus' && !back ? (
@@ -399,6 +415,8 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       {ear(-1)}
       {ear(1)}
       <Shape d={ellipseD(0, 0, R, Ry)} c={skin} rim={2} rimO={0.3} />
+      {/* cheek / jaw volume carried toward the facing side: the silhouette changes as the head turns */}
+      {ast > 0.05 ? <path d={ellipseD(st * R * 0.32, R * 0.28, R * (0.62 + 0.06 * ast), Ry * 0.6)} fill={skin} /> : null}
       {/* soft form shadow on the shade side */}
       {bakedShade ? <path d={ellipseD(R * 0.35 - Math.sin(th) * R * 0.75, R * 0.15, R * 0.75, Ry * 0.85)} fill={SHADOW} opacity={back ? 0 : 0.08} /> : null}
       {cheeks}
@@ -422,10 +440,10 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
 };
 
 // arm joint positions in body space (shared by the renderer and by scenes that need hand positions)
-export const armGeom = (who: Who, th: number, side: -1 | 1, a: Arm) => {
+export const armGeom = (who: Who, th: number, side: -1 | 1, a: Arm, shrug = 0) => {
   const S = SPEC[who];
   const s3x = Math.sin(side * Math.PI / 2 + th);
-    const sp: P = [S.shX * s3x * (0.55 + 0.45 * Math.abs(Math.cos(th))), S.shY];
+    const sp: P = [S.shX * s3x * (0.55 + 0.45 * Math.abs(Math.cos(th))), S.shY - shrug];
     let el: P;
     let wr: P;
     let d2: P;
@@ -466,7 +484,7 @@ export const armAngles = (who: Who, th: number, side: -1 | 1, a: Arm): {sh: numb
 // hand centre in body space (ignores lean / squash)
 export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
   const a = (side === -1 ? pose.armL : pose.armR) ?? {sh: 8, el: 6};
-  const {wr, d2} = armGeom(who, pose.turn ?? 0, side, a);
+  const {wr, d2} = armGeom(who, pose.turn ?? 0, side, a, pose.shrug ?? 0);
   const r = SPEC[who].handR;
   return [wr[0] + d2[0] * r * 1.4, wr[1] + d2[1] * r * 1.4];
 };
@@ -478,7 +496,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   const th = pose.turn ?? 0;
   const sq = pose.squash ?? 1;
   const back = Math.cos(th) < -0.2;
-  const br = 1 + 0.03 * (pose.breathe ?? 0);
+  const br = 1 + 0.05 * (pose.breathe ?? 0);
 
   // limb geometry in body space
   const side3 = (side: number) => ({x: Math.sin(side * Math.PI / 2 + th), z: Math.cos(side * Math.PI / 2 + th)});
@@ -486,7 +504,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
 
   const arm = (side: -1 | 1, a: Arm = {sh: 8, el: 6}) => {
     const s3 = side3(side);
-    const {sp, el, wr, d2} = armGeom(who, th, side, a);
+    const {sp, el, wr, d2} = armGeom(who, th, side, a, pose.shrug ?? 0);
     const handAng = Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90 + side * (a.wr ?? 0);
     const sleeve = who === 'nik' ? pal.kurta : who === 'vik' ? pal.blazer : pal.skin;
     const limb = limbD(sp, el, wr, S.armW0, S.armW1);
@@ -539,7 +557,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   // torso
   const tw = S.torsoWT * widthK * br;
   const bw = S.torsoWB * widthK;
-  const top = S.torsoTop;
+  const top = S.torsoTop - (pose.shrug ?? 0) * 0.7;
   const bot = S.torsoBot;
   const cs = pose.coatSway ?? 0;
   const torsoD = `M ${-tw / 2 + 10} ${top} L ${tw / 2 - 10} ${top} Q ${tw / 2} ${top} ${tw / 2 + 2} ${top + 14} L ${bw / 2 + cs} ${bot - 10} Q ${bw / 2 + cs} ${bot} ${bw / 2 - 12 + cs} ${bot} L ${-bw / 2 + 12 + cs} ${bot} Q ${-bw / 2 + cs} ${bot} ${-bw / 2 + cs} ${bot - 10} L ${-tw / 2 - 2} ${top + 14} Q ${-tw / 2} ${top} ${-tw / 2 + 10} ${top} Z`;
@@ -600,7 +618,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
 
   const arms = [arm(-1, pose.armL), arm(1, pose.armR)];
   const legs = [leg(-1, pose.legL), leg(1, pose.legR)];
-  const neck = <Shape d={rrectD(-11, S.neckY - 16, 22, 26, 9)} c={mix(pal.skin, SHADOW, 0.12)} rim={0} />;
+  const neck = <Shape d={rrectD(-11, S.neckY - 16 - (pose.shrug ?? 0) * 0.8, 22, 26 + (pose.shrug ?? 0) * 0.1, 9)} c={mix(pal.skin, SHADOW, 0.12)} rim={0} />;
   const nod = pose.headNod ?? 0;
 
   return (
@@ -614,7 +632,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
           {arms.filter((a) => a.z < -0.25).map((a) => a.el)}
           {neck}
           {torso}
-          <g transform={`translate(0 ${S.neckY + nod}) rotate(${pose.headTilt ?? 0}) translate(0 ${-S.headUp})`}>
+          <g transform={`translate(0 ${S.neckY + nod - (pose.shrug ?? 0) * 0.8}) rotate(${pose.headTilt ?? 0}) translate(0 ${-S.headUp})`}>
             <Head who={who} pose={pose} />
           </g>
           {arms.filter((a) => a.z >= -0.25).map((a) => a.el)}

@@ -15,7 +15,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-const Sky: React.FC = () => {
+export const Sky: React.FC = () => {
   const {cam, id} = useStage();
   const hy = project(cam, 0, 0, 1e6).y; // horizon
   return (
@@ -41,7 +41,7 @@ const Sky: React.FC = () => {
   );
 };
 
-const Mountains: React.FC = () => (
+export const Mountains: React.FC = () => (
   <g>
     {[[-7000, 3000], [-4200, 3700], [-1500, 3200], [1300, 4000], [4100, 3300], [6800, 3600], [9400, 3100]].map(([x, h], i) => (
       <g key={i}>
@@ -54,7 +54,7 @@ const Mountains: React.FC = () => (
   </g>
 );
 
-const Trees: React.FC = () => (
+export const Trees: React.FC = () => (
   <g>
     {Array.from({length: 30}).map((_, i) => {
       const x = -10000 + i * 700 + rnd(i) * 300;
@@ -74,7 +74,7 @@ const Trees: React.FC = () => (
   </g>
 );
 
-const Fence: React.FC = () => (
+export const Fence: React.FC = () => (
   <g>
     {Array.from({length: 140}).map((_, i) => {
       const x = -7000 + i * 100;
@@ -85,7 +85,7 @@ const Fence: React.FC = () => (
   </g>
 );
 
-const Hedge: React.FC = () => (
+export const Hedge: React.FC = () => (
   <g>
     {Array.from({length: 70}).map((_, i) => {
       const x = -6500 + i * 190 + rnd(i + 9) * 70;
