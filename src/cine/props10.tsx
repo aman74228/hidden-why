@@ -124,6 +124,17 @@ export const Capstone: React.FC = () => (
 );
 
 // ---------- Vik's lunch: flatbread in a knotted cloth (origin = bottom centre) ----------
+// the lunch cloth spread open and empty (payoff): knot undone, a few crumbs left
+export const EmptyCloth: React.FC = () => (
+  <g>
+    <ellipse cx={4} cy={2} rx={62} ry={7} fill={SHADE} opacity={0.22} />
+    <path d="M -60 0 Q -64 -10 -40 -16 L 44 -16 Q 66 -10 60 0 Q 0 6 -60 0 Z" fill="#E8D2A6" />
+    <path d="M -60 0 Q 0 6 60 0 L 60 -4 Q 0 2 -60 -4 Z" fill="#C2572E" />
+    <path d="M 44 -16 Q 70 -30 62 -40 Q 52 -26 36 -16 Z" fill="#E8D2A6" />
+    <path d="M -40 -16 Q -66 -26 -70 -12 Q -56 -10 -48 -12 Z" fill="#E8D2A6" />
+    {[[-14, -8], [6, -10], [18, -6], [-26, -6]].map(([x, y], i) => <path key={i} d={ellipseD(x, y, 2.2, 1.4)} fill="#C8924A" />)}
+  </g>
+);
 export const Lunch: React.FC<{open?: number}> = ({open = 0}) => (
   <g>
     <ellipse cx={4} cy={2} rx={44} ry={6} fill={SHADE} opacity={0.25} />

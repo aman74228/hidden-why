@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Voice audition: render one text with several ElevenLabs voices (eleven_v3,
-stability 0.0 = "Creative") and measure pitch for each take.
+stability 0.0 = "Creative"; set STABILITY=0.5 for "Natural") and measure pitch for each take.
 
 usage: audition.py <out_dir> <text_file> <name>=<voice_id>[@<search>] ...
   <search>: for a shared-library voice, a search term to find its owner id so the
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 KEY = os.environ["ELEVENLABS_API_KEY"]
+STABILITY = float(os.environ.get("STABILITY", "0.0"))  # 0.0 Creative · 0.5 Natural · 1.0 Robust
 API = "https://api.elevenlabs.io/v1"
 
 def req(method, url, body=None):
@@ -21,7 +22,7 @@ def req(method, url, body=None):
 
 def tts(vid, text):
     return req("POST", f"{API}/text-to-speech/{vid}?output_format=mp3_44100_128",
-               {"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": 0.0, "similarity_boost": 0.75, "use_speaker_boost": True}})
+               {"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": STABILITY, "similarity_boost": 0.75, "use_speaker_boost": True}})
 
 def add_shared(vid, search, name):
     q = urllib.parse.urlencode({"search": search, "page_size": 100})

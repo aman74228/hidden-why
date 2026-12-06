@@ -14,7 +14,7 @@ import {CastShadow, Dust, LightDefs, Lit} from '../light';
 import {EASE, FPS} from '../motion';
 import {Plane, PlaneScale, Stage, Sun} from '../Stage';
 import {WorkshopFar} from '../sets/Workshop';
-import {BLOCK, Bow, Capstone, CopperTube, DiamondThought, FlatbreadPiece, GraniteBlock, GraniteCore, HardnessSlate, Lunch, MuseumShelf, SandGrains, StoneDust, TUBE, blockTopCentre} from '../props10';
+import {BLOCK, Bow, EmptyCloth, Capstone, CopperTube, DiamondThought, FlatbreadPiece, GraniteBlock, GraniteCore, HardnessSlate, Lunch, MuseumShelf, SandGrains, StoneDust, TUBE, blockTopCentre} from '../props10';
 
 type Wd = {word: string; start: number; end: number};
 const WORDS = CAPS as Wd[];
@@ -171,7 +171,7 @@ const WorkScene: React.FC<{t: number; shot: Shot}> = ({t, shot}) => {
             {id === 'S13' ? (
               <>
                 <Char who="nik" x={NIK_X} pose={nikPose(id, t)} holdR={<g transform="translate(0 -4)"><FlatbreadPiece /></g>} />
-                <g transform={`translate(${-60} ${TUBE_BASE + 4})`}><Lit rimPx={2} core={6}><Lunch open={1} /></Lit></g>
+                <g transform={`translate(${-60} ${TUBE_BASE + 4})`}><Lit rimPx={2} core={6}><EmptyCloth /></Lit></g>
               </>
             ) : null}
             {id === 'S5' ? (
@@ -320,15 +320,29 @@ export const Drill10: React.FC = () => {
       {shot.set === 'work' ? <WorkScene t={t} shot={shot} /> : shot.set === 'museum' ? <MuseumScene t={t - shot.from} /> : <MacroScene t={t} top={shot.set === 'top'} />}
       <Grade script={{...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.06)'}} frame={f} grain={0.02} edge={0.8} />
       {/* hook from 0 s: same words as the VO, ≤ 6 words, large and centred */}
-      <Card t={t} at={0} until={LINE(2)} word={'SOFT COPPER DRILLED\nTHROUGH GRANITE?'} y={0.2} big />
+      <Card t={t} at={0} until={LINE(2)} word={'SOFT COPPER\nDRILLED THROUGH\nGRANITE?'} y={0.2} big />
       <Card t={t} at={D10.bets} until={LINE(4)} label="The bet" word="VIK'S LUNCH" y={0.17} />
       <Card t={t} at={WEARS_SPLIT + 0.1} until={LINE(6)} label="Hardness (Mohs)" word="COPPER ≈ 3 · GRANITE ≈ 6–7" y={0.12} />
       <Card t={t} at={D10.each} until={D10.drags - 0.05} label="Quartz sand" word="≈ 7  (as hard as granite)" y={0.13} />
       <Card t={t} at={LINE(13) + 0.05} until={LINE(14)} label="Giza · 4th Dynasty" word="~4,500 YEARS AGO" y={0.14} />
       {shot.id === 'S12' ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: '12%', display: 'flex', justifyContent: 'center', gap: 40, fontFamily: FONT, fontSize: 72, fontWeight: 800}}>
-          {[['💎', 'NO', D10.no2], ['✨', 'NO', D10.no2 + 1.0], ['⏳', 'SAND', D10.just + 0.0]].map(([ic, w, a], i) => (t >= (a as number) ? (
-            <div key={i} style={{background: C.indigoDeep, border: `7px solid ${i === 2 ? '#5FD068' : '#E5533D'}`, borderRadius: 24, padding: '8px 22px 2px', color: C.white}}>{w as string}</div>
+          {([['diamond', 'NO', D10.no2], ['sparkle', 'NO', D10.no2 + 1.0], ['', 'SAND', D10.just]] as const).map(([ic, w, a], i) => (t >= a ? (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, background: C.indigoDeep, border: `7px solid ${i === 2 ? '#5FD068' : '#E5533D'}`, borderRadius: 24, padding: '8px 22px 2px', color: C.white}}>
+              {ic === 'diamond' ? (
+                <svg width={46} height={46} viewBox="-12 -12 24 24" style={{marginTop: -6}}>
+                  <path d="M -9 -3 L -5 -8 L 5 -8 L 9 -3 L 0 9 Z" fill="#BFE8FF" />
+                  <path d="M -9 -3 L 9 -3 L 0 9 Z" fill="#8FD0F2" />
+                  <path d="M -5 -8 L -2 -3 L 2 -3 L 5 -8 Z" fill="#E8F8FF" />
+                </svg>
+              ) : ic === 'sparkle' ? (
+                <svg width={46} height={46} viewBox="-12 -12 24 24" style={{marginTop: -6}}>
+                  <path d="M 0 -10 L 2.4 -2.4 L 10 0 L 2.4 2.4 L 0 10 L -2.4 2.4 L -10 0 L -2.4 -2.4 Z" fill="#FFE07A" />
+                  <circle cx={7} cy={-7} r={1.8} fill="#FFF3C4" />
+                </svg>
+              ) : null}
+              {w}
+            </div>
           ) : null))}
         </div>
       ) : null}

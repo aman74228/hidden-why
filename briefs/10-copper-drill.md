@@ -95,7 +95,7 @@ Stone grind/scrape (S1, S3, S6–S10), sand pour, bow-string creak in rhythm (S7
 
 ## Upload pack
 - **Title:** How Egypt Drilled Granite With Copper
-- **Description:** Copper is softer than granite, so how did Egypt drill it? Gus has a bow, a tube and a handful of sand. #shorts #ancientegypt #ancientengineering
+- **Description:** Copper is softer than granite, so how did Egypt drill it? Gus has a bow, a tube and a handful of sand. #shorts #ancientegypt #ancientengineering Voice: elevenlabs.io
 - **Settings:** Not made for kids · Education · Altered or synthetic: No · Comments on
 - **Pinned comment:** "Would you have bet on the copper or the granite?"
 - **Thumbnail frame:** S10, Gus holding up the granite core
