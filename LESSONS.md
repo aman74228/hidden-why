@@ -167,7 +167,7 @@ What happened:
 - Only the two ancient-engineering Shorts got real reach (Pillar 960, Sword 317). Everything else got under 50.
 
 Build rules (from the next Short):
-1. Topics: mostly ancient engineering / "impossible ancient objects". "What if" is paused.
+1. Topics: mostly ancient engineering / "impossible ancient objects". ("What if" was paused, then restarted Dec 6 2026 as its own strand in peg-doll style: see WHATIF.md.)
 2. Script 110–135 words, ≤55 s hard cap. If long, cut the 5–20 s setup first.
 3. 0–3 s: the strange object already in action + hook question of ≤6 words, also on screen. No cast intro, no scene-setting line.
 4. Bet / first guess by 5 s. The next line is under 10 words, and the first attempt is shown by 8 s.
