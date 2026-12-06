@@ -1,6 +1,8 @@
 # <Title>
 slug: <slug>   (voiceover goes to /audio/<slug>.mp3, shot list to /src/shots/<slug>.json)
 
+**Style: flat geo v3 (house style for all Shorts): match `out/flatgeo-v3-08.mp4` (FlatGeoV3Test08) and `out/flatgeo-v3/motion-test.mp4`; 2–3 explanation beats with numbers on real objects (props3.tsx). Never peg-doll.**
+
 ## Hook
 Nik asks: "<the question>"
 
