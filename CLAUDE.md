@@ -4,7 +4,7 @@ ONE reusable studio. Never create a new project per Short. Each Short = a brief 
 **Before starting any Short, read LESSONS.md** (everything fixed on Short #1: hook, no voids/flat frames, inserts, mix levels, render pitfalls, partial re-render, script & story rules). Check against it before showing stills.
 
 ## Stack
-Remotion, 1080x1920, 30 fps. New Shorts use the flat-geo engine (src/flatgeo + src/cine, SVG). No AI video generators.
+Remotion, 1080x1920, 30 fps. Ancient-engineering Shorts use the flat-geo engine (src/flatgeo + src/cine, SVG); "What if" Shorts use the peg-doll engine (src/pegdoll). No AI video generators.
 Retired (kept for old Shorts only): three.js toon sets, and Google Flow clips. They live in
 public/flow/<NN>/ (README.md maps clip -> lines), are cut to the VO (trim or hold, never speed-ramp),
 upscaled with lanczos (scripts/flow_prep.py) and assembled by the shot list (`"flow"` shots, src/scene/FlowScene.tsx).
@@ -29,7 +29,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - Ending: hold payoff 0.5 s, hard cut so it loops into the first frame.
 
 ## Audio
-- Voiceover (since Dec 6 2026): **ElevenLabs eleven_v3** via `scripts/voiceover.py` (key `ELEVENLABS_API_KEY` in .env), with-timestamps endpoint for captions, audio tags ([curious], [smug], [calm]…) as written in the brief. Narrator + separate character voices for Nik and Vik (IDs in voice.json once approved; audition with `scripts/audition.py`). No time-stretch; if long, cut words, never speed up. ~160–175 wpm; script 110–135 words; final ≤55 s (hard cap). Chatterbox is retired (Short #10 test was flat and slow).
+- Voiceover (since Dec 6 2026): **ElevenLabs eleven_v4** via `scripts/vo_blocks.py` / `scripts/voiceover.py` (key `ELEVENLABS_API_KEY` in .env), with-timestamps endpoint for captions, audio tags ([curious], [smug], [calm]…) as written in the brief. Free plan: the API only allows built-in voices, so Charlie voices everything (tags set Nik/Vik tone); library voices (Edward for Vik, Piku for Nik, IDs in voice.json) need Starter. On any 401/403/"unusual activity" error, stop at once. Free = non-commercial: descriptions end "Voice: elevenlabs.io". No time-stretch; if long, cut words, never speed up. ~160–175 wpm; script 110–135 words; final ≤55 s (hard cap). Chatterbox is retired (Short #10 test was flat and slow).
 - Pauses between sentences: 0.25–0.4 s in the first 15 s; never over 0.5 s anywhere. No mid-video music dip.
 - Word timestamps: if the engine gives none, captions come from forced alignment of the final MP3 to the brief's script (scripts/align.py, faster-whisper; fallback: ffmpeg silencedetect).
 
@@ -55,7 +55,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 3. Vik's bet / first guess, with the stake on screen, lands by 5 s.
 4. The line after the bet is under 10 words; the first attempt is shown on screen by 8 s.
 5. Numbers, dates and sizes appear as on-screen cards over the action, never only in the VO.
-6. Voice: ElevenLabs eleven_v3 (no stretch, never sped up), 110–135 words, final ≤55 s (hard cap).
+6. Voice: ElevenLabs eleven_v4 (no stretch, never sped up), 110–135 words, final ≤55 s (hard cap).
 7. No pause over 0.5 s anywhere (0.25–0.4 s in the first 15 s); no music dip mid-video.
 8. No shot longer than 3 s in the first 15 s; cut on sentence boundaries.
 9. No end card, no fade-out. The last shot matches shot 1's framing and the last line leads back into the hook question, so the loop is seamless.
