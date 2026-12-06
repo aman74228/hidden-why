@@ -1,0 +1,12 @@
+{
+ "model_id": "eleven_v4",
+ "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "use_speaker_boost": true},
+ "note": "Brief #10 'eleven_v3 text (send exactly)', grouped by speaker. Stability 0.5 (Natural) per the brief's voice plan.",
+ "blocks": [
+  {"id": "01_nik", "voice": "Nik", "text": "[amazed] Soft copper drilled through granite?"},
+  {"id": "02_vik", "voice": "Vik", "text": "[scoffs] No way. [smug] The copper bends first!"},
+  {"id": "03_nar", "voice": "Narrator", "text": "[playful] He bets his lunch on it. Vik grinds a copper tube on granite. [amused] The copper wears away. The granite barely notices."},
+  {"id": "06_vik", "voice": "Vik", "text": "[excited] Then they had diamond drills!"},
+  {"id": "07_nar", "voice": "Narrator", "text": "[calm] Gus just pours sand into the groove… and spins the tube with a bow. [rhythmic] Back and forth. Back and forth. [curious] Each grain of sand is as hard as the granite. The soft copper grabs the grains like teeth, and drags them round and round. [realizing] So the sand does the cutting. The copper just holds it. A perfect ring sinks into the stone. [impressed] Gus lifts out a solid granite core. Just like the real cores found at Giza. [confident] No diamonds. No magic. Just sand. [deadpan] And Vik's lunch? Gone. [curious] So next time someone asks you…"}
+ ]
+}
