@@ -4,8 +4,8 @@ ONE reusable studio. Never create a new project per Short. Each Short = a brief 
 **Before starting any Short, read LESSONS.md** (everything fixed on Short #1: hook, no voids/flat frames, inserts, mix levels, render pitfalls, partial re-render, script & story rules). Check against it before showing stills.
 
 ## Stack
-Remotion + three.js (React Three Fiber), 1080x1920, 30 fps. No AI video generators by default.
-Exception, "What if" Shorts: Google Flow clips are allowed when the brief asks for them. They live in
+Remotion, 1080x1920, 30 fps. New Shorts use the flat-geo engine (src/flatgeo + src/cine, SVG). No AI video generators.
+Retired (kept for old Shorts only): three.js toon sets, and Google Flow clips. They live in
 public/flow/<NN>/ (README.md maps clip -> lines), are cut to the VO (trim or hold, never speed-ramp),
 upscaled with lanczos (scripts/flow_prep.py) and assembled by the shot list (`"flow"` shots, src/scene/FlowScene.tsx).
 Flow clips: no text. Dialogue only for lines marked [FLOW] in the brief (keep that clip's speech at −14 LUFS, duck music under it, don't render those lines in Chatterbox); all other Flow audio is ambience only (−30 LUFS). Keep children away from medicine/pills in prompts (the safety filter blocks those).
@@ -22,7 +22,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - **House style (since Dec 2026): flat geometric 2D, the approved v3 engine (src/flatgeo + src/cine).** No outlines, matte flat shapes, multiplane camera with depth of field, rim light and cast shadows, IK character rig with springs, 6-shape lip sync. Explanations are in-world props (rulers, gauges, counters, stacked figures). Renders: cache far layers per shot, 2× only for close-ups. The older look (4 px outlines in lit 3D toon sets, Shorts 01–07) and Google Flow (Short 08) are retired.
 - Palette: warm saffron-gold key light, deep indigo-teal shadows, never pure black. Accent #F2A33A.
 - Camera low, wide, always gliding; a cut or strong camera move every 2–3 s, 3+ object inserts per Short. Helpers: dolly, orbit, push-in.
-- Sets: CC0 textures + HDRI (scripts/fetch_assets.py), 8+ props per set, light beams, bloom, particles, subtle grain. Look playbook: .claude/skills/cartoon-3d-short.
+- Sets: flat-geo multiplane layers (far / mid / near), 8+ props per set, god rays, soft particles, subtle grain. Old 3D playbook (.claude/skills/cartoon-3d-short) is for Shorts 01–07 only.
 - Captions: bold white, dark outline, sentence case, 1–2 words at a time, ~68 px, centred at 70% height (nudged within 62–86% only to keep off faces), synced to the voiceover.
 - Title cards: indigo panel, #F2A33A border, small upper label + big lower word.
 - Ending: hold payoff 0.5 s, hard cut so it loops into the first frame.
