@@ -28,7 +28,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - Ending: hold payoff 0.5 s, hard cut so it loops into the first frame.
 
 ## Audio
-- Voiceover: Chatterbox (Resemble AI, MIT), original model, built-in default voice, base exaggeration 0.5 / cfg 0.3 / fixed seed 1750 (voice.json, `"engine": "chatterbox"`; ElevenLabs is off, no credits). Render line by line with `scripts/vo_lines.py <slug>` (whisper check, `scripts/vo_pauses.py`). Pace fix (Short #3 ran ~237 wpm): slow every line with a pitch-preserving stretch of 0.88–0.92 (rubberband, else ffmpeg atempo), never speed up. Target overall ≤200 wpm including pauses; script 110–135 words; final length ≤55 s (hard cap, see Build checks).
+- Voiceover (since Dec 6 2026): **ElevenLabs eleven_v3** via `scripts/voiceover.py` (key `ELEVENLABS_API_KEY` in .env), with-timestamps endpoint for captions, audio tags ([curious], [smug], [calm]…) as written in the brief. Narrator + separate character voices for Nik and Vik (IDs in voice.json once approved; audition with `scripts/audition.py`). No time-stretch; if long, cut words, never speed up. ~160–175 wpm; script 110–135 words; final ≤55 s (hard cap). Chatterbox is retired (Short #10 test was flat and slow).
 - Pauses between sentences: 0.25–0.4 s in the first 15 s; never over 0.5 s anywhere. No mid-video music dip.
 - Word timestamps: if the engine gives none, captions come from forced alignment of the final MP3 to the brief's script (scripts/align.py, faster-whisper; fallback: ffmpeg silencedetect).
 
@@ -54,7 +54,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 3. Vik's bet / first guess, with the stake on screen, lands by 5 s.
 4. The line after the bet is under 10 words; the first attempt is shown on screen by 8 s.
 5. Numbers, dates and sizes appear as on-screen cards over the action, never only in the VO.
-6. Voice: Chatterbox, pitch-preserving stretch 0.88–0.92 (never speed up), 110–135 words, final ≤55 s (hard cap).
+6. Voice: ElevenLabs eleven_v3 (no stretch, never sped up), 110–135 words, final ≤55 s (hard cap).
 7. No pause over 0.5 s anywhere (0.25–0.4 s in the first 15 s); no music dip mid-video.
 8. No shot longer than 3 s in the first 15 s; cut on sentence boundaries.
 9. No end card, no fade-out. The last shot matches shot 1's framing and the last line leads back into the hook question, so the loop is seamless.

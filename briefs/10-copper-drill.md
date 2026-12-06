@@ -15,10 +15,11 @@ Topic source (proven outliers): "How Ancient Egyptians Drilled Solid Granite" (H
 | Loop line | yes | line 16 → line 1 |
 | Vik wrong 3 times | yes | bends first · diamond drills · lunch |
 
-## Voice plan
-- Narrator: Chatterbox per CLAUDE.md (stretch 0.90, pauses 0.25–0.4 s, none over 0.5 s).
-- NIK (line 1) and VIK (lines 2, 6): character voices. If none is approved yet, make 2 takes each (Option A: Chatterbox + public-domain reference clip; Option B: pitch/formant shift, Nik ≈ +4 st, Vik ≈ −1 st, exaggeration 0.8) and send them to me before the full VO.
-- Tags below are acting notes (exaggeration up for [smug]/[excited], down for [calm]).
+## Voice plan (ElevenLabs eleven_v3, replaces the Chatterbox take)
+- Narrator: audition Charlie `IKne3meq5aSn9XLyUdCD`, Liam `TX3LPaxmHKxFdv7VOQHC`, Brian `nPczCjzI2devNBz1zQrb` on line 10; stability Natural (0.5), similarity 0.75, speaker boost on. No time-stretch.
+- Vik: an adult male library voice that sounds smug and drawn-out (2 options). Nik: a young, bright library voice (2 options). Audition each on its own lines.
+- Render with timestamps; keep pauses 0.25–0.4 s, none over 0.5 s; target 160–175 wpm, ≤50 s.
+- Tags in the script below are eleven_v3 audio tags; send them as written.
 
 ## Script (130 words)
 | # | Who | Line | Shot |
@@ -39,6 +40,24 @@ Topic source (proven outliers): "How Ancient Egyptians Drilled Solid Granite" (H
 | 14 | Narrator | No diamonds. No magic. Just sand. | S12 |
 | 15 | Narrator [dry] | And Vik's lunch? Gone. | S13 (payoff) |
 | 16 | Narrator | So next time someone asks you… | S14 → loop to S1 |
+
+## eleven_v3 text (send exactly)
+1 NIK: [amazed] Soft copper drilled through granite?
+2 VIK: [scoffs] No way. [smug] The copper bends first!
+3 NAR: [playful] He bets his lunch on it.
+4 NAR: Vik grinds a copper tube on granite.
+5 NAR: [amused] The copper wears away. The granite barely notices.
+6 VIK: [excited] Then they had diamond drills!
+7 NAR: [calm] Gus just pours sand into the groove… and spins the tube with a bow.
+8 NAR: [rhythmic] Back and forth. Back and forth.
+9 NAR: [curious] Each grain of sand is as hard as the granite.
+10 NAR: The soft copper grabs the grains like teeth, and drags them round and round.
+11 NAR: [realizing] So the sand does the cutting. The copper just holds it.
+12 NAR: A perfect ring sinks into the stone. [impressed] Gus lifts out a solid granite core.
+13 NAR: Just like the real cores found at Giza.
+14 NAR: [confident] No diamonds. No magic. Just sand.
+15 NAR: [deadpan] And Vik's lunch? Gone.
+16 NAR: [curious] So next time someone asks you…
 
 ## Shot list (cut every 2–3 s in the first 15 s; one camera move per shot)
 | # | Lines | Shot | In-world explanation / card |
