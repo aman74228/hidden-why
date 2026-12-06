@@ -19,7 +19,7 @@ Model sheet + hard rules: **CHARACTERS.md** (read before any Short; check every 
 Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 
 ## Look
-- Flat 2D characters (round heads, dot eyes, bean bodies, stick limbs, 4px dark outline) inside lit 3D toon sets.
+- **House style (since Dec 2026): flat geometric 2D, the approved v3 engine (src/flatgeo + src/cine).** No outlines, matte flat shapes, multiplane camera with depth of field, rim light and cast shadows, IK character rig with springs, 6-shape lip sync. Explanations are in-world props (rulers, gauges, counters, stacked figures). Renders: cache far layers per shot, 2× only for close-ups. The older look (4 px outlines in lit 3D toon sets, Shorts 01–07) and Google Flow (Short 08) are retired.
 - Palette: warm saffron-gold key light, deep indigo-teal shadows, never pure black. Accent #F2A33A.
 - Camera low, wide, always gliding; a cut or strong camera move every 2–3 s, 3+ object inserts per Short. Helpers: dolly, orbit, push-in.
 - Sets: CC0 textures + HDRI (scripts/fetch_assets.py), 8+ props per set, light beams, bloom, particles, subtle grain. Look playbook: .claude/skills/cartoon-3d-short.

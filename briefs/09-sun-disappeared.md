@@ -1,4 +1,5 @@
 # Brief #9: What If the Sun Disappeared?
+> **ON HOLD (Dec 6 2026):** the "What if" strand is paused, and this brief predates the §12 rules (153 words > 135). Do not build. If revived, rewrite to §12 first.
 Slug: `09-sun-disappeared` · Series: **What if…** · Channel: **Vik vs Gus** · Global audience · Target 50–58 s
 **Style: flat geometric v3 (the approved FlatGeo engine: src/flatgeo/ + src/cine/). No Flow, no AI video.**
 Read CLAUDE.md (Build checks), LESSONS.md §10–11, CHARACTERS.md and the v3 report first. Cast: **Nik**, **Vik**, **Gus** (Gus's first scene on the v3 rig).
