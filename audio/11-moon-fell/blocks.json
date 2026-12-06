@@ -5,7 +5,7 @@
   "similarity_boost": 0.75,
   "use_speaker_boost": true
  },
- "note": "Brief #11 eleven_v4 text sent exactly, grouped by consecutive speaker. Charlie for every voice (free plan). Take 2 (Aman): '\u2026' -> commas in lines 6, 7, 17; line 10 unchanged. Take 1 of blocks 03/04/07 in take1/. Take 3: line 6 trimmed to 'Tides climb higher and higher, up the garden steps.' (take 2 of 03 in take2/).",
+ "note": "Brief #11 eleven_v4 text sent exactly, grouped by consecutive speaker. Charlie for every voice (free plan). Take 2 (Aman): '\u2026' -> commas in lines 6, 7, 17; line 10 unchanged. Take 1 of blocks 03/04/07 in take1/. Take 3: line 6 trimmed to 'Tides climb higher and higher, up the garden steps.' (take 2 of 03 in take2/). Final (Aman): block 07 = take 1 (line 17 'ask\u2026'), blocks 03/04 = new takes; 07 take 2 in take2_07/.",
  "blocks": [
   {
    "id": "01_nik",
@@ -65,7 +65,7 @@
   {
    "id": "07_nar",
    "voice": "Narrator",
-   "text": "[calm] The pieces don't hit all at once. They spread into a ring. [amazed] Earth gets rings, like Saturn. [deadpan] And Vik's telescope? Gus is using it. [curious] So next time you see the Moon, ask,",
+   "text": "[calm] The pieces don't hit all at once. They spread into a ring. [amazed] Earth gets rings, like Saturn. [deadpan] And Vik's telescope? Gus is using it. [curious] So next time you see the Moon, ask\u2026",
    "lines": [
     14,
     15,

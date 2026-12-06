@@ -2,18 +2,18 @@
  "engine": "elevenlabs",
  "model_id": "eleven_v4",
  "gap_s": 0.3,
- "total_s": 51.88,
+ "total_s": 51.46,
  "words": 123,
- "wpm": 142.4,
+ "wpm": 143.3,
  "longest_pause_alignment": [
-  0.45,
-  "it.",
-  "So",
-  48.82
+  0.427,
+  "crumbles.",
+  "That's",
+  29.74
  ],
  "longest_silence_measured": [
   0.45,
-  43.44
+  39.39
  ],
  "pauses_over_0_4": [
   [
@@ -21,12 +21,6 @@
    "crumbles.",
    "That's",
    29.74
-  ],
-  [
-   0.45,
-   "it.",
-   "So",
-   48.82
   ]
  ],
  "blocks": [
@@ -64,13 +58,13 @@
    "id": "06_vik",
    "voice": "Vik",
    "start": 36.726,
-   "end": 39.591
+   "end": 39.578
   },
   {
    "id": "07_nar",
    "voice": "Narrator",
-   "start": 39.751,
-   "end": 51.882
+   "start": 39.738,
+   "end": 51.458
   }
  ]
 }
