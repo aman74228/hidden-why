@@ -20,7 +20,7 @@ export type Palette = Record<string, string>;
 export const PAL = {
   nik: {skin: '#D9966A', hair: '#5A3422', kurta: '#F5992E', trim: '#FFD36B', pants: '#F3E6CC', shoe: '#8E5537', cheek: '#EE7A6A', mouth: '#6B2333'},
   vik: {skin: '#C3825A', hair: '#2B2244', blazer: '#1F938F', shirt: '#F7F3EA', tie: '#E5533D', pants: '#2E3A64', shoe: '#3A2A44', cheek: '#E0705F', mouth: '#5E1F31'},
-  gus: {skin: '#C58A64', beard: '#F5EFE3', apron: '#8E5537', shirt: '#EDE0C2', pants: '#6E5A4A', shoe: '#4A3426', specs: '#C9A24A', cheek: '#E4806A', mouth: '#5E2230'},
+  gus: {skin: '#C58A64', beard: '#F5EFE3', apron: '#8E5537', shirt: '#EDE0C2', sleeve: '#D29A72', border: '#E8A33A', pants: '#6E5A4A', shoe: '#4A3426', specs: '#C9A24A', cheek: '#E4806A', mouth: '#5E2230'},
 };
 export type Who = keyof typeof PAL;
 

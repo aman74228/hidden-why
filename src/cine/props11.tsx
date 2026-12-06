@@ -68,8 +68,6 @@ export const Moon: React.FC<{r: number; stretch?: number; crack?: number; glow?:
           <path d={`M ${(x - c * 0.9) * r} ${(y - c * 0.1) * r} A ${c * r} ${c * r} 0 0 1 ${(x + c * 0.6) * r} ${(y - c * 0.75) * r}`} stroke="#FFFBEE" strokeWidth={c * r * 0.35} fill="none" strokeLinecap="round" />
         </g>
       ))}
-      {/* terminator shade (lower right), cool, inside the disc */}
-      <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} A ${r * 0.55} ${r} 0 0 0 0 ${-r} Z`} fill="#8E98C4" opacity={0.4} />
       <Cracks r={r} k={crack} c="#3A3468" glow="#FFE7B0" />
     </g>
   </g>

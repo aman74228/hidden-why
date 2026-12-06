@@ -52,8 +52,9 @@ const push = (a: Cam3, k: number, t0: number, t1: number) => keys([[t0, a], [t1,
 // S1: LOW wide past Nik (frame edge) up at the sky; the Moon slides down over the fence and grows.
 const S1cam = L(frameOn({x: 0, y: -250, d: 0}, {sx: 250, sy: 1400, scale: 2.5}, {mm: 28, h: 70, N: 4, focus: 600}));
 const moonS1 = (t: number, t0: number) => {
-  const k = EASE.inOut(Math.min(1, Math.max(0, (t - t0) / 2.2)));
-  return {x: 660 - 50 * k, y: 640 + 150 * k, r: 200 + 70 * k};
+  // ~48% of frame width, sitting on the mountain ridge behind the string lights; slides down + grows ~10% in 2 s
+  const k = EASE.inOut(Math.min(1, Math.max(0, (t - t0) / 2.0)));
+  return {x: 600 - 20 * k, y: 950 + 70 * k, r: 250 + 25 * k};
 };
 
 // S9: CU on Gus's hands and the sand ball, 85 mm, shallow focus.
