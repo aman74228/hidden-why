@@ -1,347 +1,58 @@
 {
- "slug": "10-copper-drill",
- "engine": "chatterbox/original",
- "seed": 1750,
- "cfg_weight": 0.3,
- "stretch": 0.9,
- "flow_lines": [],
- "total_s": 50.69,
+ "engine": "elevenlabs",
+ "model_id": "eleven_v4",
+ "gap_s": 0.32,
+ "total_s": 49.45,
  "words": 130,
- "wpm_overall": 153.9,
- "wpm_speech_only": 171.5,
- "render": [
-  {
-   "load_s": 17.6,
-   "render_s": 183.4,
-   "parts": 16,
-   "sr": 24000
-  },
-  {
-   "load_s": 17.0,
-   "render_s": 11.2,
-   "parts": 1,
-   "sr": 24000
-  },
-  {
-   "load_s": 15.8,
-   "render_s": 11.8,
-   "parts": 1,
-   "sr": 24000
-  }
+ "wpm": 157.6,
+ "longest_pause_alignment": [
+  0.45,
+  "bow.",
+  "Back",
+  20.72
  ],
- "lines": [
+ "longest_silence_measured": [
+  0.454,
+  45.09
+ ],
+ "pauses_over_0_4": [
+  [
+   0.45,
+   "bow.",
+   "Back",
+   20.72
+  ]
+ ],
+ "blocks": [
   {
-   "n": 1,
-   "start_s": 0.0,
-   "seconds": 2.37,
-   "pause_after": 0.3,
-   "exaggeration": 0.8,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Soft copper drilled through granite.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
+   "id": "01_nik",
+   "voice": "Nik",
+   "start": 0.0,
+   "end": 2.52
   },
   {
-   "n": 2,
-   "start_s": 2.67,
-   "seconds": 2.44,
-   "pause_after": 0.25,
-   "exaggeration": 0.8,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "No way! The copper bends first!",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "way.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.32,
-      "added": 0.03
-     }
-    ]
-   ],
-   "unmatched_punct": []
+   "id": "02_vik",
+   "voice": "Vik",
+   "start": 2.7,
+   "end": 5.733
   },
   {
-   "n": 3,
-   "start_s": 5.36,
-   "seconds": 1.4,
-   "pause_after": 0.3,
-   "exaggeration": 0.6,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "He bets his lunch on it.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
+   "id": "03_nar",
+   "voice": "Narrator",
+   "start": 5.913,
+   "end": 13.853
   },
   {
-   "n": 4,
-   "start_s": 7.06,
-   "seconds": 2.2,
-   "pause_after": 0.3,
-   "exaggeration": 0.55,
-   "try": 3,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Vic grinds a copper tube on granite.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
+   "id": "06_vik",
+   "voice": "Vik",
+   "start": 14.033,
+   "end": 16.073
   },
   {
-   "n": 5,
-   "start_s": 9.56,
-   "seconds": 3.47,
-   "pause_after": 0.3,
-   "exaggeration": 0.6,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "The copper wears away, the granite barely notices.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "away.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.29,
-      "added": 0.06
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 6,
-   "start_s": 13.33,
-   "seconds": 1.59,
-   "pause_after": 0.3,
-   "exaggeration": 0.85,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Then they had diamond drills.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
-  },
-  {
-   "n": 7,
-   "start_s": 15.22,
-   "seconds": 4.4,
-   "pause_after": 0.3,
-   "exaggeration": 0.4,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Gus just pours sand into the groove and spins the tube with a bow.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
-  },
-  {
-   "n": 8,
-   "start_s": 19.92,
-   "seconds": 2.11,
-   "pause_after": 0.3,
-   "exaggeration": 0.5,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Back and forth, back and forth.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "forth.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.22,
-      "added": 0.13
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 9,
-   "start_s": 22.33,
-   "seconds": 2.79,
-   "pause_after": 0.3,
-   "exaggeration": 0.5,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "Each grain of sand is as hard as the granite.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
-  },
-  {
-   "n": 10,
-   "start_s": 25.42,
-   "seconds": 4.72,
-   "pause_after": 0.3,
-   "exaggeration": 0.55,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "The soft copper grabs the grains like teeth and drags them round and round.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "teeth,",
-     "comma",
-     0.18,
-     {
-      "natural": 0.28,
-      "added": -0.1
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 11,
-   "start_s": 30.44,
-   "seconds": 3.58,
-   "pause_after": 0.35,
-   "exaggeration": 0.55,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "So the sand does the cutting, the copper just holds it.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "cutting.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.31,
-      "added": 0.04
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 12,
-   "start_s": 34.37,
-   "seconds": 4.99,
-   "pause_after": 0.3,
-   "exaggeration": 0.55,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "A perfect ring sinks into the stone. Gus lifts out a solid granite core.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "stone.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.34,
-      "added": 0.01
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 13,
-   "start_s": 39.66,
-   "seconds": 2.25,
-   "pause_after": 0.3,
-   "exaggeration": 0.5,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "just like the real cores found at Giza.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
-  },
-  {
-   "n": 14,
-   "start_s": 42.21,
-   "seconds": 3.29,
-   "pause_after": 0.35,
-   "exaggeration": 0.6,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "No diamonds, no magic, just sand.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "diamonds.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.16,
-      "added": 0.19
-     }
-    ],
-    [
-     "magic.",
-     "stop",
-     0.35,
-     {
-      "natural": 0.13,
-      "added": 0.22
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 15,
-   "start_s": 45.85,
-   "seconds": 2.04,
-   "pause_after": 0.3,
-   "exaggeration": 0.45,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "And Vic's lunch? Gone.",
-   "median_pitch_hz": null,
-   "punct_pauses": [
-    [
-     "lunch?",
-     "question",
-     0.4,
-     {
-      "natural": 0.33,
-      "added": 0.07
-     }
-    ]
-   ],
-   "unmatched_punct": []
-  },
-  {
-   "n": 16,
-   "start_s": 48.19,
-   "seconds": 2.5,
-   "pause_after": 0.0,
-   "exaggeration": 0.55,
-   "try": 1,
-   "wer": 0.0,
-   "diff": [],
-   "heard": "So next time someone asks you.",
-   "median_pitch_hz": null,
-   "punct_pauses": [],
-   "unmatched_punct": []
+   "id": "07_nar",
+   "voice": "Narrator",
+   "start": 16.253,
+   "end": 49.454
   }
  ]
 }

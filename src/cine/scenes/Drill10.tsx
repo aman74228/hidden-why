@@ -22,10 +22,13 @@ const at = (w: string, nth = 0) => WORDS.filter((x) => x.word.toLowerCase().repl
 export const D10 = {
   no: at('no'), bets: at('bets'), lunch: at('lunch'), grinds: at('grinds'), granite2: at('granite', 1), notices: at('notices'),
   then: at('then'), pours: at('pours'), back: at('back'), each: at('each'), drags: at('drags'), so: at('so'), perfect: at('perfect'),
-  just: at('just', 1), no2: at('no', 1), and: at('and', 1), next: at('next'),
+  just: at('just', 3), no2: at('no', 1), and: at('and', 1), next: at('next'),
 };
-const LINE = (n: number) => [0, 2.67, 5.36, 7.06, 9.56, 13.33, 15.22, 19.92, 22.33, 25.42, 30.44, 34.37, 39.66, 42.21, 45.85, 48.19][n - 1];
-export const DRILL10_SECONDS = 50.69;
+// cut points: the middle of the gap before each script line (ElevenLabs eleven_v4 take, Charlie, Dec 6 2026)
+const LINE = (n: number) => [0, 2.63, 5.84, 7.85, 10.37, 14.0, 16.18, 20.94, 23.84, 26.77, 31.52, 34.87, 40.21, 42.53, 45.6, 47.57][n - 1];
+const VIK_THE = 3.8; // "No way. | The copper bends first!" (splits Vik's line so no early shot runs over 3 s)
+export const DRILL10_SECONDS = 49.6;
+const LUNCH_T = 4.25; // the stake is on screen before 5 s (build check 3)
 export const DRILL10_FRAMES = Math.round(DRILL10_SECONDS * FPS);
 const WEARS_SPLIT = WORDS.find((w) => w.word.toLowerCase().startsWith('away'))!.end + 0.15; // "The copper wears away." | "The granite …"
 
@@ -52,10 +55,12 @@ const pushKeys = (a: Cam3, k: number, t0: number, t1: number): CamKey[] => [[t0,
 export const SHOTS10: Shot[] = [
   {id: 'S1', size: 'ECU', lens: '85 mm', angle: 'LOW', move: 'slow push-in', from: 0, to: LINE(2), set: 'work', still: 1.2,
     keys: pushKeys(F({x: TUBE_X + 10, y: TUBE_TOP + 40}, 540, 1020, 5.2, 85, 120, 2), 1.06, 0, LINE(2))},
-  {id: 'S2a', size: 'MS', lens: '35 mm', angle: 'LOW', move: 'slow push', from: LINE(2), to: LINE(3), set: 'work', still: 4.3,
-    keys: pushKeys(F({x: VIK_X + 40, y: -400}, 470, 700, 2.15, 35, 140), 1.05, LINE(2), LINE(3))},
-  {id: 'S2b', size: 'INSERT', lens: '50 mm', angle: 'high', move: 'push-in as the lunch lands', from: LINE(3), to: LINE(4), set: 'work', still: 6.4,
-    keys: pushKeys(F({x: TUBE_X - 20, y: TUBE_BASE - 20}, 540, 1050, 4.3, 50, 330), 1.06, LINE(3), LINE(4))},
+  {id: 'S2a', size: 'MS', lens: '35 mm', angle: 'LOW', move: 'slow push', from: LINE(2), to: VIK_THE, set: 'work', still: 3.3,
+    keys: pushKeys(F({x: VIK_X + 40, y: -400}, 470, 700, 2.15, 35, 140), 1.04, LINE(2), VIK_THE)},
+  {id: 'S2b', size: 'INSERT', lens: '50 mm', angle: 'high', move: 'push-in as the lunch lands', from: VIK_THE, to: LINE(3), set: 'work', still: 4.9,
+    keys: pushKeys(F({x: TUBE_X - 20, y: TUBE_BASE - 20}, 540, 1050, 4.3, 50, 330), 1.06, VIK_THE, LINE(3))},
+  {id: 'S2c', size: 'MS (two-shot w/ lunch)', lens: '35 mm', angle: 'LOW', move: 'slow push', from: LINE(3), to: LINE(4), set: 'work', still: 6.6,
+    keys: pushKeys(F({x: (VIK_X + TUBE_X) / 2 + 20, y: -360}, 540, 760, 1.9, 35, 160), 1.05, LINE(3), LINE(4))},
   {id: 'S3', size: 'CU', lens: '50 mm', angle: 'slight high', move: 'push-in on the strain', from: LINE(4), to: LINE(5), set: 'work', still: 8.4,
     keys: pushKeys(F({x: VIK_X + 30, y: -330}, 540, 820, 2.9, 50, 380), 1.06, LINE(4), LINE(5))},
   {id: 'S4a', size: 'ECU', lens: '85 mm', angle: 'eye level', move: 'slow push', from: LINE(5), to: WEARS_SPLIT, set: 'work', still: 10.6,
@@ -86,7 +91,7 @@ const shotAt = (t: number) => SHOTS10.find((s) => t >= s.from && t < s.to) ?? SH
 const vikPose = (id: string, t: number): Pose => {
   const smug = {eyes: 'half' as const, lidL: 0.62, lidR: 0.36, browR: {lift: 0.22, tilt: -4}, browL: {lift: -0.05, tilt: -13}};
   const toTube = (dx: number, dy: number): [number, number] => [TUBE_X - VIK_X + dx, TUBE_TOP + dy];
-  if (id === 'S2a') return t < 4.1 ? {...smug, mouth: 'smirk', headTilt: 6, lean: -2, armL: {target: [34, -300], hand: 'fist'}, armR: {target: [-30, -292], hand: 'fist'}, look: [0.3, 0]} : {...smug, mouth: 'smirk', headTilt: 6, armL: {target: [34, -300], hand: 'fist'}, armR: {sh: 40, el: 40, hand: 'open'}, look: [0.5, 0.4]};
+  if (id === 'S2a' || id === 'S2c') return t < 3.5 ? {...smug, mouth: 'smirk', headTilt: 6, lean: -2, armL: {target: [34, -300], hand: 'fist'}, armR: {target: [-30, -292], hand: 'fist'}, look: [0.3, 0]} : {...smug, mouth: 'smirk', headTilt: 6, armL: {target: [34, -300], hand: 'fist'}, armR: {sh: 40, el: 40, hand: 'open'}, look: [0.5, 0.4]};
   if (id === 'S2b') return {...smug, mouth: 'smirk', headTilt: 6, armL: {target: [34, -300], hand: 'fist'}, armR: {sh: 40, el: 40, hand: 'open'}};
   if (id === 'S3' || id === 'S4a' || id === 'S4b') return {eyes: 'squeeze', mouth: 'grimace', browL: {tilt: -18}, browR: {tilt: -18}, lean: 8, spine: 10, headTilt: 6, armL: {target: toTube(-12, 8), hand: 'fist', elbowDown: true}, armR: {target: toTube(10, 4), hand: 'fist', elbowDown: true}};
   if (id === 'S5') return {eyes: 'wide', mouth: 'E', browL: {lift: 0.18, tilt: 8}, browR: {lift: 0.22, tilt: 4}, headTilt: -6, armR: {sh: 150, el: -10, hand: 'point'}, armL: {sh: 10, el: 10}, look: [0.2, -0.5]};
@@ -124,9 +129,8 @@ const WorkScene: React.FC<{t: number; shot: Shot}> = ({t, shot}) => {
   const id = shot.id;
   const spinning = ['S1', 'S6', 'S7', 'S14'].includes(id);
   const spin = spinning ? t * 2.2 : id === 'S3' ? Math.sin(t * 9) * 0.15 : 0;
-  const showVik = ['S2a', 'S2b', 'S3', 'S4b', 'S5', 'S13'].includes(id);
+  const showVik = ['S2a', 'S2b', 'S2c', 'S3', 'S4b', 'S5', 'S13'].includes(id);
   const showGus = ['S6', 'S7', 'S10', 'S12'].includes(id);
-  const LUNCH_T = 4.25; // the stake is on screen before 5 s (build check 3)
   const lunchLand = Math.min(1, Math.max(0, (t - LUNCH_T) / 0.35));
   const groove = id === 'S6' || id === 'S7' ? 0.6 : id === 'S10' || id === 'S12' ? 1 : 0;
   const bowX = Math.sin(t * Math.PI * 2 * 1.4);
@@ -143,7 +147,7 @@ const WorkScene: React.FC<{t: number; shot: Shot}> = ({t, shot}) => {
             <g transform={`translate(${BLOCK_X} 0)`}><Lit rimPx={2} core={10}><GraniteBlock groove={groove} scratch={id === 'S4a' || id === 'S4b' ? 1 : 0} ring={id === 'S10' || id === 'S12' ? 1 : 0} /></Lit></g>
             {id !== 'S10' && id !== 'S12' ? (
               <g transform={`translate(${TUBE_X} ${TUBE_BASE})`}>
-                <SandGrains t={t} skitter={spinning ? 1 : 0.1} n={id === 'S2a' || id === 'S2b' || id === 'S3' || id === 'S4a' ? 0 : 26} />
+                <SandGrains t={t} skitter={spinning ? 1 : 0.1} n={id === 'S2a' || id === 'S2b' || id === 'S2c' || id === 'S3' || id === 'S4a' ? 0 : 26} />
                 <Lit rimPx={2} core={6}><CopperTube spin={spin} smear={id === 'S4a' || id === 'S4b' ? 1 : id === 'S3' ? 0.5 : 0} worn={id === 'S4a' ? 1 : 0} /></Lit>
                 {spinning || id === 'S3' ? <StoneDust t={t} /> : null}
                 {showGus && id !== 'S10' ? (
@@ -164,7 +168,7 @@ const WorkScene: React.FC<{t: number; shot: Shot}> = ({t, shot}) => {
                 {Array.from({length: 22}).map((_, i) => <circle key={i} cx={Math.sin(i * 2.3) * 4} cy={10 + ((t * 120 + i * 7) % 120)} r={1.7} fill="#E8CF98" />)}
               </g>
             ) : null}
-            {(id === 'S2b' || id === 'S2a' || id === 'S3') && t >= LUNCH_T ? (
+            {(id === 'S2b' || id === 'S2a' || id === 'S2c' || id === 'S3') && t >= LUNCH_T ? (
               <g transform={`translate(${-60 + (1 - lunchLand) * -160} ${TUBE_BASE + 4 - (1 - lunchLand) * 30}) rotate(${(1 - lunchLand) * -14})`}><Lit rimPx={2} core={6}><Lunch /></Lit></g>
             ) : null}
             {id === 'S4b' ? <g transform={`translate(${SLATE_X} 0)`}><Lit rimPx={2} core={8}><HardnessSlate k={Math.min(1, (t - WEARS_SPLIT) / 0.5)} /></Lit></g> : null}
@@ -321,7 +325,7 @@ export const Drill10: React.FC = () => {
       <Grade script={{...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.06)'}} frame={f} grain={0.02} edge={0.8} />
       {/* hook from 0 s: same words as the VO, ≤ 6 words, large and centred */}
       <Card t={t} at={0} until={LINE(2)} word={'SOFT COPPER\nDRILLED THROUGH\nGRANITE?'} y={0.2} big />
-      <Card t={t} at={D10.bets} until={LINE(4)} label="The bet" word="VIK'S LUNCH" y={0.17} />
+      <Card t={t} at={LUNCH_T + 0.25} until={LINE(4)} label="The bet" word="VIK'S LUNCH" y={0.17} />
       <Card t={t} at={WEARS_SPLIT + 0.1} until={LINE(6)} label="Hardness (Mohs)" word="COPPER ≈ 3 · GRANITE ≈ 6–7" y={0.12} />
       <Card t={t} at={D10.each} until={D10.drags - 0.05} label="Quartz sand" word="≈ 7  (as hard as granite)" y={0.13} />
       <Card t={t} at={LINE(13) + 0.05} until={LINE(14)} label="Giza · 4th Dynasty" word="~4,500 YEARS AGO" y={0.14} />

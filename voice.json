@@ -14,13 +14,18 @@
       "output_format": "mp3_44100_128",
       "voices": {
         "Narrator": "IKne3meq5aSn9XLyUdCD",
-        "Vik": "zYcjlYFOd3taleS0gkk3",
-        "Nik": "EeQEodFZVtBkjtgK3HBc"
+        "Vik": "IKne3meq5aSn9XLyUdCD",
+        "Nik": "IKne3meq5aSn9XLyUdCD"
       },
       "voice_names": {
-        "Narrator": "Charlie - Deep, Confident, Energetic",
-        "Vik": "Edward - Loud, Confident and Cocky",
-        "Nik": "Piku - Expressive Kid Character"
+        "Narrator": "Charlie",
+        "Vik": "Charlie (tags set the tone)",
+        "Nik": "Charlie (tags set the tone)"
+      },
+      "library_voices_paid_only": {
+        "Vik_Edward": "zYcjlYFOd3taleS0gkk3",
+        "Nik_Piku": "EeQEodFZVtBkjtgK3HBc",
+        "note": "402 on the free plan (library voices need a paid plan)"
       }
     },
     "chatterbox": {
