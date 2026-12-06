@@ -490,8 +490,10 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 };
 
 // ---------- full puppet ----------
-// `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest)
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL, mid}) => {
+// `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
+// `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
+// sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false}) => {
   const S = SPEC[who];
   const pal = PAL[who] as Record<string, string>;
   const th = pose.turn ?? 0;
@@ -507,7 +509,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
     const s3 = side3(side);
     const {sp, el, wr, d2} = armGeom(who, th, side, a, pose.shrug ?? 0);
     const handAng = Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90 + side * (a.wr ?? 0);
-    const sleeve = who === 'nik' ? pal.kurta : who === 'vik' ? pal.blazer : (pal as {sleeve: string}).sleeve;
+    const sleeve = who === 'nik' ? pal.kurta : who === 'vik' ? pal.blazer : shawl ? pal.sleeve : pal.skin;
     const limb = limbD(sp, el, wr, S.armW0, S.armW1);
     const hand = a.hand ?? 'open';
     return {
@@ -515,7 +517,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
       el: (
         <g key={`arm${side}`}>
           <Shape d={limb} c={sleeve} rim={2} />
-          {who === 'gus' ? <Shape d={limbD(sp, [(sp[0] + el[0]) / 2, (sp[1] + el[1]) / 2], el, S.armW0 + 6, S.armW0 + 2)} c={pal.shirt} rim={0} /> : null}
+          {who === 'gus' && !shawl ? <Shape d={limbD(sp, [(sp[0] + el[0]) / 2, (sp[1] + el[1]) / 2], el, S.armW0 + 6, S.armW0 + 2)} c={pal.shirt} rim={0} /> : null}
           {/* cuff: a band that is part of the sleeve, ending at the wrist */}
           {who !== 'gus' && hand !== 'pinch' ? (
             <Shape
@@ -604,6 +606,8 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   } else {
     torso = (
       <g>
+        {shawl ? (
+          <g>
         {/* brown robe, cream shawl with saffron border over the shoulders (model sheet) */}
         <Shape d={torsoD} c={pal.apron} />
         {(() => {
@@ -620,10 +624,24 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
           return (
             <g>
               <Shape d={shawl} c={pal.shirt} rim={2} />
-              <path d={border} fill="none" stroke={(pal as {border?: string}).border ?? '#E8A33A'} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" transform="translate(0 -6)" />
+              <path d={border} fill="none" stroke={pal.border} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" transform="translate(0 -6)" />
             </g>
           );
         })()}
+          </g>
+        ) : (
+          <g>
+        <Shape d={torsoD} c={pal.shirt} />
+        {showFront ? (
+          <g>
+            <Shape d={rrectD(ox - bw * 0.36, top + 40, bw * 0.72, bot - top - 34, 22)} c={pal.apron} rim={0} />
+            <path d={rrectD(ox - bw * 0.36 + 4, top, 9, 50, 4)} fill={pal.apron} />
+            <path d={rrectD(ox + bw * 0.36 - 13, top, 9, 50, 4)} fill={pal.apron} />
+            <path d={rrectD(ox - 22, top + 78, 44, 26, 8)} fill={mix(pal.apron, SHADOW, 0.25)} />
+          </g>
+        ) : null}
+          </g>
+        )}
       </g>
     );
   }

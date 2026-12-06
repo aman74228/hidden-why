@@ -119,6 +119,10 @@ for (const w of words) {
   const shot = L.shots[i];
   if (shot.nounsOk?.[thing]) continue;
   if (shot.flow) continue; // footage (Google Flow): nothing to project; checked by eye on the contact sheet
+  if (L.kind === 'cine') { // flat-geo v3: no 3D camera to project; the shot list names what each shot draws
+    if (!(shot.onScreen ?? []).includes(thing)) out.push({t: +tm.toFixed(2), shot: shot.id, word: w.word, thing, reason: 'not in the shot'});
+    continue;
+  }
   const p = Math.min(1, Math.max(0, (f - starts[i]) / Math.max(1, frames[i] - 1)));
   const m = effectiveCamera(shot);
   const pose = resolveMove(m, shot.cast ?? [])(p);

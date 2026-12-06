@@ -1,0 +1,255 @@
+{
+ "slug": "11-moon-fell",
+ "title": "What if the Moon fell?",
+ "audio": "vo/11-moon-fell.mp3",
+ "kind": "cine",
+ "note": "Audio-only shot list for scripts/mix.py and QA; the visuals are src/cine/scenes/Moon11.tsx (same cut times, plan11.ts).",
+ "payoffHold": 0.12,
+ "shots": [
+  {
+   "id": "S1",
+   "duration": 2.13,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 0,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "nik"
+   ]
+  },
+  {
+   "id": "S2",
+   "duration": 2.93,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "press-thump",
+     "at": 1.46,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S3",
+   "duration": 2.19,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "metal-ting",
+     "at": 0.55
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S4a",
+   "duration": 1.88,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "counter-tick",
+     "at": 1.078,
+     "gain": -2
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S4b",
+   "duration": 1.64,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "counter-tick",
+     "at": 0.14,
+     "gain": -2
+    },
+    {
+     "name": "counter-tick",
+     "at": 1.02,
+     "gain": -2
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S5",
+   "duration": 1.99,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "water-splash",
+     "at": 0.2,
+     "gain": -2
+    }
+   ],
+   "onScreen": [
+    "nik"
+   ]
+  },
+  {
+   "id": "S6a",
+   "duration": 2.41,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "water-splash",
+     "at": 0.893,
+     "gain": -5
+    },
+    {
+     "name": "water-splash",
+     "at": 1.613,
+     "gain": -5
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S6b",
+   "duration": 1.44,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "water-splash",
+     "at": 0,
+     "gain": -5
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S7",
+   "duration": 3.17,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S8",
+   "duration": 3.24,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "ball"
+   ]
+  },
+  {
+   "id": "S9",
+   "duration": 3.1,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "ball"
+   ]
+  },
+  {
+   "id": "S10",
+   "duration": 3.83,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "brownie-crack",
+     "at": 2.929
+    }
+   ],
+   "onScreen": [
+    "gus",
+    "ball"
+   ]
+  },
+  {
+   "id": "S11",
+   "duration": 2.34,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": []
+  },
+  {
+   "id": "S12",
+   "duration": 4.42,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "coin-scrape",
+     "at": 0.25,
+     "gain": -2
+    },
+    {
+     "name": "crucible-crack",
+     "at": 3.156,
+     "gain": -6
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S13",
+   "duration": 2.96,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S14",
+   "duration": 4.13,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 2.868
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S15",
+   "duration": 2.5,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S16",
+   "duration": 2.7,
+   "set": "moon11",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 2.008
+    }
+   ],
+   "onScreen": [
+    "nik",
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S17",
+   "duration": 2.618,
+   "set": "moon11",
+   "sfx": [],
+   "onScreen": [
+    "nik"
+   ]
+  }
+ ]
+}

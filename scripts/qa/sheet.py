@@ -37,7 +37,8 @@ lens = [max(1, int(s["duration"] * FPS + 0.5)) for s in L["shots"]]
 starts = [sum(lens[:i]) for i in range(len(lens))]
 total = sum(lens) + int(L.get("payoffHold", 0.5) * FPS + 0.5)
 picks = list(range(0, total, STEP))
-PEG = L.get("kind") == "pegdoll"  # peg-doll What-if: no 3D rigs, so the hands/faces/crops passes below are 3D-only
+KIND = L.get("kind")
+PEG = KIND in ("pegdoll", "cine")  # peg-doll and flat-geo v3 (cine): no 3D rigs, so the hands/faces/crops passes below are 3D-only
 
 prev_dir = out / "prev_frames"
 hands_dir = out / "hands"
@@ -50,7 +51,7 @@ if not skip:
     subprocess.run(["node", "scripts/prep.mjs", slug], cwd=ROOT, check=True, capture_output=True)
     with tempfile.TemporaryDirectory() as td:
         b = Path(td) / "bundle"
-        entry = "src/pegdoll/index.ts" if PEG else "src/index.ts"
+        entry = {"pegdoll": "src/pegdoll/index.ts", "cine": "src/cine/index.ts"}.get(KIND, "src/index.ts")
         subprocess.run(["npx", "remotion", "bundle", entry, "--out-dir", str(b)], cwd=ROOT, check=True, capture_output=True)
         for f in picks:
             subprocess.run(["npx", "remotion", "still", str(b), slug, str(frames_dir / f"f{f:04d}.png"), f"--frame={f}", "--scale=0.5"],

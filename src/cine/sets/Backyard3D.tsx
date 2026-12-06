@@ -31,8 +31,8 @@ export const GOLDEN: SetLook = {
 };
 // Night: indigo-teal sky (never black), cool moonlit tops, warm string lights carry the key.
 export const NIGHT: SetLook = {
-  sky: ['#141A48', '#1E2A62', '#26407A', '#2F5684', '#3D6A8E'],
-  cloud: '#5A6CA8', cloudO: 0.28,
+  sky: ['#1E2350', '#242E60', '#2C3B6C', '#334675', '#3A4F7A'],
+  cloud: '#5A6CA8', cloudO: 0, // no flat pill clouds at night
   mtn: ['#2C3A72', '#33427A'], mtnShade: '#161C4A', mtnShadeO: 0.45, snow: '#B9C8EC',
   trees: ['#1B3C4E', '#20465A', '#264E5C'], treeTrunk: '#1C1E44', treeLight: '#9FB8E8', treeLightK: 0.16, treeBase: '#1B3C4E',
   fence: '#8A6A64', hedge: '#2C5652', hedgeShade: '#1E4044', flowers: ['#B8708A', '#E0B860', '#C8CCE0'],
@@ -73,7 +73,7 @@ export const Sky: React.FC = () => {
         </g>
       ) : null}
       {/* soft cloud bands, far away */}
-      {[[-0.25, -900, 1.2], [0.55, -1250, 1], [0.95, -700, 0.8]].map(([fx, dy, s], i) => (
+      {L.cloudO <= 0 ? null : [[-0.25, -900, 1.2], [0.55, -1250, 1], [0.95, -700, 0.8]].map(([fx, dy, s], i) => (
         <g key={i} transform={`translate(${W * fx - cam.cx * 0.01} ${hy + dy}) scale(${s})`} opacity={L.cloudO}>
           <path d={rrectD(-260, -26, 520, 52, 26)} fill={L.cloud} />
           <path d={ellipseD(-40, -40, 120, 46)} fill={L.cloud} />
@@ -162,7 +162,8 @@ export const Hedge: React.FC = () => {
 };
 
 // string lights: posts reach the ground at this depth; sway 0..1.5
-export const Lights: React.FC<{t: number; sway: number; y0?: number; posts?: number[]; glow?: number}> = ({t, sway, y0 = -1050, posts = [-3000, -1800, -600, 600, 1800, 3000, 4200], glow = 1}) => {
+// pull: world-px drift of the wires/bulbs (posts stay put), e.g. toward the falling Moon; dim 0..1 bulb brightness
+export const Lights: React.FC<{t: number; sway: number; y0?: number; posts?: number[]; glow?: number; pull?: [number, number]; dim?: number}> = ({t, sway, y0 = -1050, posts = [-3000, -1800, -600, 600, 1800, 3000, 4200], glow = 1, pull = [0, 0], dim = 1}) => {
   const L = useLook();
   return (
   <g>
@@ -173,19 +174,19 @@ export const Lights: React.FC<{t: number; sway: number; y0?: number; posts?: num
       const sx = sway * 40 * Math.sin(t * 4.3 + i * 1.7);
       return (
         <g key={i}>
-          <path d={`M ${x0} ${y0} Q ${(x0 + x1) / 2 + sx} ${y0 + sag * 2} ${x1} ${y0}`} stroke={L.wire} strokeWidth={5} fill="none" />
+          <path d={`M ${x0} ${y0} Q ${(x0 + x1) / 2 + sx + pull[0] * 2} ${y0 + sag * 2 + pull[1] * 2} ${x1} ${y0}`} stroke={L.wire} strokeWidth={5} fill="none" />
           {Array.from({length: 12}).map((_, k) => {
             const u = (k + 0.5) / 12;
-            const x = x0 + (x1 - x0) * u + sx * 2 * u * (1 - u) * 2;
-            const y = y0 + sag * 4 * u * (1 - u);
+            const x = x0 + (x1 - x0) * u + (sx + pull[0]) * 2 * u * (1 - u) * 2;
+            const y = y0 + (sag + pull[1]) * 4 * u * (1 - u);
             const swing = sway * 24 * Math.sin(t * 6 + k * 0.9 + i);
             const tw = 0.85 + 0.15 * Math.sin(t * 3 + k * 1.3 + i);
             const c = ['#FFD36B', '#F6B0B8', '#9FE0D4', '#FFF1C9'][(k + i) % 4];
             return (
               <g key={k} transform={`translate(${x} ${y}) rotate(${swing})`}>
-                <circle cx={0} cy={28} r={90 * tw * glow} fill="url(#cineBulb)" />
+                <circle cx={0} cy={28} r={90 * tw * glow} fill="url(#cineBulb)" opacity={dim} />
                 <path d={rrectD(-7, 0, 14, 12, 4)} fill={L.wire} />
-                <path d={ellipseD(0, 28, 15, 19)} fill={c} />
+                <path d={ellipseD(0, 28, 15, 19)} fill={c} opacity={0.4 + 0.6 * dim} />
                 <path d={ellipseD(-4, 22, 4, 7)} fill="#FFFFFF" opacity={0.75} />
               </g>
             );
