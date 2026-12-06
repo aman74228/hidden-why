@@ -7,12 +7,13 @@ Read this with CLAUDE.md and LESSONS.md §12 before any "What if" Short. The "Wh
 - **Nik** asks the question (small kid, orange kurta, cowlick). **Vik** bets and always loses, never celebrates after the turn (tall, teal jacket, smug). **Gus** never explains, only shows the answer in the world (short, white beard, cream shawl, round glasses).
 - Format: Nik's question → Vik's bet with a stake on screen → Gus demonstrates in the world → Vik loses → loop line back to the question.
 
-## Style: flat geo v3 (same engine as ancient engineering)
-- **Peg-doll was rejected on Dec 6 2026** (the 00-whatif-sample: armless capsules, flat cheap set, no depth). Don't use src/pegdoll.
-- **Quality bar: `out/flatgeo-v3/motion-test.mp4`.** Full v3 rig (src/flatgeo + src/cine): limbs with IK, springs, head turns with 3/4 cues, 6-shape lip sync, multiplane sets with depth of field, rim light, cast shadows, god rays.
-- Reuse the v3 backyard set and props from the Short #8 rebuild (`flatgeo-v3-08`: backyard at golden hour, string lights, mountains, barbecue, balloons, gauge, ruler + stacked Viks). New sets match that density (8+ props, 3 depth layers).
-- Explanations happen in the world as props (balloons, gauges, rulers, stacked Viks, clocks, thermometers), never as diagrams. Numbers live on cards over the action.
-- Render cost: cache far layers and ground per shot; 2x only for close-ups; motion blur only on fast moves.
+## Style: flat geo v3, exactly as in the Short #8 v3 rebuild
+- **Peg-doll was rejected on Dec 6 2026.** Don't use src/pegdoll.
+- **Reference renders (the exact style to match):** `out/flatgeo-v3-08.mp4` / `out/flatgeo-v3-08-full.mp4` (composition `FlatGeoV3Test08`, src/cine/Root.tsx) and `out/flatgeo-v3/motion-test.mp4` (composition `V3MotionTest`). Aman approved this style ("this style which I like").
+- **Engine:** src/flatgeo (Rig.tsx, lipsync.ts, style.tsx, GeoBackyard.tsx, geoprops.tsx) + src/cine (Stage, camera, light, grade, acting, motion, cache, props3.tsx, scenes, sets). Limbs with IK, springs (hair, tie, hem), anticipation/overshoot/settle, head turns with 3/4 cues, 6-shape lip sync, multiplane camera with depth of field and rack focus, rim light, cast shadows, god rays, 180° motion blur on fast frames only.
+- **Explanation beats = the "mathematical" in-world visuals from v3-08 (mandatory, 2–3 per Short):** e.g. gas balloons showing "1 in 5 = 21%" and the O2 balloon popping; a brass air-pressure gauge with rolling digits 100% → 79%; a mountain with a height ruler and a tower of stacked Viks "2,000 m = × 1,080 Viks"; a giant CRUNCH product-shot insert. Prop kit in src/cine/props3.tsx. Every number is a big card or a dial reading on a real object, compared to something familiar (Vik's height, a bus, a football pitch).
+- Sets: reuse the v3 golden-hour backyard (string lights, mountains, picnic table, barbecue). New sets match its density (8+ props, far/mid/near layers).
+- Render cost: cache far layers and ground per shot (src/cine/cache.tsx, tools/build_cache.sh); 2x only for close-ups; motion blur only on fast moves.
 
 ## Retention rules (all Shorts, from Dec 6 analytics; LESSONS §12)
 - Engaged views were 37–59% (target 70%+); viewers leave at 6–15 s.
