@@ -1,6 +1,6 @@
 // Ground as a true perspective plane: strips between depths, mowing bands, sun sheen,
 // and grass tufts / flowers placed in depth (they shrink, haze and blur with distance).
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {H, W, blurAt, hazeAt, project, scaleAt} from './camera';
 import {PlaneFilter, PlaneScale, useStage} from './Stage';
 
@@ -15,7 +15,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type GroundLook = {near: string; far: string; band: string; tuft: string[]; flowers: string[]};
+export type GroundLook = {near: string; far: string; band: string; tuft: string[]; flowers: string[]; patch?: [string, string]; bandO?: number};
 export const SAGE: GroundLook = {
   near: '#7A8A4C',
   far: '#C9B77C',
@@ -23,10 +23,24 @@ export const SAGE: GroundLook = {
   tuft: ['#5E7A44', '#6F8B4F', '#81985A', '#56703F'],
   flowers: ['#F6F1E6', '#FFD36B', '#F2A0A8'],
 };
+// Night lawn (Short #11): deep teal-green, never black; moonlit far lawn reads cooler and lighter.
+export const NIGHT_LAWN: GroundLook = {
+  near: '#24443E',
+  far: '#3E5E78',
+  band: '#BFD2FF',
+  tuft: ['#1C3A34', '#24463C', '#2C5244', '#183230'],
+  flowers: ['#C8CCE0', '#E0B860', '#B8708A'],
+  patch: ['#16302C', '#3A5A5A'],
+  bandO: 0.05,
+};
+// Per-scene default look (so the cached/shared layers pick it up without new props)
+export const GroundLookCtx = createContext<GroundLook>(SAGE);
 
 // strips from just in front of the camera to dFar
-export const Ground: React.FC<{look?: GroundLook; dFar?: number}> = ({look = SAGE, dFar = 9000}) => {
+export const Ground: React.FC<{look?: GroundLook; dFar?: number}> = ({look: lookP, dFar = 9000}) => {
   const {cam, sun} = useStage();
+  const ctxLook = useContext(GroundLookCtx);
+  const look = lookP ?? ctxLook;
   const dNear = -cam.D + 40;
   const n = 40;
   const strips: React.ReactNode[] = [];
@@ -43,7 +57,7 @@ export const Ground: React.FC<{look?: GroundLook; dFar?: number}> = ({look = SAG
     // mowing bands every 260 px of depth
     const band = Math.floor((a + 5000) / 260) % 2 === 0;
     strips.push(<rect key={i} x={-600} y={Math.min(yb, ya) - 1} width={W + 1200} height={Math.abs(ya - yb) + 2} fill={c} />);
-    if (band) strips.push(<rect key={`b${i}`} x={-600} y={Math.min(yb, ya) - 1} width={W + 1200} height={Math.abs(ya - yb) + 2} fill={look.band} opacity={0.07} />);
+    if (band) strips.push(<rect key={`b${i}`} x={-600} y={Math.min(yb, ya) - 1} width={W + 1200} height={Math.abs(ya - yb) + 2} fill={look.band} opacity={look.bandO ?? 0.07} />);
   }
   const horizon = project(cam, 0, 0, dFar).y;
   return (
@@ -62,9 +76,11 @@ export const Ground: React.FC<{look?: GroundLook; dFar?: number}> = ({look = SAG
 
 // Tufts & flowers scattered in depth; grouped into DOF bands
 export const Tufts: React.FC<{count?: number; dMin?: number; dMax?: number; xSpan?: number; seed?: number; size?: number; look?: GroundLook}> = ({
-  count = 700, dMin = -1200, dMax = 4200, xSpan = 4000, seed = 0, size = 1, look = SAGE,
+  count = 700, dMin = -1200, dMax = 4200, xSpan = 4000, seed = 0, size = 1, look: lookP,
 }) => {
   const {cam, sun, id} = useStage();
+  const ctxLook = useContext(GroundLookCtx);
+  const look = lookP ?? ctxLook;
   const groups = new Map<number, React.ReactNode[]>();
   for (let i = 0; i < count; i++) {
     const d = dMin + (dMax - dMin) * Math.pow(rnd(i * 3 + seed), 1.6);
@@ -149,6 +165,8 @@ export const FgGrass: React.FC<{dist?: number; side?: 'L' | 'R' | 'both'; frac?:
 // pools under the trees. Ellipses are foreshortened by the projection.
 export const GroundPatches: React.FC<{count?: number; seed?: number}> = ({count = 90, seed = 3}) => {
   const {cam, sun} = useStage();
+  const look = useContext(GroundLookCtx);
+  const [pDark, pLight] = look.patch ?? ['#4F6B3C', '#B3B475'];
   const els: React.ReactNode[] = [];
   for (let i = 0; i < count; i++) {
     const d = -900 + Math.pow(rnd(i * 5 + seed), 1.4) * 5000;
@@ -164,8 +182,8 @@ export const GroundPatches: React.FC<{count?: number; seed?: number}> = ({count 
     if (rx > W * 0.9 || ry > H * 0.25) continue;
     const kind = rnd(i * 5 + 3 + seed);
     const hz = hazeAt(d);
-    if (kind < 0.4) els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx} ry={ry} fill={mixHex('#4F6B3C', sun.sky, hz * 0.8)} opacity={0.35} />);
-    else if (kind < 0.7) els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx} ry={ry} fill={mixHex('#B3B475', sun.sky, hz * 0.8)} opacity={0.3} />);
+    if (kind < 0.4) els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx} ry={ry} fill={mixHex(pDark, sun.sky, hz * 0.8)} opacity={0.35} />);
+    else if (kind < 0.7) els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx} ry={ry} fill={mixHex(pLight, sun.sky, hz * 0.8)} opacity={0.3} />);
     else els.push(<ellipse key={i} cx={p.x} cy={p.y} rx={rx * 0.8} ry={ry * 0.8} fill={sun.color} opacity={0.22 * sun.intensity} style={{mixBlendMode: 'screen'}} />);
   }
   return (

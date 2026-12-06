@@ -6,6 +6,7 @@ import {MT_FRAMES, MotionTest08} from './scenes/MotionTest08';
 import {Opening08v3} from './scenes/Opening08v3';
 import {SHOTS3, SUN_BASE, V3_FRAMES} from './scenes/plan08';
 import {DRILL10_FRAMES, Drill10} from './scenes/Drill10';
+import {FRAMES11, Moon11} from './scenes/Moon11';
 
 const resolve3 = (id: string) => {
   const s = SHOTS3.find((x) => x.id === id)!;
@@ -20,6 +21,7 @@ export const CineRoot: React.FC = () => (
     <Composition id="V3MotionTest" component={MotionTest08} width={1080} height={1920} fps={30} durationInFrames={MT_FRAMES} />
     <Composition id="FlatGeoV3Test08" component={Opening08v3} width={1080} height={1920} fps={30} durationInFrames={V3_FRAMES} />
     <Composition id="Drill10" component={Drill10} width={1080} height={1920} fps={30} durationInFrames={DRILL10_FRAMES} />
+    <Composition id="11-moon-fell" component={Moon11} width={1080} height={1920} fps={30} durationInFrames={FRAMES11} />
     <Composition id="CineCache08" component={Cache08} width={CW} height={CH} fps={30} durationInFrames={1} />
   </>
 );
