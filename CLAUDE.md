@@ -1,5 +1,5 @@
 # Vik vs Gus — Studio Rules (read every session)
-Channel: **Vik vs Gus** (formerly Hidden Why) — animated "What if…" Shorts for a global audience: Nik asks, Vik bets and always loses, Gus shows the answer in the world.
+Channel: **Vik vs Gus** (formerly Hidden Why) — animated Shorts for a global audience, mostly ancient engineering / "impossible ancient objects" (the "What if…" strand is paused). Nik asks, Vik bets and always loses, Gus shows the answer in the world.
 ONE reusable studio. Never create a new project per Short. Each Short = a brief in /briefs + its voiceover in /audio.
 **Before starting any Short, read LESSONS.md** (everything fixed on Short #1: hook, no voids/flat frames, inserts, mix levels, render pitfalls, partial re-render, script & story rules). Check against it before showing stills.
 
@@ -48,18 +48,20 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - Rain at -32 LUFS, fading out at the first cut.
 - Nothing peaks above the voice.
 
-## Build checks (from analytics on Shorts 01–03; details in LESSONS.md §11)
-1. Frame 0 is in motion: a character or the key object already doing something strange. No title card, no fade-in, no empty/establishing frame first.
-2. On-screen hook text in the first 2 s: the hook claim in ≤5 words, large and centred.
-3. Vik's bet, with the stake object on screen, lands by 5 s. If the VO puts it later, flag it; don't re-time around it.
-4. No shot longer than 3 s in the first 15 s; cut on sentence boundaries.
-5. Voice: Chatterbox, slowed 0.88–0.92 (pitch-preserving), overall ≤200 wpm incl. pauses, ~170–185 words, final 55–65 s.
-6. Sentence pauses 0.25–0.4 s in the first 15 s (longer only at the payoff and respectful beats).
-7. The end frame loops cleanly into frame 0.
+## Build checks (from analytics Dec 6 2026; details in LESSONS.md §12, which replaces §11's numbers)
+1. Frame 0 = the strange object itself, in motion. No title card, establishing shot, cast intro or fade-in.
+2. Hook question on screen from 0 s, 6 words or fewer, large and centred (same words as the VO hook).
+3. Vik's bet / first guess, with the stake on screen, lands by 5 s.
+4. The line after the bet is under 10 words; the first attempt is shown on screen by 8 s.
+5. Numbers, dates and sizes appear as on-screen cards over the action, never only in the VO.
+6. Voice: Chatterbox, pitch-preserving stretch 0.88–0.92 (never speed up), 110–135 words, final ≤55 s (hard cap).
+7. No pause over 0.5 s anywhere (0.25–0.4 s in the first 15 s); no music dip mid-video.
+8. No shot longer than 3 s in the first 15 s; cut on sentence boundaries.
+9. No end card, no fade-out. The last shot matches shot 1's framing and the last line leads back into the hook question, so the loop is seamless.
 QA on every preview and render:
-- Contact-sheet frames at 0, 1, 2, 5, 10, 15 s: each shows the exact noun being spoken; none empty or text-only.
-- Report the time Vik's bet lands, the VO wpm and the total length.
-- If any of checks 1–5 fails: STOP and tell Aman before the full render.
+- Contact-sheet frames at 0, 1, 2, 5, 8, 10, 15 s: each shows the exact noun being spoken; none empty or text-only.
+- Report: time the bet lands, time the first attempt is visible, word count, VO wpm, longest pause, total length.
+- If any of checks 1–7 or 9 fails: STOP and tell Aman before the full render. If it runs long, cut from the 5–20 s setup first.
 
 ## Workflow per Short
 1. Read /briefs/<slug>.md and /audio/<slug>.mp3.

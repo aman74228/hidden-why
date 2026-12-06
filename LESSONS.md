@@ -160,3 +160,18 @@ QA additions (every preview and render):
   none can be an empty or text-only frame.
 - Report: the time Vik's bet lands, the VO wpm, and the total length.
 - If any of rules 1–5 fails, stop and tell Aman before rendering the full video.
+
+## 12. From analytics (Dec 6 2026) — replaces §11's length and hook numbers
+What happened:
+- Engaged views run 37–59% (target 70%+). Every Short loses most viewers between 6 and 15 s.
+- Only the two ancient-engineering Shorts got real reach (Pillar 960, Sword 317). Everything else got under 50.
+
+Build rules (from the next Short):
+1. Topics: mostly ancient engineering / "impossible ancient objects". "What if" is paused.
+2. Script 110–135 words, ≤55 s hard cap. If long, cut the 5–20 s setup first.
+3. 0–3 s: the strange object already in action + hook question of ≤6 words, also on screen. No cast intro, no scene-setting line.
+4. Bet / first guess by 5 s. The next line is under 10 words, and the first attempt is shown by 8 s.
+5. Numbers, dates and sizes live on on-screen cards over the action, not in the VO.
+6. No pause over 0.5 s, no mid-video music dip.
+7. Loop: the last line leads straight into the opening question; the last shot matches shot 1's framing. No end card, no fade-out.
+8. Upload: the title contains the searchable noun; #shorts + 1–2 topic hashtags; one-line description.
