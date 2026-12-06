@@ -37,6 +37,7 @@ lens = [max(1, int(s["duration"] * FPS + 0.5)) for s in L["shots"]]
 starts = [sum(lens[:i]) for i in range(len(lens))]
 total = sum(lens) + int(L.get("payoffHold", 0.5) * FPS + 0.5)
 picks = list(range(0, total, STEP))
+PEG = L.get("kind") == "pegdoll"  # peg-doll What-if: no 3D rigs, so the hands/faces/crops passes below are 3D-only
 
 prev_dir = out / "prev_frames"
 hands_dir = out / "hands"
@@ -49,12 +50,13 @@ if not skip:
     subprocess.run(["node", "scripts/prep.mjs", slug], cwd=ROOT, check=True, capture_output=True)
     with tempfile.TemporaryDirectory() as td:
         b = Path(td) / "bundle"
-        subprocess.run(["npx", "remotion", "bundle", "src/index.ts", "--out-dir", str(b)], cwd=ROOT, check=True, capture_output=True)
+        entry = "src/pegdoll/index.ts" if PEG else "src/index.ts"
+        subprocess.run(["npx", "remotion", "bundle", entry, "--out-dir", str(b)], cwd=ROOT, check=True, capture_output=True)
         for f in picks:
             subprocess.run(["npx", "remotion", "still", str(b), slug, str(frames_dir / f"f{f:04d}.png"), f"--frame={f}", "--scale=0.5"],
                            cwd=ROOT, check=True, capture_output=True)
         hands_dir.mkdir(parents=True, exist_ok=True)
-        for f in picks:  # hand-count pass: cast only, own arms/hands in ID colours
+        for f in ([] if PEG else picks):  # hand-count pass: cast only, own arms/hands in ID colours
             subprocess.run(["npx", "remotion", "still", str(b), slug, str(hands_dir / f"f{f:04d}.png"), f"--frame={f}", "--scale=0.5",
                             '--props={"qaHands":true}'], cwd=ROOT, check=True, capture_output=True)
 
@@ -108,11 +110,11 @@ for a, b in zip(picks, picks[1:]):
     else:
         still_run = []
 
-faces = json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/faces.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+faces = [] if PEG else json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/faces.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
 for c in faces:
     f = min(picks, key=lambda p: abs(p - c["t"] * FPS))
     flags.setdefault(f, []).append(f"caption over {c['who']}'s face ('{c['caption']}')")
-crops = json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/crops.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+crops = [] if PEG else json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/crops.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
 def ssim(a, b):
     """global SSIM of two grey images (0..1 floats)"""
     c1, c2 = 0.01 ** 2, 0.03 ** 2
@@ -159,7 +161,7 @@ def components(mask, min_px=6):
         if len(py) >= min_px:
             out.append((np.array(py), np.array(px)))
     return out
-hands_info = json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/hands.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+hands_info = {"sprites": [], "frames": []} if PEG else json.loads(subprocess.run(["npx", "-y", "tsx", "scripts/qa/hands.ts", slug], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
 for sp in hands_info["sprites"]:
     i = next(k for k, s0 in enumerate(L["shots"]) if s0["id"] == sp["shot"])
     flags.setdefault(starts[i], []).append(f"extra hand sprite: {sp['what']} (CHARACTERS.md rule 1)")

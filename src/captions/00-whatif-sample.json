@@ -1,0 +1,86 @@
+[
+ {
+  "word": "No",
+  "start": 0.04,
+  "end": 0.2,
+  "voice": "Nik"
+ },
+ {
+  "word": "oxygen",
+  "start": 0.36,
+  "end": 0.76,
+  "voice": "Nik"
+ },
+ {
+  "word": "for",
+  "start": 0.84,
+  "end": 1.08,
+  "voice": "Nik"
+ },
+ {
+  "word": "five",
+  "start": 1.24,
+  "end": 1.4,
+  "voice": "Nik"
+ },
+ {
+  "word": "seconds?",
+  "start": 1.56,
+  "end": 2.245,
+  "voice": "Nik"
+ },
+ {
+  "word": "Easy.",
+  "start": 2.445,
+  "end": 3.043,
+  "voice": "Vik"
+ },
+ {
+  "word": "I'll",
+  "start": 3.203,
+  "end": 3.363,
+  "voice": "Vik"
+ },
+ {
+  "word": "hold",
+  "start": 3.483,
+  "end": 3.603,
+  "voice": "Vik"
+ },
+ {
+  "word": "my",
+  "start": 3.683,
+  "end": 3.763,
+  "voice": "Vik"
+ },
+ {
+  "word": "breath.",
+  "start": 3.843,
+  "end": 4.327,
+  "voice": "Vik"
+ },
+ {
+  "word": "I",
+  "start": 4.527,
+  "end": 4.687,
+  "voice": "Vik"
+ },
+ {
+  "word": "bet",
+  "start": 4.847,
+  "end": 5.007,
+  "voice": "Vik"
+ },
+ {
+  "word": "my",
+  "start": 5.087,
+  "end": 5.247,
+  "voice": "Vik"
+ },
+ {
+  "word": "barbecue!",
+  "start": 5.327,
+  "end": 6.207,
+  "voice": "Vik"
+ }
+]

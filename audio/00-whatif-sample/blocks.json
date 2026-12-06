@@ -1,0 +1,9 @@
+{
+ "model_id": "eleven_v4",
+ "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "use_speaker_boost": true},
+ "note": "Template sample (5 s): hook + bet. Charlie for all voices (free plan).",
+ "blocks": [
+  {"id": "01_nik", "voice": "Nik", "text": "[curious] No oxygen for five seconds?"},
+  {"id": "02_vik", "voice": "Vik", "text": "[smug] Easy. I'll hold my breath. I bet my barbecue!"}
+ ]
+}
