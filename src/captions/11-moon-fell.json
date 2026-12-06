@@ -1,0 +1,746 @@
+[
+ {
+  "word": "What",
+  "start": 0.04,
+  "end": 0.2,
+  "voice": "Nik"
+ },
+ {
+  "word": "if",
+  "start": 0.28,
+  "end": 0.36,
+  "voice": "Nik"
+ },
+ {
+  "word": "the",
+  "start": 0.44,
+  "end": 0.52,
+  "voice": "Nik"
+ },
+ {
+  "word": "Moon",
+  "start": 0.76,
+  "end": 1.08,
+  "voice": "Nik"
+ },
+ {
+  "word": "fell?",
+  "start": 1.32,
+  "end": 2.03,
+  "voice": "Nik"
+ },
+ {
+  "word": "Easy.",
+  "start": 2.23,
+  "end": 2.91,
+  "voice": "Vik"
+ },
+ {
+  "word": "It",
+  "start": 3.243,
+  "end": 3.27,
+  "voice": "Vik"
+ },
+ {
+  "word": "smashes",
+  "start": 3.43,
+  "end": 3.99,
+  "voice": "Vik"
+ },
+ {
+  "word": "us",
+  "start": 4.11,
+  "end": 4.23,
+  "voice": "Vik"
+ },
+ {
+  "word": "flat!",
+  "start": 4.31,
+  "end": 4.95,
+  "voice": "Vik"
+ },
+ {
+  "word": "He",
+  "start": 5.179,
+  "end": 5.339,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bets",
+  "start": 5.419,
+  "end": 5.739,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 5.859,
+  "end": 5.979,
+  "voice": "Narrator"
+ },
+ {
+  "word": "telescope",
+  "start": 6.059,
+  "end": 6.619,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 6.699,
+  "end": 6.779,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it.",
+  "start": 6.859,
+  "end": 7.03,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 7.39,
+  "end": 7.422,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Moon",
+  "start": 7.502,
+  "end": 7.822,
+  "voice": "Narrator"
+ },
+ {
+  "word": "creeps",
+  "start": 7.902,
+  "end": 8.222,
+  "voice": "Narrator"
+ },
+ {
+  "word": "closer.",
+  "start": 8.302,
+  "end": 8.988,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Bigger",
+  "start": 9.268,
+  "end": 9.588,
+  "voice": "Narrator"
+ },
+ {
+  "word": "every",
+  "start": 9.828,
+  "end": 10.068,
+  "voice": "Narrator"
+ },
+ {
+  "word": "night.",
+  "start": 10.148,
+  "end": 10.527,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 10.847,
+  "end": 11.007,
+  "voice": "Narrator"
+ },
+ {
+  "word": "oceans",
+  "start": 11.087,
+  "end": 11.567,
+  "voice": "Narrator"
+ },
+ {
+  "word": "feel",
+  "start": 11.647,
+  "end": 11.807,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 11.887,
+  "end": 11.967,
+  "voice": "Narrator"
+ },
+ {
+  "word": "first.",
+  "start": 12.047,
+  "end": 12.591,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Tides",
+  "start": 12.911,
+  "end": 13.231,
+  "voice": "Narrator"
+ },
+ {
+  "word": "climb",
+  "start": 13.311,
+  "end": 13.551,
+  "voice": "Narrator"
+ },
+ {
+  "word": "higher\u2026",
+  "start": 13.631,
+  "end": 14.311,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 14.351,
+  "end": 14.511,
+  "voice": "Narrator"
+ },
+ {
+  "word": "higher\u2026",
+  "start": 14.591,
+  "end": 15.391,
+  "voice": "Narrator"
+ },
+ {
+  "word": "right",
+  "start": 15.471,
+  "end": 15.631,
+  "voice": "Narrator"
+ },
+ {
+  "word": "up",
+  "start": 15.711,
+  "end": 15.791,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 15.831,
+  "end": 15.871,
+  "voice": "Narrator"
+ },
+ {
+  "word": "garden",
+  "start": 15.951,
+  "end": 16.191,
+  "voice": "Narrator"
+ },
+ {
+  "word": "steps.",
+  "start": 16.271,
+  "end": 16.991,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Told",
+  "start": 17.111,
+  "end": 17.431,
+  "voice": "Vik"
+ },
+ {
+  "word": "you.",
+  "start": 17.511,
+  "end": 17.951,
+  "voice": "Vik"
+ },
+ {
+  "word": "Any",
+  "start": 18.231,
+  "end": 18.471,
+  "voice": "Vik"
+ },
+ {
+  "word": "second",
+  "start": 18.631,
+  "end": 18.951,
+  "voice": "Vik"
+ },
+ {
+  "word": "now\u2026",
+  "start": 19.031,
+  "end": 19.551,
+  "voice": "Vik"
+ },
+ {
+  "word": "boom!",
+  "start": 19.751,
+  "end": 20.551,
+  "voice": "Vik"
+ },
+ {
+  "word": "Gus",
+  "start": 20.671,
+  "end": 20.911,
+  "voice": "Narrator"
+ },
+ {
+  "word": "picks",
+  "start": 20.991,
+  "end": 21.151,
+  "voice": "Narrator"
+ },
+ {
+  "word": "up",
+  "start": 21.231,
+  "end": 21.311,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 21.391,
+  "end": 21.471,
+  "voice": "Narrator"
+ },
+ {
+  "word": "wet",
+  "start": 21.551,
+  "end": 21.711,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sand",
+  "start": 21.791,
+  "end": 22.031,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ball",
+  "start": 22.111,
+  "end": 22.431,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 22.591,
+  "end": 22.751,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pulls.",
+  "start": 22.831,
+  "end": 23.671,
+  "voice": "Narrator"
+ },
+ {
+  "word": "His",
+  "start": 23.951,
+  "end": 24.111,
+  "voice": "Narrator"
+ },
+ {
+  "word": "near",
+  "start": 24.191,
+  "end": 24.431,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hand",
+  "start": 24.511,
+  "end": 24.751,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pulls",
+  "start": 24.831,
+  "end": 25.151,
+  "voice": "Narrator"
+ },
+ {
+  "word": "harder",
+  "start": 25.231,
+  "end": 25.551,
+  "voice": "Narrator"
+ },
+ {
+  "word": "than",
+  "start": 25.631,
+  "end": 25.711,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 25.791,
+  "end": 25.871,
+  "voice": "Narrator"
+ },
+ {
+  "word": "far",
+  "start": 25.951,
+  "end": 26.191,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hand.",
+  "start": 26.351,
+  "end": 26.751,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 27.054,
+  "end": 27.086,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ball",
+  "start": 27.246,
+  "end": 27.406,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stretches\u2026",
+  "start": 27.486,
+  "end": 28.446,
+  "voice": "Narrator"
+ },
+ {
+  "word": "cracks\u2026",
+  "start": 28.686,
+  "end": 29.566,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 29.646,
+  "end": 29.726,
+  "voice": "Narrator"
+ },
+ {
+  "word": "crumbles.",
+  "start": 29.886,
+  "end": 30.526,
+  "voice": "Narrator"
+ },
+ {
+  "word": "That's",
+  "start": 30.953,
+  "end": 31.193,
+  "voice": "Narrator"
+ },
+ {
+  "word": "what",
+  "start": 31.313,
+  "end": 31.433,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Earth",
+  "start": 31.513,
+  "end": 31.753,
+  "voice": "Narrator"
+ },
+ {
+  "word": "does",
+  "start": 31.833,
+  "end": 31.993,
+  "voice": "Narrator"
+ },
+ {
+  "word": "to",
+  "start": 32.073,
+  "end": 32.153,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 32.193,
+  "end": 32.233,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Moon.",
+  "start": 32.313,
+  "end": 32.953,
+  "voice": "Narrator"
+ },
+ {
+  "word": "About",
+  "start": 33.193,
+  "end": 33.513,
+  "voice": "Narrator"
+ },
+ {
+  "word": "twenty",
+  "start": 33.673,
+  "end": 33.833,
+  "voice": "Narrator"
+ },
+ {
+  "word": "times",
+  "start": 33.913,
+  "end": 34.153,
+  "voice": "Narrator"
+ },
+ {
+  "word": "closer",
+  "start": 34.233,
+  "end": 34.553,
+  "voice": "Narrator"
+ },
+ {
+  "word": "than",
+  "start": 34.633,
+  "end": 34.713,
+  "voice": "Narrator"
+ },
+ {
+  "word": "today,",
+  "start": 34.913,
+  "end": 35.433,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Earth's",
+  "start": 35.553,
+  "end": 35.833,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pull",
+  "start": 35.993,
+  "end": 36.153,
+  "voice": "Narrator"
+ },
+ {
+  "word": "tears",
+  "start": 36.233,
+  "end": 36.553,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 36.593,
+  "end": 36.633,
+  "voice": "Narrator"
+ },
+ {
+  "word": "apart.",
+  "start": 36.713,
+  "end": 37.433,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Fine.",
+  "start": 37.553,
+  "end": 38.313,
+  "voice": "Vik"
+ },
+ {
+  "word": "Then",
+  "start": 38.673,
+  "end": 38.833,
+  "voice": "Vik"
+ },
+ {
+  "word": "the",
+  "start": 38.913,
+  "end": 38.993,
+  "voice": "Vik"
+ },
+ {
+  "word": "chunks",
+  "start": 39.073,
+  "end": 39.393,
+  "voice": "Vik"
+ },
+ {
+  "word": "crush",
+  "start": 39.473,
+  "end": 39.793,
+  "voice": "Vik"
+ },
+ {
+  "word": "us!",
+  "start": 39.873,
+  "end": 40.353,
+  "voice": "Vik"
+ },
+ {
+  "word": "The",
+  "start": 40.566,
+  "end": 40.726,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pieces",
+  "start": 40.926,
+  "end": 41.126,
+  "voice": "Narrator"
+ },
+ {
+  "word": "don't",
+  "start": 41.286,
+  "end": 41.526,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hit",
+  "start": 41.606,
+  "end": 41.686,
+  "voice": "Narrator"
+ },
+ {
+  "word": "all",
+  "start": 41.766,
+  "end": 41.926,
+  "voice": "Narrator"
+ },
+ {
+  "word": "at",
+  "start": 42.006,
+  "end": 42.086,
+  "voice": "Narrator"
+ },
+ {
+  "word": "once.",
+  "start": 42.166,
+  "end": 42.766,
+  "voice": "Narrator"
+ },
+ {
+  "word": "They",
+  "start": 42.966,
+  "end": 43.126,
+  "voice": "Narrator"
+ },
+ {
+  "word": "spread",
+  "start": 43.326,
+  "end": 43.526,
+  "voice": "Narrator"
+ },
+ {
+  "word": "into",
+  "start": 43.646,
+  "end": 43.766,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 43.846,
+  "end": 43.926,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ring.",
+  "start": 44.086,
+  "end": 44.446,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Earth",
+  "start": 44.726,
+  "end": 44.966,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gets",
+  "start": 45.046,
+  "end": 45.286,
+  "voice": "Narrator"
+ },
+ {
+  "word": "rings,",
+  "start": 45.366,
+  "end": 45.966,
+  "voice": "Narrator"
+ },
+ {
+  "word": "like",
+  "start": 46.006,
+  "end": 46.166,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Saturn.",
+  "start": 46.246,
+  "end": 46.926,
+  "voice": "Narrator"
+ },
+ {
+  "word": "And",
+  "start": 47.259,
+  "end": 47.286,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik's",
+  "start": 47.366,
+  "end": 47.606,
+  "voice": "Narrator"
+ },
+ {
+  "word": "telescope?",
+  "start": 47.646,
+  "end": 48.406,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus",
+  "start": 48.646,
+  "end": 48.806,
+  "voice": "Narrator"
+ },
+ {
+  "word": "is",
+  "start": 48.886,
+  "end": 48.966,
+  "voice": "Narrator"
+ },
+ {
+  "word": "using",
+  "start": 49.046,
+  "end": 49.286,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it.",
+  "start": 49.366,
+  "end": 49.646,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 49.926,
+  "end": 50.086,
+  "voice": "Narrator"
+ },
+ {
+  "word": "next",
+  "start": 50.206,
+  "end": 50.326,
+  "voice": "Narrator"
+ },
+ {
+  "word": "time",
+  "start": 50.406,
+  "end": 50.486,
+  "voice": "Narrator"
+ },
+ {
+  "word": "you",
+  "start": 50.566,
+  "end": 50.646,
+  "voice": "Narrator"
+ },
+ {
+  "word": "see",
+  "start": 50.726,
+  "end": 50.806,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 50.886,
+  "end": 50.966,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Moon,",
+  "start": 51.126,
+  "end": 51.606,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ask\u2026",
+  "start": 51.806,
+  "end": 52.326,
+  "voice": "Narrator"
+ }
+]

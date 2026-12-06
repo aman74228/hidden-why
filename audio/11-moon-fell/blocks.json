@@ -1,0 +1,77 @@
+{
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "use_speaker_boost": true
+ },
+ "note": "Brief #11 eleven_v4 text sent exactly, grouped by consecutive speaker. Charlie for every voice (free plan).",
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "text": "[amazed] What if the Moon fell?",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "text": "[scoffs] Easy. [smug] It smashes us flat!",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "id": "03_nar",
+   "voice": "Narrator",
+   "text": "[playful] He bets his telescope on it. [curious] The Moon creeps closer. Bigger every night. [ominous] The oceans feel it first. [tense] Tides climb higher\u2026 and higher\u2026 right up the garden steps.",
+   "lines": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "04_vik",
+   "voice": "Vik",
+   "text": "[smug] Told you. [excited] Any second now\u2026 boom!",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "id": "05_nar",
+   "voice": "Narrator",
+   "text": "[calm] Gus picks up a wet sand ball and pulls. His near hand pulls harder than his far hand. [curious] The ball stretches\u2026 cracks\u2026 and crumbles. [realizing] That's what Earth does to the Moon. About twenty times closer than today, Earth's pull tears it apart.",
+   "lines": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "06_vik",
+   "voice": "Vik",
+   "text": "[nervous] Fine. Then the chunks crush us!",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "id": "07_nar",
+   "voice": "Narrator",
+   "text": "[calm] The pieces don't hit all at once. They spread into a ring. [amazed] Earth gets rings, like Saturn. [deadpan] And Vik's telescope? Gus is using it. [curious] So next time you see the Moon, ask\u2026",
+   "lines": [
+    14,
+    15,
+    16,
+    17
+   ]
+  }
+ ]
+}
