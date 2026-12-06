@@ -7,11 +7,12 @@ Read this with CLAUDE.md and LESSONS.md §12 before any "What if" Short. The "Wh
 - **Nik** asks the question (small kid, orange kurta, cowlick). **Vik** bets and always loses, never celebrates after the turn (tall, teal jacket, smug). **Gus** never explains, only shows the answer in the world (short, white beard, cream shawl, round glasses).
 - Format: Nik's question → Vik's bet with a stake on screen → Gus demonstrates in the world → Vik loses → loop line back to the question.
 
-## Style: peg-doll cut-out (src/pegdoll)
-- Characters: one rounded capsule per doll (head + body merged), big round face, dot eyes, small brows, simple mouth; no arms, mitten hands pop in for gestures; flat 2-tone shading, soft drop shadow, paper grain. Rig: `src/pegdoll/PegDoll.tsx` (poses idle/talk/puffed/shock/smug/slump/ears; hands none/ears/balloon/tongs/point/nose; mouth flap, blink, look, squash, tilt).
-- Sets: parallax layer sets (`src/pegdoll/Backyard.tsx`: golden-hour backyard), motion helpers in `motion.ts`, props in `props.tsx`, character sheet `Sheet.tsx`.
-- Reference test: `PegTest08` (first 18.6 s of Short #8), renders `out/pegtest-08.mp4` and `out/pegtest-08-vs-flow.mp4`. Tools: `src/pegdoll/tools/align08.py`, `stills.sh`.
+## Style: flat geo v3 (same engine as ancient engineering)
+- **Peg-doll was rejected on Dec 6 2026** (the 00-whatif-sample: armless capsules, flat cheap set, no depth). Don't use src/pegdoll.
+- **Quality bar: `out/flatgeo-v3/motion-test.mp4`.** Full v3 rig (src/flatgeo + src/cine): limbs with IK, springs, head turns with 3/4 cues, 6-shape lip sync, multiplane sets with depth of field, rim light, cast shadows, god rays.
+- Reuse the v3 backyard set and props from the Short #8 rebuild (`flatgeo-v3-08`: backyard at golden hour, string lights, mountains, barbecue, balloons, gauge, ruler + stacked Viks). New sets match that density (8+ props, 3 depth layers).
 - Explanations happen in the world as props (balloons, gauges, rulers, stacked Viks, clocks, thermometers), never as diagrams. Numbers live on cards over the action.
+- Render cost: cache far layers and ground per shot; 2x only for close-ups; motion blur only on fast moves.
 
 ## Retention rules (all Shorts, from Dec 6 analytics; LESSONS §12)
 - Engaged views were 37–59% (target 70%+); viewers leave at 6–15 s.
@@ -36,7 +37,7 @@ Read this with CLAUDE.md and LESSONS.md §12 before any "What if" Short. The "Wh
 | 06 | Ants | scheduled Dec 1 |
 | 07 | Ocean no salt | scheduled Dec 3 |
 | 08 | No oxygen for 5 s | Flow version, scheduled Dec 5 |
-| 09 | What If the Sun Disappeared? | brief written (flat geo, 153 words), on hold. Must be rewritten to the rules above and to peg-doll before building |
+| 09 | What If the Sun Disappeared? | brief written (flat geo, 153 words), on hold. Must be rewritten to the rules above before building |
 
 Analytics so far: only the ancient-engineering Shorts got reach (Iron Pillar 960, Damascus Sword 317); everything else under 50 views. Treat the next What-if Shorts as a fair test under the new rules: if one still gets under 100 views, flag it.
 

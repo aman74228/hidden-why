@@ -1,10 +1,10 @@
 # Vik vs Gus — Studio Rules (read every session)
-Channel: **Vik vs Gus** (formerly Hidden Why) — animated Shorts for a global audience. Two strands, each with its own look: **ancient engineering / "impossible ancient objects"** (flat-geo style, the main strand) and **"What if…"** (peg-doll style, restarted Dec 6 2026; strand rules in WHATIF.md). Nik asks, Vik bets and always loses, Gus shows the answer in the world.
+Channel: **Vik vs Gus** (formerly Hidden Why) — animated Shorts for a global audience. Two strands, both in the flat-geo v3 style: **ancient engineering / "impossible ancient objects"** (the main strand) and **"What if…"** (restarted Dec 6 2026; strand rules in WHATIF.md). Nik asks, Vik bets and always loses, Gus shows the answer in the world.
 ONE reusable studio. Never create a new project per Short. Each Short = a brief in /briefs + its voiceover in /audio.
 **Before starting any Short, read LESSONS.md** (everything fixed on Short #1: hook, no voids/flat frames, inserts, mix levels, render pitfalls, partial re-render, script & story rules). Check against it before showing stills.
 
 ## Stack
-Remotion, 1080x1920, 30 fps. Ancient-engineering Shorts use the flat-geo engine (src/flatgeo + src/cine, SVG); "What if" Shorts use the peg-doll engine (src/pegdoll). No AI video generators.
+Remotion, 1080x1920, 30 fps. All new Shorts use the flat-geo v3 engine (src/flatgeo + src/cine, SVG). The peg-doll test (src/pegdoll) was rejected for quality on Dec 6 2026; don't use it. No AI video generators.
 Retired (kept for old Shorts only): three.js toon sets, and Google Flow clips. They live in
 public/flow/<NN>/ (README.md maps clip -> lines), are cut to the VO (trim or hold, never speed-ramp),
 upscaled with lanczos (scripts/flow_prep.py) and assembled by the shot list (`"flow"` shots, src/scene/FlowScene.tsx).
@@ -19,8 +19,7 @@ Model sheet + hard rules: **CHARACTERS.md** (read before any Short; check every 
 Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 
 ## Look
-- **Strand styles:** "What if…" Shorts use the **peg-doll** cut-out style (src/pegdoll; see WHATIF.md). Ancient-engineering Shorts use the rule below.
-- **Ancient-engineering style (since Dec 2026): flat geometric 2D, the approved v3 engine (src/flatgeo + src/cine).** No outlines, matte flat shapes, multiplane camera with depth of field, rim light and cast shadows, IK character rig with springs, 6-shape lip sync. Explanations are in-world props (rulers, gauges, counters, stacked figures). Renders: cache far layers per shot, 2× only for close-ups. The older look (4 px outlines in lit 3D toon sets, Shorts 01–07) and Google Flow (Short 08) are retired.
+- **House style for both strands (since Dec 2026): flat geometric 2D, the approved v3 engine (src/flatgeo + src/cine).** Quality bar = `out/flatgeo-v3/motion-test.mp4` (smooth limbs and head turns, rich multiplane backyard with string lights, mountains and depth). No outlines, matte flat shapes, multiplane camera with depth of field, rim light and cast shadows, IK character rig with springs, 6-shape lip sync. Explanations are in-world props (rulers, gauges, counters, stacked figures). Renders: cache far layers per shot, 2× only for close-ups. The older look (4 px outlines in lit 3D toon sets, Shorts 01–07) and Google Flow (Short 08) are retired.
 - Palette: warm saffron-gold key light, deep indigo-teal shadows, never pure black. Accent #F2A33A.
 - Camera low, wide, always gliding; a cut or strong camera move every 2–3 s, 3+ object inserts per Short. Helpers: dolly, orbit, push-in.
 - Sets: flat-geo multiplane layers (far / mid / near), 8+ props per set, god rays, soft particles, subtle grain. Old 3D playbook (.claude/skills/cartoon-3d-short) is for Shorts 01–07 only.
