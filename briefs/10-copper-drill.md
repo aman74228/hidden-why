@@ -43,7 +43,7 @@ Topic source (proven outliers): "How Ancient Egyptians Drilled Solid Granite" (H
 ## Shot list (cut every 2–3 s in the first 15 s; one camera move per shot)
 | # | Lines | Shot | In-world explanation / card |
 |---|---|---|---|
-| S1 | 1 | **Frame 1:** ECU, low. A copper tube spins on a pink granite block, sand grains skittering, fine dust. Hook text on screen from 0 s: **"SOFT COPPER VS GRANITE?"** Nik's hand pointing in from frame edge. Slow push-in. | Object in motion |
+| S1 | 1 | **Frame 1:** ECU, low. A copper tube spins on a pink granite block, sand grains skittering, fine dust. Hook text on screen from 0 s: **"SOFT COPPER DRILLED THROUGH GRANITE?"** (same words as the VO) Nik's hand pointing in from frame edge. Slow push-in. | Object in motion |
 | S2 | 2–3 | MS, low 35 mm. Vik, arms crossed, smirk; taps the granite. Stake: his lunch (flatbread wrapped in cloth) slides onto the block; bet card "THE BET: VIK'S LUNCH". | Stake on screen ≤5 s |
 | S3 | 4 | CU. Vik twists a bare copper tube on the granite, straining (first attempt visible ~6 s). | — |
 | S4 | 5 | ECU of the tube rim: copper smears and flattens; the granite has only a faint scratch. Card: **"COPPER ≈ 3 · GRANITE ≈ 6–7 (hardness)"** as two stacked bars beside the stone. | Hardness bars (in-world chalk marks on a slate) |
