@@ -28,8 +28,8 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - Ending: hold payoff 0.5 s, hard cut so it loops into the first frame.
 
 ## Audio
-- Voiceover: Chatterbox (Resemble AI, MIT), original model, built-in default voice, base exaggeration 0.5 / cfg 0.3 / fixed seed 1750 (voice.json, `"engine": "chatterbox"`; ElevenLabs is off, no credits). Render line by line with `scripts/vo_lines.py <slug>` (whisper check, `scripts/vo_pauses.py`). Pace fix (Short #3 ran ~237 wpm): slow every line with a pitch-preserving stretch of 0.88–0.92 (rubberband, else ffmpeg atempo), never speed up. Target overall ≤200 wpm including pauses; script ~170–185 words; final length 55–65 s (a little over 60 is OK).
-- Pauses between sentences: 0.25–0.4 s in the first 15 s; only the payoff and respectful beats get longer ones.
+- Voiceover: Chatterbox (Resemble AI, MIT), original model, built-in default voice, base exaggeration 0.5 / cfg 0.3 / fixed seed 1750 (voice.json, `"engine": "chatterbox"`; ElevenLabs is off, no credits). Render line by line with `scripts/vo_lines.py <slug>` (whisper check, `scripts/vo_pauses.py`). Pace fix (Short #3 ran ~237 wpm): slow every line with a pitch-preserving stretch of 0.88–0.92 (rubberband, else ffmpeg atempo), never speed up. Target overall ≤200 wpm including pauses; script 110–135 words; final length ≤55 s (hard cap, see Build checks).
+- Pauses between sentences: 0.25–0.4 s in the first 15 s; never over 0.5 s anywhere. No mid-video music dip.
 - Word timestamps: if the engine gives none, captions come from forced alignment of the final MP3 to the brief's script (scripts/align.py, faster-whisper; fallback: ffmpeg silencedetect).
 
 ### Sound sourcing (CC0 only; Freesound is out — it blocks the cloud machine)
