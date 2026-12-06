@@ -15,6 +15,9 @@ reads  audio/<slug>.lines.json  ({text, spoken?, exaggeration, pause_after} per 
    Never below 1x duration (never sped up).
 [FLOW] lines ("flow": {"clip": "flow/06/01.mp4", "from": s, "to": s, "lead": s?}): spoken inside a Google Flow clip;
    not rendered: that excerpt of the clip's own audio is used (no stretch), whisper-timed for captions.
+Character voices (optional, per line): "voice": {"ref": "audio/voices/nik-ref.wav"} clones that reference
+   zero-shot (Chatterbox audio prompt); "voice": {"post": {"semitones": 4}} pitch-shifts the take (formants
+   move with it) BEFORE the stretch. Lines without "voice" use the channel narrator voice as before.
 writes audio/<slug>.mp3, audio/<slug>.vo.json (report), captions via scripts/align.py
 usage: vo_lines.py <slug> [--min 52] [--max 60]"""
 import argparse, difflib, json, re, subprocess, sys
@@ -79,6 +82,24 @@ def stretched(path):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af", f"atempo={STRETCH}", out], check=True)
     return out
 
+def vtag(i):  # character voices get their own take files
+    v = lines[i].get("voice")
+    return "-" + re.sub(r"[^a-z0-9]+", "", json.dumps(v, sort_keys=True).lower())[:40] if v else ""
+
+def vref(i):
+    v = lines[i].get("voice") or {}
+    return {"ref": str(ROOT / v["ref"])} if v.get("ref") else {}
+
+def vpost(i, path):  # pitch shift in place (formants follow the pitch: a smaller or bigger "speaker")
+    st = ((lines[i].get("voice") or {}).get("post") or {}).get("semitones")
+    if not st: return
+    tmp = str(path).replace(".wav", "-pre.wav")
+    Path(path).rename(tmp)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"rubberband=pitch={2 ** (st / 12):.5f}:pitchq=quality", str(path)])
+    if r.returncode:  # no rubberband: resample-based shift (tempo restored with atempo)
+        k = 2 ** (st / 12)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"asetrate=24000*{k:.5f},aresample=24000,atempo={1 / k:.5f}", str(path)], check=True)
+
 def take(cfg):
     best = {}
     timing = []
@@ -91,11 +112,13 @@ def take(cfg):
     todo = [i for i in range(len(lines)) if i not in FLOWL]
     for attempt in range(3):
         if not todo: break
-        jobs = [{"text": lines[i].get("spoken", lines[i]["text"]), "out": str(work / f"line{i+1:02d}-cfg{cfg}-try{attempt+1}.wav"),
-                 "exaggeration": lines[i]["exaggeration"], "cfg_weight": cfg, "seed": V["seed"] + attempt} for i in todo]
+        jobs = [{"text": lines[i].get("spoken", lines[i]["text"]), "out": str(work / f"line{i+1:02d}-cfg{cfg}-try{attempt+1}{vtag(i)}.wav"),
+                 "exaggeration": lines[i]["exaggeration"], "cfg_weight": cfg, "seed": V["seed"] + attempt, **vref(i)} for i in todo]
         new = [j for j in jobs if not Path(j["out"]).exists()]  # reuse tries already on disk
         if new:
             timing.append(render(new))
+            for i, j in zip(todo, jobs):
+                if j in new: vpost(i, j["out"])
         nxt = []
         for i, j in zip(todo, jobs):
             heard = " ".join(w[0] for w in vp.words_of(vp.trim(vp.load(j["out"]))))

@@ -1,0 +1,652 @@
+[
+ {
+  "word": "Soft",
+  "start": 0.0,
+  "end": 0.5
+ },
+ {
+  "word": "copper",
+  "start": 0.5,
+  "end": 0.98
+ },
+ {
+  "word": "drilled",
+  "start": 0.98,
+  "end": 1.36
+ },
+ {
+  "word": "through",
+  "start": 1.36,
+  "end": 1.72
+ },
+ {
+  "word": "granite?",
+  "start": 1.72,
+  "end": 2.1
+ },
+ {
+  "word": "No",
+  "start": 2.67,
+  "end": 2.91
+ },
+ {
+  "word": "way.",
+  "start": 2.91,
+  "end": 3.27
+ },
+ {
+  "word": "The",
+  "start": 3.68,
+  "end": 3.82
+ },
+ {
+  "word": "copper",
+  "start": 3.82,
+  "end": 4.14
+ },
+ {
+  "word": "bends",
+  "start": 4.14,
+  "end": 4.46
+ },
+ {
+  "word": "first!",
+  "start": 4.46,
+  "end": 4.82
+ },
+ {
+  "word": "He",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "word": "bets",
+  "start": 5.52,
+  "end": 5.76
+ },
+ {
+  "word": "his",
+  "start": 5.76,
+  "end": 6.0
+ },
+ {
+  "word": "lunch",
+  "start": 6.0,
+  "end": 6.28
+ },
+ {
+  "word": "on",
+  "start": 6.28,
+  "end": 6.5
+ },
+ {
+  "word": "it.",
+  "start": 6.5,
+  "end": 6.66
+ },
+ {
+  "word": "Vik",
+  "start": 7.06,
+  "end": 7.32
+ },
+ {
+  "word": "grinds",
+  "start": 7.32,
+  "end": 7.9
+ },
+ {
+  "word": "a",
+  "start": 7.9,
+  "end": 7.96
+ },
+ {
+  "word": "copper",
+  "start": 7.96,
+  "end": 8.18
+ },
+ {
+  "word": "tube",
+  "start": 8.18,
+  "end": 8.52
+ },
+ {
+  "word": "on",
+  "start": 8.52,
+  "end": 8.76
+ },
+ {
+  "word": "granite.",
+  "start": 8.76,
+  "end": 9.02
+ },
+ {
+  "word": "The",
+  "start": 9.56,
+  "end": 9.72
+ },
+ {
+  "word": "copper",
+  "start": 9.72,
+  "end": 10.06
+ },
+ {
+  "word": "wears",
+  "start": 10.06,
+  "end": 10.38
+ },
+ {
+  "word": "away.",
+  "start": 10.38,
+  "end": 10.82
+ },
+ {
+  "word": "The",
+  "start": 11.3,
+  "end": 11.46
+ },
+ {
+  "word": "granite",
+  "start": 11.46,
+  "end": 11.76
+ },
+ {
+  "word": "barely",
+  "start": 11.76,
+  "end": 12.22
+ },
+ {
+  "word": "notices.",
+  "start": 12.22,
+  "end": 12.66
+ },
+ {
+  "word": "Then",
+  "start": 13.33,
+  "end": 13.51
+ },
+ {
+  "word": "they",
+  "start": 13.51,
+  "end": 13.69
+ },
+ {
+  "word": "had",
+  "start": 13.69,
+  "end": 13.93
+ },
+ {
+  "word": "diamond",
+  "start": 13.93,
+  "end": 14.31
+ },
+ {
+  "word": "drills!",
+  "start": 14.31,
+  "end": 14.65
+ },
+ {
+  "word": "Gus",
+  "start": 15.22,
+  "end": 15.56
+ },
+ {
+  "word": "just",
+  "start": 15.56,
+  "end": 15.98
+ },
+ {
+  "word": "pours",
+  "start": 15.98,
+  "end": 16.38
+ },
+ {
+  "word": "sand",
+  "start": 16.38,
+  "end": 16.68
+ },
+ {
+  "word": "into",
+  "start": 16.68,
+  "end": 16.96
+ },
+ {
+  "word": "the",
+  "start": 16.96,
+  "end": 17.12
+ },
+ {
+  "word": "groove",
+  "start": 17.12,
+  "end": 17.5
+ },
+ {
+  "word": "and",
+  "start": 17.5,
+  "end": 17.9
+ },
+ {
+  "word": "spins",
+  "start": 17.9,
+  "end": 18.2
+ },
+ {
+  "word": "the",
+  "start": 18.2,
+  "end": 18.48
+ },
+ {
+  "word": "tube",
+  "start": 18.48,
+  "end": 18.82
+ },
+ {
+  "word": "with",
+  "start": 18.82,
+  "end": 19.14
+ },
+ {
+  "word": "a",
+  "start": 19.14,
+  "end": 19.28
+ },
+ {
+  "word": "bow.",
+  "start": 19.28,
+  "end": 19.5
+ },
+ {
+  "word": "Back",
+  "start": 19.92,
+  "end": 20.2
+ },
+ {
+  "word": "and",
+  "start": 20.2,
+  "end": 20.36
+ },
+ {
+  "word": "forth.",
+  "start": 20.36,
+  "end": 20.64
+ },
+ {
+  "word": "Back",
+  "start": 21.09,
+  "end": 21.37
+ },
+ {
+  "word": "and",
+  "start": 21.37,
+  "end": 21.57
+ },
+ {
+  "word": "forth.",
+  "start": 21.57,
+  "end": 21.83
+ },
+ {
+  "word": "Each",
+  "start": 22.33,
+  "end": 22.57
+ },
+ {
+  "word": "grain",
+  "start": 22.57,
+  "end": 22.81
+ },
+ {
+  "word": "of",
+  "start": 22.81,
+  "end": 22.99
+ },
+ {
+  "word": "sand",
+  "start": 22.99,
+  "end": 23.33
+ },
+ {
+  "word": "is",
+  "start": 23.33,
+  "end": 23.63
+ },
+ {
+  "word": "as",
+  "start": 23.63,
+  "end": 23.83
+ },
+ {
+  "word": "hard",
+  "start": 23.83,
+  "end": 24.15
+ },
+ {
+  "word": "as",
+  "start": 24.15,
+  "end": 24.47
+ },
+ {
+  "word": "the",
+  "start": 24.47,
+  "end": 24.61
+ },
+ {
+  "word": "granite.",
+  "start": 24.61,
+  "end": 24.89
+ },
+ {
+  "word": "The",
+  "start": 25.42,
+  "end": 25.58
+ },
+ {
+  "word": "soft",
+  "start": 25.58,
+  "end": 25.9
+ },
+ {
+  "word": "copper",
+  "start": 25.9,
+  "end": 26.3
+ },
+ {
+  "word": "grabs",
+  "start": 26.3,
+  "end": 26.72
+ },
+ {
+  "word": "the",
+  "start": 26.72,
+  "end": 26.98
+ },
+ {
+  "word": "grains",
+  "start": 26.98,
+  "end": 27.34
+ },
+ {
+  "word": "like",
+  "start": 27.34,
+  "end": 27.66
+ },
+ {
+  "word": "teeth,",
+  "start": 27.66,
+  "end": 28.04
+ },
+ {
+  "word": "and",
+  "start": 28.04,
+  "end": 28.38
+ },
+ {
+  "word": "drags",
+  "start": 28.38,
+  "end": 28.78
+ },
+ {
+  "word": "them",
+  "start": 28.78,
+  "end": 28.98
+ },
+ {
+  "word": "round",
+  "start": 28.98,
+  "end": 29.34
+ },
+ {
+  "word": "and",
+  "start": 29.34,
+  "end": 29.62
+ },
+ {
+  "word": "round.",
+  "start": 29.62,
+  "end": 29.94
+ },
+ {
+  "word": "So",
+  "start": 30.44,
+  "end": 30.66
+ },
+ {
+  "word": "the",
+  "start": 30.66,
+  "end": 30.82
+ },
+ {
+  "word": "sand",
+  "start": 30.82,
+  "end": 31.2
+ },
+ {
+  "word": "does",
+  "start": 31.2,
+  "end": 31.62
+ },
+ {
+  "word": "the",
+  "start": 31.62,
+  "end": 31.82
+ },
+ {
+  "word": "cutting.",
+  "start": 31.82,
+  "end": 32.08
+ },
+ {
+  "word": "The",
+  "start": 32.44,
+  "end": 32.62
+ },
+ {
+  "word": "copper",
+  "start": 32.62,
+  "end": 32.92
+ },
+ {
+  "word": "just",
+  "start": 32.92,
+  "end": 33.34
+ },
+ {
+  "word": "holds",
+  "start": 33.34,
+  "end": 33.68
+ },
+ {
+  "word": "it.",
+  "start": 33.68,
+  "end": 33.94
+ },
+ {
+  "word": "A",
+  "start": 34.37,
+  "end": 34.57
+ },
+ {
+  "word": "perfect",
+  "start": 34.57,
+  "end": 34.89
+ },
+ {
+  "word": "ring",
+  "start": 34.89,
+  "end": 35.23
+ },
+ {
+  "word": "sinks",
+  "start": 35.23,
+  "end": 35.67
+ },
+ {
+  "word": "into",
+  "start": 35.67,
+  "end": 36.07
+ },
+ {
+  "word": "the",
+  "start": 36.07,
+  "end": 36.23
+ },
+ {
+  "word": "stone.",
+  "start": 36.23,
+  "end": 36.59
+ },
+ {
+  "word": "Gus",
+  "start": 37.24,
+  "end": 37.32
+ },
+ {
+  "word": "lifts",
+  "start": 37.32,
+  "end": 37.64
+ },
+ {
+  "word": "out",
+  "start": 37.64,
+  "end": 37.94
+ },
+ {
+  "word": "a",
+  "start": 37.94,
+  "end": 38.18
+ },
+ {
+  "word": "solid",
+  "start": 38.18,
+  "end": 38.5
+ },
+ {
+  "word": "granite",
+  "start": 38.5,
+  "end": 38.82
+ },
+ {
+  "word": "core.",
+  "start": 38.82,
+  "end": 39.2
+ },
+ {
+  "word": "Just",
+  "start": 39.66,
+  "end": 39.86
+ },
+ {
+  "word": "like",
+  "start": 39.86,
+  "end": 40.12
+ },
+ {
+  "word": "the",
+  "start": 40.12,
+  "end": 40.26
+ },
+ {
+  "word": "real",
+  "start": 40.26,
+  "end": 40.48
+ },
+ {
+  "word": "cores",
+  "start": 40.48,
+  "end": 40.82
+ },
+ {
+  "word": "found",
+  "start": 40.82,
+  "end": 41.18
+ },
+ {
+  "word": "at",
+  "start": 41.18,
+  "end": 41.4
+ },
+ {
+  "word": "Giza.",
+  "start": 41.4,
+  "end": 41.7
+ },
+ {
+  "word": "No",
+  "start": 42.21,
+  "end": 42.45
+ },
+ {
+  "word": "diamonds.",
+  "start": 42.45,
+  "end": 42.85
+ },
+ {
+  "word": "No",
+  "start": 43.46,
+  "end": 43.62
+ },
+ {
+  "word": "magic.",
+  "start": 43.62,
+  "end": 43.98
+ },
+ {
+  "word": "Just",
+  "start": 44.56,
+  "end": 44.76
+ },
+ {
+  "word": "sand.",
+  "start": 44.76,
+  "end": 45.2
+ },
+ {
+  "word": "And",
+  "start": 45.85,
+  "end": 46.09
+ },
+ {
+  "word": "Vik's",
+  "start": 46.09,
+  "end": 46.45
+ },
+ {
+  "word": "lunch?",
+  "start": 46.45,
+  "end": 46.75
+ },
+ {
+  "word": "Gone.",
+  "start": 47.38,
+  "end": 47.56
+ },
+ {
+  "word": "So",
+  "start": 48.19,
+  "end": 48.57
+ },
+ {
+  "word": "next",
+  "start": 48.57,
+  "end": 49.01
+ },
+ {
+  "word": "time",
+  "start": 49.01,
+  "end": 49.39
+ },
+ {
+  "word": "someone",
+  "start": 49.39,
+  "end": 49.81
+ },
+ {
+  "word": "asks",
+  "start": 49.81,
+  "end": 50.21
+ },
+ {
+  "word": "you…",
+  "start": 50.21,
+  "end": 50.57
+ }
+]

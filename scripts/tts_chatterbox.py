@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Chatterbox (Resemble AI, MIT) TTS worker. Runs inside the Chatterbox venv
 (voice.json -> engines.chatterbox.python), called by scripts/voiceover.py and
-scripts/audition_chatterbox.py. Built-in default voice, no cloning.
+scripts/audition_chatterbox.py. Built-in default voice; batch jobs may pass "ref" (a reference
+clip) to clone a character voice zero-shot.
 
 usage: tts_chatterbox.py <model: turbo|original> <out.wav> <exaggeration> <cfg_weight> <seed> < text
 Long texts are split into sentences and joined with short gaps (both models
@@ -27,10 +28,11 @@ else:
     model = ChatterboxTTS.from_pretrained(device="cpu")
 load_s = time.time() - t0
 
-def gen(s, ex=None, cfg=None):
+def gen(s, ex=None, cfg=None, ref=None):
     ex = globals()["ex"] if ex is None else ex
     cfg = globals()["cfg"] if cfg is None else cfg
     kw = {}
+    if ref: kw["audio_prompt_path"] = ref  # zero-shot clone from a reference clip (character voices)
     import inspect
     params = inspect.signature(model.generate).parameters
     if "exaggeration" in params: kw["exaggeration"] = ex
@@ -41,7 +43,7 @@ if BATCH:
     t1 = time.time()
     for j in jobs:
         torch.manual_seed(int(j["seed"]))
-        ta.save(j["out"], gen(j["text"], float(j["exaggeration"]), float(j["cfg_weight"])), model.sr)
+        ta.save(j["out"], gen(j["text"], float(j["exaggeration"]), float(j["cfg_weight"]), j.get("ref")), model.sr)
     print(json.dumps({"load_s": round(load_s, 1), "render_s": round(time.time() - t1, 1), "parts": len(jobs), "sr": model.sr}))
     sys.exit(0)
 
