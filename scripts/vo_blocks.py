@@ -135,7 +135,7 @@ def assemble(slug, gap):
             t += max(0.0, sil)
         off = t - s0
         for x in w:
-            words.append({"word": x["word"], "start": round(x["start"] + off, 3), "end": round(x["end"] + off, 3), "block": b["id"]})
+            words.append({"word": x["word"], "start": round(x["start"] + off, 3), "end": round(x["end"] + off, 3), "block": b["id"], "voice": b["voice"]})
         blocks.append({"id": b["id"], "voice": b["voice"], "start": round(t, 3), "end": round(t + len(seg) / SR, 3)})
         out.append(seg)
         t += len(seg) / SR
@@ -147,7 +147,7 @@ def assemble(slug, gap):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "192k",
                     str(ROOT / "audio" / f"{slug}.mp3")], check=True)
     wav.unlink()
-    caps = [{k: x[k] for k in ("word", "start", "end")} for x in words]
+    caps = [{k: x[k] for k in ("word", "start", "end", "voice")} for x in words]  # voice drives peg-doll lip flaps
     (ROOT / "src" / "captions" / f"{slug}.json").write_text(json.dumps(caps, indent=1))
     pauses = [(round(b2["start"] - a2["end"], 3), a2["word"], b2["word"], round(a2["end"], 2)) for a2, b2 in zip(words, words[1:])]
     total = len(audio) / SR

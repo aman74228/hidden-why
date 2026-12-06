@@ -1,0 +1,33 @@
+{
+ "engine": "elevenlabs",
+ "model_id": "eleven_v4",
+ "gap_s": 0.3,
+ "total_s": 6.21,
+ "words": 14,
+ "wpm": 136.2,
+ "longest_pause_alignment": [
+  0.2,
+  "seconds?",
+  "Easy.",
+  2.25
+ ],
+ "longest_silence_measured": [
+  0.36,
+  4.13
+ ],
+ "pauses_over_0_4": [],
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "start": 0.0,
+   "end": 2.245
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "start": 2.405,
+   "end": 6.207
+  }
+ ]
+}
