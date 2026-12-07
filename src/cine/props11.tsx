@@ -75,7 +75,7 @@ export const Moon: React.FC<{r: number; stretch?: number; crack?: number; glow?:
 
 // ---------- the ring around Earth, seen from the yard: a glowing band across the sky (screen space) ----------
 // (cx, cy) = centre of the ring's ellipse (below the horizon), rx/ry radii, tilt deg; form 0..1 builds it.
-export const RingBand: React.FC<{cx: number; cy: number; rx: number; ry: number; tilt: number; form?: number; t: number; id?: string}> = ({cx, cy, rx, ry, tilt, form = 1, t, id = 'rb'}) => {
+export const RingBand: React.FC<{cx: number; cy: number; rx: number; ry: number; tilt: number; form?: number; t: number; id?: string; bright?: number}> = ({cx, cy, rx, ry, tilt, form = 1, t, id = 'rb', bright = 1}) => {
   const bands = [
     {k: 1.0, w: 46, c: '#FFE2B0', o: 0.55},
     {k: 0.955, w: 20, c: '#F4C890', o: 0.5},
@@ -91,9 +91,9 @@ export const RingBand: React.FC<{cx: number; cy: number; rx: number; ry: number;
       <defs>
         <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={18} /></filter>
       </defs>
-      <path d={arc(1)} stroke="#FFE2B0" strokeWidth={150} fill="none" opacity={0.22 * form} filter={`url(#${id}-soft)`} strokeDasharray={`${len * form} ${len}`} />
+      <path d={arc(1)} stroke="#FFE2B0" strokeWidth={150} fill="none" opacity={Math.min(1, 0.22 * bright) * form} filter={`url(#${id}-soft)`} strokeDasharray={`${len * form} ${len}`} />
       {bands.map((b, i) => (
-        <path key={i} d={arc(b.k)} stroke={b.c} strokeWidth={b.w} fill="none" opacity={b.o} strokeDasharray={`${len * form * b.k} ${len * 2}`} />
+        <path key={i} d={arc(b.k)} stroke={b.c} strokeWidth={b.w} fill="none" opacity={Math.min(1, b.o * bright)} strokeDasharray={`${len * form * b.k} ${len * 2}`} />
       ))}
       {/* chunks circling along the band */}
       {Array.from({length: 70}).map((_, i) => {
@@ -167,31 +167,44 @@ export const MoonPieces: React.FC<{r: number; sep: number; spin?: number; id: st
 // ---------- wet sand ball (origin = centre) ----------
 // egg 0..1 stretches it toward -x (the Earth globe) into an egg, +18 % length at 1; crack 0..1 grows the
 // shared cracks with a light flash inside; crumble 0..1 breaks it into the crack pieces + grains drifting left.
-const SAND = '#BE9258', SAND_LT = '#E2C08A', SAND_DK = '#8A6438';
+const SAND = '#D9B98A', SAND_LT = '#EBD3A8', SAND_DK = '#B08C5E', SAND_WET = '#A9855A';
 export const SandBall: React.FC<{r: number; egg?: number; crack?: number; flash?: number; crumble?: number; t?: number; id?: string}> = ({r, egg = 0, crack = 0, flash = 0, crumble = 0, t = 0, id = 'sb'}) => {
   const rnd = (i: number) => { const x = Math.sin(i * 91.3 + 7.1) * 43758.5; return x - Math.floor(x); };
   const ry = r * (1 - 0.05 * egg), rxL = r * (1 + 0.36 * egg);
   const shape = `M 0 ${-ry} A ${r} ${ry} 0 0 1 0 ${ry} A ${rxL} ${ry} 0 0 1 0 ${-ry} Z`;
+  // wet sand: pale tan, fine grain speckle, darker damp patches; cracks are light (dry sand inside)
+  const blob = (cx: number, cy: number, rr: number, seed: number) => {
+    const pts = Array.from({length: 9}).map((_, k) => {
+      const a = (k / 9) * Math.PI * 2, q = rr * (0.7 + 0.5 * rnd(seed * 13 + k));
+      return [cx + Math.cos(a) * q, cy + Math.sin(a) * q * 0.8];
+    });
+    return 'M ' + pts.map((p, k) => { const n = pts[(k + 1) % pts.length]; return `${p[0]} ${p[1]} Q ${p[0]} ${p[1]} ${(p[0] + n[0]) / 2} ${(p[1] + n[1]) / 2}`; }).join(' L ') + ' Z';
+  };
   const body = (
     <g>
       <path d={shape} fill={SAND} />
       <g clipPath={`url(#${id}-egg)`}>
-        <path d={ellipseD(r * 0.26, r * 0.28, r * 0.8, r * 0.72)} fill={SAND_DK} opacity={0.45} />
-        <path d={ellipseD(-r * 0.36, -r * 0.4, r * 0.28, r * 0.16)} fill={SAND_LT} opacity={0.75} transform={`rotate(-30 ${-r * 0.36} ${-r * 0.4})`} />
-        {Array.from({length: 46}).map((_, i) => {
-          const a = rnd(i) * Math.PI * 2, d = Math.sqrt(rnd(i + 60)) * r * 0.95;
-          return <circle key={i} cx={Math.cos(a) * d * (Math.cos(a) < 0 ? rxL / r : 1)} cy={Math.sin(a) * d} r={r * (0.018 + 0.02 * rnd(i + 120))} fill={i % 3 ? '#6E4E2C' : '#F2DDB0'} opacity={0.7} />;
+        {/* shading: lit top-left, damp lower-right */}
+        <path d={ellipseD(r * 0.3, r * 0.34, r * 0.85, r * 0.75)} fill={SAND_DK} opacity={0.38} />
+        {/* damp patches */}
+        {[[0.32, 0.2, 0.34], [-0.42, 0.42, 0.26], [0.05, -0.45, 0.2], [-0.55, -0.1, 0.18], [0.5, -0.35, 0.16]].map(([x, y, q], k) =>
+          <path key={k} d={blob(x * r, y * r, q * r, k + 3)} fill={SAND_WET} opacity={0.5} />)}
+        <path d={ellipseD(-r * 0.36, -r * 0.42, r * 0.3, r * 0.17)} fill={SAND_LT} opacity={0.7} transform={`rotate(-30 ${-r * 0.36} ${-r * 0.42})`} />
+        {/* fine grain speckle */}
+        {Array.from({length: 260}).map((_, i) => {
+          const a = rnd(i) * Math.PI * 2, d = Math.sqrt(rnd(i + 600)) * r * 0.98;
+          return <circle key={i} cx={Math.cos(a) * d * (Math.cos(a) < 0 ? rxL / r : 1)} cy={Math.sin(a) * d} r={r * (0.007 + 0.009 * rnd(i + 120))} fill={i % 4 === 0 ? '#FFF1D0' : i % 4 === 1 ? '#8E6C46' : '#C2A072'} opacity={0.8} />;
         })}
-        {/* wet sparkles */}
-        {Array.from({length: 9}).map((_, i) => {
+        {/* wet glints */}
+        {Array.from({length: 7}).map((_, i) => {
           const a = rnd(i + 700) * Math.PI * 2, d = Math.sqrt(rnd(i + 760)) * r * 0.8;
           const tw = 0.5 + 0.5 * Math.sin(t * 4 + i * 2.3);
-          const q = r / 50, px = Math.cos(a) * d, py = Math.sin(a) * d;
-          return <path key={i} d={`M ${px} ${py - 4 * q} l ${1.2 * q} ${3 * q} l ${3 * q} ${q} l ${-3 * q} ${q} l ${-1.2 * q} ${3 * q} l ${-1.2 * q} ${-3 * q} l ${-3 * q} ${-q} l ${3 * q} ${-q} Z`} fill="#FFFBEA" opacity={0.85 * tw} />;
+          return <circle key={i} cx={Math.cos(a) * d} cy={Math.sin(a) * d} r={r * 0.018} fill="#FFFDF2" opacity={0.9 * tw} />;
         })}
-        <path d={ellipseD(-r * 0.46, -r * 0.52, r * 0.09, r * 0.055)} fill="#FFF6DC" opacity={0.9} />
-        {flash > 0 ? <circle r={r * 0.8} fill="#FFE7B0" opacity={0.6 * flash} style={{mixBlendMode: 'screen'}} /> : null}
-        <Cracks r={r} k={crack} c="#3A2414" w={0.05} glow={flash > 0 ? '#FFE7B0' : undefined} />
+        <path d={ellipseD(-r * 0.46, -r * 0.52, r * 0.08, r * 0.05)} fill="#FFF8E4" opacity={0.85} />
+        {flash > 0 ? <circle r={r * 0.8} fill="#FFF0CC" opacity={0.5 * flash} style={{mixBlendMode: 'screen'}} /> : null}
+        <Cracks r={r} k={crack} c="#F2DFB8" w={0.032} glow={flash > 0 ? '#FFF0CC' : undefined} />
+        <g transform={`translate(${r * 0.012} ${r * 0.018})`} opacity={0.5}><Cracks r={r} k={crack} c="#8E6C46" w={0.014} /></g>
       </g>
     </g>
   );
@@ -202,27 +215,34 @@ export const SandBall: React.FC<{r: number; egg?: number; crack?: number; flash?
         {PIECES.map((pc, i) => <clipPath key={i} id={`${id}-pc${i}`}><path d={polyD(pc.poly, r)} /></clipPath>)}
       </defs>
       {crumble <= 0 ? body : PIECES.map((pc, i) => {
-        // pieces fall apart and drift LEFT (toward the globe) in a curve
+        // the ball parts along the cracks, then each part slumps into grains and clumps (no hard chunks)
         const k = Math.min(1, crumble * (0.75 + 0.15 * i));
-        const dx = pc.dir[0] * r * 0.35 * k - r * 1.6 * k * k;
-        const dy = pc.dir[1] * r * 0.3 * k + r * 0.9 * k * k;
+        const dx = pc.dir[0] * r * 0.25 * k - r * 0.8 * k * k;
+        const dy = pc.dir[1] * r * 0.2 * k + r * 0.5 * k * k;
+        const sc = Math.max(0, 1 - k * 1.6);
+        if (sc <= 0) return null;
         return (
-          <g key={i} transform={`translate(${dx} ${dy}) rotate(${(i % 2 ? 1 : -1) * 28 * k})`} opacity={1 - Math.max(0, k - 0.75) * 4}>
+          <g key={i} transform={`translate(${dx} ${dy}) scale(${sc})`} opacity={Math.min(1, sc * 1.6)}>
             <g clipPath={`url(#${id}-pc${i})`}>{body}</g>
           </g>
         );
       })}
       {crumble > 0
-        ? Array.from({length: 70}).map((_, i) => {
+        ? Array.from({length: 160}).map((_, i) => {
+            const clump = i < 22;
             const a = rnd(i + 300) * Math.PI * 2;
-            const d0 = Math.sqrt(rnd(i + 360)) * r;
-            const k = Math.min(1, crumble * (0.7 + rnd(i + 420) * 0.7));
-            const x = Math.cos(a) * d0 - k * r * (1.4 + rnd(i) * 1.6);
-            const y = Math.sin(a) * d0 + k * k * r * 1.4 - k * r * 0.5 * Math.sin(k * 3 + i);
-            return <circle key={i} cx={x} cy={y} r={r * (0.03 + 0.035 * rnd(i + 480)) * (1 - 0.4 * k)} fill={i % 3 ? SAND : SAND_LT} opacity={1 - k * 0.7} />;
+            const d0 = Math.sqrt(rnd(i + 360)) * r * 0.95;
+            const k = Math.min(1, crumble * (0.6 + rnd(i + 420) * 0.8));
+            const x = Math.cos(a) * d0 - k * r * (1.2 + rnd(i) * 1.8);
+            const y = Math.sin(a) * d0 * (1 - 0.3 * k) + k * k * r * 1.5 - k * r * 0.4 * Math.sin(k * 3 + i);
+            if (clump) {
+              const q = r * (0.07 + 0.07 * rnd(i + 480)) * (1 - 0.3 * k);
+              return <path key={i} d={blob(x, y, q, i + 40)} fill={i % 2 ? SAND : SAND_WET} opacity={1 - k * 0.5} />;
+            }
+            return <circle key={i} cx={x} cy={y} r={r * (0.012 + 0.016 * rnd(i + 480))} fill={i % 3 ? SAND : SAND_LT} opacity={1 - k * 0.6} />;
           })
         : null}
-      {/* contact puffs where the pieces part */}
+      {/* dusty puffs where it parts */}
       {crumble > 0 && crumble < 0.8
         ? [[-0.1, 0.1], [0.2, -0.3], [-0.4, 0.5]].map(([x, y], i) => {
             const k = Math.min(1, crumble * 2.2 - i * 0.2);
@@ -328,21 +348,31 @@ export const TapeReel: React.FC<{spin?: number; r?: number}> = ({spin = 0, r = 4
 );
 
 // tape (screen space) from a to b; beads: count (may end in .5), bead radius; click 0..1 = slide toward a
-export const Tape: React.FC<{a: [number, number]; b: [number, number]; beads: number; br: number; spacing?: number; wobble?: number}> = ({a, b, beads, br, spacing = 2.15, wobble = 0}) => {
+// beads: count (may be fractional). slide: a fractional count slides the chain toward the reel (the
+// nearest bead shrinks into it); otherwise a fraction draws the last bead as a half (S12: 1.5 Earths).
+export const Tape: React.FC<{a: [number, number]; b: [number, number]; beads: number; br: number; pitch: number; tw: number; start: number; wobble?: number; slide?: boolean}> = ({a, b, beads, br, pitch, tw, start, wobble = 0, slide}) => {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
   const ang = (Math.atan2(uy, ux) * 180) / Math.PI;
-  const n = Math.ceil(beads);
+  const n = Math.ceil(beads - 1e-6);
+  const off = slide ? (n - beads) * pitch : 0;
+  const x0 = start;
   return (
     <g>
       <g transform={`translate(${a[0]} ${a[1]}) rotate(${ang})`}>
-        <path d={`M 0 0 Q ${L / 2} ${wobble} ${L} 0`} stroke="#E8C060" strokeWidth={br * 0.7} fill="none" />
-        <path d={`M 0 ${-br * 0.2} Q ${L / 2} ${wobble - br * 0.2} ${L} ${-br * 0.2}`} stroke="#FFF1B8" strokeWidth={br * 0.12} fill="none" opacity={0.8} />
-        {Array.from({length: Math.floor(L / (br * 1.1))}).map((_, i) => <path key={i} d={`M ${i * br * 1.1} ${br * 0.1} l 0 ${br * 0.22}`} stroke="#8A5A1C" strokeWidth={1.5} opacity={0.7} />)}
+        <path d={`M 0 0 Q ${L / 2} ${wobble} ${L} 0`} stroke="#C9952E" strokeWidth={tw + 4} fill="none" strokeLinecap="round" />
+        <path d={`M 0 0 Q ${L / 2} ${wobble} ${L} 0`} stroke="#F0C860" strokeWidth={tw} fill="none" strokeLinecap="round" />
+        <path d={`M 0 ${-tw * 0.25} Q ${L / 2} ${wobble - tw * 0.25} ${L} ${-tw * 0.25}`} stroke="#FFF4C4" strokeWidth={tw * 0.18} fill="none" opacity={0.8} />
+        {Array.from({length: Math.floor(L / (pitch / 2))}).map((_, i) => <path key={i} d={`M ${i * pitch / 2} ${tw * 0.05} l 0 ${tw * (i % 2 ? 0.25 : 0.45)}`} stroke="#7A4E18" strokeWidth={2} opacity={0.75} />)}
         {Array.from({length: n}).map((_, i) => {
-          const half = i === n - 1 && beads % 1 > 0.01;
+          const cx = x0 + i * pitch - off;
+          const shrink = slide ? Math.max(0, Math.min(1, (cx - (x0 - pitch * 0.9)) / (pitch * 0.9))) : 1;
+          if (shrink <= 0.02) return null;
+          const half = !slide && i === n - 1 && beads % 1 > 0.01;
           return (
-            <g key={i} transform={`translate(${br * 1.25 + i * br * spacing} ${wobble * 0.5 * Math.sin(((i + 0.5) / n) * Math.PI)}) rotate(${-ang})`}>
+            <g key={i} transform={`translate(${cx} ${wobble * Math.sin(((i + 0.5) / Math.max(1, n)) * Math.PI) * 0.9}) rotate(${-ang}) scale(${shrink})`}>
+              <ellipse cx={br * 0.12} cy={br * 0.95} rx={br * 0.8} ry={br * 0.16} fill="#0E1238" opacity={0.25} />
+              <circle r={br + 2.5} fill="#121848" opacity={0.85} />
               <EarthBead r={br} half={half} />
             </g>
           );
@@ -416,7 +446,7 @@ export const GardenSteps: React.FC<{n?: number; wet?: number}> = ({n = 4, wet = 
         <g key={i}>
           <path d={rrectD(x, y, n * STEP.w + 220 - x, STEP.h + 4, 6)} fill={i % 2 ? '#9A98B8' : '#A8A6C4'} />
           <path d={rrectD(x, y, n * STEP.w + 220 - x, 10, 5)} fill="#C8C6DE" />
-          {wetK > 0 ? <path d={rrectD(x, y, (n * STEP.w + 220 - x) * wetK, STEP.h + 4, 6)} fill="#2A2C5A" opacity={0.35} /> : null}
+          {wetK > 0 ? <path d={rrectD(x, y, (n * STEP.w + 220 - x) * wetK, STEP.h + 4, 6)} fill="#1E2250" opacity={0.6} /> : null}
           {[0.3, 0.7].map((u) => <path key={u} d={`M ${x + 30 + u * 90} ${y + 22} l 18 4`} stroke="#7E7CA0" strokeWidth={3} opacity={0.6} />)}
         </g>
       );
@@ -424,18 +454,51 @@ export const GardenSteps: React.FC<{n?: number; wet?: number}> = ({n = 4, wet = 
   </g>
 );
 
-// water surface (screen-free, world) up to level y (negative = up), across [x0, x1], ripple with t
-export const FloodWater: React.FC<{level: number; x0: number; x1: number; t: number; bottom?: number}> = ({level, x0, x1, t, bottom = 400}) => {
-  const n = 24;
+// flood water (world) up to level y (negative = up), across [x0, x1]. Translucent with depth, so the garden
+// steps (at stepsX) show through as lighter outlines; a foaming surge front where it climbs the steps.
+export const FloodWater: React.FC<{level: number; x0: number; x1: number; t: number; bottom?: number; stepsX?: number; nSteps?: number; surge?: number; id?: string}> = ({level, x0, x1, t, bottom = 400, stepsX, nSteps = 4, surge = 0, id = 'fw'}) => {
+  const n = 40;
   const top = Array.from({length: n + 1}).map((_, i) => {
     const x = x0 + ((x1 - x0) * i) / n;
-    return [x, level + 6 * Math.sin(t * 3 + i * 0.9) + 3 * Math.sin(t * 5.3 + i * 2.1)];
+    // a swell rolls left → right on each surge
+    const sw = 26 * surge * Math.exp(-Math.pow((i / n - (0.15 + 0.7 * ((t * 0.6) % 1))) * 7, 2));
+    return [x, level - sw + 7 * Math.sin(t * 3 + i * 0.9) + 4 * Math.sin(t * 5.3 + i * 2.1)];
   });
   const d = `M ${x0} ${bottom} ` + top.map(([x, y]) => `L ${x} ${y}`).join(' ') + ` L ${x1} ${bottom} Z`;
+  // where the water meets the steps (the next dry riser)
+  const k = Math.max(0, Math.min(nSteps, Math.floor(-level / STEP.h)));
+  const edgeX = stepsX !== undefined ? stepsX + k * STEP.w : undefined;
   return (
     <g>
-      <path d={d} fill="#2E5E8E" opacity={0.86} />
-      <path d={top.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} stroke="#9FD8F0" strokeWidth={5} fill="none" opacity={0.8} />
+      <defs>
+        <linearGradient id={`${id}-g`} x1="0" y1={level} x2="0" y2={bottom} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#4F9CC8" stopOpacity={0.62} />
+          <stop offset="0.5" stopColor="#2C5E92" stopOpacity={0.72} />
+          <stop offset="1" stopColor="#1C3468" stopOpacity={0.85} />
+        </linearGradient>
+        <clipPath id={`${id}-c`}><path d={d} /></clipPath>
+      </defs>
+      <path d={d} fill={`url(#${id}-g)`} />
+      {/* the steps under the water: lighter outlines */}
+      {stepsX !== undefined ? (
+        <g clipPath={`url(#${id}-c)`} transform={`translate(${stepsX} 0)`}>
+          {Array.from({length: nSteps}).map((_, i) => {
+            const x = i * STEP.w, y = -(i + 1) * STEP.h;
+            return <path key={i} d={`M ${x} 0 L ${x} ${y} L ${x + STEP.w} ${y} L ${x + STEP.w} ${y - STEP.h}`} stroke="#CFE6F6" strokeWidth={7} fill="none" opacity={0.6} strokeLinejoin="round" />;
+          })}
+        </g>
+      ) : null}
+      {/* depth ripple lines */}
+      {[40, 110, 190].map((dy, r) => (
+        <path key={r} d={top.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y + dy + 6 * Math.sin(t * 2 + i * 0.7 + r)}`).join(' ')} stroke="#8CC8E8" strokeWidth={3} fill="none" opacity={0.28 - r * 0.07} strokeDasharray="60 50" strokeDashoffset={-t * 40 * (r + 1)} />
+      ))}
+      <path d={top.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} stroke="#BDE8FA" strokeWidth={6} fill="none" opacity={0.85} />
+      {/* foam where the surge climbs the steps */}
+      {edgeX !== undefined ? Array.from({length: 7}).map((_, i) => {
+        const fx = edgeX - 70 + i * 22 + 6 * Math.sin(t * 6 + i);
+        const fy = level - 6 - 10 * Math.abs(Math.sin(t * 5 + i * 1.7)) * (0.4 + surge);
+        return <path key={i} d={`M ${fx - 16} ${fy + 8} Q ${fx} ${fy - 14} ${fx + 16} ${fy + 8} Z`} fill="#EAF7FF" opacity={0.85} />;
+      }) : null}
       {/* string-light reflections rippling on the water */}
       {Array.from({length: 10}).map((_, i) => {
         const x = x0 + ((x1 - x0) * (i + 0.5)) / 10;

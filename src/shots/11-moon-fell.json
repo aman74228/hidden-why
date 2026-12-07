@@ -46,9 +46,7 @@
      "at": 0.55
     }
    ],
-   "onScreen": [
-    "vik"
-   ]
+   "onScreen": []
   },
   {
    "id": "S4a",
@@ -92,9 +90,7 @@
      "gain": -2
     }
    ],
-   "onScreen": [
-    "nik"
-   ]
+   "onScreen": []
   },
   {
    "id": "S6a",
@@ -228,7 +224,7 @@
   },
   {
    "id": "S16",
-   "duration": 2.7,
+   "duration": 2.81,
    "set": "moon11",
    "sfx": [
     {

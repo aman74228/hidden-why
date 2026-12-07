@@ -34,6 +34,14 @@ Every brief gives Claude Code nothing to guess. Each shot has a spec block with:
 - Counts on screen must match the card exactly (30 beads = 30 beads).
 - Wrong outfits → check every character against sheet.png (Gus: cream shawl, not apron).
 - "…" in VO lines makes Charlie drag → use commas, keep "…" only where the brief marks a timed pause.
+- Explanation objects too small to read on a phone → the counted object (beads, Viks, balloons) is ≥4% of frame width each, and the whole prop sits in the middle 80% of the frame.
+- Props that read as something else (sand ball looking like a cookie) → colour and texture must say the material (sand = pale tan, grainy, damp patches).
+- Disembodied limbs entering from the edge → show the rig hand with contact, or don't show the limb.
+- Shirt cuffs drawn as big white blocks look like held sticks → cuffs ≤ hand width.
+- Empty sky shots (over ~40% of frame with nothing in it) → the subject (fragments, ring) fills the void.
+- Loop shot expression must match S1 frame 0 exactly (pose, eyes, mouth), not just the framing.
+- Payoff needs its 0.5 s hold → leave a 0.4–0.5 s gap after the payoff line in the VO (gaps ≤0.5 s are allowed).
+- Partial faces at frame edges read as creepy → full head, clean over-the-shoulder, or nothing.
 
 ### Self-QA before every stop
 Before sending any stills, previews or renders, Claude Code checks each frame against its shot's spec block and the pitfalls list, fixes every fail, and sends a pass/fail table (shot × check) with the stills. Aman only sees work that already passes.

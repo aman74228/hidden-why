@@ -2,7 +2,7 @@
  "engine": "elevenlabs",
  "model_id": "eleven_v4",
  "gap_s": 0.3,
- "total_s": 51.46,
+ "total_s": 51.57,
  "words": 123,
  "wpm": 143.3,
  "longest_pause_alignment": [
@@ -66,5 +66,6 @@
    "start": 39.738,
    "end": 51.458
   }
- ]
+ ],
+ "payoff_gap_note": "Dec 7: 0.11 s of room tone inserted at 48.87 s (after \"Gus is using it.\") so the payoff gap is 0.48 s; no new API calls"
 }

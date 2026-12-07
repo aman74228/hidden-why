@@ -24,3 +24,19 @@ P = pass · D = deviation, flagged · – = not applicable
 | S17 | P (S1 framing, Moon 20 % → grows, no rings) | P | P | P | P | P | P | – |
 
 Global: no clouds anywhere (NIGHT cloudO 0); `qa/sheet.py` 0 flags; mix checks pass.
+
+## Dec 7 fix round (checked against the spec + the 8 new pitfalls)
+| Fix | Shot | Check | Result |
+|---|---|---|---|
+| 1 | S4a/S4b | beads ≥4 % width (44 px = 4.1 %), Earth-coloured, tape 1.2 %, prop in middle 80 %, 30 beads fit, count = card | P |
+| 1 | S12 | 1.5 beads clearly between reel and Moon rim; card 1.5 EARTHS | P |
+| 2 | S17 | last frame vs S1 frame 0: Nik region identical (0.6 % px > 30 levels = star twinkle/grain); only card + caption differ | P |
+| 3 | S14 | 10 chunks + dust in the top half from frame 1; smear into band over 2 s; ring at y 25–45 %, brighter; tiny streaks behind mountains | P |
+| 4 | S16 | payoff gap 0.48 s (measured); slump held through it; ding on focus | P (see note) |
+| 5 | S10 | #D9B98A, grain speckle, damp patches, light cracks; crumbles to grains + clumps | P |
+| 6 | S5 | no partial face (Nik removed) | P |
+| 7 | S6a/b | steps as light outlines under translucent water; wet steps darken; surge swell + foam | P |
+| 8 | S2/S3 | cuffs ≤ hand width; S3 edge arm removed | P |
+| 9 | S13 | hands clasped on head, elbows out, knees bent | P |
+
+Note on fix 4: the measured silence after "it." was already 0.37 s; a full 0.4 s insert would make 0.77 s (> 0.5 s rule), so 0.11 s of room tone was inserted → 0.48 s.

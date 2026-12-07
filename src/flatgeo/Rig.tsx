@@ -493,7 +493,8 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 // `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
 // `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
 // sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false}) => {
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1}) => {
+  // `cuff` (opt-in): cuff width/length scale; default 1 = the approved look. Short #11 passes 0.6 for Vik (cuff <= hand width).
   const S = SPEC[who];
   const pal = PAL[who] as Record<string, string>;
   const th = pose.turn ?? 0;
@@ -521,7 +522,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
           {/* cuff: a band that is part of the sleeve, ending at the wrist */}
           {who !== 'gus' && hand !== 'pinch' ? (
             <Shape
-              d={limbD([wr[0] - d2[0] * S.armW1 * 0.9, wr[1] - d2[1] * S.armW1 * 0.9], [wr[0] - d2[0] * S.armW1 * 0.45, wr[1] - d2[1] * S.armW1 * 0.45], [wr[0], wr[1]], S.armW1 * 1.04, S.armW1 * 1.0)}
+              d={limbD([wr[0] - d2[0] * S.armW1 * 0.9 * cuff, wr[1] - d2[1] * S.armW1 * 0.9 * cuff], [wr[0] - d2[0] * S.armW1 * 0.45 * cuff, wr[1] - d2[1] * S.armW1 * 0.45 * cuff], [wr[0], wr[1]], S.armW1 * 1.04 * cuff, S.armW1 * 1.0 * cuff)}
               c={who === 'vik' ? pal.shirt : pal.trim}
               rim={0}
             />

@@ -2,7 +2,7 @@
 // Times come from the final eleven_v4 VO (Charlie, 51.5 s). One shot per script line; S4 and S6 are split on
 // their sentence / comma boundary so no shot in the first 15 s runs over 3 s (build check 8).
 import CAPS from '../../captions/11-moon-fell.json';
-import {Cam3, CamKey, W, camAt, frameOn} from '../camera';
+import {Cam3, CamKey, W, camAt, frameOn, project} from '../camera';
 import {EASE, FPS} from '../motion';
 import {Sun} from '../Stage';
 
@@ -17,6 +17,8 @@ export const END11 = WORDS11[WORDS11.length - 1].end + 0.08;
 export const HOLD = 0.12; // S17 hard-cuts to frame 0 right after the last syllable (loop)
 export const SECONDS11 = END11 + HOLD;
 export const FRAMES11 = Math.round(SECONDS11 * FPS);
+// the last rendered frame: S17 lands exactly on S1 frame 0 here (seamless loop)
+export const T_LAST = (FRAMES11 - 1) / FPS;
 
 export const LOOK = {dof: 0.5, haze: 0.4, bgDim: 0.1};
 const L = (c: Cam3): Cam3 => ({...c, ...LOOK});
@@ -71,7 +73,7 @@ const tilt = (a: Cam3, dy: number, t0: number, t1: number) => keys([[t0, a], [t1
 // cut points: middle of the gap before each line / sentence
 export const CUTS = {
   S1: 0, S2: 2.13, S3: 5.06, S4a: 7.25, S4b: 9.13, S5: 10.77, S6a: 12.76, S6b: 15.17, S7: 16.61, S8: 19.78, S9: 23.02,
-  S10: 26.12, S11: 29.95, S12: 32.29, S13: 36.71, S14: 39.67, S15: 43.8, S16: 46.3, S17: 49.0,
+  S10: 26.12, S11: 29.95, S12: 32.29, S13: 36.71, S14: 39.67, S15: 43.8, S16: 46.3, S17: 49.11,
 };
 
 // ---------- S1 / S17: LOW wide past Nik up at the sky ----------
@@ -83,7 +85,7 @@ export const moonS1 = (t: number): MoonS => {
 };
 // S17: starts at normal size (20 % wide, x 60 %, y 30 %) and slides/grows into S1's first frame (seamless loop)
 export const moonS17 = (t: number): MoonS => {
-  const k = EASE.inOut(clamp01((t - CUTS.S17) / (SECONDS11 - CUTS.S17)));
+  const k = EASE.inOut(clamp01((t - CUTS.S17) / (T_LAST - CUTS.S17)));
   const m0 = moonS1(0);
   return {x: lerp(0.6 * W, m0.x, k), y: lerp(0.3 * 1920, m0.y, k), r: lerp(0.1 * W, m0.r, k)};
 };
@@ -93,28 +95,50 @@ const S2cam = L(frameOn({x: POS11.vik.x, y: -512, d: POS11.vik.d}, {sx: 0.58 * W
 // ---------- S3: table-top 50 mm; telescope slides in to x 50 % ----------
 const S3cam = L(frameOn({x: POS11.table.x, y: -172, d: POS11.table.d}, {sx: 540, sy: 1330, scale: 2.3}, {mm: 50, h: 172, N: 2.2}));
 // ---------- S4 / S12: 24 mm grass level, reel on the table at x 18 %, y 74 % ----------
+// Bead legibility: every Earth bead is >= 4 % of frame width, the tape ~1.2 %, and the whole prop stays in
+// the middle 80 % of the frame. The tape runs on a fixed screen diagonal from the reel; the Moon's rim sits
+// at the far edge of the last bead, so the bead count, the card and the Moon always agree.
 export const S4cam = L(frameOn({x: POS11.reel.x, y: -172, d: POS11.reel.d}, {sx: 0.18 * W, sy: 0.74 * 1920, scale: 1.25}, {mm: 24, h: 24, N: 5.6}));
-const S4bcam = L(frameOn({x: POS11.reel.x + 150, y: -172, d: POS11.reel.d}, {sx: 0.3 * W, sy: 0.72 * 1920, scale: 1.6}, {mm: 24, h: 24, N: 5.6}));
-// S4: Moon at x 72 %, y 26 %, normal size; creeps from the start, +8 % and down the tape on each beat
+const S4bcam = L(frameOn({x: POS11.reel.x, y: -172, d: POS11.reel.d}, {sx: 0.2 * W, sy: 0.8 * 1920, scale: 1.55}, {mm: 24, h: 24, N: 5.6}));
+export const BEAD_R = 0.0205 * W; // 44 px across = 4.1 % of width
+export const BEAD_PITCH = 2.04 * BEAD_R;
+export const TAPE_W = 0.012 * W;
+const reelTop = (c: Cam3): [number, number] => { const p = project(c, POS11.reel.x, -172 - 52, POS11.reel.d); return [p.x, p.y]; };
+const TAPE_AIM: Record<string, [number, number]> = {S4a: [0.82 * W, 0.12 * 1920], S4b: [0.84 * W, 0.1 * 1920], S12: [0.82 * W, 0.12 * 1920]};
+export const tapeGeom = (id: string) => {
+  const a = reelTop(id === 'S4b' ? S4bcam : S4cam);
+  const [bx, by] = TAPE_AIM[id] ?? TAPE_AIM.S4a;
+  const l = Math.hypot(bx - a[0], by - a[1]);
+  return {a, u: [(bx - a[0]) / l, (by - a[1]) / l] as [number, number]};
+};
+// distance from the reel to the far edge of the last bead (works for whole and half beads)
+// the chain starts just outside the reel's rim (reel r 46 world units)
+export const beadStart = (id: string) => 46 * (id === 'S4b' ? 1.55 : 1.25) + BEAD_R * 1.15;
+export const beadReach = (n: number, id = 'S4a') => beadStart(id) + (n - 1) * BEAD_PITCH + BEAD_R;
+const onTape = (id: string, n: number, r: number) => {
+  const {a, u} = tapeGeom(id);
+  const d = beadReach(n, id) + 3 + r * 0.98;
+  return {x: a[0] + u[0] * d, y: a[1] + u[1] * d};
+};
+// S4: three beats (on "closer", "bigger", "night"): 3 beads click into the reel and the Moon grows +8 %
 export const S4_BEATS = [T('closer'), T('bigger'), T('night')];
 export const beatK = (t: number, at: number) => EASE.out(clamp01((t - at) / 0.22));
 export const beadsAt = (t: number) => 30 - 3 * S4_BEATS.filter((b) => t >= b).length;
+export const beadsLive = (t: number) => 30 - 3 * S4_BEATS.reduce((a, at) => a + beatK(t, at), 0);
+const moonR4 = (t: number) => 0.1 * W * (1 + clamp01((t - CUTS.S4a) / 1.0) * 0.04) * Math.pow(1.08, S4_BEATS.reduce((a, at) => a + beatK(t, at), 0));
 export const moonS4 = (t: number, tight = false): MoonS => {
-  const creep = clamp01((t - CUTS.S4a) / 1.0) * 0.05;
-  const b = S4_BEATS.reduce((a, at) => a + beatK(t, at), 0);
-  const sc = (1 + creep) * Math.pow(1.08, b);
-  const along = b * 0.05 + creep * 0.6; // fraction of the way down the tape toward the reel
-  const p0 = tight ? {x: 0.82 * W, y: 0.2 * 1920} : {x: 0.72 * W, y: 0.26 * 1920};
-  const reel = tight ? {x: 0.3 * W, y: 0.66 * 1920} : {x: 0.18 * W, y: 0.68 * 1920};
-  return {x: lerp(p0.x, reel.x, along), y: lerp(p0.y, reel.y, along), r: 0.1 * W * sc * (tight ? 1.15 : 1)};
+  const r = moonR4(t);
+  return {...onTape(tight ? 'S4b' : 'S4a', beadsLive(t), r), r};
 };
-// S12: same framing as S4. The tape snaps back to 1.5 Earth beads, so the Moon's rim must sit 1.5 beads
-// from the reel: it is drawn in front of the far yard (it fills it), 80 % of frame width.
+// S12: S4 framing. The tape snaps back from 21 beads to 1.5: the Moon rides the end of the tape and swells to
+// 80 % of frame width, with 1.5 Earth beads clearly between the reel and its rim.
 export const S12_SNAP = CUTS.S12 + 0.25;
+export const s12Beads = (t: number) => lerp(21, 1.5, EASE.out(clamp01((t - S12_SNAP) / 0.35)));
 export const moonS12 = (t: number): MoonS => {
   const k = EASE.out(clamp01((t - S12_SNAP) / 0.35));
+  const r = lerp(moonR4(CUTS.S5), 0.4 * W, k);
   const apart = clamp01((t - T('tears')) / 1.4);
-  return {x: lerp(0.6 * W, 0.47 * W, k), y: lerp(0.36 * 1920, 0.5 * 1920, k), r: lerp(0.3, 0.4, k) * W, crack: clamp01((t - T('tears')) / 0.3), front: true, pieces: apart * 26, glowEdge: apart};
+  return {...onTape('S12', s12Beads(t), r), r, crack: clamp01((t - T('tears')) / 0.3), front: true, pieces: apart * 26, glowEdge: apart};
 };
 // ---------- S5: birdbath, 50 mm waist height ----------
 const S5cam = L(frameOn({x: POS11.birdbath.x, y: -280, d: POS11.birdbath.d}, {sx: 540, sy: 0.58 * 1920, scale: 1.03}, {mm: 50, h: 360, N: 2.8}));
@@ -176,12 +200,12 @@ export const SHOTS11: Shot11[] = [
   {id: 'S13', lines: '13', size: 'MS', lens: '35 mm', angle: 'LOW', move: 'quick push-in 100→108 % on "crush"', from: CUTS.S13, to: CUTS.S14,
     cam: keys([[CUTS.S13, S13cam], [T('crush') - 0.1, S13cam], [T('crush') + 0.25, {...S13cam, D: S13cam.D / 1.08}]]), key: 'L'},
   {id: 'S14', lines: '14', size: 'WS sky', lens: '24 mm', angle: 'LOW', move: 'tilt up 0→10 %', from: CUTS.S14, to: CUTS.S15,
-    cam: tilt(S14cam, 0.1 * 1920, CUTS.S14, CUTS.S15), ring: (t) => clamp01((t - T('pieces') - 0.3) / 3.0), sfx: [{name: 'shimmer', at: T('spread')}]},
+    cam: tilt(S14cam, 0.1 * 1920, CUTS.S14, CUTS.S15), ring: (t) => clamp01((t - T('pieces') - 0.6) / 2.4), sfx: [{name: 'shimmer', at: T('spread')}]},
   {id: 'S15', lines: '15', size: 'HERO WS', lens: '28 mm', angle: 'LOW', move: 'slow crane up', from: CUTS.S15, to: CUTS.S16,
     cam: keys([[CUTS.S15, S15cam], [CUTS.S16, {...S15cam, hy: S15cam.hy + 60, D: S15cam.D / 1.03}]]), ring: () => 1},
   {id: 'S16', lines: '16', size: 'MS three-shot', lens: '50 mm', angle: 'waist height', move: 'rack focus Gus → Vik', from: CUTS.S16, to: CUTS.S17,
     cam: (t) => ({...S16cam, focus: lerp(POS11.gus16.d, POS11.vik16.d, EASE.inOut(clamp01((t - S16_RACK) / 0.45)))}), ring: () => 1, sfx: [{name: 'ding', at: S16_RACK + 0.45}]},
   {id: 'S17', lines: '17', size: 'WS past Nik (= S1)', lens: '28 mm', angle: 'LOW', move: 'push-in (into S1)', from: CUTS.S17, to: SECONDS11,
-    cam: (t) => camAt([[CUTS.S17, {...S1cam, D: S1cam.D * 1.01}], [SECONDS11, S1cam]], t, EASE.inOut), moon: moonS17},
+    cam: (t) => camAt([[CUTS.S17, {...S1cam, D: S1cam.D * 1.01}], [T_LAST, S1cam]], t, EASE.inOut), moon: moonS17},
 ];
 export const shot11At = (t: number) => SHOTS11.find((s) => t >= s.from && t < s.to) ?? SHOTS11[SHOTS11.length - 1];
