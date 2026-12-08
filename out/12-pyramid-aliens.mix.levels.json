@@ -11,9 +11,9 @@
   "true_peak_dbtp": -14.8
  },
  "sfx": {
-  "stem_lufs": -27.1,
-  "stem_max_momentary_lufs": -20.6,
-  "true_peak_dbtp": -7.7,
+  "stem_lufs": -27.2,
+  "stem_max_momentary_lufs": -21.0,
+  "true_peak_dbtp": -9.8,
   "per_cue_max_momentary_lufs": {
    "shimmer": -27.2,
    "press-thump": -23.2,
