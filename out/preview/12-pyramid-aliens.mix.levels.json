@@ -1,0 +1,66 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.4
+ },
+ "music": {
+  "file": "public/sfx/music.mp3",
+  "lufs": -25.4,
+  "under_speech_lufs": -25.5,
+  "between_lines_lufs": -22.8,
+  "true_peak_dbtp": -14.8
+ },
+ "sfx": {
+  "stem_lufs": -27.1,
+  "stem_max_momentary_lufs": -20.6,
+  "true_peak_dbtp": -7.7,
+  "per_cue_max_momentary_lufs": {
+   "shimmer": -27.2,
+   "press-thump": -23.2,
+   "pop-soft": -30.0,
+   "metal-ting": -21.0,
+   "footsteps-stone": -27.9,
+   "gate-creak": -25.0,
+   "counter-tick": -26.7,
+   "coin-scrape": -27.1,
+   "water-splash": -25.0,
+   "paper-rustle": -28.2,
+   "ding": -21.0
+  },
+  "files": {
+   "shimmer": "shimmer.mp3",
+   "press-thump": "press-thump.mp3",
+   "pop-soft": "pop-soft.mp3",
+   "metal-ting": "metal-ting.mp3",
+   "footsteps-stone": "footsteps-stone.mp3",
+   "gate-creak": "gate-creak.mp3",
+   "counter-tick": "counter-tick.mp3",
+   "coin-scrape": "coin-scrape.mp3",
+   "water-splash": "water-splash.mp3",
+   "paper-rustle": "paper-rustle.mp3",
+   "ding": "ding.mp3"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -25.8,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -13.9,
+  "true_peak_dbtp": -0.9,
+  "seconds": 46.467
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -15.0,
+  "sfx_peak_dbfs": -10.3,
+  "rain_peak_dbfs": -180.0
+ }
+}
