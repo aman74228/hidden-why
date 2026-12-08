@@ -8,7 +8,7 @@
  "shots": [
   {
    "id": "S1",
-   "duration": 2.32,
+   "duration": 2.37,
    "set": "giza12",
    "sfx": [
     {
@@ -27,12 +27,12 @@
   },
   {
    "id": "S2a",
-   "duration": 1.2,
+   "duration": 1.15,
    "set": "giza12",
    "sfx": [
     {
      "name": "pop-soft",
-     "at": 0.261,
+     "at": 0.211,
      "gain": -4
     }
    ],
@@ -56,7 +56,7 @@
    "sfx": [
     {
      "name": "metal-ting",
-     "at": 2.067
+     "at": 1.627
     }
    ],
    "onScreen": [
@@ -89,9 +89,7 @@
      "gain": -6
     }
    ],
-   "onScreen": [
-    "vik"
-   ]
+   "onScreen": []
   },
   {
    "id": "S5",

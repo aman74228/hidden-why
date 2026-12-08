@@ -36,8 +36,8 @@ export const chunkWords = (words: Word[], maxChars = 12): Chunk[] => {
 
 // Caption type size (60% of v2) and its box estimate as frame fractions.
 export const captionFont = (text: string) => (text.length > 9 ? 60 : 68);
-export const captionBox = (text: string) => {
-  const fs = captionFont(text);
+export const captionBox = (text: string, size?: number) => {
+  const fs = size ?? captionFont(text);
   return {w: Math.min(0.95, (text.length * fs * 0.62 + 40) / 1080), h: (fs * 1.15) / 1920};
 };
 
@@ -47,7 +47,8 @@ export const Captions: React.FC<{
   words: Word[];
   offset?: number;
   placeAt?: (t0: number, t1: number, w: number, h: number) => number;
-}> = ({words, offset = 0, placeAt}) => {
+  size?: number; // opt-in fixed type size in px (default: 68, or 60 for chunks over 9 characters)
+}> = ({words, offset = 0, placeAt, size}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps + offset;
@@ -60,7 +61,7 @@ export const Captions: React.FC<{
   // sentence case: keep the script's own capitalisation, drop quotes and trailing punctuation
   const clean = cur.text.replace(/^["“‘]+/, '').replace(/["”’.,;:]+$/g, '').replace(/\.\.\.$/, '').replace(/["“”]/g, '');
   // centred at 70% of frame height; nudged (62-86%) only if it would cover a face
-  const box = captionBox(clean);
+  const box = captionBox(clean, size);
   const y = placeAt ? placeAt(cur.start - offset, cur.end - offset, box.w, box.h) : 0.7;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -75,7 +76,7 @@ export const Captions: React.FC<{
           padding: '0 60px',
           fontFamily: FONT,
           fontWeight: 800,
-          fontSize: captionFont(clean),
+          fontSize: size ?? captionFont(clean),
           lineHeight: 1,
           color: C.white,
           WebkitTextStroke: `11px ${C.ink}`,

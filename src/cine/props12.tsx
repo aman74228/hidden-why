@@ -8,7 +8,8 @@ const SHADE = '#3B3F7A';
 const rnd = (i: number) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5453; return x - Math.floor(x); };
 
 // ---------- limestone block: 1 Vik tall × 1.5 Vik wide (origin = bottom centre) ----------
-export const BLOCK = {w: 660, h: 440, depth: 160};
+// 1 Vik tall (512) × 1.5 Vik wide (768)
+export const BLOCK = {w: 768, h: 512, depth: 186};
 export const LimestoneBlock: React.FC<{s?: number; id?: string; worn?: number}> = ({s = 1, worn = 0}) => {
   const {w, h, depth} = BLOCK;
   return (
@@ -313,7 +314,7 @@ export const ToyCar: React.FC<{w?: number; c?: string}> = ({w = 220, c = '#1F938
 
 // ---------- tomb-wall fragment: painted plaster, flat Egyptian style (Djehutihotep sledge scene) ----------
 // origin = bottom centre of the fragment, w × h
-export const TombWall: React.FC<{w?: number; h?: number; hi?: number}> = ({w = 1300, h = 820, hi = 0}) => {
+export const TombWall: React.FC<{w?: number; h?: number; hi?: number; pourX?: number; pourS?: number}> = ({w = 1300, h = 820, hi = 0, pourX = 46, pourS = 2.4}) => {
   const ochre = '#C2572E', yel = '#E0A84A', skin = '#B8603A', ink = '#3A2A3E';
   // a hauler: head, torso, kilt, legs in flat profile facing left
   const hauler = (x: number, y: number, s: number, k: number) => (
@@ -345,16 +346,28 @@ export const TombWall: React.FC<{w?: number; h?: number; hi?: number}> = ({w = 1
       {/* rows of haulers pulling left on ropes */}
       {[0, 1].map((row) => (
         <g key={row}>
-          <path d={`M ${w * 0.06} ${-140 - row * 170} L ${-w / 2 + 80} ${-150 - row * 170}`} stroke={ink} strokeWidth={4} />
-          {Array.from({length: 6}).map((_, i) => hauler(-w / 2 + 130 + i * 90, -110 - row * 170, 0.62, row * 10 + i))}
+          <path d={`M ${pourX - 260} ${-140 - row * 170} L ${-w / 2 + 60} ${-150 - row * 170}`} stroke={ink} strokeWidth={4} />
+          {Array.from({length: 5}).map((_, i) => hauler(-w / 2 + 100 + i * 78, -110 - row * 170, 0.62, row * 10 + i))}
         </g>
       ))}
       {/* the man on the front of the sledge pouring water (highlight on cue) */}
-      <g transform={`translate(${w * 0.22 - 170} -130)`}>
-        {hi > 0 ? <ellipse cx={-10} cy={-90} rx={90} ry={130} fill="#FFE7A8" opacity={0.45 * hi} /> : null}
-        {hauler(0, 0, 0.7, 99)}
-        <path d="M -30 -100 Q -50 -120 -40 -136 L -20 -130 Z" fill={ochre} />
-        <path d="M -44 -100 Q -60 -60 -50 -10" stroke="#3E86B8" strokeWidth={8} fill="none" strokeDasharray="10 8" />
+      <g transform={`translate(${pourX} -104) scale(${pourS})`}>
+        {hi > 0 ? <ellipse cx={-34} cy={-90} rx={74} ry={104} fill="#FFE7A8" opacity={0.5 * hi} /> : null}
+        {/* water poured in front of the sledge (falls to the painted ground line) */}
+        <path d="M -78 -92 Q -92 -60 -88 0" stroke="#3E86B8" strokeWidth={5} fill="none" strokeDasharray="9 6" />
+        <path d="M -104 -2 Q -88 -10 -70 -2" stroke="#3E86B8" strokeWidth={3} fill="none" />
+        {/* legs, kilt, torso, head (profile facing left) */}
+        <path d="M -4 -50 L -18 0 M 6 -50 L 14 0" stroke={skin} strokeWidth={10} strokeLinecap="round" />
+        <path d="M -16 -82 L 16 -82 L 20 -48 L -18 -48 Z" fill="#F4EEDD" />
+        <path d="M -12 -134 L 14 -134 L 10 -80 L -10 -80 Z" fill={skin} />
+        <path d={circleD(-2, -152, 17)} fill={skin} />
+        <path d="M -2 -169 Q 18 -170 18 -150 L 10 -144 Q 8 -160 -2 -162 Z" fill={ink} />
+        {/* both arms forward to the tipped jar */}
+        <path d="M -4 -128 L -44 -110 M 4 -124 L -36 -100" stroke={skin} strokeWidth={8} strokeLinecap="round" />
+        <g transform="translate(-56 -104) rotate(-55)">
+          <path d="M -12 -22 Q -22 0 -10 20 L 10 20 Q 22 0 12 -22 Z" fill={ochre} />
+          <path d="M -9 -26 L 9 -26 L 8 -20 L -8 -20 Z" fill="#8E3A1E" />
+        </g>
       </g>
       {/* cracks + losses */}
       <path d={`M ${-w * 0.1} ${-h + 40} l 40 120 l -30 90 l 50 100`} stroke="#B89C70" strokeWidth={4} fill="none" />
@@ -504,6 +517,7 @@ export const SandRidgeFront: React.FC<{w?: number; h?: number; k?: number}> = ({
   k <= 0 ? null : (
     <g>
       <path d={`M ${-w / 2} 0 Q ${-w * 0.3} ${-h * k} 0 ${-h * k} Q ${w * 0.3} ${-h * k} ${w / 2} 0 Z`} fill="#D9A866" />
+      <path d={`M ${-w / 2} 6 Q ${-w * 0.3} ${-h * k + 8} 0 ${-h * k + 8} Q ${w * 0.3} ${-h * k + 8} ${w / 2} 6`} stroke="#8A5A2E" strokeWidth={10} fill="none" opacity={0.55} />
       <path d={`M ${-w * 0.42} ${-h * 0.35 * k} Q ${-w * 0.25} ${-h * k} 0 ${-h * k} Q ${w * 0.25} ${-h * k} ${w * 0.42} ${-h * 0.35 * k}`} stroke="#FFF1CC" strokeWidth={16} fill="none" />
       <path d={`M ${-w / 2} 0 Q ${-w * 0.3} ${-h * 0.4 * k} 0 ${-h * 0.45 * k} Q ${w * 0.3} ${-h * 0.4 * k} ${w / 2} 0 Z`} fill="#C99A5E" opacity={0.5} />
       {Array.from({length: 14}).map((_, i) => <circle key={i} cx={-w * 0.45 + rnd(i) * w * 0.9} cy={-rnd(i + 3) * h * 0.8 * k} r={6} fill="#B98A50" opacity={0.6} />)}

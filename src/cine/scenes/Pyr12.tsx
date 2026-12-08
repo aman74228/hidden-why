@@ -21,8 +21,8 @@ import {
 import {FgGrainsScreen, GizaFar, GizaGround, NearProps, SAND} from '../sets/GeoGiza';
 import {Plane, Stage, Sun} from '../Stage';
 import {
-  CUTS, DEPTH12, GIZA_SUN, HAUL, HERO, POS12, S11, S13, S15, S3, S4, S5, S7, S8cam, S9, SAUCER, SHOTS12, Shot12, T, T_LAST, WORDS12,
-  clamp01, glideD, lerp, shot12At,
+  CUTS, DEPTH12, END12, FRAMES12, GIZA_SUN, HAUL, HERO, POS12, S11, S13, S15, S3, S4, S5, S7, S8cam, S9, SAUCER, SHOTS12, SLEDGE_W, Shot12, T,
+  T_LAST, WORDS12, clamp01, glideD, lerp, shot12At,
 } from './plan12';
 
 export {FRAMES12, SECONDS12} from './plan12';
@@ -80,6 +80,11 @@ const rot = (p: [number, number], deg: number): [number, number] => {
   return [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
 };
 const hand = (who: Who, pose: Pose, side: -1 | 1) => rot(handPos(who, pose, side), pose.lean ?? 0);
+const toBody = (cam: Cam3, sx: number, sy: number, x0: number, d: number): [number, number] => {
+  const s = scaleAt(cam, d);
+  return [(sx - W / 2) / s + cam.cx - x0, (sy - cam.hy) / s - cam.h];
+};
+const fromBody = (cam: Cam3, p: [number, number], x0: number, d: number) => project(cam, x0 + p[0], p[1], d);
 
 // ---------- S1 / S16: the saucer + beam + block (screen space) ----------
 // tau = time in the S1 action (S1: t; S16: t - T_LAST, so the loop's last frame equals S1 frame 0)
@@ -187,7 +192,7 @@ const RopeTeams: React.FC<{cam: Cam3; t: number; frame: number; id: string}> = (
     // taut rope, tapering with depth; interleaved so each segment sits in front of the farther Vik and behind the nearer one
     const segAt = (k: number) => {
       const a = pts[k], b = pts[k + 1];
-      const w = Math.max(3, (wNear * (a.s + b.s)) / 2 / sFront);
+      const w = Math.max(9, (wNear * (a.s + b.s)) / 2 / sFront);
       return (
         <g key={`r${r}-${k}`}>
           <path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke="#7A5630" strokeWidth={w + 4} strokeLinecap="round" />
@@ -231,33 +236,26 @@ const RopeTeams: React.FC<{cam: Cam3; t: number; frame: number; id: string}> = (
   return <>{out}</>;
 };
 
-// S15: the 20 Viks in two rows hauling to the right (behind Gus and Vik), easy pull; sledge front faces right
-const S15_GLIDE = 60;
+// S15: the 20 clones far behind on the right (background only, small and soft), two rows of 10 receding,
+// hauling a second block to the right on the wet track
 const Team15: React.FC<{cam: Cam3; t: number; frame: number}> = ({cam, t, frame}) => {
   const out: React.ReactNode[] = [];
-  const glide = (t - CUTS.S15) * S15_GLIDE;
-  const sl = S15.sledge;
+  const glide = (t - CUTS.S15) * 50;
+  const d0 = S15.team.d;
+  const sx = xAt15(cam, 0.5, d0);
+  out.push(<Prop key="sl2" x={sx - 260 + glide} d={d0 + 300} name="sl15b" blur={7}><g transform="scale(-1 1)">{blockOnSledge()}</g></Prop>);
   for (const r of [1, 0]) {
-    const dRow = S15.team.d + r * 160;
-    const a = project(cam, sl.x + 430 + glide, -70, sl.d);
-    const pts: [number, number][] = [[a.x, a.y]];
-    const hs = Array.from({length: 10}).map((_, i) => ({i, row: r, dir: 1 as const, x: sl.x + 470 + i * 125 + r * 70 + glide, d: dRow}));
-    for (const h of hs) {
-      const pz = haulPose(h, t, frame, 1);
-      const sp = shoulder(h, pz);
-      const p = project(cam, h.x + sp[0], sp[1], h.d);
-      pts.push([p.x, p.y]);
-    }
-    const s0 = scaleAt(cam, dRow);
-    out.push(<Plane key={`rp${r}`} d={dRow + 1} name={`rp15${r}`}><g /></Plane>);
-    out.push(<path key={`r${r}`} d={pts.map((p, k) => `${k ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ')} stroke="#D8B070" strokeWidth={Math.max(4, 20 * s0)} fill="none" strokeLinecap="round" />);
+    const hs = Array.from({length: 10}).map((_, i) => ({i, row: r, dir: 1 as const, x: sx + 420 + i * 190 + r * 90 + glide, d: d0 + r * 260 + i * 40}));
+    const pts = [project(cam, sx + 200 + glide, -90, d0 + 300)];
+    for (const h of hs) { const pz = haulPose(h, t, frame, 1); const sp = shoulder(h, pz); pts.push(project(cam, h.x + sp[0], sp[1], h.d)); }
+    out.push(<path key={`r${r}`} d={pts.map((p, k) => `${k ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ')} stroke="#C9A066" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.85} />);
     for (const h of [...hs].reverse()) {
-      const pz = haulPose(h, t, frame, 1);
-      out.push(<Character key={`t${r}-${h.i}`} who="vik" x={h.x} d={h.d} pose={pz} name={`t${r}${h.i}`} cap={<UFOCap wob={Math.sin(t * 9 + h.i) * 8} />} haze={0.08 + r * 0.06} rim={1.5} />);
+      out.push(<Character key={`t${r}-${h.i}`} who="vik" x={h.x} d={h.d} pose={haulPose(h, t, frame, 1)} name={`t${r}${h.i}`} cap={<UFOCap wob={Math.sin(t * 9 + h.i) * 8} />} haze={0.12 + r * 0.05} blur={7} rim={1.2} shadow={false} />);
     }
   }
   return <>{out}</>;
 };
+const xAt15 = (cam: Cam3, fx: number, d: number) => cam.cx + (fx * W - W / 2) / scaleAt(cam, d);
 
 // ---------- S14: the relieving chamber interior (its own set) ----------
 const S14_GRAFFITI = {x: -20, y: -1000, s: 1.75};
@@ -319,6 +317,56 @@ const Chamber: React.FC<{cam: Cam3; t: number; frame: number}> = ({cam, t, frame
   );
 };
 
+// ---------- S3: the block's top surface seen from above, a band from y to the frame bottom (screen space) ----------
+const BlockTopScreen: React.FC<{y: number; t: number}> = ({y}) => {
+  const rows = 11;
+  return (
+    <g>
+      <path d={`M ${-0.05 * W} ${y} L ${1.05 * W} ${y} L ${1.4 * W} ${H} L ${-0.4 * W} ${H} Z`} fill="url(#s3top)" />
+      {/* far arris: lit lip + a soft shade line under it */}
+      <path d={`M ${-0.05 * W} ${y} L ${1.05 * W} ${y}`} stroke="#FFF6DE" strokeWidth={10} />
+      <path d={`M ${-0.05 * W} ${y + 12} L ${1.05 * W} ${y + 12}`} stroke="#D9C397" strokeWidth={5} opacity={0.6} />
+      {/* chisel marks in perspective rows (shorter, fainter toward the far edge) */}
+      {Array.from({length: rows * 10}).map((_, i) => {
+        const r = Math.floor(i / 10), u = (r + 0.5) / rows, yy = y + (H - y) * u * u * 0.98 + 10;
+        const sc = 0.4 + 1.2 * u;
+        const xx = (rnd(i) * 1.3 - 0.15) * W;
+        return <path key={i} d={`M ${xx} ${yy} l ${(22 + 14 * rnd(i + 5)) * sc} ${-(7 + 5 * rnd(i + 9)) * sc}`} stroke="#BFA77C" strokeWidth={3 + 3 * u} strokeLinecap="round" opacity={0.55 + 0.3 * u} />;
+      })}
+      {/* a long hairline crack + chips and grit */}
+      <path d={`M ${0.08 * W} ${H} Q ${0.2 * W} ${0.8 * H} ${0.16 * W} ${0.66 * H} T ${0.24 * W} ${y + 40}`} stroke="#C8B086" strokeWidth={4} fill="none" opacity={0.7} />
+      {Array.from({length: 26}).map((_, i) => {
+        const u = rnd(i + 70), yy = y + 30 + (H - y - 40) * u;
+        return <path key={i} d={ellipseD(rnd(i + 90) * W, yy, 4 + 9 * u, 3 + 5 * u)} fill={i % 3 ? '#D6BF94' : '#FBF1D8'} />;
+      })}
+      {/* mallet + chisel lying on the block (bottom left), rope end (bottom right) */}
+      <g transform={`translate(${0.17 * W} ${0.86 * H}) rotate(-18)`}>
+        <path d={ellipseD(14, 40, 170, 26)} fill="#7A5A3A" opacity={0.25} />
+        <path d={rrectD(-20, -16, 210, 32, 12)} fill="#9A6038" />
+        <path d={rrectD(-130, -62, 120, 124, 26)} fill="#B97A48" />
+        <path d={rrectD(-130, -62, 120, 34, 18)} fill="#D9A06A" />
+      </g>
+      <g transform={`translate(${0.42 * W} ${0.94 * H}) rotate(8)`}>
+        <path d={rrectD(-120, -12, 150, 24, 8)} fill="#8E5735" />
+        <path d={`M 30 -9 L 150 -5 L 170 0 L 150 5 L 30 9 Z`} fill="#AEB8CE" />
+      </g>
+      <g transform={`translate(${0.9 * W} ${0.9 * H})`}><Lit rimPx={2} core={8}><RopeCoil r={120} /></Lit></g>
+    </g>
+  );
+};
+
+// ---------- S7: one long lever (screen space) from Gus's grip to under the block's trailing corner ----------
+const s7Rig = (t: number, cam: Cam3) => {
+  const sl = S7.sledge;
+  const k = EASE.aos(ramp(t, CUTS.S7 + 0.25, T('sledge') + 0.1));
+  const press = sm(t, CUTS.S7 + 0.2, T('sledge'));
+  const bx = lerp(-200, 0, k), by = lerp(0, -74, k) - Math.sin(k * Math.PI) * 90, br = lerp(-8, 0, k) + Math.sin(k * Math.PI) * 5;
+  const c = project(cam, sl.x + bx - BLOCK.w / 2 + 70, by + 14, sl.d);
+  const S = {x: 0.3 * W, y: (0.81 + 0.03 * press) * H};
+  const at = (u: number) => ({x: lerp(S.x, c.x, u), y: lerp(S.y, c.y, u)});
+  return {k, press, bx, by, br, S, E: at(1.12), h1: at(0.1), h2: at(0.3)};
+};
+
 // ---------- acting ----------
 const VHC = headCenter('vik');
 const nikPose = (id: string, t: number, frame: number): Pose => {
@@ -350,11 +398,20 @@ const vikPose = (id: string, t: number, frame: number): Pose => {
     };
   }
   if (id === 'S3') {
-    const slap = aos(t, T('it') - 0.05, 0.3);
-    const up = sm(t, CUTS.S3, CUTS.S3 + 0.5) * (1 - slap);
-    return {eyes: 'half', lidL: 0.55, lidR: 0.4, lid, mouth: 'smirk', look: [-0.2, 0.6], headTilt: -4, lean: 3 * slap,
+    // screen-space hand path: lifts the cap, holds it up, slaps it down on "cap", then presses on the dome
+    const slapAt = T('cap');
+    const kc = S3.cap.w / 148;
+    const raise = sm(t, CUTS.S3, CUTS.S3 + 0.4);
+    const down = Math.pow(ramp(t, slapAt - 0.22, slapAt), 2);
+    const press = t >= slapAt ? Math.exp(-(t - slapAt) * 9) : 0;
+    const p0: [number, number] = [0.62 * W, 0.4 * H], p1: [number, number] = [0.56 * W + 10 * Math.sin(t * 2.4), 0.3 * H + 8 * Math.sin(t * 3.1)];
+    const p2: [number, number] = [S3.cap.x + 8, S3.cap.y - 54 * kc - 14 + 14 * press];
+    const q: [number, number] = [lerp(lerp(p0[0], p1[0], raise), p2[0], down), lerp(lerp(p0[1], p1[1], raise), p2[1], down)];
+    const c = SHOTS12.find((x) => x.id === 'S3')!.cam(t);
+    return {eyes: 'half', lidL: 0.6, lidR: 0.42, lid, mouth: 'smirk', look: [-0.7, 0.75], headTilt: -6 + 3 * down, headNod: 4 * down, lean: -3 * down,
+      browR: {lift: 0.24, tilt: -4}, browL: {lift: -0.04, tilt: -12},
       armL: {target: crossL, hand: 'fist', elbowDown: true},
-      armR: {target: [lerp(-120, -250, slap), lerp(-560, -470, slap) - 30 * up], hand: 'open', elbowDown: true}, turn: -0.4, headTurn: -0.5};
+      armR: {target: toBody(c, q[0], q[1], S3.vik.x, S3.vik.d), hand: 'open', elbowDown: false}, turn: -0.35, headTurn: -0.45, tieSway: -6 * press};
   }
   if (id === 'S4a' || id === 'S4b') {
     // shoves the block: leaning hard into it, feet slipping back
@@ -381,9 +438,9 @@ const vikPose = (id: string, t: number, frame: number): Pose => {
   }
   if (id === 'S15') {
     // slumped, bare-headed, hands in pockets, tie drooping; never smiling
-    const pk = (side: -1 | 1): Arm => ({target: [side * 40, -226], hand: 'fist', elbowDown: true});
-    return {eyes: 'half', lidL: 0.55, lidR: 0.55, lid, mouth: 'frown', look: [-0.6, 0.4], headTilt: 6, headNod: 18, spine: 0, squash: 0.96, shrug: -12,
-      browL: {lift: 0.1, tilt: -16}, browR: {lift: 0.1, tilt: -16}, turn: -0.35, headTurn: -0.45, armL: pk(-1), armR: pk(1), tieSway: 3};
+    const pk = (side: -1 | 1): Arm => ({target: [side * 34, -206], hand: 'fist', elbowDown: true});
+    return {eyes: 'half', lidL: 0.6, lidR: 0.6, lid, mouth: 'frown', look: [-0.6, 0.4], headTilt: 6, headNod: 14, spine: 0, squash: 0.97, shrug: -12,
+      browL: {lift: 0.1, tilt: -16}, browR: {lift: 0.1, tilt: -16}, turn: -0.35, headTurn: -0.45, armL: pk(-1), armR: pk(1), tieSway: 2};
   }
   return {eyes: 'half', mouth: 'smirk', lid, armL: {target: crossL, hand: 'fist', elbowDown: true}, armR: {target: crossR, hand: 'fist', elbowDown: true}};
 };
@@ -392,18 +449,21 @@ const gusPose = (id: string, t: number, frame: number): Pose => {
   if (id === 'S7') {
     const nod = Math.sin(clamp01(ramp(t, T('sledge') - 0.1, T('sledge') + 0.8)) * Math.PI) * 6;
     const press = sm(t, CUTS.S7 + 0.2, T('sledge'));
-    return {eyes: 'open', mouth: 'smirk', lid, look: [0.6, 0.3], turn: 0.5, headTurn: 0.4, headNod: nod + 2, lean: 6 + 6 * press, spine: 8 * press,
-      armL: {target: [90, lerp(-300, -230, press)], hand: 'fist', elbowDown: true}, armR: {target: [130, lerp(-290, -220, press)], hand: 'fist', elbowDown: true}};
+    const c7 = SHOTS12.find((x) => x.id === 'S7')!.cam(t), r7 = s7Rig(t, c7);
+    return {eyes: 'squeeze', mouth: 'grimace', lid, look: [0.6, 0.3], turn: 0.55, headTurn: 0.45, headNod: nod + 4, lean: 8 + 10 * press, spine: 6 + 8 * press,
+      legL: {hip: -14, knee: 18 + 10 * press}, legR: {hip: 16, knee: 10},
+      armL: {target: rot(toBody(c7, r7.h2.x, r7.h2.y, S7.gus.x, S7.gus.d), -(8 + 10 * press)), hand: 'fist', elbowDown: true},
+      armR: {target: rot(toBody(c7, r7.h1.x, r7.h1.y, S7.gus.x, S7.gus.d), -(8 + 10 * press)), hand: 'fist', elbowDown: true}};
   }
   if (id === 'S9') {
     const pour = sm(t, T('wets') - 0.4, T('wets'));
     return {eyes: 'open', mouth: 'smirk', lid, look: [0.7, 0.6], turn: 0.6, headTurn: 0.5, headNod: 4, lean: 4 + 4 * pour, spine: 6,
-      armL: {target: [80, -170 + 20 * pour], hand: 'open', elbowDown: true}, armR: {target: [150, -190 + 20 * pour], hand: 'open', elbowDown: true}};
+      armL: {target: [105, -165], hand: 'open', elbowDown: true}, armR: {target: [165, -180], hand: 'open', elbowDown: true}};
   }
   if (id === 'S11') {
     const pt = sm(t, CUTS.S11 + 0.3, CUTS.S11 + 0.8);
-    return {eyes: 'open', mouth: 'smirk', lid, look: [0.8, -0.2], turn: 0.5, headTurn: 0.6, lean: 2,
-      armR: {sh: lerp(10, 80, pt), el: lerp(10, 4, pt), hand: pt > 0.3 ? 'point' : 'open'}, armL: {sh: 10, el: 20, hand: 'open'}};
+    return {eyes: 'open', mouth: 'smirk', lid, look: [-0.8, -0.3], turn: -0.5, headTurn: -0.6, lean: -2,
+      armL: {sh: lerp(10, 80, pt), el: lerp(10, 4, pt), hand: pt > 0.3 ? 'point' : 'open'}, armR: {sh: 10, el: 20, hand: 'open'}};
   }
   if (id === 'S13') {
     const k = sm(t, CUTS.S13 + 0.1, CUTS.S13 + 1.0);
@@ -411,9 +471,9 @@ const gusPose = (id: string, t: number, frame: number): Pose => {
       armL: {target: [90, -330], hand: 'open', elbowDown: true}, armR: {target: [lerp(110, 220, k), -350], hand: 'open', elbowDown: true}};
   }
   if (id === 'S15') {
-    const pour = sm(t, T('uses') - 0.1, T('wet'));
-    return {eyes: 'open', mouth: 'smirk', lid, look: [-0.7, 0.5], turn: -0.5, headTurn: -0.4, headNod: 4, lean: -4 - 5 * pour, spine: -4 - 4 * pour,
-      armL: {target: [-110, -230 + 30 * pour], hand: 'open', elbowDown: true}, armR: {target: [-40, -200], hand: 'open', elbowDown: true}};
+    const tip = sm(t, T('uses') - 0.1, T('wet') + 0.05);
+    return {eyes: 'open', mouth: 'smirk', lid, look: [0.7, 0.6], turn: 0.55, headTurn: 0.45, headNod: 6 + 4 * tip, lean: 3 + 4 * tip, spine: 5,
+      armL: {target: [100, -196], hand: 'open', elbowDown: true}, armR: {target: [132, -212 + 8 * tip], hand: 'open', elbowDown: true}};
   }
   return {eyes: 'open', mouth: 'smirk', lid, armL: {sh: 10, el: 10}, armR: {sh: 10, el: 10}};
 };
@@ -454,7 +514,7 @@ const Prop: React.FC<{x: number; d: number; name: string; children: React.ReactN
 );
 const blockOnSledge = (side = true) => (
   <g>
-    {side ? <Sledge w={820} /> : <SledgeFront />}
+    {side ? <Sledge w={SLEDGE_W} /> : <SledgeFront w={880} />}
     <g transform={`translate(0 ${side ? -74 : HAUL.deckY})`}><LimestoneBlock /></g>
   </g>
 );
@@ -472,13 +532,17 @@ const DRESS_S4 = [
   ...DRESS, {k: 'rope' as const, fx: 0.12, d: -1480, s: 0.7}, {k: 'jar' as const, fx: 0.9, d: -1380, s: 0.7}, {k: 'jar2' as const, fx: 0.99, d: -1300, s: 0.7},
   {k: 'lever' as const, fx: 0.55, d: -1200, a: -5, s: 0.7}, {k: 'rope' as const, fx: 0.7, d: -900, s: 0.6}, {k: 'jar2' as const, fx: 0.3, d: -700, s: 0.6},
 ];
-const PYR_AT: Record<string, number> = {S2a: 0.24, S2b: 0.2, S3: 0.75, S4a: 0.5, S4b: 0.45, S5: 0.78, S6: 0.25, S7: 0.7, S8: 0.5, S9: 0.75, S10: 0.5, S11: 0.82, S12: 0.75, S13: 0.25, S15: 0.2};
+const DRESS_NEAR = [
+  {k: 'rope' as const, fx: 0.12, d: 120}, {k: 'jar' as const, fx: 0.86, d: 160}, {k: 'jar2' as const, fx: 0.95, d: 200},
+  {k: 'lever' as const, fx: 0.45, d: 240, a: -4},
+];
+const PYR_AT: Record<string, number> = {S2a: 0.24, S2b: 0.2, S3: 0.3, S4a: 0.62, S4b: 0.3, S5: 0.78, S6: 0.25, S7: 0.62, S8: 0.5, S9: 0.3, S10: 0.5, S11: 0.82, S12: 0.75, S13: 0.25, S15: 0.62};
 
 const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: Shot12}> = ({t, frame, cam, sun, shot}) => {
   const id = shot.id;
   if (id === 'S14') return <SetLayers t={t} cam={cam} sun={sun} id={id} sid="main"><Chamber cam={cam} t={t} frame={frame} /></SetLayers>;
-  const loop = id === 'S1' || id === 'S16';
-  const tau = id === 'S16' ? t - T_LAST : t;
+  const loop = id === 'S1';
+  const tau = t;
   const count = id === 'S8' || id === 'S10';
   const dz = shiftAt(id, t);
   const vik = vikPose(id, t, frame);
@@ -492,8 +556,13 @@ const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: 
   } else if (id === 'S2a' || id === 'S2b' || id === 'S6' || id === 'S12') {
     const askew = id === 'S12' ? -16 : 0;
     const clones = id === 'S12' ? [0, 1, 2, 3, 4].map((k) => {
-      const h = {i: k, row: 0, dir: -1 as const};
-      return <Character key={k} who="vik" x={POS12.vik.x - 900 + k * 420} d={POS12.vik.d + 900 + k * 60} pose={{...haulPose(h, t, frame, 0), lean: -10 + 3 * Math.sin(t * 2 + k)}} name={`c12${k}`} cap={capOn(Math.sin(t * 8 + k) * 8)} blur={6} />;
+      // off duty: standing easy, forearms resting on the slack rope, a lazy sway; no lunges
+      const sd = k % 2 ? 1 : -1;
+      const relax: Pose = {eyes: 'half', mouth: 'smirk', lid: blinkLid(frame, [30.4 + k * 0.37, 31.5 + k * 0.21]), turn: sd * 0.35, headTurn: sd * 0.25, headTilt: sd * 4,
+        lean: sd * 3 + 1.5 * Math.sin(t * 1.6 + k), spine: sd * 2,
+        armL: {target: [-70, -300], hand: 'open', elbowDown: true}, armR: {target: [70, -300], hand: 'open', elbowDown: true},
+        legL: {hip: 5, knee: 3}, legR: {hip: -5, knee: 3}, tieSway: Math.sin(t * 2 + k) * 3};
+      return <Character key={k} who="vik" x={POS12.vik.x - 900 + k * 420} d={POS12.vik.d + 900 + k * 60} pose={relax} name={`c12${k}`} cap={capOn(Math.sin(t * 3 + k) * 4)} blur={6} />;
     }) : null;
     main = (
       <>
@@ -505,73 +574,122 @@ const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: 
       </>
     );
   } else if (id === 'S3') {
-    const slapped = t >= T('it') - 0.02;
-    const land = aos(t, T('it'), 0.25);
+    // the hand + cap come down on "cap"; the cap squashes, the antenna boings; hand presses on the dome
+    const slapAt = T('cap');
+    const landed = t >= slapAt;
+    const land = aos(t, slapAt + 0.06, 0.28);
+    const vh = hand('vik', vik, 1);
+    const hp = fromBody(cam, vh, S3.vik.x, S3.vik.d);
+    const kc = S3.cap.w / 148;
+    const capX = landed ? S3.cap.x : hp.x + 6, capY = landed ? S3.cap.y : hp.y + 60 * kc;
+    const sq = landed ? 1 - 0.14 * Math.exp(-(t - slapAt) * 14) : 1;
+    const topY = S3.top * H;
     main = (
       <>
-        <Character who="vik" x={S3.vik.x} d={S3.vik.d} pose={vik} name="vik3" cap={slapped ? <CapHair /> : undefined}
-          holdR={slapped ? undefined : <g transform="rotate(90) translate(0 -10)"><CapProp s={0.8} /></g>} />
-        <Prop x={S3.block.x} d={S3.block.d} name="block3"><LimestoneBlock />{slapped ? <g transform={`translate(180 ${-BLOCK.h - BLOCK.depth * 0.16 - 18 * (1 - land)}) scale(${1 + 0.15 * (1 - land)})`}><CapProp wob={wobAt(T('it'))} s={1.15} /></g> : null}</Prop>
+        <defs>
+          <clipPath id="s3clip"><path d={`M 0 0 L ${W} 0 L ${W} ${topY} L ${0.62 * W} ${topY} L ${0.62 * W} ${0.6 * H} L ${0.36 * W} ${0.6 * H} L ${0.36 * W} ${topY} L 0 ${topY} Z`} /></clipPath>
+          <linearGradient id="s3top" x1="0" y1={topY} x2="0" y2={H} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#F2E2BC" /><stop offset="1" stopColor="#E2CCA0" />
+          </linearGradient>
+        </defs>
+        <BlockTopScreen y={topY} t={t} />
+        {/* the cap's contact shadow, then the cap */}
+        {landed ? <path d={ellipseD(S3.cap.x + 24, S3.cap.y + 8, S3.cap.w * 0.56, 26)} fill="#7A5A3A" opacity={0.28} /> : null}
+        <g transform={`translate(${capX} ${capY}) scale(${kc} ${kc * sq})`}><CapProp wob={landed ? wobAt(slapAt) : Math.sin(t * 6) * 8} /></g>
+        {landed && t < slapAt + 0.4 ? Array.from({length: 8}).map((_, i) => {
+          const u = clamp01((t - slapAt) / 0.4), a2 = Math.PI * (i / 7);
+          return <circle key={i} cx={S3.cap.x - Math.cos(a2) * (S3.cap.w * 0.5 + 60 * u)} cy={S3.cap.y - Math.sin(a2) * 30 * u} r={9 * (1 - u) + 3} fill="#F6E4C0" opacity={0.85 * (1 - u)} />;
+        }) : null}
+        <g clipPath="url(#s3clip)">
+          <Character who="vik" x={S3.vik.x} d={S3.vik.d} pose={vik} name="vik3" cap={<CapHair />} shadow={false} />
+        </g>
+        {landed ? <path d={ellipseD(S3.cap.x, S3.cap.y - 4, 26 + 50 * land, 8)} fill="none" stroke="#FFF6DE" strokeWidth={4} opacity={0.6 * (1 - land)} /> : null}
       </>
     );
-  } else if (id === 'S4a' || id === 'S4b') {
-    // the beam settles level by the end of S4b (damped), one block vs two small cars
-    const tilt = 14 * Math.exp(-(t - CUTS.S4a) * 1.1) * Math.cos((t - CUTS.S4a) * 4.2);
-    const sc = S4.scale;
-    const carW = (0.12 * W) / scaleAt(cam, sc.d) / sc.s;
+  } else if (id === 'S4a') {
     main = (
       <>
-        <Plane d={sc.d} name="scale"><g transform={`translate(${sc.x} 0) scale(${sc.s})`}><Lit rimPx={2} core={10}>
-          <BalanceScale tilt={tilt} arm={420} left={<g transform="translate(0 -6) scale(0.5)"><LimestoneBlock /></g>}
-            right={<g transform="translate(0 -6)"><g transform={`translate(${-carW * 0.52} 0)`}><ToyCar w={carW} c="#1F938F" /></g><g transform={`translate(${carW * 0.52} 0)`}><ToyCar w={carW} c="#F2A33A" /></g></g>} />
-        </Lit></g></Plane>
         <Prop x={S4.block.x} d={S4.block.d} name="block4"><LimestoneBlock /></Prop>
         <Character who="vik" x={S4.vik.x} d={S4.vik.d} pose={vik} name="vik4" cap={capOn(Math.sin(t * 10) * 6)}
-          under={<g>{Array.from({length: 5}).map((_, k) => { const ph = (t * 2.2 + k * 0.2) % 1; return <circle key={k} cx={-60 - ph * 120} cy={-ph * (1 - ph) * 80} r={7} fill="#E8C48A" opacity={1 - ph} />; })}</g>} />
+          under={<g>{Array.from({length: 5}).map((_, k) => { const ph = (t * 2.2 + k * 0.2) % 1; return <circle key={k} cx={-60 - ph * 120} cy={-ph * (1 - ph) * 80} r={9} fill="#E8C48A" opacity={1 - ph} />; })}</g>} />
       </>
+    );
+  } else if (id === 'S4b') {
+    // the beam settles level (damped): one full-size block vs two small cars
+    const tilt = 14 * Math.exp(-(t - CUTS.S4b) * 1.6) * Math.cos((t - CUTS.S4b) * 4.2);
+    const sc = S4.scale;
+    const carW = (0.135 * W) / scaleAt(cam, sc.d) / sc.s;
+    main = (
+      <Plane d={sc.d} name="scale"><g transform={`translate(${sc.x} 0) scale(${sc.s})`}><Lit rimPx={2} core={10}>
+        <BalanceScale tilt={tilt} arm={420} left={<g transform="translate(0 -6)"><LimestoneBlock s={1 / sc.s} /></g>}
+          right={<g transform="translate(0 -6)"><g transform={`translate(${-carW * 0.53} 0)`}><ToyCar w={carW} c="#1F938F" /></g><g transform={`translate(${carW * 0.53} 0)`}><ToyCar w={carW} c="#F2A33A" /></g></g>} />
+      </Lit></g></Plane>
     );
   } else if (id === 'S5') {
     const grow = 1.24 * sm(t, CUTS.S5 + 0.1, CUTS.S6 - 0.3);
     main = <Prop x={S5.stack.x} d={S5.stack.d} name="stack"><BlockStack rows={9} bw={120} grow={grow} /></Prop>;
   } else if (id === 'S7') {
+    // Gus (foreground) bears down on one long lever; the block rises off its rollers and onto the sledge
     const sl = S7.sledge;
-    const k = EASE.aos(ramp(t, CUTS.S7 + 0.25, T('sledge') + 0.1));
-    const bx = lerp(-700, 0, k), by = lerp(0, -74, k) - Math.sin(k * Math.PI) * 60, br = lerp(-28, 0, k);
+    const {bx, by, br, S: L0, E: L1} = s7Rig(t, cam);
+    const lever = (
+      <g>
+        <path d={`M ${L0.x} ${L0.y} L ${L1.x} ${L1.y}`} stroke="#6E4428" strokeWidth={34} strokeLinecap="round" />
+        <path d={`M ${L0.x} ${L0.y} L ${L1.x} ${L1.y}`} stroke="#A8693E" strokeWidth={26} strokeLinecap="round" />
+        <path d={`M ${L0.x} ${L0.y - 7} L ${L1.x} ${L1.y - 6}`} stroke="#D59A62" strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+      </g>
+    );
     main = (
       <>
         <Plane d={sl.d} name="sledge7"><g transform={`translate(${sl.x} 0)`}><Lit rimPx={2} core={10}>
-          <Sledge w={820} />
-          <path d="M -440 -66 Q -620 -20 -760 0" stroke="#D8B070" strokeWidth={14} fill="none" />
+          <Sledge w={SLEDGE_W} />
+          <path d={`M ${-SLEDGE_W / 2 - 40} -66 Q ${-SLEDGE_W / 2 - 240} -20 ${-SLEDGE_W / 2 - 420} 0`} stroke="#D8B070" strokeWidth={16} fill="none" />
+          {/* rollers the block comes off */}
+          {[0, 1, 2].map((i) => <path key={i} d={ellipseD(-200 - BLOCK.w / 2 - 120 + i * 90, -18, 22, 18)} fill="#8E5735" />)}
+          {/* fulcrum log */}
+          <path d={ellipseD(bx - BLOCK.w / 2 - 20, -30, 60, 32)} fill="#7A4A2C" />
           <g transform={`translate(${bx} ${by}) rotate(${br})`}><LimestoneBlock /></g>
-          <g transform={`translate(${bx - 380} 0)`}><Lever len={700} ang={lerp(-28, -48, k)} /></g>
-          <g transform={`translate(${bx - 380} 0)`}><g transform="translate(0 -10)"><Lever len={680} ang={lerp(-24, -44, k)} /></g></g>
-          <g transform={`translate(${-900} 0)`}><RopeCoil r={80} /></g>
+          <g transform={`translate(${SLEDGE_W * 0.7} 0)`}><RopeCoil r={90} /></g>
+          <g transform={`translate(${-SLEDGE_W * 1.6} 0)`}><ClayJar h={160} /></g>
         </Lit></g></Plane>
         <Character who="gus" x={S7.gus.x} d={S7.gus.d} pose={gus} name="gus7" />
+        {lever}
       </>
     );
   } else if (id === 'S9') {
     const pour = sm(t, T('wets') - 0.4, T('wets'));
     const wet = sm(t, T('wets'), T('sand') + 0.5);
-    const gh = handPos('gus', gus, 1);
+    const gh = hand('gus', gus, 1);
+    const jr = lerp(10, 80, pour) * Math.PI / 180;
+    const jo: [number, number] = [gh[0] + 20, gh[1] + 40];
+    const mouth = fromBody(cam, [jo[0] + 125 * Math.sin(jr), jo[1] - 125 * Math.cos(jr)], S9.gus.x, S9.gus.d);
+    const frontX = S9.sledge.x - SLEDGE_W / 2 - 40;
+    const gy = project(cam, frontX, 0, S9.sledge.d).y;
+    const land = {x: mouth.x + 16, y: gy - 6};
     main = (
       <>
-        <Plane d={S9.sledge.d + 4} name="sand9"><g transform={`translate(${S9.sledge.x - 600} 0)`}>
-          <WetSand k={wet} w={900} t={t} />
+        <Plane d={S9.sledge.d + 4} name="sand9"><g transform={`translate(${frontX - 90} 0)`}>
+          <WetSand k={wet} w={700} t={t} />
           <SandRidge k={1 - 0.75 * wet} w={300} />
         </g></Plane>
         <Prop x={S9.sledge.x} d={S9.sledge.d} name="sledge9">{blockOnSledge()}</Prop>
         <Character who="gus" x={S9.gus.x} d={S9.gus.d} pose={gus} name="gus9">
-          <g transform={`translate(${gh[0] + 20} ${gh[1] + 40}) rotate(${lerp(10, 100, pour)})`}><ClayJar h={130} /></g>
-          {pour > 0.5 ? <path d={`M ${gh[0] + 120} ${gh[1] + 30} Q ${gh[0] + 190} ${gh[1] + 80} ${gh[0] + 210} 0`} stroke="#7FC4E0" strokeWidth={14} fill="none" strokeDasharray="22 10" strokeDashoffset={-t * 300} opacity={0.9} /> : null}
+          <g transform={`translate(${jo[0]} ${jo[1]}) rotate(${lerp(10, 80, pour)})`}><ClayJar h={130} /></g>
         </Character>
+        {pour > 0.5 ? (
+          <g>
+            <path d={`M ${mouth.x} ${mouth.y} Q ${mouth.x + 30} ${lerp(mouth.y, land.y, 0.4)} ${land.x} ${land.y}`} stroke="#5FA8D0" strokeWidth={20} fill="none" strokeLinecap="round" opacity={0.55} />
+            <path d={`M ${mouth.x} ${mouth.y} Q ${mouth.x + 30} ${lerp(mouth.y, land.y, 0.4)} ${land.x} ${land.y}`} stroke="#9FD8F0" strokeWidth={12} fill="none" strokeDasharray="26 12" strokeDashoffset={-t * 320} />
+            {[0, 1, 2, 3].map((i) => { const ph = (t * 3 + i * 0.25) % 1; return <circle key={i} cx={land.x + (i - 1.5) * 22 * ph} cy={land.y - 24 * Math.sin(ph * Math.PI)} r={6} fill="#BFE6FF" opacity={1 - ph} />; })}
+          </g>
+        ) : null}
       </>
     );
   } else if (id === 'S11') {
     const hi = sm(t, CUTS.S11 + 0.6, CUTS.S11 + 1.2);
     main = (
       <>
-        <Prop x={S11.wall.x} d={S11.wall.d} name="wall11"><TombWall w={1300} h={900} hi={hi} /><g transform="translate(0 80) scale(1.7)"><Plaque text="TOMB OF DJEHUTIHOTEP · ~1880 BC" w={620} /></g></Prop>
+        <Prop x={S11.wall.x} d={S11.wall.d} name="wall11"><TombWall w={1300} h={900} hi={hi} pourX={S11.pour.x} /><g transform={`translate(${S11.pour.x + 40} ${S11.plaque.y}) scale(${S11.plaque.s})`}><Plaque text="TOMB OF DJEHUTIHOTEP · ~1880 BC" w={620} /></g></Prop>
         <Character who="gus" x={S11.gus.x} d={S11.gus.d} pose={gus} name="gus11" />
       </>
     );
@@ -587,24 +705,38 @@ const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: 
       </>
     );
   } else if (id === 'S15') {
-    const pour = sm(t, T('uses') - 0.1, T('wet'));
-    const gh = handPos('gus', gus, -1);
+    // Gus scoops with the UFO cap (held dome-down as a bowl) and tips it: the stream lands just ahead of the runners
+    const tip = sm(t, T('uses') - 0.1, T('wet') + 0.05);
+    const pouring = sm(t, T('uses') + 0.1, T('wet')) * (1 - 0.6 * sm(t, T('sand', 2) + 0.4, CUTS.S16));
+    const gh = hand('gus', gus, 1);
+    const th = lerp(-8, 44, tip);
+    const ks = 0.68;
+    const a = (th * Math.PI) / 180;
+    const lip = fromBody(cam, [gh[0] + 74 * ks * Math.cos(a), gh[1] + 8 + 74 * ks * Math.sin(a)], S15.gus.x, S15.gus.d);
+    const gy = project(cam, S15.front, 0, S15.sledge.d).y; const land = {x: lip.x - 14, y: gy};
     const wet = sm(t, T('wet') - 0.2, T('sand', 2) + 0.3);
-    const glide = (t - CUTS.S15) * S15_GLIDE;
-    const front = S15.sledge.x + 430 + glide;
     main = (
       <>
         <Team15 cam={cam} t={t} frame={frame} />
-        <Plane d={S15.sledge.d + 4} name="sand15"><g transform={`translate(${front + 260} 0)`}><WetSand k={0.35 + 0.65 * wet} w={900} t={t} /></g></Plane>
-        <Prop x={S15.sledge.x + glide} d={S15.sledge.d} name="sledge15"><g transform="scale(-1 1)">{blockOnSledge()}</g></Prop>
-        <Character who="gus" x={S15.gus.x} d={S15.gus.d} pose={gus} name="gus15">
-          <g transform={`translate(${gh[0]} ${gh[1] + 6}) rotate(${-lerp(0, 120, pour)})`}><CapProp s={0.85} flip water={1 - pour * 0.6} /></g>
-          {pour > 0.4 ? <path d={`M ${gh[0] - 50} ${gh[1] + 20} Q ${gh[0] - 110} ${gh[1] + 80} ${gh[0] - 130} 0`} stroke="#7FC4E0" strokeWidth={12} fill="none" strokeDasharray="20 10" strokeDashoffset={-t * 300} opacity={0.9} /> : null}
-        </Character>
+        <Plane d={S15.sledge.d - 4} name="sand15"><g transform={`translate(${S15.front + 220} 0)`}><WetSand k={0.4 + 0.6 * wet} w={700} t={t} /></g></Plane>
+        <Prop x={S15.sledge.x} d={S15.sledge.d} name="sledge15"><g transform="scale(-1 1)">{blockOnSledge()}</g></Prop>
         <Character who="vik" x={S15.vik.x} d={S15.vik.d} pose={vik} name="vik15" cap={<CapHair />}>
-          {([-1, 1] as const).map((sd) => { const h = handPos('vik', vik, sd); return (
+          {([-1, 1] as const).map((sd) => { const h = hand('vik', vik, sd); return (
             <g key={sd} transform={`translate(${h[0]} ${h[1] - 4})`}><path d={rrectD(-24, -14, 48, 30, 5)} fill="#1A807C" /><path d="M -24 -14 L 24 -14" stroke="#11605D" strokeWidth={4} /></g>); })}
         </Character>
+        <Character who="gus" x={S15.gus.x} d={S15.gus.d} pose={gus} name="gus15">
+          <g transform={`translate(${gh[0]} ${gh[1] + 8}) rotate(${th})`}><CapProp s={ks} flip water={1 - 0.5 * pouring} /></g>
+        </Character>
+        {pouring > 0.02 ? (
+          <g opacity={Math.min(1, pouring * 2)}>
+            {(() => { const q = `M ${lip.x} ${lip.y} Q ${lip.x + 6} ${lerp(lip.y, land.y, 0.5)} ${land.x} ${land.y}`; return (<>
+              <path d={q} stroke="#3F86B8" strokeWidth={46} fill="none" strokeLinecap="round" opacity={0.6} />
+              <path d={q} stroke="#8FD0F0" strokeWidth={30} fill="none" strokeLinecap="round" opacity={0.95} />
+              <path d={q} stroke="#E6F7FF" strokeWidth={8} fill="none" strokeLinecap="round" strokeDasharray="34 26" strokeDashoffset={-t * 420} />
+              <ellipse cx={land.x} cy={land.y + 4} rx={70} ry={16} fill="#8FD0F0" opacity={0.7} /></>); })()}
+            {[0, 1, 2, 3, 4, 5].map((i) => { const ph = (t * 3 + i * 0.17) % 1; return <circle key={i} cx={land.x + (i - 2.5) * 40 * ph} cy={land.y - 50 * Math.sin(ph * Math.PI)} r={10} fill="#BFE6FF" opacity={1 - ph} />; })}
+          </g>
+        ) : null}
       </>
     );
   }
@@ -626,7 +758,7 @@ const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: 
       </SetLayers>
       <SetLayers t={t} cam={cam} sun={sun} id={id} sid="ground">
         <GizaGround t={t} tracks={!loop && !count} />
-        <NearProps items={loop ? DRESS_S1 : id === 'S4a' || id === 'S4b' ? DRESS_S4 : DRESS} />
+        <NearProps items={loop ? DRESS_S1 : id === 'S4a' || id === 'S4b' ? DRESS_S4 : id === 'S11' ? [...DRESS, ...DRESS_NEAR] : DRESS} />
       </SetLayers>
       <SetLayers t={t} cam={cam} sun={sun} id={id} sid="main">
         {count ? (
@@ -640,7 +772,7 @@ const GizaScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: 
               </g></Plane>
             ) : null}
             <Prop x={0} d={HAUL.sledgeD - dz} name="sledge8" rim={3} haze={0.04} blur={0.6}>{blockOnSledge(false)}</Prop>
-            {id === 'S8' ? <Plane d={HAUL.sledgeD - dz - 140} name="ridge" haze={0.04} blur={0.6}><SandRidgeFront w={900} h={60} /></Plane> : null}
+            {id === 'S8' ? <Plane d={HAUL.sledgeD - dz - 140} name="ridge" haze={0.04} blur={0.6}><SandRidgeFront w={1000} h={95} /></Plane> : null}
             <RopeTeams cam={cam} t={t} frame={frame} id={id} />
           </>
         ) : main}
@@ -698,7 +830,7 @@ const castAt = (id: string, t: number): {who: Who; x: number; d: number; pose: P
   if (id === 'S1' || id === 'S16') return [{who: 'nik', ...POS12.nik, pose: nikPose(id, t, f)}];
   if (['S2a', 'S2b', 'S6', 'S12'].includes(id)) return [{who: 'vik', ...POS12.vik, pose: vikPose(id, t, f)}];
   if (id === 'S3') return [{who: 'vik', ...S3.vik, pose: vikPose(id, t, f)}];
-  if (id === 'S4a' || id === 'S4b') return [{who: 'vik', ...S4.vik, pose: vikPose(id, t, f)}];
+  if (id === 'S4a') return [{who: 'vik', ...S4.vik, pose: vikPose(id, t, f)}];
   if (id === 'S7') return [{who: 'gus', ...S7.gus, pose: gusPose(id, t, f)}];
   if (id === 'S9') return [{who: 'gus', ...S9.gus, pose: gusPose(id, t, f)}];
   if (id === 'S11') return [{who: 'gus', ...S11.gus, pose: gusPose(id, t, f)}];
@@ -711,12 +843,13 @@ export const facesAt = (t: number): Face[] => {
   const sh = shot12At(t);
   const cam = sh.cam(Math.min(t, sh.to));
   if (sh.id === 'S14') return [{x0: 0.25, x1: 0.95, y0: 0.55, y1: 0.7}];
+  const extra: Face[] = sh.id === 'S15' ? [{x0: 0.3, x1: 0.66, y0: 0.6, y1: 0.83}] : [];
   return castAt(sh.id, t).map((c) => {
     const [hx, hy] = rot([headCenter(c.who)[0], headCenter(c.who)[1] - (c.pose.headNod ?? 0) * 0], c.pose.lean ?? 0);
     const p = project(cam, c.x + hx, hy, c.d);
     const r = SPEC[c.who].headR * p.s * (c.who === 'gus' ? 1.5 : 1.1);
     return {y0: (p.y - r) / H, y1: (p.y + r) / H, x0: (p.x - r) / W, x1: (p.x + r) / W};
-  });
+  }).concat(extra);
 };
 export const captionY = (t0: number, w: number, h: number) => {
   const fs = facesAt(t0);
@@ -738,11 +871,15 @@ export const Pyr12: React.FC = () => {
   const shot = shot12At(t);
   const cam = shot.cam(Math.min(t, shot.to));
   const sun: Sun = shot.id === 'S14' ? S14_LAMP : GIZA_SUN;
+  const isLoop = shot.id === 'S16';
+  const tE = t - T_LAST, fE = f - (FRAMES12 - 1);
   const silent = Boolean((getInputProps() as {silent?: boolean}).silent);
   return (
     <AbsoluteFill style={{background: '#3A4F7A'}}>
-      <GizaScene t={t} frame={f} cam={cam} sun={sun} shot={shot} />
-      <Grade script={shot.id === 'S14' ? {...SCRIPT_GOLDEN, warm: 'rgba(255,170,80,0.08)', vignette: 0.6} : {...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.07)'}} frame={f} grain={0.022} edge={0.8} />
+      {/* S16 replays S1 on S1's own clock (tE = 0 on the last frame), so the last frame equals frame 0 */}
+      <GizaScene t={isLoop ? tE : t} frame={isLoop ? fE : f} cam={cam} sun={sun} shot={isLoop ? SHOTS12[0] : shot} />
+      <Grade script={shot.id === 'S14' ? {...SCRIPT_GOLDEN, warm: 'rgba(255,170,80,0.08)', vignette: 0.6} : {...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.07)'}} frame={isLoop ? fE + 16800 : f} grain={0.022} edge={0.8} />
+      {isLoop ? <Card t={tE + 1} at={0.7} until={9} word={'DID ALIENS BUILD\nTHE PYRAMIDS?'} y={0.09} big size={72} /> : null}
       <Card t={t} at={0} until={CUTS.S2a} word={'DID ALIENS BUILD\nTHE PYRAMIDS?'} y={0.09} big size={72} />
       <Card t={t} at={T('obviously')} until={CUTS.S3} label="The bet" word="VIK'S UFO CAP" y={0.12} />
       <Card t={t} at={T('two') - 0.1} until={CUTS.S5} word={'1 BLOCK ≈ 2.5 t\n≈ 2 SMALL CARS'} y={0.1} size={56} />
@@ -751,7 +888,7 @@ export const Pyr12: React.FC = () => {
       <Card t={t} at={POPS10[4] + 0.2} until={CUTS.S11} word={'WET SAND: 20 VIKS\n· ½ THE CREW ·'} y={0.09} size={56} />
       <Card t={t} at={CUTS.S13 + 0.3} until={CUTS.S14} word={"MERER'S LOGBOOK\n~4,500 YEARS OLD · FOUND 2013"} y={0.1} size={46} />
       <MuseumLabel t={t} at={CUTS.S14 + 0.4} until={CUTS.S15} x={0.5} y={0.14} text="FRIENDS OF KHUFU" />
-      <Captions words={WORDS12} placeAt={(t0, _t1, w, h) => captionY(t0, w, h)} />
+      {t < END12 ? <Captions words={WORDS12} size={68} placeAt={(t0, _t1, w, h) => captionY(t0, w, h)} /> : null}
       {silent ? null : <Audio src={staticFile('vo/12-pyramid-aliens.mp3')} />}
     </AbsoluteFill>
   );
