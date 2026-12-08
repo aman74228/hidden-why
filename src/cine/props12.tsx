@@ -81,40 +81,57 @@ export const Rope: React.FC<{a: [number, number]; b: [number, number]; sag?: num
   );
 };
 
-// ---------- a pyramid (origin = base centre). Lit face right (sun right), shadow face left.
-// casing: smooth white casing on the top third. unfinished: the top third is missing (flat stepped top).
-export const Pyramid: React.FC<{h: number; casing?: boolean; unfinished?: boolean; steps?: number; sx?: number}> = ({h, casing = true, unfinished = false, steps = 9, sx = 0.78}) => {
-  const b = h * sx; // half base
-  const top = unfinished ? h * 0.66 : h; // built height
-  const tb = b * (1 - top / h); // half width at the built top
-  const lit = '#E9B878', shade = '#A9738A', lower = '#D9A56A';
+// ---------- a pyramid (origin = base centre), 3/4 view: shadow face left, sunlit face right (sun right).
+// Khufu: base 230 m, height 147 m, faces ~52° → half-base / height = 0.78. casing: smooth white top third.
+// unfinished: the top third is missing; a ragged stepped top edge with a few loose courses.
+export const PYR_LIT = '#E6CFA0';
+export const PYR_SHADE = mix('#9C7E6A', '#3A4F7A', 0.2);
+export const PYR_CUT = 0.66; // unfinished: built to 66 % of the height
+export const Pyramid: React.FC<{h: number; casing?: boolean; unfinished?: boolean; steps?: number; sx?: number; c?: number}> = ({h, casing = true, unfinished = false, steps = 14, sx = 0.78, c = -0.18}) => {
+  const b = h * sx;
+  const Lp: [number, number] = [-b, 0], F: [number, number] = [c * b, b * 0.05], R: [number, number] = [b, 0], A: [number, number] = [c * b * 0.15, -h];
+  const at = (p: [number, number], k: number): [number, number] => [p[0] + (A[0] - p[0]) * k, p[1] + (A[1] - p[1]) * k];
+  const top = unfinished ? PYR_CUT : 1;
+  const poly = (pts: [number, number][]) => 'M ' + pts.map((p) => `${p[0]} ${p[1]}`).join(' L ') + ' Z';
+  const faces = (k0: number, k1: number, cl: string, cs: string, o = 1) => (
+    <g opacity={o}>
+      <path d={poly([at(Lp, k0), at(F, k0), at(F, k1), at(Lp, k1)])} fill={cs} />
+      <path d={poly([at(F, k0), at(R, k0), at(R, k1), at(F, k1)])} fill={cl} />
+    </g>
+  );
   return (
     <g>
-      {/* shadow face (left) + lit face (right): apex slightly right of centre gives two visible faces */}
-      <path d={`M ${-b} 0 L ${-tb + b * 0.06} ${-top} L ${tb + b * 0.06} ${-top} L ${b * 0.12} 0 Z`} fill={shade} />
-      <path d={`M ${b * 0.12} 0 L ${tb + b * 0.06} ${-top} L ${tb} ${-top} L ${b} 0 Z`} fill={lit} />
-      <path d={`M ${b * 0.12} 0 L ${tb + b * 0.06} ${-top} L ${tb} ${-top} L ${b} 0 Z`} fill={lower} opacity={0.35} />
-      {/* stepped courses (the rough core) */}
-      {Array.from({length: steps}).map((_, i) => {
-        const y = -top * ((i + 1) / (steps + 1));
-        const hw = b * (1 + y / h);
-        return <path key={i} d={`M ${-hw} ${y} L ${hw} ${y}`} stroke="#8E5E6A" strokeWidth={Math.max(3, h * 0.006)} opacity={0.35} />;
+      {faces(0, top, PYR_LIT, PYR_SHADE)}
+      {/* faint course lines */}
+      {Array.from({length: Math.floor(steps * top)}).map((_, i) => {
+        const k = (i + 1) / steps;
+        const l = at(Lp, k), f = at(F, k), r = at(R, k);
+        return <path key={i} d={`M ${l[0]} ${l[1]} L ${f[0]} ${f[1]} L ${r[0]} ${r[1]}`} stroke="#7E6656" strokeWidth={Math.max(2, h * 0.004)} fill="none" opacity={0.16} />;
       })}
-      {casing && !unfinished ? (
-        <g>
-          <path d={`M ${-b * 0.34} ${-h * 0.66} L ${b * 0.06} ${-h} L ${b * 0.12 + b * 0.02} ${-h * 0.66} Z`} fill="#D8CCC4" />
-          <path d={`M ${b * 0.14} ${-h * 0.66} L ${b * 0.06} ${-h} L ${b * 0.34} ${-h * 0.66} Z`} fill="#FBF3E4" />
-        </g>
-      ) : null}
+      {/* lit edge on the front arris */}
+      <path d={`M ${F[0]} ${F[1]} L ${at(F, top)[0]} ${at(F, top)[1]}`} stroke="#FFF1D0" strokeWidth={Math.max(2, h * 0.006)} opacity={0.55} />
+      {casing && !unfinished ? faces(0.667, 1, '#FBF4E6', mix('#CFC2B4', '#3A4F7A', 0.14)) : null}
       {unfinished ? (
-        // flat top platform with step blocks (where the beamed block lands)
         <g>
-          <path d={`M ${-tb + b * 0.06} ${-top} L ${tb} ${-top} L ${tb * 0.9} ${-top - h * 0.03} L ${-tb * 0.85 + b * 0.06} ${-top - h * 0.03} Z`} fill="#F0C68A" />
-          {[-0.55, -0.1, 0.35].map((u, i) => <path key={i} d={rrectD(tb * u - h * 0.035, -top - h * 0.03 - h * 0.05, h * 0.07, h * 0.05, 4)} fill={i === 1 ? '#E8D9B5' : '#D9B888'} />)}
+          {/* ragged stepped top: loose top-course blocks along both upper edges */}
+          {[0.06, 0.2, 0.34, 0.5, 0.66, 0.82].map((u, i) => {
+            const l = at(Lp, top), f = at(F, top), r = at(R, top);
+            const p = u < 0.5 ? [l[0] + (f[0] - l[0]) * (u / 0.5), l[1] + (f[1] - l[1]) * (u / 0.5)] : [f[0] + (r[0] - f[0]) * ((u - 0.5) / 0.5), f[1] + (r[1] - f[1]) * ((u - 0.5) / 0.5)];
+            const bw = h * 0.07, bh = h * (i % 2 ? 0.03 : 0.045);
+            return <path key={i} d={rrectD(p[0] - bw / 2, p[1] - bh, bw, bh + 2, 3)} fill={u < 0.5 ? PYR_SHADE : i % 2 ? '#EAD6AA' : PYR_LIT} />;
+          })}
         </g>
       ) : null}
     </g>
   );
+};
+export const pyrTop = (h: number, sx = 0.78, c = -0.18) => {
+  // screen-local point on the unfinished top edge where the beamed block lands (front corner, built height)
+  const b = h * sx;
+  const F: [number, number] = [c * b, b * 0.05], A: [number, number] = [c * b * 0.15, -h];
+  const k = PYR_CUT;
+  const lx = -b + (A[0] + b) * k, rx = b + (A[0] - b) * k;
+  return {x: F[0] + (A[0] - F[0]) * k, y: F[1] + (A[1] - F[1]) * k, w: rx - lx};
 };
 
 // ---------- the Nile with a wooden cargo boat under sail (Merer's boat). Origin = water line centre ----------
@@ -412,37 +429,94 @@ export const ChamberWall: React.FC<{w?: number; h?: number}> = ({w = 3600, h = 1
     </g>
   );
 };
-// red-ochre graffiti: cartouche-style gang mark (origin = centre)
+// red-ochre graffiti: Khufu cartouche (hatched circle, quail chick, horned viper, quail chick) + tally strokes
+const Quail: React.FC<{x: number; c: string}> = ({x, c}) => (
+  <g transform={`translate(${x} 0)`}>
+    <path d="M -26 30 Q -34 -10 -4 -18 Q 4 -40 20 -34 Q 30 -28 24 -16 L 34 -14 L 24 -8 Q 30 20 6 30 Z" fill={c} />
+    <path d="M -8 30 L -12 48 M 8 30 L 12 48" stroke={c} strokeWidth={6} strokeLinecap="round" />
+  </g>
+);
 export const GangMark: React.FC<{s?: number; reveal?: number}> = ({s = 1, reveal = 1}) => {
   const red = '#B8402A';
   return (
     <g transform={`scale(${s})`} opacity={reveal}>
-      <path d={ellipseD(0, 0, 230, 90)} fill="none" stroke={red} strokeWidth={14} opacity={0.9} />
-      <path d="M -250 96 L 250 96" stroke={red} strokeWidth={12} opacity={0.85} />
-      {/* signs inside: a circle (sun disk), a bird, wavy water, a reed */}
-      <path d={circleD(-140, 0, 30)} fill="none" stroke={red} strokeWidth={10} />
-      <path d="M -70 30 Q -60 -40 -20 -36 Q 10 -34 4 -8 Q 30 -4 34 20 Z" fill={red} opacity={0.9} />
-      <path d="M 60 -20 q 15 -14 30 0 t 30 0 M 60 10 q 15 -14 30 0 t 30 0" stroke={red} strokeWidth={9} fill="none" />
-      <path d="M 170 40 L 175 -50 M 175 -50 q 20 10 6 30" stroke={red} strokeWidth={9} fill="none" strokeLinecap="round" />
-      {/* drips / rough brush */}
-      <path d="M -200 70 l 2 30 M 100 86 l 2 22" stroke={red} strokeWidth={6} opacity={0.7} />
+      <path d={ellipseD(0, 0, 250, 92)} fill="none" stroke={red} strokeWidth={14} opacity={0.92} />
+      <path d="M 262 -70 L 262 70" stroke={red} strokeWidth={14} opacity={0.9} />
+      {/* hatched circle (kh) */}
+      <path d={circleD(-170, 0, 34)} fill="none" stroke={red} strokeWidth={9} />
+      {[-18, -6, 6, 18].map((y) => <path key={y} d={`M ${-170 - Math.sqrt(34 * 34 - y * y) + 4} ${y} L ${-170 + Math.sqrt(34 * 34 - y * y) - 4} ${y}`} stroke={red} strokeWidth={5} />)}
+      <Quail x={-80} c={red} />
+      {/* horned viper (f) */}
+      <path d="M 0 22 Q 20 6 40 20 Q 60 34 80 16 Q 88 8 84 -4 L 96 -6" stroke={red} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <path d="M 82 -6 L 78 -22 M 90 -6 L 92 -22" stroke={red} strokeWidth={5} strokeLinecap="round" />
+      <Quail x={170} c={red} />
+      {/* tally strokes */}
+      {[0, 1, 2].map((k) => <path key={k} d={`M ${320 + k * 26} -46 L ${316 + k * 26} 46`} stroke={red} strokeWidth={10} strokeLinecap="round" opacity={0.85} />)}
+      <path d="M -220 84 l 2 26 M 110 90 l 2 20" stroke={red} strokeWidth={5} opacity={0.6} />
     </g>
   );
 };
-// oil lamp (origin = base), flame flickers with t
+// small clay oil lamp: shallow boat-shaped dish, pinched spout to the right, flame on the spout (origin = base)
 export const OilLamp: React.FC<{t: number; s?: number}> = ({t, s = 1}) => {
   const f = 1 + 0.12 * Math.sin(t * 17) + 0.08 * Math.sin(t * 29 + 1);
   return (
     <g transform={`scale(${s})`}>
-      <path d="M -60 0 Q -70 -40 -20 -46 L 50 -44 Q 80 -40 70 -14 Q 40 4 -60 0 Z" fill="#B8693A" />
-      <path d="M 50 -44 Q 90 -60 96 -40 L 70 -26 Z" fill="#9A5A34" />
-      <g transform={`translate(92 -54) scale(${f})`}>
-        <path d="M 0 0 Q -14 -20 0 -50 Q 14 -20 0 0 Z" fill="#FFB547" />
-        <path d="M 0 -4 Q -6 -16 0 -32 Q 6 -16 0 -4 Z" fill="#FFF4C4" />
+      <path d="M -46 -14 Q -50 6 -10 8 Q 30 8 52 -10 L 60 -18 Q 30 -22 -46 -14 Z" fill="#A85E34" />
+      <path d="M -44 -15 Q 0 -24 58 -19 Q 30 -12 -44 -11 Z" fill="#C97A46" />
+      <path d={ellipseD(-6, -16, 26, 4)} fill="#3A2420" opacity={0.6} />
+      <g transform={`translate(58 -20) scale(${f})`}>
+        <path d="M 0 0 Q -9 -14 0 -34 Q 9 -14 0 0 Z" fill="#FFB547" />
+        <path d="M 0 -3 Q -4 -11 0 -22 Q 4 -11 0 -3 Z" fill="#FFF4C4" />
       </g>
     </g>
   );
 };
+// rolled papyrus in a hand (origin = grip)
+export const ScrollRoll: React.FC = () => (
+  <g transform="rotate(-20)">
+    <path d={rrectD(-14, -60, 28, 120, 12)} fill="#E8D29A" />
+    <path d={rrectD(-14, -60, 10, 120, 6)} fill="#C9AE70" />
+    <path d="M -14 -8 L 14 -8" stroke="#B8402A" strokeWidth={5} />
+  </g>
+);
+
+// ---------- sledge seen head-on (front toward the camera); origin = ground centre ----------
+export const SledgeFront: React.FC<{w?: number}> = ({w = 760}) => (
+  <g>
+    <ellipse cx={0} cy={8} rx={w * 0.6} ry={36} fill={SHADE} opacity={0.3} />
+    {/* deck */}
+    <path d={rrectD(-w / 2, -150, w, 46, 10)} fill="#8E5735" />
+    <path d={rrectD(-w / 2, -150, w, 14, 7)} fill="#B97A48" />
+    {[-1, 1].map((sd) => (
+      <g key={sd}>
+        {/* runner: tall plank with a curled-up front tip */}
+        <path d={`M ${sd * w * 0.36 - 36} 0 L ${sd * w * 0.36 + 36} 0 L ${sd * w * 0.36 + 36} -150 L ${sd * w * 0.36 - 36} -150 Z`} fill={sd > 0 ? '#B97A48' : '#8E5735'} />
+        <path d={`M ${sd * w * 0.36 - 36} -150 Q ${sd * w * 0.36} -250 ${sd * w * 0.36 + 36} -150 Z`} fill={sd > 0 ? '#C98A55' : '#9A6038'} />
+        <path d={`M ${sd * w * 0.36 + (sd > 0 ? 30 : -36)} 0 L ${sd * w * 0.36 + (sd > 0 ? 36 : -30)} 0 L ${sd * w * 0.36 + (sd > 0 ? 36 : -30)} -150 Z`} fill="#FFE0A8" opacity={sd > 0 ? 0.5 : 0} />
+      </g>
+    ))}
+    {/* rope lashing on the front cross-beam */}
+    <path d={`M ${-w * 0.42} -124 L ${w * 0.42} -124`} stroke="#D8B070" strokeWidth={14} strokeDasharray="22 10" />
+  </g>
+);
+// dry-sand ridge piled in front of the runners (head-on), h = ridge height; lit edge on top
+export const SandRidgeFront: React.FC<{w?: number; h?: number; k?: number}> = ({w = 900, h = 60, k = 1}) => (
+  k <= 0 ? null : (
+    <g>
+      <path d={`M ${-w / 2} 0 Q ${-w * 0.3} ${-h * k} 0 ${-h * k} Q ${w * 0.3} ${-h * k} ${w / 2} 0 Z`} fill="#D9A866" />
+      <path d={`M ${-w * 0.42} ${-h * 0.35 * k} Q ${-w * 0.25} ${-h * k} 0 ${-h * k} Q ${w * 0.25} ${-h * k} ${w * 0.42} ${-h * 0.35 * k}`} stroke="#FFF1CC" strokeWidth={16} fill="none" />
+      <path d={`M ${-w / 2} 0 Q ${-w * 0.3} ${-h * 0.4 * k} 0 ${-h * 0.45 * k} Q ${w * 0.3} ${-h * 0.4 * k} ${w / 2} 0 Z`} fill="#C99A5E" opacity={0.5} />
+      {Array.from({length: 14}).map((_, i) => <circle key={i} cx={-w * 0.45 + rnd(i) * w * 0.9} cy={-rnd(i + 3) * h * 0.8 * k} r={6} fill="#B98A50" opacity={0.6} />)}
+    </g>
+  )
+);
+// Vik's hair flattened by the cap (head space, origin = head centre)
+export const CapHair: React.FC = () => (
+  <g>
+    <path d="M -54 -20 Q -56 -62 0 -64 Q 56 -62 54 -20 Q 30 -36 0 -36 Q -30 -36 -54 -20 Z" fill="#2B2244" />
+    <path d="M -50 -30 Q 0 -44 50 -30" stroke="#4A3E6A" strokeWidth={5} fill="none" opacity={0.8} />
+  </g>
+);
 
 // ---------- sand ridge piled in front of a sledge's runners (origin = ground at the sledge front) ----------
 export const SandRidge: React.FC<{k: number; w?: number}> = ({k, w = 260}) => (

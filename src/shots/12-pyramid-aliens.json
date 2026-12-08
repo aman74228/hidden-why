@@ -1,0 +1,279 @@
+{
+ "slug": "12-pyramid-aliens",
+ "title": "Did Aliens Build the Pyramids?",
+ "audio": "vo/12-pyramid-aliens.mp3",
+ "kind": "cine",
+ "note": "Audio-only shot list for scripts/mix.py and QA; the visuals are src/cine/scenes/Pyr12.tsx (same cut times, plan12.ts).",
+ "payoffHold": 0.12,
+ "shots": [
+  {
+   "id": "S1",
+   "duration": 2.32,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 0
+    },
+    {
+     "name": "press-thump",
+     "at": 1.4,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "nik"
+   ]
+  },
+  {
+   "id": "S2a",
+   "duration": 1.2,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "pop-soft",
+     "at": 0.261,
+     "gain": -4
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S2b",
+   "duration": 1.92,
+   "set": "giza12",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S3",
+   "duration": 2.28,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "metal-ting",
+     "at": 2.067
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S4a",
+   "duration": 1.73,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "footsteps-stone",
+     "at": 0.1,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S4b",
+   "duration": 1.7,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "gate-creak",
+     "at": 0.2,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S5",
+   "duration": 2.35,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "counter-tick",
+     "at": 0.2
+    }
+   ],
+   "onScreen": []
+  },
+  {
+   "id": "S6",
+   "duration": 2.29,
+   "set": "giza12",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S7",
+   "duration": 2.75,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "gate-creak",
+     "at": 0.5,
+     "gain": -4
+    },
+    {
+     "name": "press-thump",
+     "at": 2.051
+    }
+   ],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S8",
+   "duration": 3.84,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "coin-scrape",
+     "at": 0.3,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S9",
+   "duration": 2.12,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "water-splash",
+     "at": 1.191
+    }
+   ],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S10",
+   "duration": 2.49,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "pop-soft",
+     "at": 0.25,
+     "gain": -4
+    },
+    {
+     "name": "pop-soft",
+     "at": 0.53,
+     "gain": -4
+    },
+    {
+     "name": "pop-soft",
+     "at": 0.81,
+     "gain": -4
+    },
+    {
+     "name": "pop-soft",
+     "at": 1.09,
+     "gain": -4
+    },
+    {
+     "name": "pop-soft",
+     "at": 1.37,
+     "gain": -4
+    }
+   ],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S11",
+   "duration": 2.96,
+   "set": "giza12",
+   "sfx": [],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S12",
+   "duration": 2.07,
+   "set": "giza12",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S13",
+   "duration": 4.28,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "paper-rustle",
+     "at": 0.25,
+     "gain": -4
+    }
+   ],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S14",
+   "duration": 3.56,
+   "set": "giza12",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "nik"
+   ]
+  },
+  {
+   "id": "S15",
+   "duration": 3.86,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "water-splash",
+     "at": 2.464,
+     "gain": -4
+    },
+    {
+     "name": "ding",
+     "at": 3.214
+    }
+   ],
+   "onScreen": [
+    "gus",
+    "vik"
+   ]
+  },
+  {
+   "id": "S16",
+   "duration": 2.528,
+   "set": "giza12",
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 0.6,
+     "gain": -6
+    }
+   ],
+   "onScreen": [
+    "nik"
+   ]
+  }
+ ]
+}

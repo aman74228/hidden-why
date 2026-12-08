@@ -3,7 +3,7 @@
 //   palms 36 · quarry face 26 · work area 0–12 · foreground sand grains < 0
 // Reuses the ancient strand's Dunes / Palms / SAND (import only; Workshop.tsx is read-only).
 import React from 'react';
-import {H, W, project} from '../camera';
+import {H, W, project, scaleAt} from '../camera';
 import {Plane, useStage} from '../Stage';
 import {Ground, Tufts} from '../ground';
 import {Dust, GodRays, Lit, SunDisk} from '../light';
@@ -37,17 +37,31 @@ export const GizaSky: React.FC = () => {
   );
 };
 
-// the three Giza pyramids (Khufu = hero, largest; Khafre; Menkaure). Hero can be the unfinished stepped top.
-export const GizaPyramids: React.FC<{unfinished?: boolean}> = ({unfinished}) => (
-  <g>
-    <rect x={-60000} y={-2} width={120000} height={6000} fill="#E7B47A" />
-    <g transform={`translate(${HERO.x - HERO.h * 2.55} 0)`}><Pyramid h={HERO.h * 0.62} sx={0.8} casing={false} /></g>
-    <g transform={`translate(${HERO.x - HERO.h * 1.6} 0)`}><Pyramid h={HERO.h * 0.9} sx={0.8} casing={false} /></g>
-    <g transform={`translate(${HERO.x} 0)`}><Pyramid h={HERO.h} sx={HERO.sx} casing unfinished={unfinished} steps={12} /></g>
-    {/* soft haze band at the pyramid feet */}
-    <rect x={-60000} y={-HERO.h * 0.12} width={120000} height={HERO.h * 0.12} fill="#FFD9A6" opacity={0.35} />
-  </g>
-);
+// the three Giza pyramids. Khufu (hero) at depth DEPTH12.pyr; Khafre + Menkaure smaller and hazier behind.
+// `at` = Khufu's screen-x fraction (default: S1's solved world x); the hero can be the unfinished stepped top.
+const PYR_BACK = 15000;
+export const GizaPyramids: React.FC<{unfinished?: boolean; at?: number; hScale?: number}> = ({unfinished, at, hScale = 1}) => {
+  const {cam} = useStage();
+  const s0 = scaleAt(cam, DEPTH12.pyr), s1 = scaleAt(cam, PYR_BACK);
+  const hx = at === undefined ? HERO.x : cam.cx + (at * W - W / 2) / s0;
+  const hxS = W / 2 + (hx - cam.cx) * s0; // hero screen x
+  const back = (f: number) => cam.cx + (hxS - f * W - W / 2) / s1;
+  const h = HERO.h * hScale;
+  return (
+    <>
+      <Plane d={PYR_BACK} name="pyrB" haze={0.5}>
+        <rect x={-90000} y={-2} width={180000} height={9000} fill="#E7B47A" />
+        <g transform={`translate(${back(0.62)} 0)`}><Pyramid h={h * 0.62} casing={false} /></g>
+        <g transform={`translate(${back(0.36)} 0)`}><Pyramid h={h * 1.02} casing /></g>
+      </Plane>
+      <Plane d={DEPTH12.pyr} name="pyr" haze={0.3}>
+        <rect x={-60000} y={-2} width={120000} height={6000} fill="#E7B47A" />
+        <g transform={`translate(${hx} 0)`}><Pyramid h={h} casing unfinished={unfinished} /></g>
+        <rect x={-60000} y={-h * 0.1} width={120000} height={h * 0.1} fill="#FFD9A6" opacity={0.3} />
+      </Plane>
+    </>
+  );
+};
 
 // sand ripples + sledge tracks on the ground (projected world lines)
 export const SandRipples: React.FC<{dMin?: number; dMax?: number; n?: number; seed?: number}> = ({dMin = -200, dMax = 2600, n = 60, seed = 0}) => {
@@ -97,16 +111,21 @@ export const FgGrainsScreen: React.FC<{side?: 'L' | 'R' | 'both'; n?: number; y0
   </g>
 );
 
+const BoatAt: React.FC<{t: number; at?: number}> = ({t, at}) => {
+  const {cam} = useStage();
+  const x = at === undefined ? POS12.boat.x : cam.cx + (at * W - W / 2) / scaleAt(cam, POS12.nile.d);
+  return <g transform={`translate(${x} 30)`}><NileBoat t={t} /></g>;
+};
 // the far + mid layers every exterior shot shares
-export const GizaFar: React.FC<{t: number; unfinished?: boolean; rays?: number; boat?: boolean; quarry?: boolean}> = ({t, unfinished, rays = 0.16, boat = true, quarry = true}) => (
+export const GizaFar: React.FC<{t: number; unfinished?: boolean; rays?: number; boat?: boolean; quarry?: boolean; pyrAt?: number; pyrScale?: number; boatAt?: number}> = ({t, unfinished, rays = 0.16, boat = true, pyrAt, pyrScale, boatAt}) => (
   <>
     <GizaSky />
     <SunDisk r={80} />
-    <Plane d={DEPTH12.pyr} name="pyr" haze={0.32}><GizaPyramids unfinished={unfinished} /></Plane>
+    <GizaPyramids unfinished={unfinished} at={pyrAt} hScale={pyrScale} />
     <Plane d={DEPTH12.dunes} name="dunes" haze={0.22}><Dunes /></Plane>
     <Plane d={POS12.nile.d} name="nile" haze={0.18}>
       <Nile t={t} />
-      {boat ? <g transform={`translate(${POS12.boat.x} 30)`}><NileBoat t={t} /></g> : null}
+      {boat ? <BoatAt t={t} at={boatAt} /> : null}
     </Plane>
     <GodRays n={8} o={rays} len={2600} />
   </>
@@ -128,11 +147,13 @@ export const GizaGround: React.FC<{t: number; quarry?: boolean; tracks?: boolean
 );
 
 // near-layer dressing: rope coils, water jars, timber levers (each placed in world x/d)
-export const NearProps: React.FC<{items: {k: 'rope' | 'jar' | 'jar2' | 'lever'; x: number; d: number; s?: number; a?: number}[]}> = ({items}) => (
+export const NearProps: React.FC<{items: {k: 'rope' | 'jar' | 'jar2' | 'lever'; x?: number; fx?: number; d: number; s?: number; a?: number}[]}> = ({items}) => {
+  const {cam} = useStage();
+  return (
   <>
     {[...items].sort((a, b) => b.d - a.d).map((it, i) => (
       <Plane key={i} d={it.d} name={`np${i}`}>
-        <g transform={`translate(${it.x} 0) scale(${it.s ?? 1})`}>
+        <g transform={`translate(${it.fx !== undefined ? cam.cx + (it.fx * W - W / 2) / scaleAt(cam, it.d) : it.x ?? 0} 0) scale(${it.s ?? 1})`}>
           <Lit rimPx={2} core={8}>
             {it.k === 'rope' ? <RopeCoil r={90} /> : it.k === 'jar' ? <ClayJar h={160} /> : it.k === 'jar2' ? <ClayJar h={120} c="#C77D48" tilt={-4} /> : <g transform="translate(0 -8)"><Lever len={620} ang={it.a ?? -8} /></g>}
           </Lit>
@@ -140,6 +161,7 @@ export const NearProps: React.FC<{items: {k: 'rope' | 'jar' | 'jar2' | 'lever'; 
       </Plane>
     ))}
   </>
-);
+  );
+};
 
 export const GizaDust: React.FC = () => <Dust n={50} dMin={100} dMax={1600} />;
