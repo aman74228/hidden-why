@@ -1,0 +1,77 @@
+{
+ "engine": "elevenlabs",
+ "model_id": "eleven_v4",
+ "gap_s": 0.32,
+ "total_s": 46.47,
+ "words": 115,
+ "wpm": 148.7,
+ "longest_pause_alignment": [
+  0.45,
+  "Giza.",
+  "Inside",
+  36.49
+ ],
+ "longest_silence_measured": [
+  0.45,
+  41.51
+ ],
+ "pauses_over_0_4": [
+  [
+   0.45,
+   "Giza.",
+   "Inside",
+   36.49
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "start": 0.0,
+   "end": 2.36
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "start": 2.54,
+   "end": 5.582
+  },
+  {
+   "id": "03_nar",
+   "voice": "Narrator",
+   "start": 5.762,
+   "end": 13.796
+  },
+  {
+   "id": "04_vik",
+   "voice": "Vik",
+   "start": 13.976,
+   "end": 16.079
+  },
+  {
+   "id": "05_nar",
+   "voice": "Narrator",
+   "start": 16.259,
+   "end": 30.234
+  },
+  {
+   "id": "06_vik",
+   "voice": "Vik",
+   "start": 30.414,
+   "end": 32.353
+  },
+  {
+   "id": "07_nar",
+   "voice": "Narrator",
+   "start": 32.533,
+   "end": 43.826
+  },
+  {
+   "id": "08_nar",
+   "voice": "Narrator",
+   "start": 44.023,
+   "end": 46.463
+  }
+ ],
+ "payoff_gap": "0.017 s silence inserted after line 15 -> measured gap 0.45 s"
+}

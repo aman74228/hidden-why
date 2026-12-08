@@ -493,7 +493,8 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 // `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
 // `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
 // sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1}) => {
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear}) => {
+  // `headwear` (opt-in): drawn in head space after the head (origin = head centre), e.g. Short #12's UFO cap. Default none.
   // `cuff` (opt-in): cuff width/length scale; default 1 = the approved look. Short #11 passes 0.6 for Vik (cuff <= hand width).
   const S = SPEC[who];
   const pal = PAL[who] as Record<string, string>;
@@ -665,6 +666,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
           {torso}
           <g transform={`translate(0 ${S.neckY + nod - (pose.shrug ?? 0) * 0.8}) rotate(${pose.headTilt ?? 0}) translate(0 ${-S.headUp})`}>
             <Head who={who} pose={pose} />
+            {headwear}
           </g>
           {mid}
           {arms.filter((a) => a.z >= -0.25).map((a) => a.el)}

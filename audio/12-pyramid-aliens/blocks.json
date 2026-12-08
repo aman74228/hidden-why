@@ -1,0 +1,83 @@
+{
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "use_speaker_boost": true
+ },
+ "note": "Brief #12 eleven_v4 text sent exactly, grouped by consecutive speaker; line 16 is its own block so the payoff gap after line 15 can be set to 0.45 s. Charlie for every voice (free plan).",
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "text": "[amazed] Did aliens build the pyramids?",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "text": "[scoffs] Obviously. [smug] Humans couldn't lift that!",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "id": "03_nar",
+   "voice": "Narrator",
+   "text": "[playful] He bets his UFO cap on it. [amused] Each block weighs as much as two small cars. [impressed] And there are over two million of them.",
+   "lines": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "04_vik",
+   "voice": "Vik",
+   "text": "[smug] See? Tractor beams!",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "id": "05_nar",
+   "voice": "Narrator",
+   "text": "[calm] Gus loads a block onto a wooden sledge. [strained] On dry sand, it takes forty Viks to drag it. [calm] Then Gus wets the sand. [amazed] Twenty Viks. Half the crew. [curious] Egyptians even painted this trick on a tomb wall.",
+   "lines": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "06_vik",
+   "voice": "Vik",
+   "text": "[nervous] Then the aliens taught them!",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "id": "07_nar",
+   "voice": "Narrator",
+   "text": "[calm] Gus unrolls the logbook of Merer, who shipped stones to Giza. [impressed] Inside the pyramid, the crews even signed their names. [deadpan] Vik's UFO cap? Gus uses it to wet the sand.",
+   "lines": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "08_nar",
+   "voice": "Narrator",
+   "text": "[curious] So next time someone asks you…",
+   "lines": [
+    16
+   ]
+  }
+ ]
+}
