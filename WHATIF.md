@@ -72,7 +72,7 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 
 ## Audio (since Dec 9 2026)
 - **Own music per Short**, matched to its mood (playful, suspense, wonder…), never reused back to back. Source: Openverse. **CC0 or CC BY** allowed for music (no NC, no ND, no SA); CC BY needs a credit line in the description and an entry in public/sfx/credits.json.
-- Music stays mild: −25 LUFS (~11 dB under the voice), ducked a further 3 dB under speech, no mid-video dips.
+- Music stays mild (since Dec 9 v2): integrated −29 LUFS (~15 dB under the voice), −31 LUFS under speech, never louder than −27 LUFS between lines (2 dB duck swing, 150 ms attack / 400 ms release, no pumping). EQ on the music, always on: high-pass at 100 Hz, −4 dB bell at 2.5 kHz (Q ~0.8), plus the −4 dB high shelf under speech. No mid-video dips. Check: the quietest 5% of the mix's momentary loudness is ≤ −28 LUFS (gap loudness). With a 2 dB swing, integrated ≈ the under-speech level, so the gap check wins: Short #12 needed −33 integrated / −33 under speech / −31.7 between lines to reach −28.1.
 - **SFX are original**, made with Earshot (github.com/Leonxlnx/earshot; MCP + Claude Code plugin; listen/measure every cue). Library CC0 sounds only as a fallback. Still no whooshes.
 - Each brief has an audio plan: 3 music picks with links and audition rules, plus an SFX spot sheet (shot, anchor word/frame, cue, level). Claude Code places cues from the VO timestamps.
 - Run Claude Code **locally** for audio sourcing (Freesound and Jamendo block the cloud machine).

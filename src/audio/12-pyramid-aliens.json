@@ -4,7 +4,14 @@
   "lufs": -25,
   "fadeOut": false,
   "shelfUnderSpeechDb": -4,
-  "shelfHz": 1000
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "integrated": -33,
+  "floor": -36,
+  "duckHold": 0.5
  },
  "replaceShotSfx": true,
  "cues": [
@@ -66,8 +73,8 @@
    "lufs": -25
   },
   {
-   "name": "stone clicks accelerating (S5 counter)",
-   "file": "public/sfx/pyr12/stone-clicks.wav",
+   "name": "limestone clacks accelerating (S5 counter)",
+   "file": "public/sfx/pyr12/stone-clacks.wav",
    "at": 11.33,
    "lufs": -27,
    "dur": 2.35,

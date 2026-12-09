@@ -450,7 +450,7 @@
   "source": "original (Earshot)",
   "file": "pyr12/cap-slap.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "build: hit/metal + heavy_drop/floor",
+  "recipe": "make: \"thin metal bowl slapped onto a stone slab, short, bright\" -> hit/metal, take 2 of 3 (Dec 9 v2)",
   "license": "original (Earshot)"
  },
  {
@@ -470,11 +470,11 @@
   "license": "original (Earshot)"
  },
  {
-  "name": "pyr12-stone-clicks",
+  "name": "pyr12-stone-clacks",
   "source": "original (Earshot)",
-  "file": "pyr12/stone-clicks.wav",
+  "file": "pyr12/stone-clacks.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "make: tick/wood + step/stone transients, 22 hits accelerating",
+  "recipe": "make: step/stone transients (70 ms), 3 takes, assembled as ~20 accelerating limestone clacks, no wood (Dec 9 v2)",
   "license": "original (Earshot)"
  },
  {

@@ -5,10 +5,13 @@
  },
  "music": {
   "file": "public/sfx/pyr12/music.mp3",
-  "lufs": -28.5,
-  "under_speech_lufs": -28.6,
-  "between_lines_lufs": -24.7,
-  "true_peak_dbtp": -15.0
+  "lufs": -33.0,
+  "under_speech_lufs": -33.0,
+  "between_lines_lufs": -31.7,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -20.2,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duck_db": 2
  },
  "cues": [
   {
@@ -51,10 +54,10 @@
    "name": "cap slap on the block (S3)",
    "file": "public/sfx/pyr12/cap-slap.wav",
    "at_s": 7.067,
-   "len_s": 1.53,
+   "len_s": 0.52,
    "target_lufs": -22,
    "kind": "one-shot (max momentary)",
-   "measured_lufs": -22.2
+   "measured_lufs": -23.2
   },
   {
    "name": "shoe scuffs slipping on sand (S4a)",
@@ -75,13 +78,13 @@
    "measured_lufs": -25.0
   },
   {
-   "name": "stone clicks accelerating (S5 counter)",
-   "file": "public/sfx/pyr12/stone-clicks.wav",
+   "name": "limestone clacks accelerating (S5 counter)",
+   "file": "public/sfx/pyr12/stone-clacks.wav",
    "at_s": 11.333,
    "len_s": 2.35,
    "target_lufs": -27,
    "kind": "one-shot (max momentary)",
-   "measured_lufs": -27.5
+   "measured_lufs": -27.0
   },
   {
    "name": "saucer hum swell (S6)",
@@ -241,7 +244,7 @@
    "cap slap on the block (S3)": "public/sfx/pyr12/cap-slap.wav",
    "shoe scuffs slipping on sand (S4a)": "public/sfx/pyr12/sand-scuff.wav",
    "balance creak + two clunks (S4b)": "public/sfx/pyr12/scale-creak.wav",
-   "stone clicks accelerating (S5 counter)": "public/sfx/pyr12/stone-clicks.wav",
+   "limestone clacks accelerating (S5 counter)": "public/sfx/pyr12/stone-clacks.wav",
    "saucer hum swell (S6)": "public/sfx/pyr12/saucer-hum.wav",
    "lever creak + block thump on timber (S7)": "public/sfx/pyr12/lever-thump.wav",
    "sledge drag on dry sand + rope creaks + steps (S8)": "public/sfx/pyr12/sledge-drag-dry.wav",
@@ -268,18 +271,19 @@
  "checks_offending_seconds": [],
  "checks": {
   "sfx_windows_within_6dB_of_voice": 0,
-  "music_min_short_term_lufs": -28.7,
-  "music_floor_lufs": -29.0,
+  "music_min_short_term_lufs": -33.3,
+  "music_floor_lufs": -36,
   "music_floor_ok": true
  },
  "mix": {
   "lufs": -13.9,
   "true_peak_dbtp": -0.9,
-  "seconds": 46.467
+  "seconds": 46.467,
+  "momentary_p5_lufs": -28.1
  },
  "peak_check": {
   "voice_peak_dbfs": -1.5,
-  "music_peak_dbfs": -15.0,
+  "music_peak_dbfs": -20.2,
   "sfx_peak_dbfs": -8.8,
   "rain_peak_dbfs": -180.0
  }

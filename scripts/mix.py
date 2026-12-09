@@ -18,7 +18,11 @@ Optional per-Short audio plan, src/audio/<slug>.json (no file = the defaults abo
    "replaceShotSfx": true,
    "cues": [{"name": "hum", "file": "public/sfx/pyr12/hum.wav", "at": 0.0, "lufs": -30,
              "bed": true, "dur": 2.37, "offset": 0, "fadeIn": 0.05, "fadeOut": 0.3}, ...]}
-  music.file  per-Short music (default public/sfx/music.mp3); lufs = integrated target
+  music.file  per-Short music (default public/sfx/music.mp3); lufs = bed level before the duck
+  music.eq    ffmpeg filters, always on (e.g. "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4")
+  music.duckDb / duckAttack / duckRelease / duckHold   duck depth (default 3 dB), one-pole times in s (default: 80 ms
+              smoothing), and the longest gap between words that stays ducked
+  music.integrated   final integrated LUFS of the music stem after duck/shelf (re-levelled last)
   cue lufs    one-shots: loudest 400 ms (momentary); bed: true = integrated over the cue
 """
 import argparse, json, math, re, subprocess
@@ -87,7 +91,8 @@ def main():
     PLAN = json.loads(pf.read_text()) if pf.exists() else {}
     MP = PLAN.get("music", {})
     m_target = MP.get("lufs", V_LUFS - M_UNDER)
-    floor = MP.get("floor", min(MUSIC_FLOOR, m_target - DUCK - 1.0))
+    duck_db = MP.get("duckDb", DUCK)
+    floor = MP.get("floor", min(MUSIC_FLOOR, m_target - duck_db - 1.0))
     L = json.loads((ROOT / f"src/shots/{a.slug}.json").read_text())
     words = json.loads((ROOT / f"src/captions/{a.slug}.json").read_text())
     frames = [max(1, jsround(s["duration"] * FPS)) for s in L["shots"]]
@@ -111,7 +116,27 @@ def main():
         s0, s1 = int(max(0, w["start"] - 0.08) * SR), int(min(total, w["end"] + 0.15) * SR)
         mask[s0:s1] = 1
     k = int(0.08 * SR)
+    raw_mask = mask.copy()
     mask = np.convolve(mask, np.ones(k) / k, mode="same")
+    duck_mask = mask
+    if MP.get("duckAttack"):  # one-pole follower: duck in over `duckAttack`, recover over `duckRelease` (no pumping)
+        ca = math.exp(-1 / (MP["duckAttack"] * SR / 3))  # ~95 % of the swing in the stated time
+        cr = math.exp(-1 / (MP.get("duckRelease", 0.4) * SR / 3))
+        hop = 48  # 1 ms control rate
+        ctl = raw_mask[::hop].copy()
+        hold = int(MP.get("duckHold", 0) * SR / hop)  # bridge gaps shorter than duckHold: stay ducked, no swell between sentences
+        if hold:
+            on = np.flatnonzero(ctl > 0.5)
+            for g0, g1 in zip(on[:-1], on[1:]):
+                if 1 < g1 - g0 <= hold:
+                    ctl[g0:g1] = 1
+        out = np.empty_like(ctl)
+        y = 0.0
+        for i, v in enumerate(ctl):
+            c = ca ** hop if v > y else cr ** hop
+            y = v + (y - v) * c
+            out[i] = y
+        duck_mask = np.interp(np.arange(N), np.arange(len(out)) * hop, out).astype(np.float32)
 
     # brief-requested music dips. List form [start_s, end_s, dB] (kept above the floor) or
     # {"from", "to", "underVoiceDb", "floorExempt"}: serious beats (CLAUDE.md exception) may
@@ -136,6 +161,8 @@ def main():
         m = decode(mpath)
         reps = int(math.ceil(N / len(m)))
         m = np.tile(m, (reps, 1))[:N]
+        if MP.get("eq"):  # always-on music EQ
+            m = fit(ff(m, MP["eq"])[:N])
         # steady bed: gentle compression so quiet passages never drop out
         m = ff(m, "acompressor=threshold=-30dB:ratio=4:attack=20:release=500:makeup=6")[:len(m)]
         def ride(m):  # gain-ride to a constant level (1 s RMS, smoothed, at most +/-9 dB)
@@ -158,7 +185,7 @@ def main():
         if MP.get("shelfUnderSpeechDb"):  # tame a busy 1-4 kHz melody under the voice only
             mh = fit(ff(m, f"highshelf=f={MP.get('shelfHz', 1000)}:g={MP['shelfUnderSpeechDb']}")[:N])
             m = m * (1 - mask)[:, None] + mh * mask[:, None]
-        env = 1 - (1 - 10 ** (-DUCK / 20)) * mask
+        env = 1 - (1 - 10 ** (-duck_db / 20)) * duck_mask
         music = m * env[:, None]
         # floor: wherever the ducked bed's 3 s loudness dips under voice-12 dB, lift it there (smoothly)
         for _ in range(3):
@@ -197,12 +224,20 @@ def main():
         if MP.get("fadeOut", True):  # a looping Short ends on the hard cut instead
             fade = int(0.3 * SR)
             music[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        if MP.get("integrated") is not None:  # final stem level after duck + shelf
+            for _ in range(2):
+                music = music * 10 ** ((MP["integrated"] - meter(music)[0]) / 20)
+            music = np.clip(music, -mlim, mlim)
         mI, mP, _ = meter(music)
         sp = mask > 0.5
         mS = meter(music[sp])[0] if sp.any() else mI
         mQ = meter(music[~sp])[0] if (~sp).any() else mI
+        # loudest 400 ms of music that lies wholly between lines
+        Wm = int(0.4 * SR)
+        gapM = [meter(np.pad(music[k:k + Wm], ((0, int(0.1 * SR)), (0, 0))))[2] for k in range(0, N - Wm, int(0.1 * SR)) if not raw_mask[k:k + Wm].any()]
         report["music"] = {"file": str(mpath.relative_to(ROOT)), "lufs": round(mI, 1), "under_speech_lufs": round(mS, 1),
-                           "between_lines_lufs": round(mQ, 1), "true_peak_dbtp": round(mP, 1)}
+                           "between_lines_lufs": round(mQ, 1), "between_lines_max_momentary_lufs": round(max(gapM), 1) if gapM else None,
+                           "true_peak_dbtp": round(mP, 1), "eq": MP.get("eq"), "duck_db": duck_db}
 
     # ---- sfx ----
     cues = []
@@ -352,7 +387,12 @@ def main():
     mix = voice + music + sfx + rain + amb
     mix = ff(mix, "alimiter=limit=0.89:level=false:attack=2:release=60")[:N]
     fI, fP, _ = meter(mix)
-    report["mix"] = {"lufs": round(fI, 1), "true_peak_dbtp": round(fP, 1), "seconds": round(total, 3)}
+    # gap loudness: the quietest 5 % of the mix's momentary loudness (400 ms, 100 ms hop)
+    logm = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                           "-af", "ebur128=metadata=0", "-f", "null", "-"], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
+    moms = np.array([float(x) for x in re.findall(r"M:\s*(-?[\d.]+)", logm)][4:])
+    report["mix"] = {"lufs": round(fI, 1), "true_peak_dbtp": round(fP, 1), "seconds": round(total, 3),
+                     "momentary_p5_lufs": round(float(np.percentile(moms, 5)), 1) if len(moms) else None}
     report["peak_check"] = {"voice_peak_dbfs": round(db(v_peak), 1), "music_peak_dbfs": round(db(np.abs(music).max()), 1),
                             "sfx_peak_dbfs": round(db(np.abs(sfx).max()), 1), "rain_peak_dbfs": round(db(np.abs(rain).max()), 1)}
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", a.out],

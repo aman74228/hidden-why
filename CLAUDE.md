@@ -43,7 +43,7 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 
 ### Mix (strict) — `scripts/mix.py <slug> <out.wav>` builds it and writes a .levels.json LUFS report
 - Voice -14 LUFS.
-- Music the whole time, 8–10 dB under the voice, ducked a further 3 dB under speech, never below voice -12 dB; music peaks <= -15 dBFS, 0.3 s fade-in. Since Dec 9 (per-Short music): −25 LUFS (~11 dB under the voice), ducked a further 3 dB under speech, no dips; a looping Short ends on the hard cut (no music fade-out). Set in src/audio/<slug>.json (`music.file`, `music.lufs`, `music.fadeOut`).
+- Music the whole time, 8–10 dB under the voice, ducked a further 3 dB under speech, never below voice -12 dB; music peaks <= -15 dBFS, 0.3 s fade-in. Since Dec 9 v2 (per-Short music, WHATIF.md): integrated −29 LUFS (~15 dB under the voice), −31 under speech, never louder than −27 between lines (2 dB duck swing, 150 ms attack / 400 ms release, no pumping); always-on EQ: high-pass 100 Hz, −4 dB bell at 2.5 kHz (Q ~0.8), plus the −4 dB high shelf under speech; no dips; a looping Short ends on the hard cut (no music fade-out). Pass check: the quietest 5% of the mix's momentary loudness ≤ −28 LUFS (`mix.momentary_p5_lufs` in .levels.json); if it fails, lower the music (#12 landed at −33). Set in src/audio/<slug>.json (`music.file`, `eq`, `duckDb`, `duckAttack`, `duckRelease`, `duckHold`, `integrated`, `fadeOut`).
 - Exception: serious beats may dip music below the 12 dB floor (e.g. ~18 dB under the voice for one line), declared in the shot list as `musicDip` with `floorExempt`. Since Dec 2026: no dips mid-video (retention rule); only at the payoff, if at all.
 - Every SFX at least 6 dB under the voice.
 - Rain at -32 LUFS, fading out at the first cut.
