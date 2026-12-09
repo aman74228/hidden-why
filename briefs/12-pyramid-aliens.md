@@ -157,7 +157,44 @@ Shot timing = final VO timestamps; fixed gates: hook at 0 s, bet card on "Obviou
 - **Identical framing to S1** (same lens, Nik position and expression as S1 frame 0). The pyramid's top is unfinished again and the saucer is just appearing at frame top, starting its beam.
 - Hard cut to frame 0 on the last syllable. No end card, no fade. Diff the last frame against S1 frame 0.
 
-## SFX (CC0, no whooshes; library first)
+## Audio plan (v2, Dec 9: own music per Short + original SFX)
+Re-mix only (`scripts/splice.py 12-pyramid-aliens --audio-only`); the picture is locked. Run Claude Code **locally** (the cloud machine can't reach Freesound or Jamendo).
+
+**Music: mood = curious, adventurous, light Egyptian/Middle-Eastern colour; mild, never louder than the voice.** Audition all three, pick one:
+| Pick | Track | Licence | Length | Link |
+|---|---|---|---|---|
+| A (first choice) | "Desert background music" by Sunsai | CC BY (Freesound) | 62 s | https://freesound.org/people/Sunsai/sounds/415806 |
+| B | "Egyptian music" by PureDesignGirl | CC BY (Freesound) | 61 s | https://freesound.org/people/PureDesignGirl/sounds/433021 |
+| C | "Egyptian Fandango" by Lucas Gonze | CC BY (Jamendo) | 73 s | https://www.jamendo.com/track/427707 |
+Audition rules (Earshot listen/measure): no lead vocal; no busy melody in 1–4 kHz while the voice talks (if there is, high-shelf −4 dB under speech); steady dynamics (short-term loudness range ≤6 LU); covers 46.4 s without an obvious loop seam; mood fits the playful-mystery tone (not horror). Reject any track that fails; if all fail, stop and tell me.
+Levels: music −25 LUFS integrated (~11 dB under the voice), ducked a further 3 dB under speech, 0.3 s fade-in, no mid-video dips, ends on the hard cut (no fade-out).
+Credit: add to the description: `Music: "<title>" by <artist> (CC BY <version>), <link>`. Log in public/sfx/credits.json with licence "CC BY".
+
+**SFX: original, made with Earshot** (`earshot make` / `earshot build`; listen and measure each one; 2–3 variations per cue, pick the best). No whooshes or swooshes. Every cue at least 6 dB under the voice (momentary ≤ −20 LUFS). Save as public/sfx/pyr12/<name>.wav and log in credits.json as "original (Earshot)".
+| Shot | Anchor | Cue (Earshot prompt idea) | Level |
+|---|---|---|---|
+| S1 | 0.0 s → end of S1 | soft warm sci-fi saucer hum, gentle wobble, no sweep | −30 LUFS |
+| S1 | block settles (~1.5 s) | heavy stone set down on stone + small sand puff | −24 |
+| S1–S13 | under everything | light desert wind bed, no gusts | −34 |
+| S2 | "Obviously" (cap tap) | springy antenna boing, short | −26 |
+| S3 | "it" | metal-and-felt cap slapping onto limestone | −22 |
+| S4 | shove | shoe scuffs slipping on sand, effort without voice | −27 |
+| S4 | scale settles | brass balance creak + two small car-sized clunks | −25 |
+| S5 | counter roll | rapid soft stone clicks accelerating | −27 |
+| S6 | under line 6 | saucer hum swell, faint | −31 |
+| S7 | lever + drop | wooden lever creak, heavy block thump onto timber | −23 |
+| S8 | whole shot | slow gritty sledge drag on dry sand + rope strain creaks + many soft footsteps | −24 |
+| S9 | pour | clay jar water pour onto sand, gentle hiss as it soaks | −25 |
+| S10 | each pop (5) | soft comic pop, slightly different pitch each | −27 |
+| S10 | glide | smoother, lighter sledge slide on firm wet sand | −26 |
+| S13 | unroll | dry papyrus unrolling, crisp but quiet | −27 |
+| S14 | whole shot | small oil-lamp flame flutter + low stone-chamber room tone (wind bed off) | −30 |
+| S15 | pour from cap | water scooped and poured from a metal cap | −25 |
+| S15 | focus lands on Vik | existing ding (library) | −21 |
+| S16 | from S16 start | the same saucer hum as S1, so the loop is seamless | −30 |
+Placement: anchor each cue to its word/frame from the VO timestamps and the shot list; sync impacts to the exact frame of contact.
+
+## SFX (v1, replaced by the audio plan above)
 shimmer (beam, S1) · press-thump (dust puff S1, wood thump S7) · pop-soft (card S2, clone pops S10) · metal-ting (cap slap S3) · footsteps-stone (sand shuffle S4) · gate-creak (scale S4, rope S7) · counter-tick (S5) · coin-scrape (sand drag S8) · water-splash (pours S9, S15) · paper rustle (S13, source CC0 or skip) · ding (payoff only). Music bed steady, no dips.
 
 ## Fact sheet
@@ -176,7 +213,7 @@ shimmer (beam, S1) · press-thump (dust puff S1, wood thump S7) · pop-soft (car
 
 ## Upload pack
 - **Title:** Did Aliens Build the Pyramids? 👽
-- **Description:** Vik bet his UFO cap that aliens built the pyramids. Gus had a sledge, some water and a 4,500-year-old logbook. Team Vik 👽 or Team Gus 🏺? #shorts #pyramids #ancientegypt · Voice: elevenlabs.io
+- **Description:** Vik bet his UFO cap that aliens built the pyramids. Gus had a sledge, some water and a 4,500-year-old logbook. Team Vik 👽 or Team Gus 🏺? #shorts #pyramids #ancientegypt · Music: <credit line from the audio plan> · Voice: elevenlabs.io
 - **Tags:** did aliens build the pyramids, how were the pyramids built, pyramids aliens, great pyramid of giza, diary of merer, ancient egypt, ancient engineering, wet sand sledge, vik vs gus
 - **Settings:** Not made for kids · Education · Altered or synthetic: No · Comments on
 - **Pinned comment:** "Aliens or humans? Team Vik 👽 or Team Gus 🏺, pick a side 👇"

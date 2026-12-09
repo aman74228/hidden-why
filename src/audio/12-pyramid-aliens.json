@@ -1,0 +1,202 @@
+{
+ "music": {
+  "file": "public/sfx/pyr12/music.mp3",
+  "lufs": -25,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "saucer hum (S1)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at": 0.0,
+   "lufs": -30,
+   "bed": true,
+   "dur": 2.65,
+   "offset": 0,
+   "fadeIn": 0,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "stone set down + sand puff (S1)",
+   "file": "public/sfx/pyr12/stone-set.wav",
+   "at": 1.4,
+   "lufs": -24,
+   "dur": 1.2,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "desert wind bed (S1-S13)",
+   "file": "public/sfx/pyr12/desert-wind.wav",
+   "at": 0.0,
+   "lufs": -34,
+   "bed": true,
+   "dur": 36.3,
+   "offset": 0,
+   "fadeIn": 0,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "antenna boing on \"Obviously\" (S2)",
+   "file": "public/sfx/pyr12/antenna-boing.wav",
+   "at": 2.48,
+   "lufs": -26
+  },
+  {
+   "name": "cap slap on the block (S3)",
+   "file": "public/sfx/pyr12/cap-slap.wav",
+   "at": 7.06,
+   "lufs": -22,
+   "fadeOut": 0.15
+  },
+  {
+   "name": "shoe scuffs slipping on sand (S4a)",
+   "file": "public/sfx/pyr12/sand-scuff.wav",
+   "at": 7.83,
+   "lufs": -27,
+   "dur": 1.6,
+   "fadeOut": 0.25
+  },
+  {
+   "name": "balance creak + two clunks (S4b)",
+   "file": "public/sfx/pyr12/scale-creak.wav",
+   "at": 9.67,
+   "lufs": -25
+  },
+  {
+   "name": "stone clicks accelerating (S5 counter)",
+   "file": "public/sfx/pyr12/stone-clicks.wav",
+   "at": 11.33,
+   "lufs": -27,
+   "dur": 2.35,
+   "fadeOut": 0.2
+  },
+  {
+   "name": "saucer hum swell (S6)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at": 13.5,
+   "lufs": -31,
+   "bed": true,
+   "dur": 2.3,
+   "offset": 3.0,
+   "fadeIn": 0.8,
+   "fadeOut": 0.4
+  },
+  {
+   "name": "lever creak + block thump on timber (S7)",
+   "file": "public/sfx/pyr12/lever-thump.wav",
+   "at": 16.3,
+   "lufs": -23
+  },
+  {
+   "name": "sledge drag on dry sand + rope creaks + steps (S8)",
+   "file": "public/sfx/pyr12/sledge-drag-dry.wav",
+   "at": 18.533,
+   "lufs": -24,
+   "bed": true,
+   "dur": 3.834,
+   "fadeIn": 0.1,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "jar pour onto sand, soaking hiss (S9)",
+   "file": "public/sfx/pyr12/jar-pour.wav",
+   "at": 23.4,
+   "lufs": -25,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "pop 1 (S10)",
+   "file": "public/sfx/pyr12/pop1.wav",
+   "at": 24.75,
+   "lufs": -27
+  },
+  {
+   "name": "pop 2 (S10)",
+   "file": "public/sfx/pyr12/pop2.wav",
+   "at": 25.03,
+   "lufs": -27
+  },
+  {
+   "name": "pop 3 (S10)",
+   "file": "public/sfx/pyr12/pop3.wav",
+   "at": 25.31,
+   "lufs": -27
+  },
+  {
+   "name": "pop 4 (S10)",
+   "file": "public/sfx/pyr12/pop4.wav",
+   "at": 25.59,
+   "lufs": -27
+  },
+  {
+   "name": "pop 5 (S10)",
+   "file": "public/sfx/pyr12/pop5.wav",
+   "at": 25.87,
+   "lufs": -27
+  },
+  {
+   "name": "sledge glide on wet sand (S10)",
+   "file": "public/sfx/pyr12/sledge-glide-wet.wav",
+   "at": 24.9,
+   "lufs": -26,
+   "dur": 2.1,
+   "fadeIn": 0.15,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "papyrus unroll (S13)",
+   "file": "public/sfx/pyr12/papyrus-unroll.wav",
+   "at": 32.28,
+   "lufs": -27,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "oil-lamp flutter + chamber room tone (S14, wind off)",
+   "file": "public/sfx/pyr12/chamber-lamp.wav",
+   "at": 36.3,
+   "lufs": -30,
+   "bed": true,
+   "dur": 3.567,
+   "fadeIn": 0.05,
+   "fadeOut": 0.2
+  },
+  {
+   "name": "cap scoop + pour (S15)",
+   "file": "public/sfx/pyr12/cap-pour.wav",
+   "at": 42.1,
+   "lufs": -25,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "ding as focus lands on Vik (S15)",
+   "file": "public/sfx/ding.mp3",
+   "at": 43.08,
+   "lufs": -21
+  },
+  {
+   "name": "desert wind bed (S15-S16, phased to wrap into frame 0)",
+   "file": "public/sfx/pyr12/desert-wind.wav",
+   "at": 39.867,
+   "lufs": -34,
+   "bed": true,
+   "dur": 6.5,
+   "offset": 13.5,
+   "fadeIn": 0.3,
+   "fadeOut": 0
+  },
+  {
+   "name": "saucer hum (S16 = S1, phased to wrap into frame 0)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at": 43.733,
+   "lufs": -30,
+   "bed": true,
+   "dur": 2.634,
+   "offset": 7.366,
+   "fadeIn": 0.3,
+   "fadeOut": 0
+  }
+ ]
+}

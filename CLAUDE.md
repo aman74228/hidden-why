@@ -32,17 +32,18 @@ Poses: idle, talk, point, laugh, cross-arms, shock, nod.
 - Pauses between sentences: 0.25–0.4 s in the first 15 s; never over 0.5 s anywhere. No mid-video music dip.
 - Word timestamps: if the engine gives none, captions come from forced alignment of the final MP3 to the brief's script (scripts/align.py, faster-whisper; fallback: ffmpeg silencedetect).
 
-### Sound sourcing (CC0 only; Freesound is out — it blocks the cloud machine)
-- Order: 1) Kenney CC0 packs (kenney.nl blocks the cloud machine too, so use Kenney's own uploads on opengameart.org); 2) OpenGameArt.org filtered to CC0 (search with field_art_licenses_tid[]=4, then confirm CC0 on the item page); 3) Wikimedia Commons CC0/PD as a fallback (upload.wikimedia.org currently answers 429 to the cloud machine).
-- Audition the top 3 per cue (duration, loudness, noise floor/SNR) and pick the cleanest. Store as public/sfx/<name>.mp3.
-- Log every file in public/sfx/credits.json: name, source, file, author, URL, license. CC0/PD only, never CC-BY or NC.
+### Sound sourcing (since Dec 9 2026; WHATIF.md "Audio" is the source of truth)
+- **Own music per Short**, matched to its mood (playful, suspense, wonder…), never reused back to back. Sources: Openverse / Freesound / Jamendo. **CC0 or CC BY** only (no NC, ND or SA). CC BY needs a credit line in the description (`Music: "<title>" by <artist> (CC BY <version>), <link>`) and a credits.json entry with licence "CC BY". Store it as public/sfx/<short>/music.mp3 and point the Short's audio plan at it.
+- Music audition (Earshot listen/measure): no lead vocal; no busy melody in 1–4 kHz under the voice (else a −4 dB high shelf under speech); short-term loudness range ≤6 LU; covers the Short without an obvious loop seam; mood fits. If every pick fails, stop and ask.
+- **SFX are original, made with Earshot** (github.com/Leonxlnx/earshot: `earshot make` / `earshot build`, `listen`/`measure`/`rank` to judge; 2–3 takes per cue, keep the best). Save as public/sfx/<short>/<name>.wav and log each in credits.json as "original (Earshot)" with its recipe. Library CC0 sounds (below) only as a fallback.
+- Every brief has an audio plan: 3 music picks with links and audition rules, plus an SFX spot sheet (shot, anchor word/frame, cue, level). Cues go in src/audio/<slug>.json (see scripts/mix.py) at the VO word timestamps / contact frames.
+- **Run audio sourcing locally** where possible: Freesound and Jamendo can be blocked from the cloud machine (Dec 9: Freesound reachable, Jamendo blocked).
 - NO whoosh/swoosh sounds, ever.
-- Library (reusable for all Shorts): rain-soft (light rain ambience, loopable) · coin-scrape · crickets · anvil · metal-ting · pop-soft · drip · shimmer (soft magic sparkle) · gate-creak · ding (cartoon) · footsteps-stone · crowd-murmur-soft (still missing).
-- Music: public/sfx/music.mp3, a playful CC0 loop of 30 s or more (now: "Children's March Theme"; no CC0 pizzicato found). If nothing fits, ask the user.
+- Fallback CC0 library (Shorts before #12): rain-soft · coin-scrape · crickets · anvil · metal-ting · pop-soft · drip · shimmer · gate-creak · ding (cartoon) · footsteps-stone; default music public/sfx/music.mp3 ("Children's March Theme", CC0).
 
 ### Mix (strict) — `scripts/mix.py <slug> <out.wav>` builds it and writes a .levels.json LUFS report
 - Voice -14 LUFS.
-- Music the whole time, 8–10 dB under the voice, ducked a further 3 dB under speech, never below voice -12 dB; music peaks <= -15 dBFS, 0.3 s fade-in.
+- Music the whole time, 8–10 dB under the voice, ducked a further 3 dB under speech, never below voice -12 dB; music peaks <= -15 dBFS, 0.3 s fade-in. Since Dec 9 (per-Short music): −25 LUFS (~11 dB under the voice), ducked a further 3 dB under speech, no dips; a looping Short ends on the hard cut (no music fade-out). Set in src/audio/<slug>.json (`music.file`, `music.lufs`, `music.fadeOut`).
 - Exception: serious beats may dip music below the 12 dB floor (e.g. ~18 dB under the voice for one line), declared in the shot list as `musicDip` with `floorExempt`. Since Dec 2026: no dips mid-video (retention rule); only at the payoff, if at all.
 - Every SFX at least 6 dB under the voice.
 - Rain at -32 LUFS, fading out at the first cut.

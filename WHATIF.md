@@ -70,6 +70,13 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 - Takes vary ±0.5 s per re-render; don't chase length with repeated re-takes. Keep earlier takes and assemble the best blocks.
 - Script to render: `scripts/vo_blocks.py` (blocks file per Short, assembles with 0.25–0.4 s gaps).
 
+## Audio (since Dec 9 2026)
+- **Own music per Short**, matched to its mood (playful, suspense, wonder…), never reused back to back. Source: Openverse. **CC0 or CC BY** allowed for music (no NC, no ND, no SA); CC BY needs a credit line in the description and an entry in public/sfx/credits.json.
+- Music stays mild: −25 LUFS (~11 dB under the voice), ducked a further 3 dB under speech, no mid-video dips.
+- **SFX are original**, made with Earshot (github.com/Leonxlnx/earshot; MCP + Claude Code plugin; listen/measure every cue). Library CC0 sounds only as a fallback. Still no whooshes.
+- Each brief has an audio plan: 3 music picks with links and audition rules, plus an SFX spot sheet (shot, anchor word/frame, cue, level). Claude Code places cues from the VO timestamps.
+- Run Claude Code **locally** for audio sourcing (Freesound and Jamendo block the cloud machine).
+
 ## Status of "What if" Shorts
 | # | Title | State |
 |---|---|---|

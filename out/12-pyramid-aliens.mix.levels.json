@@ -4,41 +4,260 @@
   "true_peak_dbtp": -1.4
  },
  "music": {
-  "file": "public/sfx/music.mp3",
-  "lufs": -25.4,
-  "under_speech_lufs": -25.5,
-  "between_lines_lufs": -22.8,
-  "true_peak_dbtp": -14.8
+  "file": "public/sfx/pyr12/music.mp3",
+  "lufs": -28.5,
+  "under_speech_lufs": -28.6,
+  "between_lines_lufs": -24.7,
+  "true_peak_dbtp": -15.0
  },
- "sfx": {
-  "stem_lufs": -27.2,
-  "stem_max_momentary_lufs": -21.0,
-  "true_peak_dbtp": -9.8,
-  "per_cue_max_momentary_lufs": {
-   "shimmer": -27.2,
-   "press-thump": -23.2,
-   "pop-soft": -30.0,
-   "metal-ting": -21.0,
-   "footsteps-stone": -27.9,
-   "gate-creak": -25.0,
-   "counter-tick": -26.7,
-   "coin-scrape": -27.1,
-   "water-splash": -25.0,
-   "paper-rustle": -28.2,
-   "ding": -21.0
+ "cues": [
+  {
+   "name": "saucer hum (S1)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at_s": 0.0,
+   "len_s": 2.65,
+   "target_lufs": -30,
+   "kind": "bed (integrated)",
+   "measured_lufs": -30.1
   },
+  {
+   "name": "stone set down + sand puff (S1)",
+   "file": "public/sfx/pyr12/stone-set.wav",
+   "at_s": 1.4,
+   "len_s": 1.2,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.7
+  },
+  {
+   "name": "desert wind bed (S1-S13)",
+   "file": "public/sfx/pyr12/desert-wind.wav",
+   "at_s": 0.0,
+   "len_s": 36.3,
+   "target_lufs": -34,
+   "kind": "bed (integrated)",
+   "measured_lufs": -34.0
+  },
+  {
+   "name": "antenna boing on \"Obviously\" (S2)",
+   "file": "public/sfx/pyr12/antenna-boing.wav",
+   "at_s": 2.467,
+   "len_s": 0.71,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.2
+  },
+  {
+   "name": "cap slap on the block (S3)",
+   "file": "public/sfx/pyr12/cap-slap.wav",
+   "at_s": 7.067,
+   "len_s": 1.53,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.2
+  },
+  {
+   "name": "shoe scuffs slipping on sand (S4a)",
+   "file": "public/sfx/pyr12/sand-scuff.wav",
+   "at_s": 7.833,
+   "len_s": 1.6,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "balance creak + two clunks (S4b)",
+   "file": "public/sfx/pyr12/scale-creak.wav",
+   "at_s": 9.667,
+   "len_s": 1.6,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "stone clicks accelerating (S5 counter)",
+   "file": "public/sfx/pyr12/stone-clicks.wav",
+   "at_s": 11.333,
+   "len_s": 2.35,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.5
+  },
+  {
+   "name": "saucer hum swell (S6)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at_s": 13.5,
+   "len_s": 2.3,
+   "target_lufs": -31,
+   "kind": "bed (integrated)",
+   "measured_lufs": -31.7
+  },
+  {
+   "name": "lever creak + block thump on timber (S7)",
+   "file": "public/sfx/pyr12/lever-thump.wav",
+   "at_s": 16.3,
+   "len_s": 2.6,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.5
+  },
+  {
+   "name": "sledge drag on dry sand + rope creaks + steps (S8)",
+   "file": "public/sfx/pyr12/sledge-drag-dry.wav",
+   "at_s": 18.533,
+   "len_s": 3.83,
+   "target_lufs": -24,
+   "kind": "bed (integrated)",
+   "measured_lufs": -24.2
+  },
+  {
+   "name": "jar pour onto sand, soaking hiss (S9)",
+   "file": "public/sfx/pyr12/jar-pour.wav",
+   "at_s": 23.4,
+   "len_s": 3.08,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "pop 1 (S10)",
+   "file": "public/sfx/pyr12/pop1.wav",
+   "at_s": 24.733,
+   "len_s": 0.24,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "pop 2 (S10)",
+   "file": "public/sfx/pyr12/pop2.wav",
+   "at_s": 25.033,
+   "len_s": 0.21,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "pop 3 (S10)",
+   "file": "public/sfx/pyr12/pop3.wav",
+   "at_s": 25.3,
+   "len_s": 0.2,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "pop 4 (S10)",
+   "file": "public/sfx/pyr12/pop4.wav",
+   "at_s": 25.6,
+   "len_s": 0.18,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "pop 5 (S10)",
+   "file": "public/sfx/pyr12/pop5.wav",
+   "at_s": 25.867,
+   "len_s": 0.17,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "sledge glide on wet sand (S10)",
+   "file": "public/sfx/pyr12/sledge-glide-wet.wav",
+   "at_s": 24.9,
+   "len_s": 2.1,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "papyrus unroll (S13)",
+   "file": "public/sfx/pyr12/papyrus-unroll.wav",
+   "at_s": 32.267,
+   "len_s": 3.99,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "oil-lamp flutter + chamber room tone (S14, wind off)",
+   "file": "public/sfx/pyr12/chamber-lamp.wav",
+   "at_s": 36.3,
+   "len_s": 3.57,
+   "target_lufs": -30,
+   "kind": "bed (integrated)",
+   "measured_lufs": -30.1
+  },
+  {
+   "name": "cap scoop + pour (S15)",
+   "file": "public/sfx/pyr12/cap-pour.wav",
+   "at_s": 42.1,
+   "len_s": 3.08,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "ding as focus lands on Vik (S15)",
+   "file": "public/sfx/ding.mp3",
+   "at_s": 43.067,
+   "len_s": 2.67,
+   "target_lufs": -21,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -21.0
+  },
+  {
+   "name": "desert wind bed (S15-S16, phased to wrap into frame 0)",
+   "file": "public/sfx/pyr12/desert-wind.wav",
+   "at_s": 39.867,
+   "len_s": 6.5,
+   "target_lufs": -34,
+   "kind": "bed (integrated)",
+   "measured_lufs": -34.0
+  },
+  {
+   "name": "saucer hum (S16 = S1, phased to wrap into frame 0)",
+   "file": "public/sfx/pyr12/saucer-hum.wav",
+   "at_s": 43.733,
+   "len_s": 2.63,
+   "target_lufs": -30,
+   "kind": "bed (integrated)",
+   "measured_lufs": -30.1
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -27.8,
+  "stem_max_momentary_lufs": -20.2,
+  "true_peak_dbtp": -7.9,
+  "per_cue_max_momentary_lufs": {},
   "files": {
-   "shimmer": "shimmer.mp3",
-   "press-thump": "press-thump.mp3",
-   "pop-soft": "pop-soft.mp3",
-   "metal-ting": "metal-ting.mp3",
-   "footsteps-stone": "footsteps-stone.mp3",
-   "gate-creak": "gate-creak.mp3",
-   "counter-tick": "counter-tick.mp3",
-   "coin-scrape": "coin-scrape.mp3",
-   "water-splash": "water-splash.mp3",
-   "paper-rustle": "paper-rustle.mp3",
-   "ding": "ding.mp3"
+   "saucer hum (S1)": "public/sfx/pyr12/saucer-hum.wav",
+   "stone set down + sand puff (S1)": "public/sfx/pyr12/stone-set.wav",
+   "desert wind bed (S1-S13)": "public/sfx/pyr12/desert-wind.wav",
+   "antenna boing on \"Obviously\" (S2)": "public/sfx/pyr12/antenna-boing.wav",
+   "cap slap on the block (S3)": "public/sfx/pyr12/cap-slap.wav",
+   "shoe scuffs slipping on sand (S4a)": "public/sfx/pyr12/sand-scuff.wav",
+   "balance creak + two clunks (S4b)": "public/sfx/pyr12/scale-creak.wav",
+   "stone clicks accelerating (S5 counter)": "public/sfx/pyr12/stone-clicks.wav",
+   "saucer hum swell (S6)": "public/sfx/pyr12/saucer-hum.wav",
+   "lever creak + block thump on timber (S7)": "public/sfx/pyr12/lever-thump.wav",
+   "sledge drag on dry sand + rope creaks + steps (S8)": "public/sfx/pyr12/sledge-drag-dry.wav",
+   "jar pour onto sand, soaking hiss (S9)": "public/sfx/pyr12/jar-pour.wav",
+   "pop 1 (S10)": "public/sfx/pyr12/pop1.wav",
+   "pop 2 (S10)": "public/sfx/pyr12/pop2.wav",
+   "pop 3 (S10)": "public/sfx/pyr12/pop3.wav",
+   "pop 4 (S10)": "public/sfx/pyr12/pop4.wav",
+   "pop 5 (S10)": "public/sfx/pyr12/pop5.wav",
+   "sledge glide on wet sand (S10)": "public/sfx/pyr12/sledge-glide-wet.wav",
+   "papyrus unroll (S13)": "public/sfx/pyr12/papyrus-unroll.wav",
+   "oil-lamp flutter + chamber room tone (S14, wind off)": "public/sfx/pyr12/chamber-lamp.wav",
+   "cap scoop + pour (S15)": "public/sfx/pyr12/cap-pour.wav",
+   "ding as focus lands on Vik (S15)": "public/sfx/ding.mp3",
+   "desert wind bed (S15-S16, phased to wrap into frame 0)": "public/sfx/pyr12/desert-wind.wav",
+   "saucer hum (S16 = S1, phased to wrap into frame 0)": "public/sfx/pyr12/saucer-hum.wav"
   },
   "missing_skipped": []
  },
@@ -49,7 +268,8 @@
  "checks_offending_seconds": [],
  "checks": {
   "sfx_windows_within_6dB_of_voice": 0,
-  "music_min_short_term_lufs": -25.8,
+  "music_min_short_term_lufs": -28.7,
+  "music_floor_lufs": -29.0,
   "music_floor_ok": true
  },
  "mix": {
@@ -60,7 +280,7 @@
  "peak_check": {
   "voice_peak_dbfs": -1.5,
   "music_peak_dbfs": -15.0,
-  "sfx_peak_dbfs": -10.3,
+  "sfx_peak_dbfs": -8.8,
   "rain_peak_dbfs": -180.0
  }
 }

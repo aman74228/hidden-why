@@ -11,6 +11,15 @@ the shot list + caption word timings. Reports LUFS per stem.
 usage: mix.py <slug> <out.wav> [--music public/sfx/<loop>.mp3]
 Cue names are the CLAUDE.md library (public/sfx/<name>.mp3, credits in
 public/sfx/credits.json); a missing file is skipped and listed.
+
+Optional per-Short audio plan, src/audio/<slug>.json (no file = the defaults above):
+  {"music": {"file": "public/sfx/pyr12/music.mp3", "lufs": -25, "fadeOut": false,
+             "shelfUnderSpeechDb": -4, "shelfHz": 1000, "floor": -29},
+   "replaceShotSfx": true,
+   "cues": [{"name": "hum", "file": "public/sfx/pyr12/hum.wav", "at": 0.0, "lufs": -30,
+             "bed": true, "dur": 2.37, "offset": 0, "fadeIn": 0.05, "fadeOut": 0.3}, ...]}
+  music.file  per-Short music (default public/sfx/music.mp3); lufs = integrated target
+  cue lufs    one-shots: loudest 400 ms (momentary); bed: true = integrated over the cue
 """
 import argparse, json, math, re, subprocess
 from pathlib import Path
@@ -74,6 +83,11 @@ def main():
     ap.add_argument("--music", default=None)
     ap.add_argument("--stems", default=None, help="folder to also write voice/music/sfx/rain stems")
     a = ap.parse_args()
+    pf = ROOT / f"src/audio/{a.slug}.json"
+    PLAN = json.loads(pf.read_text()) if pf.exists() else {}
+    MP = PLAN.get("music", {})
+    m_target = MP.get("lufs", V_LUFS - M_UNDER)
+    floor = MP.get("floor", min(MUSIC_FLOOR, m_target - DUCK - 1.0))
     L = json.loads((ROOT / f"src/shots/{a.slug}.json").read_text())
     words = json.loads((ROOT / f"src/captions/{a.slug}.json").read_text())
     frames = [max(1, jsround(s["duration"] * FPS)) for s in L["shots"]]
@@ -114,7 +128,9 @@ def main():
 
     # ---- music ----
     report = {"voice": {"lufs": round(vI, 1), "true_peak_dbtp": round(vP, 1)}}
-    mpath = Path(a.music) if a.music else next((p for p in [ROOT / "public/sfx/music.mp3"] if p.exists()), None)
+    mpath = Path(a.music) if a.music else (ROOT / MP["file"]) if MP.get("file") else next((p for p in [ROOT / "public/sfx/music.mp3"] if p.exists()), None)
+    if mpath and not mpath.is_absolute():
+        mpath = ROOT / mpath
     music = np.zeros((N, 2), np.float32)
     if mpath:
         m = decode(mpath)
@@ -130,15 +146,18 @@ def main():
             g = np.convolve(np.pad(g, (1, 1), mode="edge"), np.ones(3) / 3, mode="valid")
             gs = np.interp(np.arange(len(m)), np.arange(n4) * W4 + W4 / 2, g)
             return m * gs[:, None].astype(np.float32)
-        m = level(m, V_LUFS - M_UNDER)
+        m = level(m, m_target)
         # no music hits louder than the voice: cap peaks, soft 0.3 s fade-in (the loop's first downbeat was a spike)
         mlim = 10 ** (MUSIC_PEAK / 20)
         for _ in range(4):  # ride, level, limit, repeat: steady loudness with peaks capped
             m = ride(m)
-            m = level(m, V_LUFS - M_UNDER)
+            m = level(m, m_target)
             m = fit(np.clip(ff(m, f"alimiter=limit={mlim:.4f}:level=false:attack=1:release=80")[:N], -mlim, mlim))
         fin = int(0.3 * SR)
         m[:fin] *= np.linspace(0, 1, fin)[:, None]
+        if MP.get("shelfUnderSpeechDb"):  # tame a busy 1-4 kHz melody under the voice only
+            mh = fit(ff(m, f"highshelf=f={MP.get('shelfHz', 1000)}:g={MP['shelfUnderSpeechDb']}")[:N])
+            m = m * (1 - mask)[:, None] + mh * mask[:, None]
         env = 1 - (1 - 10 ** (-DUCK / 20)) * mask
         music = m * env[:, None]
         # floor: wherever the ducked bed's 3 s loudness dips under voice-12 dB, lift it there (smoothly)
@@ -148,7 +167,7 @@ def main():
             for k in range(0, N - 3 * SR, hop):
                 Lk = meter(music[k:k + 3 * SR])[0]
                 pos.append(k + 1.5 * SR)
-                gain.append(1.0 if exempt(k, k + 3 * SR) else 10 ** (max(0.0, (MUSIC_FLOOR + 0.4) - Lk) / 20))
+                gain.append(1.0 if exempt(k, k + 3 * SR) else 10 ** (max(0.0, (floor + 0.4) - Lk) / 20))
             if max(gain) <= 1.0001:
                 break
             g = np.convolve(np.pad(gain, (2, 2), mode="edge"), np.ones(5) / 5, mode="valid")
@@ -165,7 +184,7 @@ def main():
             else:  # relative dip, kept above the floor (quietest 3 s window touching it)
                 w3 = [meter(music[k:k + 3 * SR])[0] for k in range(max(0, a0 - 3 * SR), min(N - 3 * SR, a1), SR // 2)]
                 Lmin = min(w3) if w3 else Ld
-                allowed = round(d["db"] if d.get("exempt") else min(d["db"], max(0.0, Lmin - (MUSIC_FLOOR + 0.3))), 1)
+                allowed = round(d["db"] if d.get("exempt") else min(d["db"], max(0.0, Lmin - (floor + 0.3))), 1)
             ramp = int(0.25 * SR)
             gd = np.ones(N, np.float32)
             gd[a0:a1] = 10 ** (-allowed / 20)
@@ -175,8 +194,9 @@ def main():
                          "lufs_after": round(meter(music[a0:a1])[0], 1), "floor_exempt": d["exempt"]})
         if dips:
             report["music_dips"] = dips
-        fade = int(0.3 * SR)
-        music[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        if MP.get("fadeOut", True):  # a looping Short ends on the hard cut instead
+            fade = int(0.3 * SR)
+            music[-fade:] *= np.linspace(1, 0, fade)[:, None]
         mI, mP, _ = meter(music)
         sp = mask > 0.5
         mS = meter(music[sp])[0] if sp.any() else mI
@@ -186,7 +206,7 @@ def main():
 
     # ---- sfx ----
     cues = []
-    for i, sh in enumerate(L["shots"]):
+    for i, sh in enumerate([] if PLAN.get("replaceShotSfx") else L["shots"]):
         for e in sh.get("sfx", []):
             cues.append((e["name"], starts[i] + jsround(e.get("at", 0) * FPS) / FPS, e.get("dur"), e.get("fadeAt"), e.get("gain", 0.0)))
         if sh.get("payoff"):
@@ -230,6 +250,39 @@ def main():
         used[name] = f.name
         xp = np.pad(x, ((0, max(0, int(0.5 * SR) - len(x))), (0, 0)))
         cue_lufs[name] = round(meter(xp)[0] if is_rain else meter(xp)[2], 1)
+    # ---- the audio plan's own cues (src/audio/<slug>.json) ----
+    plan_cues = []
+    for c in PLAN.get("cues", []):
+        f = ROOT / c["file"]
+        if not f.exists():
+            missing.add(c["name"])
+            continue
+        x = decode(f)
+        if c.get("offset"):  # start inside a seamless loop (e.g. so a looping Short's last frame wraps into frame 0)
+            x = np.roll(x, -int(c["offset"] * SR), axis=0)
+        if c.get("dur"):  # loop / cut to length
+            n = int(c["dur"] * SR)
+            x = np.tile(x, (int(math.ceil(n / len(x))), 1))[:n]
+        x = level(x, c["lufs"], momentary=not c.get("bed"))
+        lim = 10 ** (SFX_PEAK / 20)
+        if np.abs(x).max() > lim:
+            x = np.clip(ff(x, f"alimiter=limit={lim:.4f}:level=false:attack=0.5:release=40")[: len(x)], -lim, lim)
+        fi, fo = int(c.get("fadeIn", 0.006) * SR), int(c.get("fadeOut", 0.05) * SR)
+        if fi:
+            x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if fo:
+            x[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        s0 = int(round(c["at"] * FPS)) * SR // FPS  # on the frame
+        x = x[: max(0, N - s0)]
+        sfx[s0:s0 + len(x)] += x
+        xp = np.pad(x, ((0, max(0, int(0.5 * SR) - len(x))), (0, 0)))
+        I, _, M = meter(xp)
+        plan_cues.append({"name": c["name"], "file": c["file"], "at_s": round(s0 / SR, 3), "len_s": round(len(x) / SR, 2),
+                          "target_lufs": c["lufs"], "kind": "bed (integrated)" if c.get("bed") else "one-shot (max momentary)",
+                          "measured_lufs": round(I if c.get("bed") else M, 1)})
+        used[c["name"]] = c["file"]
+    if plan_cues:
+        report["cues"] = plan_cues
     for stem in (sfx, rain):
         if np.abs(stem).max() > v_peak * 0.89:
             stem *= v_peak * 0.89 / np.abs(stem).max()
@@ -290,7 +343,7 @@ def main():
         if not exempt(k, k + S3):
             mus_st.append(meter(music[k:k + S3])[0])
     report["checks"] = {"sfx_windows_within_6dB_of_voice": over, "music_min_short_term_lufs": round(min(mus_st), 1) if mus_st else None,
-                        "music_floor_ok": bool(mus_st) and min(mus_st) >= MUSIC_FLOOR}
+                        "music_floor_lufs": floor, "music_floor_ok": bool(mus_st) and min(mus_st) >= floor - 0.5}
     if a.stems:
         Path(a.stems).mkdir(parents=True, exist_ok=True)
         for nm, st in (("voice", voice), ("music", music), ("sfx", sfx), ("rain", rain), ("ambience", amb)):

@@ -400,5 +400,177 @@
   "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
   "license": "CC0",
   "note": "single click"
+ },
+ {
+  "name": "pyr12-music",
+  "title": "Egyptian music",
+  "source": "Freesound",
+  "file": "pyr12/music.mp3",
+  "author": "PureDesignGirl",
+  "url": "https://freesound.org/people/PureDesignGirl/sounds/433021/",
+  "license": "CC BY",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "note": "HQ preview MP3; Short #12 music bed. Credit line required in the description."
+ },
+ {
+  "name": "pyr12-saucer-hum",
+  "source": "original (Earshot)",
+  "file": "pyr12/saucer-hum.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: space_hum/ship + lowpass, tremolo 0.7 Hz, vibrato 0.5 Hz (seamless 10 s loop)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-desert-wind",
+  "source": "original (Earshot)",
+  "file": "pyr12/desert-wind.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: wind/open (20 s seamless loop) + lowpass 2.2 kHz, slow compression (no gusts)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-stone-set",
+  "source": "original (Earshot)",
+  "file": "pyr12/stone-set.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: land/concrete + stone thud + sandy hiss",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-antenna-boing",
+  "source": "original (Earshot)",
+  "file": "pyr12/antenna-boing.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: jump/spring",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-cap-slap",
+  "source": "original (Earshot)",
+  "file": "pyr12/cap-slap.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: hit/metal + heavy_drop/floor",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-sand-scuff",
+  "source": "original (Earshot)",
+  "file": "pyr12/sand-scuff.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: scuffing steps on gravel + sand sliding",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-scale-creak",
+  "source": "original (Earshot)",
+  "file": "pyr12/scale-creak.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: door/creak + 2x step/metal clunks, assembled",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-stone-clicks",
+  "source": "original (Earshot)",
+  "file": "pyr12/stone-clicks.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: tick/wood + step/stone transients, 22 hits accelerating",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-lever-thump",
+  "source": "original (Earshot)",
+  "file": "pyr12/lever-thump.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: door/creak + heavy_drop/floor, assembled (thump 1.55 s after the creak)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-sledge-drag-dry",
+  "source": "original (Earshot)",
+  "file": "pyr12/sledge-drag-dry.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: crate drag on gravel + rumble/quake + rope creaks + many steps",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-jar-pour",
+  "source": "original (Earshot)",
+  "file": "pyr12/jar-pour.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: jar pour + soaking hiss",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-sledge-glide-wet",
+  "source": "original (Earshot)",
+  "file": "pyr12/sledge-glide-wet.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: smooth drawer slide + wet hiss",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-papyrus-unroll",
+  "source": "original (Earshot)",
+  "file": "pyr12/papyrus-unroll.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: marker/whiteboard + paper crinkle",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-chamber-lamp",
+  "source": "original (Earshot)",
+  "file": "pyr12/chamber-lamp.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: room_tone/quiet + fire/small (-7 dB)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-cap-pour",
+  "source": "original (Earshot)",
+  "file": "pyr12/cap-pour.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "build: small metal bowl clink + water pour",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-pop1",
+  "source": "original (Earshot)",
+  "file": "pyr12/pop1.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: ui_pop/boop, resampled (pitch step 1 of 5)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-pop2",
+  "source": "original (Earshot)",
+  "file": "pyr12/pop2.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: ui_pop/boop, resampled (pitch step 2 of 5)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-pop3",
+  "source": "original (Earshot)",
+  "file": "pyr12/pop3.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: ui_pop/boop, resampled (pitch step 3 of 5)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-pop4",
+  "source": "original (Earshot)",
+  "file": "pyr12/pop4.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: ui_pop/boop, resampled (pitch step 4 of 5)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "pyr12-pop5",
+  "source": "original (Earshot)",
+  "file": "pyr12/pop5.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: ui_pop/boop, resampled (pitch step 5 of 5)",
+  "license": "original (Earshot)"
  }
 ]
