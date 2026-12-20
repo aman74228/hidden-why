@@ -1,0 +1,680 @@
+[
+ {
+  "word": "A",
+  "start": 0.04,
+  "end": 0.28,
+  "voice": "Nik"
+ },
+ {
+  "word": "hundred",
+  "start": 0.36,
+  "end": 0.76,
+  "voice": "Nik"
+ },
+ {
+  "word": "men",
+  "start": 0.92,
+  "end": 1.16,
+  "voice": "Nik"
+ },
+ {
+  "word": "versus",
+  "start": 1.24,
+  "end": 1.64,
+  "voice": "Nik"
+ },
+ {
+  "word": "one",
+  "start": 1.88,
+  "end": 2.04,
+  "voice": "Nik"
+ },
+ {
+  "word": "gorilla?",
+  "start": 2.12,
+  "end": 3.0,
+  "voice": "Nik"
+ },
+ {
+  "word": "Gorilla.",
+  "start": 3.14,
+  "end": 3.98,
+  "voice": "Vik"
+ },
+ {
+  "word": "Easy.",
+  "start": 4.18,
+  "end": 4.755,
+  "voice": "Vik"
+ },
+ {
+  "word": "It's",
+  "start": 5.048,
+  "end": 5.235,
+  "voice": "Vik"
+ },
+ {
+  "word": "ten",
+  "start": 5.315,
+  "end": 5.555,
+  "voice": "Vik"
+ },
+ {
+  "word": "times",
+  "start": 5.635,
+  "end": 5.955,
+  "voice": "Vik"
+ },
+ {
+  "word": "stronger!",
+  "start": 6.155,
+  "end": 6.816,
+  "voice": "Vik"
+ },
+ {
+  "word": "He",
+  "start": 6.956,
+  "end": 7.116,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bets",
+  "start": 7.196,
+  "end": 7.436,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 7.516,
+  "end": 7.676,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bananas",
+  "start": 7.756,
+  "end": 8.396,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 8.476,
+  "end": 8.636,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it.",
+  "start": 8.756,
+  "end": 9.129,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus",
+  "start": 9.279,
+  "end": 9.599,
+  "voice": "Narrator"
+ },
+ {
+  "word": "weighs",
+  "start": 9.679,
+  "end": 9.959,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 9.999,
+  "end": 10.079,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gorilla:",
+  "start": 10.199,
+  "end": 10.959,
+  "voice": "Narrator"
+ },
+ {
+  "word": "two",
+  "start": 11.039,
+  "end": 11.119,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 11.199,
+  "end": 11.279,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 11.319,
+  "end": 11.359,
+  "voice": "Narrator"
+ },
+ {
+  "word": "half",
+  "start": 11.479,
+  "end": 11.599,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Viks.",
+  "start": 11.679,
+  "end": 12.279,
+  "voice": "Narrator"
+ },
+ {
+  "word": "And",
+  "start": 12.515,
+  "end": 12.755,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ten",
+  "start": 12.835,
+  "end": 12.995,
+  "voice": "Narrator"
+ },
+ {
+  "word": "times",
+  "start": 13.075,
+  "end": 13.315,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stronger?",
+  "start": 13.475,
+  "end": 13.87,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Chimp",
+  "start": 14.15,
+  "end": 14.31,
+  "voice": "Narrator"
+ },
+ {
+  "word": "muscle",
+  "start": 14.39,
+  "end": 14.63,
+  "voice": "Narrator"
+ },
+ {
+  "word": "tests",
+  "start": 14.71,
+  "end": 15.03,
+  "voice": "Narrator"
+ },
+ {
+  "word": "say",
+  "start": 15.11,
+  "end": 15.27,
+  "voice": "Narrator"
+ },
+ {
+  "word": "about",
+  "start": 15.51,
+  "end": 15.75,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 15.83,
+  "end": 15.91,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 15.99,
+  "end": 16.03,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 16.07,
+  "end": 16.15,
+  "voice": "Narrator"
+ },
+ {
+  "word": "half.",
+  "start": 16.35,
+  "end": 16.75,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 17.03,
+  "end": 17.27,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 17.43,
+  "end": 17.51,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gorilla",
+  "start": 17.59,
+  "end": 18.07,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pulls",
+  "start": 18.19,
+  "end": 18.39,
+  "voice": "Narrator"
+ },
+ {
+  "word": "like",
+  "start": 18.47,
+  "end": 18.55,
+  "voice": "Narrator"
+ },
+ {
+  "word": "about",
+  "start": 18.63,
+  "end": 19.03,
+  "voice": "Narrator"
+ },
+ {
+  "word": "four",
+  "start": 19.15,
+  "end": 19.27,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Viks.",
+  "start": 19.35,
+  "end": 19.99,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Still!",
+  "start": 20.13,
+  "end": 20.89,
+  "voice": "Vik"
+ },
+ {
+  "word": "It",
+  "start": 21.09,
+  "end": 21.17,
+  "voice": "Vik"
+ },
+ {
+  "word": "out-pulls",
+  "start": 21.25,
+  "end": 21.65,
+  "voice": "Vik"
+ },
+ {
+  "word": "a",
+  "start": 21.73,
+  "end": 21.89,
+  "voice": "Vik"
+ },
+ {
+  "word": "hundred",
+  "start": 21.97,
+  "end": 22.37,
+  "voice": "Vik"
+ },
+ {
+  "word": "men!",
+  "start": 22.45,
+  "end": 23.01,
+  "voice": "Vik"
+ },
+ {
+  "word": "Gus",
+  "start": 23.15,
+  "end": 23.406,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ties",
+  "start": 23.486,
+  "end": 23.726,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 23.806,
+  "end": 23.846,
+  "voice": "Narrator"
+ },
+ {
+  "word": "rope.",
+  "start": 23.886,
+  "end": 24.446,
+  "voice": "Narrator"
+ },
+ {
+  "word": "A",
+  "start": 24.686,
+  "end": 24.766,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hundred",
+  "start": 24.846,
+  "end": 25.166,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Viks",
+  "start": 25.206,
+  "end": 25.486,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 25.566,
+  "end": 25.726,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 25.806,
+  "end": 25.886,
+  "voice": "Narrator"
+ },
+ {
+  "word": "end.",
+  "start": 25.966,
+  "end": 26.406,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 26.739,
+  "end": 26.766,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gorilla",
+  "start": 26.846,
+  "end": 27.326,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pulls",
+  "start": 27.406,
+  "end": 27.726,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hard,",
+  "start": 27.806,
+  "end": 28.486,
+  "voice": "Narrator"
+ },
+ {
+  "word": "then",
+  "start": 28.526,
+  "end": 28.766,
+  "voice": "Narrator"
+ },
+ {
+  "word": "runs",
+  "start": 28.846,
+  "end": 29.086,
+  "voice": "Narrator"
+ },
+ {
+  "word": "out",
+  "start": 29.166,
+  "end": 29.246,
+  "voice": "Narrator"
+ },
+ {
+  "word": "of",
+  "start": 29.326,
+  "end": 29.406,
+  "voice": "Narrator"
+ },
+ {
+  "word": "puff.",
+  "start": 29.486,
+  "end": 30.006,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Apes",
+  "start": 30.346,
+  "end": 30.446,
+  "voice": "Narrator"
+ },
+ {
+  "word": "are",
+  "start": 30.526,
+  "end": 30.606,
+  "voice": "Narrator"
+ },
+ {
+  "word": "built",
+  "start": 30.726,
+  "end": 30.846,
+  "voice": "Narrator"
+ },
+ {
+  "word": "for",
+  "start": 30.926,
+  "end": 31.006,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bursts.",
+  "start": 31.086,
+  "end": 31.926,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Humans,",
+  "start": 31.966,
+  "end": 32.633,
+  "voice": "Narrator"
+ },
+ {
+  "word": "for",
+  "start": 32.659,
+  "end": 32.686,
+  "voice": "Narrator"
+ },
+ {
+  "word": "endurance.",
+  "start": 32.766,
+  "end": 33.646,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Then",
+  "start": 33.786,
+  "end": 33.946,
+  "voice": "Vik"
+ },
+ {
+  "word": "it",
+  "start": 34.026,
+  "end": 34.186,
+  "voice": "Vik"
+ },
+ {
+  "word": "smashes",
+  "start": 34.346,
+  "end": 34.826,
+  "voice": "Vik"
+ },
+ {
+  "word": "them",
+  "start": 34.906,
+  "end": 35.066,
+  "voice": "Vik"
+ },
+ {
+  "word": "one",
+  "start": 35.306,
+  "end": 35.466,
+  "voice": "Vik"
+ },
+ {
+  "word": "by",
+  "start": 35.546,
+  "end": 35.786,
+  "voice": "Vik"
+ },
+ {
+  "word": "one!",
+  "start": 35.866,
+  "end": 36.408,
+  "voice": "Vik"
+ },
+ {
+  "word": "Experts",
+  "start": 36.628,
+  "end": 37.108,
+  "voice": "Narrator"
+ },
+ {
+  "word": "say",
+  "start": 37.188,
+  "end": 37.428,
+  "voice": "Narrator"
+ },
+ {
+  "word": "numbers",
+  "start": 37.828,
+  "end": 38.228,
+  "voice": "Narrator"
+ },
+ {
+  "word": "win.",
+  "start": 38.308,
+  "end": 38.812,
+  "voice": "Narrator"
+ },
+ {
+  "word": "But",
+  "start": 39.052,
+  "end": 39.132,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 39.212,
+  "end": 39.292,
+  "voice": "Narrator"
+ },
+ {
+  "word": "real",
+  "start": 39.372,
+  "end": 39.612,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gorilla",
+  "start": 39.692,
+  "end": 40.012,
+  "voice": "Narrator"
+ },
+ {
+  "word": "wouldn't",
+  "start": 40.172,
+  "end": 40.412,
+  "voice": "Narrator"
+ },
+ {
+  "word": "even",
+  "start": 40.532,
+  "end": 40.652,
+  "voice": "Narrator"
+ },
+ {
+  "word": "fight.",
+  "start": 40.732,
+  "end": 41.332,
+  "voice": "Narrator"
+ },
+ {
+  "word": "It",
+  "start": 41.594,
+  "end": 41.674,
+  "voice": "Narrator"
+ },
+ {
+  "word": "would",
+  "start": 41.754,
+  "end": 41.914,
+  "voice": "Narrator"
+ },
+ {
+  "word": "just",
+  "start": 41.994,
+  "end": 42.234,
+  "voice": "Narrator"
+ },
+ {
+  "word": "walk",
+  "start": 42.314,
+  "end": 42.474,
+  "voice": "Narrator"
+ },
+ {
+  "word": "away.",
+  "start": 42.554,
+  "end": 43.107,
+  "voice": "Narrator"
+ },
+ {
+  "word": "With",
+  "start": 43.387,
+  "end": 43.547,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik's",
+  "start": 43.627,
+  "end": 43.867,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bananas.",
+  "start": 43.947,
+  "end": 44.796,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 45.066,
+  "end": 45.226,
+  "voice": "Narrator"
+ },
+ {
+  "word": "next",
+  "start": 45.466,
+  "end": 45.706,
+  "voice": "Narrator"
+ },
+ {
+  "word": "time",
+  "start": 45.826,
+  "end": 45.946,
+  "voice": "Narrator"
+ },
+ {
+  "word": "someone",
+  "start": 46.026,
+  "end": 46.346,
+  "voice": "Narrator"
+ },
+ {
+  "word": "asks",
+  "start": 46.426,
+  "end": 46.826,
+  "voice": "Narrator"
+ },
+ {
+  "word": "you\u2026",
+  "start": 46.946,
+  "end": 47.466,
+  "voice": "Narrator"
+ }
+]

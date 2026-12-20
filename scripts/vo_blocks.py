@@ -5,7 +5,7 @@ Usage:
   python3 scripts/vo_blocks.py <slug> render [block ...]   # calls the API (one call per block)
   python3 scripts/vo_blocks.py <slug> assemble [gap_s]     # no API calls; default gap 0.32 s
 
-Reads:  audio/<slug>/blocks.json  {"model_id", "voice_settings", "blocks": [{"id", "voice", "text"}]}
+Reads:  audio/<slug>/blocks.json  {"model_id", "voice_settings", "blocks": [{"id", "voice", "text", "gap_before"?}]}
         voice.json  (engines.elevenlabs.voices: name -> voice_id)
 Writes: audio/<slug>/<id>.mp3 + <id>.alignment.json      (render)
         audio/<slug>.mp3, audio/<slug>.vo.json, src/captions/<slug>.json   (assemble)
@@ -129,8 +129,8 @@ def assemble(slug, gap):
         f = int(0.008 * SR)  # 8 ms fades so trims never click
         seg[:f] *= np.linspace(0, 1, f)
         seg[-f:] *= np.linspace(1, 0, f)
-        if i:  # gap measured word-end to word-start
-            sil = gap - POST - PRE
+        if i:  # gap measured word-end to word-start (a block's optional "gap_before" overrides the default)
+            sil = b.get("gap_before", gap) - POST - PRE
             out.append(np.zeros(int(max(0.0, sil) * SR), np.float32))
             t += max(0.0, sil)
         off = t - s0

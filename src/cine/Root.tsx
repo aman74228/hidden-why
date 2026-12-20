@@ -8,6 +8,8 @@ import {SHOTS3, SUN_BASE, V3_FRAMES} from './scenes/plan08';
 import {DRILL10_FRAMES, Drill10} from './scenes/Drill10';
 import {FRAMES11, Moon11} from './scenes/Moon11';
 import {FRAMES12, Pyr12} from './scenes/Pyr12';
+import {GorSheet} from './scenes/GorSheet';
+import {FRAMES13, Gor13} from './scenes/Gor13';
 
 const resolve3 = (id: string) => {
   const s = SHOTS3.find((x) => x.id === id)!;
@@ -24,6 +26,8 @@ export const CineRoot: React.FC = () => (
     <Composition id="Drill10" component={Drill10} width={1080} height={1920} fps={30} durationInFrames={DRILL10_FRAMES} />
     <Composition id="11-moon-fell" component={Moon11} width={1080} height={1920} fps={30} durationInFrames={FRAMES11} />
     <Composition id="12-pyramid-aliens" component={Pyr12} width={1080} height={1920} fps={30} durationInFrames={FRAMES12} />
+    <Composition id="13-gorilla" component={Gor13} width={1080} height={1920} fps={30} durationInFrames={FRAMES13} />
+    <Composition id="GorSheet13" component={GorSheet} width={1800} height={1300} fps={30} durationInFrames={90} />
     <Composition id="CineCache08" component={Cache08} width={CW} height={CH} fps={30} durationInFrames={1} />
   </>
 );
