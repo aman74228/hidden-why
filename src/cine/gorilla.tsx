@@ -9,13 +9,13 @@ import {HandShape, Hand} from '../flatgeo/Rig';
 import {ContactShadow, P, SHADOW, Shape, circleD, ellipseD, limbD, mix} from '../flatgeo/style';
 
 export const GOR = {
-  body: '#2B2B33', chest: '#3A3A44', saddle: '#B9BCC4', face: '#3C3A40', brow: '#302E36', muzzle: '#4A4750',
-  eye: '#C98A3A', pupil: '#1E1A24', mouth: '#2A1A2A', hand: '#3C3A40', fur: '#45454F',
+  body: '#2B2B33', chest: '#3E3D47', saddle: '#B9BCC4', face: '#4A4650', brow: '#34313A', muzzle: '#57535E',
+  eye: '#C98A3A', pupil: '#1E1A24', mouth: '#2A1A2A', hand: '#3C3A40', fur: '#45454F', rim: '#8FB2CE',
 };
 // geometry (px at scale 1)
 export const GS = {
-  torso: 236, shX: 86, hipX: 48, upper: 112, fore: 106, handR: 26, thigh: 84, shin: 74,
-  headR: 54, armW0: 60, armW1: 42, legW0: 66, legW1: 48, torsoW: 230, hipW: 156,
+  torso: 236, shX: 86, hipX: 48, upper: 126, fore: 122, handR: 26, thigh: 84, shin: 74,
+  headR: 54, armW0: 60, armW1: 42, legW0: 66, legW1: 48, torsoW: 230, hipW: 128,
 };
 
 export type GArm = {target: P; hand?: Hand; elbowOut?: boolean; wr?: number};
@@ -37,7 +37,10 @@ export type GPose = {
   breathe?: number; // 0..1 chest swell
   shrug?: number; // px, shoulders up (panting)
   fur?: number; // deg, spring follow-through on the tufts
+  saddleSway?: number; // px along the back (walk follow-through)
 };
+// cool fur-edge rim from the left (sky light): the same silhouette, nudged up-left, behind the fill
+const CoolRim: React.FC<{d: string; o?: number}> = ({d, o = 0.9}) => <path d={d} fill={GOR.rim} opacity={o} transform="translate(-5 -1.5)" />;
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
@@ -143,7 +146,7 @@ const GHead: React.FC<{pz: GPose; th: number; id: string}> = ({pz, th, id}) => {
     const v = vis(phi);
     if (v < 0.12) return null;
     const ex = fx(phi) * 0.95, ey = -R * 0.04;
-    const rx = R * 0.13 * Math.max(0.3, v), ry = R * 0.1;
+    const rx = R * 0.17 * Math.max(0.3, v), ry = R * 0.13;
     const px = ex + look[0] * rx * 0.4 + st * rx * 0.25, py = ey + look[1] * ry * 0.3;
     const cid = `ge${id}${s}`;
     return (
@@ -153,7 +156,7 @@ const GHead: React.FC<{pz: GPose; th: number; id: string}> = ({pz, th, id}) => {
         <path d={ellipseD(ex, ey, rx, ry)} fill={GOR.eye} />
         <g clipPath={`url(#${cid})`}>
           <path d={ellipseD(px, py, ry * 0.62 * Math.max(0.5, v), ry * 0.62)} fill={GOR.pupil} />
-          <circle cx={px - ry * 0.25} cy={py - ry * 0.3} r={ry * 0.22} fill="#FFF3DA" />
+          <circle cx={px - ry * 0.28} cy={py - ry * 0.32} r={ry * 0.3} fill="#FFF6E2" />
           {lid > 0.01 ? <rect x={ex - rx - 2} y={ey - ry - 2} width={2 * rx + 4} height={lid * 2 * ry + 2} fill={GOR.face} /> : null}
         </g>
       </g>
@@ -170,6 +173,7 @@ const GHead: React.FC<{pz: GPose; th: number; id: string}> = ({pz, th, id}) => {
         const phi = s * Math.PI * 0.46;
         return vis(phi) > -0.2 ? <Shape key={s} d={circleD(fx(phi) * 0.98, R * 0.12, R * 0.15)} c={GOR.face} rim={0} /> : null;
       })}
+      <CoolRim d={skull} />
       <Shape d={skull} c={GOR.body} rim={2} rimO={0.25} />
       {tufts}
       {/* face mask */}
@@ -183,13 +187,14 @@ const GHead: React.FC<{pz: GPose; th: number; id: string}> = ({pz, th, id}) => {
       {eye(1)}
       {/* brow ridge (lit from above) */}
       <path d={`M ${browX - browW / 2} ${browY + R * 0.06} Q ${browX} ${browY - R * 0.14} ${browX + browW / 2} ${browY + R * 0.06} Q ${browX + browW * 0.4} ${browY + R * 0.2} ${browX} ${browY + R * 0.13} Q ${browX - browW * 0.4} ${browY + R * 0.2} ${browX - browW / 2} ${browY + R * 0.06} Z`} fill={GOR.brow} />
-      <path d={`M ${browX - browW * 0.42} ${browY + R * 0.01} Q ${browX} ${browY - R * 0.1} ${browX + browW * 0.42} ${browY + R * 0.01}`} stroke="#5A5762" strokeWidth={R * 0.04} strokeLinecap="round" fill="none" />
+      <path d={`M ${browX - browW * 0.42} ${browY + R * 0.01} Q ${browX} ${browY - R * 0.1} ${browX + browW * 0.42} ${browY + R * 0.01}`} stroke="#7A7682" strokeWidth={R * 0.055} strokeLinecap="round" fill="none" />
       {/* mouth: a calm line, or a soft dark oval when open (no teeth, ever) */}
       {mo > 0.06 ? (
         <path d={ellipseD(muzX + st * R * 0.1, mouthY, R * (0.2 + 0.06 * mo) * Math.max(0.55, Math.abs(Math.cos(th))), R * 0.14 * mo)} fill={GOR.mouth} />
       ) : (
-        <path d={`M ${muzX - R * 0.24 * Math.max(0.5, Math.abs(Math.cos(th))) + st * R * 0.1} ${mouthY} Q ${muzX + st * R * 0.1} ${mouthY + R * 0.04} ${muzX + R * 0.24 * Math.max(0.5, Math.abs(Math.cos(th))) + st * R * 0.1} ${mouthY - R * 0.01}`} stroke={GOR.mouth} strokeWidth={R * 0.045} strokeLinecap="round" fill="none" />
+        <path d={`M ${muzX - R * 0.24 * Math.max(0.5, Math.abs(Math.cos(th))) + st * R * 0.1} ${mouthY} Q ${muzX + st * R * 0.1} ${mouthY + R * 0.04} ${muzX + R * 0.24 * Math.max(0.5, Math.abs(Math.cos(th))) + st * R * 0.1} ${mouthY - R * 0.01}`} stroke={GOR.mouth} strokeWidth={R * 0.055} strokeLinecap="round" fill="none" />
       )}
+      {mo <= 0.06 ? <path d={`M ${muzX - R * 0.14 + st * R * 0.1} ${mouthY + R * 0.11} Q ${muzX + st * R * 0.1} ${mouthY + R * 0.15} ${muzX + R * 0.14 + st * R * 0.1} ${mouthY + R * 0.11}`} stroke="#6E6A76" strokeWidth={R * 0.035} strokeLinecap="round" fill="none" opacity={0.8} /> : null}
     </g>
   );
 };
@@ -214,14 +219,15 @@ export const Gorilla: React.FC<{pose: GPose; shadow?: boolean; holdR?: React.Rea
   const torso = (
     <g transform={`translate(${P0[0]} ${P0[1]}) rotate(${ang})`}>
       <clipPath id={cid}><path d={torsoD} /></clipPath>
+      <CoolRim d={torsoD} o={0.75} />
       <Shape d={torsoD} c={GOR.body} rim={2} rimO={0.25} />
       <g clipPath={`url(#${cid})`}>
         {/* silver saddle: across the back and hips (big from behind, a stripe along the back in profile, hip flashes from the front) */}
         {back ? (
-          <path d={ellipseD(0, -L * 0.36, tw * 0.9, L * 0.44)} fill={GOR.saddle} />
+          <path d={ellipseD((pose.saddleSway ?? 0) * 0.6, -L * 0.4, tw * 0.56, L * 0.3)} fill={GOR.saddle} />
         ) : Math.abs(g.st) > 0.5 ? (
           // a crescent along the back edge, wider the more the body turns side-on
-          <path d={ellipseD(-fwdX * tw * 1.08, -L * 0.4, tw * (0.62 * (Math.abs(g.st) - 0.5) / 0.5 + 0.06), L * 0.38)} fill={GOR.saddle} />
+          <path d={ellipseD(-fwdX * tw * 1.08, -L * 0.4 + (pose.saddleSway ?? 0), tw * (0.62 * (Math.abs(g.st) - 0.5) / 0.5 + 0.06), L * 0.38)} fill={GOR.saddle} />
         ) : null}
         {/* silver flecks blending the saddle edge */}
         {(back ? [-0.5, -0.2, 0.2, 0.5] : [-0.3, 0, 0.3]).map((k, i) => (
@@ -230,8 +236,14 @@ export const Gorilla: React.FC<{pose: GPose; shadow?: boolean; holdR?: React.Rea
         {/* lighter chest plates (front / 3-4) */}
         {chestO > 0.05 && !back ? (
           <g opacity={Math.min(1, chestO)}>
-            <path d={ellipseD(fwdX * tw * 0.28 - tw * 0.3 * Math.max(0, ct), -L * 0.7, tw * 0.36 * Math.max(0.5, ct), L * 0.17)} fill={GOR.chest} />
-            {ct > 0.5 ? <path d={ellipseD(tw * 0.3, -L * 0.7, tw * 0.36 * Math.max(0.5, ct), L * 0.17)} fill={GOR.chest} /> : null}
+            {/* pecs: two plates with a lit top edge and a dark seam, separate from the arms */}
+            {[fwdX * tw * 0.28 - tw * 0.3 * Math.max(0, ct), ...(ct > 0.5 ? [tw * 0.3] : [])].map((x, i) => (
+              <g key={i}>
+                <path d={ellipseD(x, -L * 0.7, tw * 0.37 * Math.max(0.5, ct), L * 0.17)} fill={GOR.chest} />
+                <path d={`M ${x - tw * 0.28 * Math.max(0.5, ct)} ${-L * 0.79} Q ${x} ${-L * 0.86} ${x + tw * 0.28 * Math.max(0.5, ct)} ${-L * 0.79}`} stroke="#55535F" strokeWidth={5} strokeLinecap="round" fill="none" />
+              </g>
+            ))}
+            {ct > 0.5 ? <path d={`M 0 ${-L * 0.84} L 0 ${-L * 0.56}`} stroke={GOR.body} strokeWidth={7} strokeLinecap="round" /> : null}
             <path d={ellipseD(fwdX * tw * 0.2, -L * 0.36, tw * 0.5 * Math.max(0.5, ct), L * 0.22)} fill={mix(GOR.chest, GOR.body, 0.4)} />
           </g>
         ) : null}
@@ -256,6 +268,7 @@ export const Gorilla: React.FC<{pose: GPose; shadow?: boolean; holdR?: React.Rea
       z: r.z,
       el: (
         <g key={`a${s}`}>
+          <CoolRim d={limbD(r.sp, r.el, r.wr, GS.armW0, GS.armW1)} />
           <Shape d={limbD(r.sp, r.el, r.wr, GS.armW0, GS.armW1)} c={GOR.body} rim={2} rimO={0.25} />
           {/* forearm fur edge */}
           <path d={`M ${r.el[0]} ${r.el[1]} q ${-s * 10} 14 ${-s * 4} 30`} stroke={GOR.fur} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.5} />
@@ -275,9 +288,9 @@ export const Gorilla: React.FC<{pose: GPose; shadow?: boolean; holdR?: React.Rea
       z: r.z,
       el: (
         <g key={`l${s}`}>
+          <CoolRim d={limbD(r.hp, r.kn, r.an, GS.legW0, GS.legW1)} o={0.7} />
           <Shape d={limbD(r.hp, r.kn, r.an, GS.legW0, GS.legW1)} c={GOR.body} rim={1} rimO={0.25} />
           {/* silver on the thigh (front / side) */}
-          {back || Math.abs(g.st) > 0.6 ? <path d={ellipseD((r.hp[0] + r.kn[0]) / 2, (r.hp[1] + r.kn[1]) / 2, 18, 26)} fill={GOR.saddle} opacity={0.45} /> : null}
           <Shape d={ellipseD(fx, r.an[1] + 6, 36 * (0.65 + 0.35 * Math.abs(g.st)) + 8, 16)} c={GOR.hand} rim={1} rimO={0.25} />
           <path d={ellipseD(fx + g.fwd * 26 + s * 18 * Math.abs(ct), r.an[1] + 10, 9, 7)} fill={mix(GOR.hand, SHADOW, 0.25)} />
         </g>
@@ -327,8 +340,12 @@ export const gChestBeat = (t: number, k = 1, turn = 0): GPose => {
     legL: {foot: [-66, 0]}, legR: {foot: [66, 0]}, fur: Math.sin(t * 19) * 6 * k, shrug: 4 * k,
   };
 };
-// knuckle-walk: quadruped gait; `p` = gait phase 0..1, `f` = +1 facing screen right / -1 left; stride S (px)
-export const GAIT_S = 120;
+// knuckle-walk: 4-beat gait in diagonal pairs (LH, RF, RH, LF), ~1.2 s a cycle. `p` = gait phase 0..1,
+// `f` = +1 facing screen right / -1 left. Arms longer than legs: the back slopes down from the shoulders to the rump,
+// weight on the knuckles (fists, fingers curled under). Head bob, shoulder roll and saddle sway follow the steps.
+export const GAIT_S = 150; // stride (px); ground speed = GAIT_S / (0.62 · cycle)
+export const GAIT_T = 1.2; // s per cycle
+export const GAIT_V = GAIT_S / (0.62 * GAIT_T);
 export const gKnuckleWalk = (p: number, f: 1 | -1 = 1, turn?: number): GPose => {
   const th = turn ?? (f * Math.PI) / 2;
   const fw = Math.sin(th); // forward in screen x
@@ -338,17 +355,17 @@ export const gKnuckleWalk = (p: number, f: 1 | -1 = 1, turn?: number): GPose => 
     const k = (q - 0.62) / 0.38;
     return [base + fw * (-GAIT_S / 2 + GAIT_S * k), -lift * Math.sin(Math.PI * k)];
   };
-  const shX = fw * 205; // shoulders ahead of the feet
-  const hL = limb(0, shX - 10 * fw, 34), hR = limb(0.5, shX + 6 * fw, 34);
-  const fL = limb(0.25, 10 * fw, 26), fR = limb(0.75, -6 * fw, 26);
-  const bob = Math.sin(4 * Math.PI * p) * 5;
+  const shX = fw * 196; // shoulders ahead of the feet
+  const hL = limb(0, shX - 12 * fw, 40), fR = limb(0.12, -8 * fw, 28), hR = limb(0.5, shX + 8 * fw, 40), fL = limb(0.62, 12 * fw, 28);
+  const bob = Math.sin(4 * Math.PI * p);
   const ct = Math.cos(th);
   const spread = (s: number) => s * 46 * Math.abs(ct);
   return {
-    turn: th, pitch: 64, pelvis: [0, -138 + bob],
-    armL: {target: [hL[0] + spread(-1), hL[1] - GS.handR * 1.3], hand: 'fist'}, armR: {target: [hR[0] + spread(1), hR[1] - GS.handR * 1.3], hand: 'fist'},
+    turn: th, pitch: 57, pelvis: [0, -146 + bob * 4],
+    armL: {target: [hL[0] + spread(-1), hL[1] - GS.handR * 1.2], hand: 'fist'}, armR: {target: [hR[0] + spread(1), hR[1] - GS.handR * 1.2], hand: 'fist'},
     legL: {foot: [fL[0] + spread(-1), fL[1]]}, legR: {foot: [fR[0] + spread(1), fR[1]]},
-    headTilt: -14 * Math.abs(fw), fur: Math.sin(2 * Math.PI * p * 2) * 4, breathe: 0.3,
+    headTilt: -10 * Math.abs(fw) + Math.sin(4 * Math.PI * p + 0.6) * 4, shrug: Math.sin(4 * Math.PI * p + 0.3) * 6,
+    saddleSway: Math.sin(2 * Math.PI * p) * 8, fur: Math.sin(2 * Math.PI * p * 2) * 4, breathe: 0.3,
   };
 };
 // walking away from camera on all fours (back view): shoulders rock, hands and feet step in turn
@@ -356,7 +373,7 @@ export const gWalkAway = (p: number, turn = Math.PI): GPose => {
   const step = (o: number) => { const q = (((p + o) % 1) + 1) % 1; return q < 0.62 ? 0 : Math.sin(Math.PI * (q - 0.62) / 0.38); };
   const rock = Math.sin(2 * Math.PI * p) * 6;
   return {
-    turn, pitch: 58, pelvis: [rock * 0.5, -136 + Math.sin(4 * Math.PI * p) * 4],
+    turn, pitch: 48, pelvis: [rock * 0.5, -140 + Math.sin(4 * Math.PI * p) * 4], saddleSway: rock,
     // seen from behind the rig's left side is on screen right
     armL: {target: [118 + rock, -GS.handR * 1.3 - 26 * step(0)], hand: 'fist'}, armR: {target: [-118 + rock, -GS.handR * 1.3 - 26 * step(0.5)], hand: 'fist'},
     legL: {foot: [64, -22 * step(0.25)]}, legR: {foot: [-64, -22 * step(0.75)]}, fur: Math.sin(2 * Math.PI * p * 2) * 4,

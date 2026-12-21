@@ -1,0 +1,183 @@
+{
+ "slug": "13-gorilla",
+ "title": "100 Men vs 1 Gorilla?",
+ "audio": "vo/13-gorilla.mp3",
+ "kind": "cine",
+ "note": "Audio/QA shot list; the visuals are src/cine/scenes/Gor13.tsx (same cut times, plan13.ts). Cues live in src/audio/13-gorilla.json.",
+ "payoffHold": 0.12,
+ "shots": [
+  {
+   "id": "S1",
+   "duration": 3.07,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "nik"
+   ]
+  },
+  {
+   "id": "S2a",
+   "duration": 1.83,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S2b",
+   "duration": 1.99,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S3",
+   "duration": 2.31,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S4a",
+   "duration": 1.8,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "vik",
+    "nik"
+   ]
+  },
+  {
+   "id": "S4b",
+   "duration": 1.4,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "nik"
+   ]
+  },
+  {
+   "id": "S5a",
+   "duration": 1.58,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S5b",
+   "duration": 2.91,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S6",
+   "duration": 3.17,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": []
+  },
+  {
+   "id": "S7",
+   "duration": 3.02,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S8",
+   "duration": 3.49,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S9",
+   "duration": 3.61,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S10",
+   "duration": 3.54,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S11",
+   "duration": 2.8,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S12a",
+   "duration": 2.43,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S12b",
+   "duration": 2.51,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S13",
+   "duration": 1.79,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": []
+  },
+  {
+   "id": "S14",
+   "duration": 1.68,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S15",
+   "duration": 2.616,
+   "set": "forest13",
+   "sfx": [],
+   "onScreen": [
+    "nik"
+   ]
+  }
+ ]
+}

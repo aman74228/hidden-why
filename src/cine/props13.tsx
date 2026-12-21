@@ -123,7 +123,7 @@ export const SignBoard: React.FC<{front: React.ReactNode; back: React.ReactNode;
 };
 
 // ---------- brass stamina gauge on a wooden post (origin = post foot); v = 0..1 fill ----------
-export const StaminaGauge: React.FC<{v: number; label: string; sub?: string; post?: number; r?: number}> = ({v, label, sub, post = 620, r = 190}) => {
+export const StaminaGauge: React.FC<{v: number; label: string; sub?: string; post?: number; r?: number; fs?: number}> = ({v, label, sub, post = 620, r = 190, fs = 44}) => {
   const ang = -120 + 240 * Math.max(0, Math.min(1, v));
   const arc = (a0: number, a1: number, rr: number) => {
     const p = (a: number) => [Math.sin((a * Math.PI) / 180) * rr, -Math.cos((a * Math.PI) / 180) * rr];
@@ -152,9 +152,9 @@ export const StaminaGauge: React.FC<{v: number; label: string; sub?: string; pos
       </g>
       {/* label plate */}
       <g transform={`translate(0 ${-post + 60})`}>
-        <path d={rrectD(-r * 1.15, -46, r * 2.3, sub ? 110 : 80, 14)} fill="#2F3C66" />
-        <path d={rrectD(-r * 1.15, -46, r * 2.3, sub ? 110 : 80, 14)} fill="none" stroke="#F2A33A" strokeWidth={6} />
-        <text x={0} y={sub ? 2 : 10} textAnchor="middle" fontSize={44} fontWeight={800} fill="#FFFFFF" fontFamily="'Baloo 2', sans-serif">{label}</text>
+        <path d={rrectD(-Math.max(r * 1.15, fs * 6), -fs * 1.05, Math.max(r * 2.3, fs * 12), sub ? 110 : fs * 1.8, 14)} fill="#2F3C66" />
+        <path d={rrectD(-Math.max(r * 1.15, fs * 6), -fs * 1.05, Math.max(r * 2.3, fs * 12), sub ? 110 : fs * 1.8, 14)} fill="none" stroke="#F2A33A" strokeWidth={6} />
+        <text x={0} y={sub ? 2 : fs * 0.25} textAnchor="middle" fontSize={fs} fontWeight={800} fill="#FFFFFF" fontFamily="'Baloo 2', sans-serif">{label}</text>
         {sub ? <text x={0} y={50} textAnchor="middle" fontSize={34} fontWeight={700} fill="#F2A33A" fontFamily="'Baloo 2', sans-serif">{sub}</text> : null}
       </g>
     </g>

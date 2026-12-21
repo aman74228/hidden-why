@@ -572,5 +572,192 @@
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
   "recipe": "make: ui_pop/boop, resampled (pitch step 5 of 5)",
   "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-music",
+  "title": "Tribal Jungle Drum beat",
+  "source": "Freesound",
+  "file": "gor13/music.mp3",
+  "author": "szegvari",
+  "url": "https://freesound.org/people/szegvari/sounds/575447/",
+  "license": "CC0",
+  "license_version": "1.0",
+  "note": "HQ preview MP3; Short #13 music bed (48 s, covers the Short)."
+ },
+ {
+  "name": "gor13-chest-thump",
+  "source": "original (Earshot)",
+  "file": "gor13/chest-thump.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: kick/deep (lowpassed, cut to 0.3 s) + punch/body layer — hollow, not a drum kit",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-fruit-thud",
+  "source": "original (Earshot)",
+  "file": "gor13/fruit-thud.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: land/grass",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-scale-creak",
+  "source": "original (Earshot)",
+  "file": "gor13/scale-creak.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: door/creak (1.3 s)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-scale-clunk",
+  "source": "original (Earshot)",
+  "file": "gor13/scale-clunk.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: step/metal ×2",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-stamp-thunk",
+  "source": "original (Earshot)",
+  "file": "gor13/stamp-thunk.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: stamp/press",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-sign-flip",
+  "source": "original (Earshot)",
+  "file": "gor13/sign-flip.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: paper/card",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-whistle",
+  "source": "original (Earshot)",
+  "file": "gor13/whistle.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: whistle/referee, lowpassed 3 kHz, 0.42 s (not shrill)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-rope-creak",
+  "source": "original (Earshot)",
+  "file": "gor13/rope-creak.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: door/creak (as rope strain)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-skid",
+  "source": "original (Earshot)",
+  "file": "gor13/skid.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: step/grass ×5 quick (scuffs)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-gorilla-puff",
+  "source": "original (Earshot)",
+  "file": "gor13/gorilla-puff.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: breath/pant, pitched down 20 %, lowpassed (calm, no growl)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-needle-tick",
+  "source": "original (Earshot)",
+  "file": "gor13/needle-tick.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: clock/mechanical",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-pins",
+  "source": "original (Earshot)",
+  "file": "gor13/pins.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: shield/block + hit/wood, 4 staggered clatters",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-bubble-pop",
+  "source": "original (Earshot)",
+  "file": "gor13/bubble-pop.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: pop/bubble",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-flops",
+  "source": "original (Earshot)",
+  "file": "gor13/flops.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: person/fall ×10 staggered, lowpassed (soft grass)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-boing",
+  "source": "original (Earshot)",
+  "file": "gor13/boing.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: jump/spring",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-leaf-steps",
+  "source": "original (Earshot)",
+  "file": "gor13/leaf-steps.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: step/leaves",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-rustle",
+  "source": "original (Earshot)",
+  "file": "gor13/rustle.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: paper/ball, lowpassed (leafy rustle)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-forest-bed",
+  "source": "original (Earshot)",
+  "file": "gor13/forest-bed.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: forest/morning (20 s seamless loop)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-pop1",
+  "source": "original (Earshot)",
+  "file": "gor13/pop1.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: pop/soft, resampled (rising pitch step 1/4)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-pop2",
+  "source": "original (Earshot)",
+  "file": "gor13/pop2.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: pop/soft, resampled (rising pitch step 2/4)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-pop3",
+  "source": "original (Earshot)",
+  "file": "gor13/pop3.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: pop/soft, resampled (rising pitch step 3/4)",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "gor13-pop4",
+  "source": "original (Earshot)",
+  "file": "gor13/pop4.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "make: pop/soft, resampled (rising pitch step 4/4)",
+  "license": "original (Earshot)"
  }
 ]
