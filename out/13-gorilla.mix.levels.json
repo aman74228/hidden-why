@@ -1,0 +1,510 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.3
+ },
+ "music": {
+  "file": "public/sfx/gor13/music.mp3",
+  "lufs": -32.0,
+  "under_speech_lufs": -32.0,
+  "between_lines_lufs": -31.1,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -20.6,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duck_db": 2
+ },
+ "cues": [
+  {
+   "name": "forest bed (S1\u2013S14)",
+   "file": "public/sfx/gor13/forest-bed.wav",
+   "at_s": 0.0,
+   "len_s": 44.93,
+   "target_lufs": -34,
+   "kind": "bed (integrated)",
+   "measured_lufs": -34.0
+  },
+  {
+   "name": "forest bed (S15, phased to wrap into frame 0)",
+   "file": "public/sfx/gor13/forest-bed.wav",
+   "at_s": 44.533,
+   "len_s": 3.1,
+   "target_lufs": -34,
+   "kind": "bed (integrated)",
+   "measured_lufs": -34.1
+  },
+  {
+   "name": "chest-beat thump 1 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 0.0,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 2 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 0.2,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 3 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 0.433,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 4 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 0.633,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 5 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 0.833,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 6 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 1.033,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 7 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 1.267,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 8 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 1.467,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 9 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 1.667,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 10 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 1.867,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 11 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 2.067,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 12 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 2.3,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 13 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 2.5,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 14 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 2.7,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump 15 (S1)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 2.933,
+   "len_s": 0.32,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "chest-beat thump (S15, rising, 4 before the loop)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 46.833,
+   "len_s": 0.32,
+   "target_lufs": -27.5,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.5
+  },
+  {
+   "name": "chest-beat thump (S15, rising, 3 before the loop)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 47.033,
+   "len_s": 0.32,
+   "target_lufs": -26.0,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "chest-beat thump (S15, rising, 2 before the loop)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 47.267,
+   "len_s": 0.32,
+   "target_lufs": -24.5,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.5
+  },
+  {
+   "name": "chest-beat thump (S15, rising, 1 before the loop)",
+   "file": "public/sfx/gor13/chest-thump.wav",
+   "at_s": 47.467,
+   "len_s": 0.17,
+   "target_lufs": -23.0,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.4
+  },
+  {
+   "name": "card pop (S2, \"Gorilla\")",
+   "file": "public/sfx/pop-soft.mp3",
+   "at_s": 3.133,
+   "len_s": 0.19,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.8
+  },
+  {
+   "name": "banana bunch lands on the log (S3)",
+   "file": "public/sfx/gor13/fruit-thud.wav",
+   "at_s": 7.2,
+   "len_s": 0.49,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.5
+  },
+  {
+   "name": "scale creak as the pan sinks (S4a)",
+   "file": "public/sfx/gor13/scale-creak.wav",
+   "at_s": 9.267,
+   "len_s": 1.3,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "scale settle clunk (S4a)",
+   "file": "public/sfx/gor13/scale-clunk.wav",
+   "at_s": 10.533,
+   "len_s": 0.6,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.3
+  },
+  {
+   "name": "stamp thunk on \"10\u00d7\" (S5a)",
+   "file": "public/sfx/gor13/stamp-thunk.wav",
+   "at_s": 13.6,
+   "len_s": 0.37,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.9
+  },
+  {
+   "name": "sign flip on \"chimp\" (S5b)",
+   "file": "public/sfx/gor13/sign-flip.wav",
+   "at_s": 14.267,
+   "len_s": 0.35,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.2
+  },
+  {
+   "name": "airy pop, silhouette 1 (S6)",
+   "file": "public/sfx/gor13/pop1.wav",
+   "at_s": 17.367,
+   "len_s": 0.29,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.1
+  },
+  {
+   "name": "airy pop, silhouette 2 (S6)",
+   "file": "public/sfx/gor13/pop2.wav",
+   "at_s": 17.767,
+   "len_s": 0.26,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.0
+  },
+  {
+   "name": "airy pop, silhouette 3 (S6)",
+   "file": "public/sfx/gor13/pop3.wav",
+   "at_s": 18.2,
+   "len_s": 0.23,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.0
+  },
+  {
+   "name": "airy pop, silhouette 4 (S6)",
+   "file": "public/sfx/gor13/pop4.wav",
+   "at_s": 18.633,
+   "len_s": 0.21,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.0
+  },
+  {
+   "name": "referee whistle, one soft blast (S8)",
+   "file": "public/sfx/gor13/whistle.wav",
+   "at_s": 23.6,
+   "len_s": 0.42,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "rope strain creak 1 (S8\u2013S10)",
+   "file": "public/sfx/gor13/rope-creak.wav",
+   "at_s": 24.0,
+   "len_s": 3.4,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "rope strain creak 2 (S8\u2013S10)",
+   "file": "public/sfx/gor13/rope-creak.wav",
+   "at_s": 26.733,
+   "len_s": 3.4,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "rope strain creak 3 (S8\u2013S10)",
+   "file": "public/sfx/gor13/rope-creak.wav",
+   "at_s": 28.3,
+   "len_s": 3.4,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "rope strain creak 4 (S8\u2013S10)",
+   "file": "public/sfx/gor13/rope-creak.wav",
+   "at_s": 31.0,
+   "len_s": 3.4,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "shoes skid on grass, first pull (S9)",
+   "file": "public/sfx/gor13/skid.wav",
+   "at_s": 26.6,
+   "len_s": 1.2,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "gorilla puffing, calm (S9\u2013S10)",
+   "file": "public/sfx/gor13/gorilla-puff.wav",
+   "at_s": 27.733,
+   "len_s": 4.2,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "gauge needle tick-down (S10)",
+   "file": "public/sfx/gor13/needle-tick.wav",
+   "at_s": 30.233,
+   "len_s": 0.35,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.0
+  },
+  {
+   "name": "bowling pins topple (S11 bubble)",
+   "file": "public/sfx/gor13/pins.wav",
+   "at_s": 34.733,
+   "len_s": 0.9,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.2
+  },
+  {
+   "name": "bubble pop (S11)",
+   "file": "public/sfx/gor13/bubble-pop.wav",
+   "at_s": 36.167,
+   "len_s": 0.3,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.4
+  },
+  {
+   "name": "the team flops onto the grass (S12)",
+   "file": "public/sfx/gor13/flops.wav",
+   "at_s": 36.867,
+   "len_s": 2.4,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.1
+  },
+  {
+   "name": "one comic boing (S12)",
+   "file": "public/sfx/gor13/boing.wav",
+   "at_s": 37.933,
+   "len_s": 0.71,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.2
+  },
+  {
+   "name": "soft footfalls on leaves (S13)",
+   "file": "public/sfx/gor13/leaf-steps.wav",
+   "at_s": 41.467,
+   "len_s": 1.85,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.1
+  },
+  {
+   "name": "banana bunch rustle, picked up (S13)",
+   "file": "public/sfx/gor13/rustle.wav",
+   "at_s": 42.0,
+   "len_s": 0.7,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "ding as the focus returns to Vik (S14)",
+   "file": "public/sfx/ding.mp3",
+   "at_s": 44.4,
+   "len_s": 2.67,
+   "target_lufs": -21,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -21.0
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -26.2,
+  "stem_max_momentary_lufs": -20.2,
+  "true_peak_dbtp": -9.6,
+  "per_cue_max_momentary_lufs": {},
+  "files": {
+   "forest bed (S1\u2013S14)": "public/sfx/gor13/forest-bed.wav",
+   "forest bed (S15, phased to wrap into frame 0)": "public/sfx/gor13/forest-bed.wav",
+   "chest-beat thump 1 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 2 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 3 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 4 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 5 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 6 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 7 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 8 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 9 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 10 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 11 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 12 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 13 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 14 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump 15 (S1)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump (S15, rising, 4 before the loop)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump (S15, rising, 3 before the loop)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump (S15, rising, 2 before the loop)": "public/sfx/gor13/chest-thump.wav",
+   "chest-beat thump (S15, rising, 1 before the loop)": "public/sfx/gor13/chest-thump.wav",
+   "card pop (S2, \"Gorilla\")": "public/sfx/pop-soft.mp3",
+   "banana bunch lands on the log (S3)": "public/sfx/gor13/fruit-thud.wav",
+   "scale creak as the pan sinks (S4a)": "public/sfx/gor13/scale-creak.wav",
+   "scale settle clunk (S4a)": "public/sfx/gor13/scale-clunk.wav",
+   "stamp thunk on \"10\u00d7\" (S5a)": "public/sfx/gor13/stamp-thunk.wav",
+   "sign flip on \"chimp\" (S5b)": "public/sfx/gor13/sign-flip.wav",
+   "airy pop, silhouette 1 (S6)": "public/sfx/gor13/pop1.wav",
+   "airy pop, silhouette 2 (S6)": "public/sfx/gor13/pop2.wav",
+   "airy pop, silhouette 3 (S6)": "public/sfx/gor13/pop3.wav",
+   "airy pop, silhouette 4 (S6)": "public/sfx/gor13/pop4.wav",
+   "referee whistle, one soft blast (S8)": "public/sfx/gor13/whistle.wav",
+   "rope strain creak 1 (S8\u2013S10)": "public/sfx/gor13/rope-creak.wav",
+   "rope strain creak 2 (S8\u2013S10)": "public/sfx/gor13/rope-creak.wav",
+   "rope strain creak 3 (S8\u2013S10)": "public/sfx/gor13/rope-creak.wav",
+   "rope strain creak 4 (S8\u2013S10)": "public/sfx/gor13/rope-creak.wav",
+   "shoes skid on grass, first pull (S9)": "public/sfx/gor13/skid.wav",
+   "gorilla puffing, calm (S9\u2013S10)": "public/sfx/gor13/gorilla-puff.wav",
+   "gauge needle tick-down (S10)": "public/sfx/gor13/needle-tick.wav",
+   "bowling pins topple (S11 bubble)": "public/sfx/gor13/pins.wav",
+   "bubble pop (S11)": "public/sfx/gor13/bubble-pop.wav",
+   "the team flops onto the grass (S12)": "public/sfx/gor13/flops.wav",
+   "one comic boing (S12)": "public/sfx/gor13/boing.wav",
+   "soft footfalls on leaves (S13)": "public/sfx/gor13/leaf-steps.wav",
+   "banana bunch rustle, picked up (S13)": "public/sfx/gor13/rustle.wav",
+   "ding as the focus returns to Vik (S14)": "public/sfx/ding.mp3"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -32.3,
+  "music_floor_lufs": -36,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -13.9,
+  "true_peak_dbtp": -0.9,
+  "seconds": 47.633,
+  "momentary_p5_lufs": -28.1
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -20.8,
+  "sfx_peak_dbfs": -10.0,
+  "rain_peak_dbfs": -180.0
+ }
+}
