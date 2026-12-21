@@ -103,11 +103,12 @@ const S10cam = L(frameOn({x: 0, y: -600, d: 1400}, {sx: 0.5 * W, sy: 0.4 * 1920,
 // S11: 35 mm MS on the real Vik (front of the team), nervous; the thought bubble upper left
 const S11cam = L(frameOn({x: TEAM9[0].x, y: -360, d: TEAM9[0].d}, {sx: 0.62 * W, sy: 0.52 * 1920, scale: 2.2}, {mm: 35, h: 420, N: 2.2, focus: TEAM9[0].d}));
 
-// ---------- S12a / S12b: 50 mm. The gorilla lets go and sits (foreground left); the team topples backward in a slow
-// domino behind; then the gorilla picks at leaves while Gus nods.
-export const S12 = {gor: {x: -260, d: 0}, gus: {x: 420, d: 260}, team: {x0: 100, d0: 700, dx: -120, dd: 260, n: 12}};
-const S12cam = L(frameOn({x: 0, y: -300, d: 300}, {sx: 0.5 * W, sy: 0.55 * 1920, scale: 1.0}, {mm: 50, h: 420, N: 3.2, focus: 300}));
-const S12bcam = L(frameOn({x: -200, y: -260, d: 0}, {sx: 0.42 * W, sy: 0.58 * 1920, scale: 1.55}, {mm: 50, h: 360, N: 2.4, focus: 0}));
+// ---------- S12a / S12b: 50 mm, the tug-of-war ground (S9 world). The gorilla lets go and sits back where it was
+// (right); the slack drops the team onto their backs at THEIR end (left, away from the gorilla); they sit up laughing.
+// S12a frames both with a wide gap; S12b is closer on the gorilla picking at leaves, the laughing team soft behind left.
+export const S12 = {gor: {x: 60, d: -160}, teamDx: -300, fallDx: -150, gus: {x: -330, d: 700}};
+const S12cam = L(frameOn({x: -600, y: -230, d: 0}, {sx: 0.5 * W, sy: 0.64 * 1920, scale: 0.62}, {mm: 50, h: 420, N: 3.2, focus: 0}));
+const S12bcam = L(frameOn({x: -60, y: -240, d: -160}, {sx: 0.64 * W, sy: 0.6 * 1920, scale: 1.3}, {mm: 50, h: 380, N: 2.2, focus: -160}));
 
 // ---------- S13: 28 mm wide; the gorilla knuckle-walks right along the path into the mist, picks up the bananas from
 // the log on the way; the camera trucks right with it.

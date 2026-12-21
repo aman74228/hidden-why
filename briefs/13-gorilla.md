@@ -198,7 +198,7 @@ Levels (WHATIF.md): music −29 LUFS integrated, −31 under speech, ≤ −27 b
 
 ## Upload pack
 - **Title:** 100 Men vs 1 Gorilla: Who Actually Wins? 🦍
-- **Description:** Vik bet his bananas the gorilla wins easily. Gus got a scale, a rope and 100 Viks. Team Gorilla 🦍 or Team 100 Men 💪? #shorts #gorilla #100menvs1gorilla · Music: <credit line from the audio plan> · Voice: elevenlabs.io
+- **Description:** Vik bet his bananas the gorilla wins easily. Gus got a scale, a rope and 100 Viks. Team Gorilla 🦍 or Team 100 Men 💪? #shorts #gorilla #100menvs1gorilla · Voice: elevenlabs.io
 - **Tags:** 100 men vs 1 gorilla, 100 men vs gorilla, who would win, gorilla strength, silverback gorilla, gorilla vs humans, tug of war, animal facts, vik vs gus
 - **Settings:** Not made for kids · Education · Altered or synthetic: No · Comments on
 - **Pinned comment:** "Team Gorilla 🦍 or Team 100 Men 💪? Pick a side 👇"

@@ -246,7 +246,7 @@ const vikPose = (id: string, t: number, frame: number): Pose => {
     const wave = sm(t, T('easy') - 0.1, T('easy') + 0.25);
     return {
       ...smug, mouth: talk, headTilt: -6 * chin, headNod: -6 * chin, look: [0.5, -0.1], turn: 0.15,
-      armL: {target: crossArm(-1), hand: 'fist', elbowDown: true}, armR: {target: [lerp(70, 40, wave) + Math.sin(t * 9) * 22 * wave, lerp(-270, -430, wave)], hand: 'fist', elbowDown: true},
+      armL: {target: crossArm(-1), hand: 'fist', elbowDown: true}, armR: {target: [lerp(70, -10, wave) + Math.sin(t * 9) * 18 * wave, lerp(-270, -390, wave)], hand: 'fist', elbowDown: true},
       tieSway: Math.sin(t * 3) * 4,
     };
   }
@@ -312,7 +312,7 @@ const GorScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: S
     main = (
       <>
         <Silverback x={S2.gor.x} d={S2.gor.d} pose={{...gStand(t, -0.5), headTurn: -0.2, lid: gBlink(frame, [4.2])}} name="gor2" />
-        <Character who="vik" x={S2.vik.x} d={S2.vik.d} pose={pz} name="vik2" rim={3} holdR={<g transform="translate(0 8) rotate(180) scale(0.55)"><g transform="translate(0 214)"><BananaBunch /></g></g>} />
+        <Character who="vik" x={S2.vik.x} d={S2.vik.d} pose={pz} name="vik2" rim={3} holdR={<g transform="translate(0 8) rotate(180) scale(0.5)"><g transform="translate(0 214)"><BananaBunch /></g></g>} />
       </>
     );
   } else if (id === 'S3') {
@@ -489,7 +489,7 @@ const GorScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: S
     ];
     const gV = {x: xAt(cam, 0.3 * W, S9.gaugeV.d), d: S9.gaugeV.d};
     const gG = {x: xAt(cam, 0.74 * W, S9.gaugeG.d), d: S9.gaugeG.d};
-    const gVal = id === 'S9' ? lerp(0.98, 0.12, ramp(t, CUTS.S9 + 0.9, CUTS.S9 + 2.4)) : 0.12 + 0.02 * Math.sin(t * 3);
+    const gVal = id === 'S9' ? lerp(0.95, 0.1, EASE.inOut(ramp(t, CUTS.S9 + 0.9, CUTS.S9 + 2.6))) : 0.1 + 0.012 * Math.sin(t * 3);
     const labels = id !== 'S9';
     const tick = labels ? Math.max(0, Math.sin((t - CUTS.S10) * 12) * Math.exp(-(t - CUTS.S10) * 3)) * 0.03 : 0;
     const team = TEAM9.map((v) => ({...v, x: v.x + teamX})).sort((a, b) => b.d - a.d);
@@ -521,7 +521,7 @@ const GorScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: S
     main = (
       <>
         <Prop x={gV.x} d={gV.d} name="gV">
-          <StaminaGauge v={0.86 - 0.02 * Math.sin(t * 3)} label={labels ? 'HUMANS: ENDURANCE' : '100 VIKS'} r={labels ? 230 : 190} post={900} fs={labels ? 62 : 50} />
+          <StaminaGauge v={0.9 + 0.03 * Math.sin(t * 2.6) + 0.01 * Math.sin(t * 7)} label={labels ? 'HUMANS: ENDURANCE' : '100 VIKS'} r={labels ? 230 : 190} post={900} fs={labels ? 62 : 50} />
           {labels ? <Runner x={-430} y={-860} s={3} /> : null}
         </Prop>
         <Prop x={gG.x} d={gG.d} name="gG">
@@ -531,38 +531,60 @@ const GorScene: React.FC<{t: number; frame: number; cam: Cam3; sun: Sun; shot: S
         {items}
         {ropeSeg(nearest, gp, 18, 'segG')}
         <g transform={`translate(${lerp(nearest.x, gp.x, lerp(0.5, -0.4, stepBack))} ${lerp(nearest.y, gp.y, 0.5) + 2})`}><Ribbon t={t} s={0.9} /></g>
-        <Silverback x={gx} d={S9.gor.d} pose={{...gz, lid: gBlink(frame, [29.2, 32.4])}} name="gor9" />
+        {id === 'S11' ? null : <Silverback x={gx} d={S9.gor.d} pose={{...gz, lid: gBlink(frame, [29.2, 32.4])}} name="gor9" />}
       </>
     );
     if (id === 'S11') over = <PinBubble t={t} t0={T('smashes') - 0.15} pop={CUTS.S12a - 0.35} />;
     fgSide = 'R';
   } else if (id === 'S12a' || id === 'S12b') {
-    // the gorilla lets go; slack: the team topples backward in a slow domino (soft grass, all fine, thumbs up)
-    const letGo = CUTS.S12a + 0.15;
-    const leaves = sm(t, CUTS.S12b + 0.2, CUTS.S12b + 0.6);
-    const pick = Math.sin(t * 6) * leaves;
-    const sitG = gSit(t, 0.45);
-    const gz: GPose = {...sitG, headTurn: -0.1 + 0.3 * leaves, look: [0.2, 0.6 * leaves], lid: gBlink(frame, [37.6, 40.2]),
-      armR: leaves > 0.02 ? {target: [lerp(92, 80, leaves), lerp(-82, -280 + 14 * pick, leaves)], hand: 'pinch', elbowOut: true} : sitG.armR, mouth: 0.1 * Math.max(0, pick)};
-    const teamN = S12.team.n;
-    dress = [{k: 'fern', fx: 0.02, d: -200, s: 1.0}, {k: 'flowers', fx: 0.6, d: -150, s: 1.1}, {k: 'coil', fx: 0.9, d: 500, s: 1}, {k: 'flowers', fx: 0.96, d: -100, s: 1}];
+    // "numbers win": the gorilla lets go; the slack drops the Viks onto their backs at their own end (away from the
+    // gorilla), on soft grass; within 0.5 s they sit up laughing, thumbs up. The gorilla sits apart, picking at leaves.
+    const letGo = CUTS.S12a + 0.1;
+    const pick = Math.sin(t * 5);
+    const sitG = gSit(t, -0.35);
+    const gz: GPose = {...sitG, headTurn: 0.15, look: [-0.2, 0.5], headTilt: 6, lid: 0.25 + gBlink(frame, [37.6, 40.2]), brow: 0.1,
+      armR: {target: [-60, -300 + 10 * pick], hand: 'pinch', elbowOut: true}, armL: {target: [-110, -90], hand: 'fist'}, mouth: 0.08 * Math.max(0, pick)};
+    const leaf = <g transform="translate(0 18)">{[0, 1, 2].map((k) => <ellipse key={k} cx={(k - 1) * 14} cy={22} rx={9} ry={22} fill="#5B7C3E" transform={`rotate(${(k - 1) * 25})`} />)}</g>;
+    const team = TEAM9.slice(0, 14).map((v) => ({...v, x: v.x + S12.teamDx})).sort((a, b) => b.d - a.d);
+    const thumb = <path d={`M -6 ${18} Q -8 ${44} 0 ${48} Q 8 ${44} 6 ${18} Z`} fill="#B97A55" />;
+    const handsAt: {x: number; y: number}[] = [];
+    const vikEls = team.map((v) => {
+      const t0 = letGo + 0.12 + v.i * 0.05;
+      const fall = EASE.out(ramp(t, t0, t0 + 0.32)); // onto the back, away from the gorilla
+      const up = EASE.aosSoft(ramp(t, t0 + 0.45, t0 + 0.8)); // sit up within 0.5 s of landing
+      const x = v.x + S12.fallDx * fall;
+      const laugh = up > 0.3;
+      const tu = v.i % 2 === 0 && up > 0.5;
+      const shake = laugh ? Math.sin(t * 14 + v.i) * 2 : 0;
+      const pz: Pose = {
+        eyes: laugh ? 'squeeze' : fall > 0.4 ? 'wide' : 'half', mouth: laugh ? 'AI' : fall > 0.4 ? 'O' : 'rest', turn: 1.2, headTurn: laugh ? -0.4 : 0,
+        lean: lerp(lerp(-14, -84, fall), -18 + shake, up), lift: lerp(0, -168, up) * (fall > 0.9 ? 1 : fall), headTilt: laugh ? -10 : 0,
+        armL: tu ? {target: [40, -560], hand: 'fist', elbowDown: true} : laugh ? {target: [60, -300], hand: 'open', elbowDown: true} : {target: [120, -290], hand: 'fist', elbowDown: true},
+        armR: laugh ? {target: [110, -330 + shake * 3], hand: 'fist', elbowDown: true} : {target: [160, -300], hand: 'fist', elbowDown: true},
+        legL: up > 0.2 ? {hip: lerp(20, -80, up), knee: lerp(4, -25, up)} : {hip: lerp(20, 50, fall), knee: 4}, legR: up > 0.2 ? {hip: lerp(-24, 78, up), knee: lerp(30, 20, up)} : {hip: lerp(-24, 40, fall), knee: 10},
+        lid: blinkLid(frame, [39.6 + v.i * 0.1]), tieSway: 6 + shake * 2,
+      };
+      const hh = hand('vik', pz, 1);
+      handsAt.push(project(cam, x + hh[0], hh[1] - (pz.lift ?? 0), v.d));
+      return <Character key={v.i} who="vik" x={x} d={v.d} pose={pz} name={`dom${v.i}`} haze={Math.min(0.45, v.i * 0.03)} shadow={v.i < 10} rim={v.i > 8 ? 1.5 : 2.5} holdL={tu ? thumb : undefined} />;
+    });
+    // the dropped rope lies slack on the grass between the team and where the gorilla let go
+    const near = handsAt[handsAt.length - 1];
+    const drop = project(cam, S12.gor.x - 160, 0, S12.gor.d + 40);
+    const g0 = project(cam, S12.gor.x - 90, 0, S12.gor.d + 40);
+    dress = [{k: 'fern', fx: 0.02, d: -400, s: 1.0}, {k: 'flowers', fx: 0.5, d: -300, s: 1.1}, {k: 'coil', fx: 0.9, d: 500, s: 1}, {k: 'flowers', fx: 0.97, d: -300, s: 1}, {k: 'stake', fx: 0.1, d: -200, s: 1.2}];
     main = (
       <>
-        {Array.from({length: teamN}).map((_, j) => {
-          const i = teamN - 1 - j;
-          const x = S12.team.x0 + i * S12.team.dx * -1 + 60, d = S12.team.d0 + i * S12.team.dd;
-          const f = EASE.out(ramp(t, letGo + 0.2 + i * 0.13, letGo + 0.85 + i * 0.13));
-          const up = sm(t, letGo + 1.6 + i * 0.05, letGo + 2.0 + i * 0.05) * (i % 3 === 0 ? 1 : 0);
-          const pz: Pose = {
-            eyes: f > 0.5 ? (i % 2 ? 'shut' : 'wide') : 'half', mouth: f > 0.6 ? (i % 2 ? 'O' : 'AI') : 'grimace', turn: 1.2, lean: lerp(-16, -84, f), squash: 1,
-            armL: up > 0.02 ? {sh: lerp(20, 170, up), el: 10, hand: 'fist'} : {target: [120, -290], hand: 'fist', elbowDown: true}, armR: {target: [160, -300], hand: 'fist', elbowDown: true},
-            legL: {hip: lerp(20, 40, f), knee: 4}, legR: {hip: lerp(-24, 30, f), knee: lerp(30, 10, f)}, lid: blinkLid(frame, [38.4 + i * 0.1]),
-          };
-          return <Character key={i} who="vik" x={x} d={d} pose={pz} name={`dom${i}`} haze={Math.min(0.4, i * 0.04)} shadow={i < 6} rim={i > 6 ? 1.5 : 2.5} />;
-        })}
-        <Character who="gus" x={S12.gus.x} d={S12.gus.d} name="gus12" pose={{eyes: 'shut', mouth: 'smirk', turn: -0.4, headNod: 6 + 6 * Math.sin(t * 3.4), headTilt: -4, armL: {sh: 10, el: 30}, armR: {sh: 10, el: 30}}} />
-        <Silverback x={S12.gor.x} d={S12.gor.d} pose={gz} name="gor12" holdR={leaves > 0.02 ? <g transform="translate(0 18)">{[0, 1, 2].map((k) => <ellipse key={k} cx={(k - 1) * 14} cy={22} rx={9} ry={22} fill="#5B7C3E" transform={`rotate(${(k - 1) * 25})`} />)}</g> : undefined} />
+        {id === 'S12b' ? <Character who="gus" x={S12.gus.x} d={S12.gus.d} name="gus12" pose={{eyes: 'shut', mouth: 'smirk', turn: 0.4, headNod: 6 + 6 * Math.sin(t * 3.4), headTilt: -4, armL: {sh: 10, el: 30}, armR: {sh: 10, el: 30}}} /> : null}
+        {id === 'S12a' ? vikEls : null}
+        <Silverback x={S12.gor.x} d={S12.gor.d} pose={gz} name="gor12" holdR={leaf} />
       </>
+    );
+    if (id === 'S12a') over = (
+      <g>
+        <path d={`M ${near.x} ${near.y} Q ${(near.x + drop.x) / 2} ${Math.max(near.y, drop.y) + 60} ${drop.x} ${drop.y} L ${g0.x} ${g0.y}`} stroke="#6E4E2C" strokeWidth={18} fill="none" strokeLinecap="round" />
+        <path d={`M ${near.x} ${near.y} Q ${(near.x + drop.x) / 2} ${Math.max(near.y, drop.y) + 60} ${drop.x} ${drop.y} L ${g0.x} ${g0.y}`} stroke="#D8B070" strokeWidth={12} fill="none" strokeDasharray="16 8" strokeLinecap="round" />
+      </g>
     );
   } else if (id === 'S13') {
     const tt = t - CUTS.S13;
@@ -651,7 +673,7 @@ const headsAt = (id: string, t: number, cam: Cam3): {x: number; y: number; d: nu
   if (id === 'S6') return [g(S6.gor.x, S6.gor.d, gSit(t, 0.1))];
   if (id === 'S7') return [v('vik', S7.vik.x, S7.vik.d)];
   if (id === 'S11') return [v('vik', TEAM9[0].x, TEAM9[0].d)];
-  if (id === 'S12a' || id === 'S12b') return [g(S12.gor.x, S12.gor.d, gSit(t, 0.45)), v('gus', S12.gus.x, S12.gus.d)];
+  if (id === 'S12a' || id === 'S12b') return [g(S12.gor.x, S12.gor.d, gSit(t, -0.35))];
   if (id === 'S14') return [v('vik', S14.vik.x, S14.vik.d), g(S14G.x, S14G.d, gSit(t, 0.55))];
   void cam;
   return [];

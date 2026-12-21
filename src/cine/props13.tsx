@@ -80,25 +80,23 @@ export const GiantScale: React.FC<{tilt?: number; arm?: number; post?: number; p
   );
 };
 
-// ---------- banana bunch (5), origin = where the bunch rests, `s` scale ----------
+// ---------- banana bunch (exactly 5), origin = where the bunch rests, `s` scale ----------
+// five separate curved bananas fanned from one short stem, small gaps between them so the count reads
 export const BananaBunch: React.FC<{s?: number; n?: number; rot?: number}> = ({s = 1, n = 5, rot = 0}) => (
   <g transform={`rotate(${rot}) scale(${s})`}>
     {Array.from({length: n}).map((_, i) => {
       const k = i - (n - 1) / 2;
-      const a = k * 13;
       return (
-        <g key={i} transform={`translate(${k * 6} -6) rotate(${a})`}>
-          {/* curved banana: stem at the crown (0,-150), tip down-right */}
-          <path d="M -4 -150 Q -46 -80 -18 -6 Q 4 34 52 30 Q 20 14 8 -22 Q -10 -86 14 -146 Z" fill={i % 2 ? '#F5C33B' : '#F7CF52'} />
-          <path d="M -2 -148 Q -36 -84 -12 -12" stroke="#FFE38A" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} />
-          <path d="M 10 -140 Q -4 -80 12 -24" stroke="#D99A2A" strokeWidth={5} fill="none" opacity={0.55} />
-          <path d={ellipseD(52, 30, 7, 5)} fill="#5A4228" />
+        <g key={i} transform={`translate(0 -150) rotate(${k * 17}) translate(0 150)`}>
+          <path d="M -4 -146 Q -40 -82 -16 -14 Q 2 22 40 22 Q 16 6 6 -24 Q -12 -86 12 -144 Z" fill={i % 2 ? '#F5C33B' : '#F8D35A'} />
+          <path d="M -2 -142 Q -30 -84 -10 -18" stroke="#FFE7A0" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85} />
+          <path d="M 8 -136 Q -6 -80 10 -28" stroke="#D99A2A" strokeWidth={4} fill="none" opacity={0.5} />
+          <path d={ellipseD(40, 22, 6, 4.5)} fill="#5A4228" />
         </g>
       );
     })}
-    {/* crown + stem */}
-    <path d="M -26 -148 Q 0 -176 28 -148 L 22 -136 Q 0 -150 -22 -136 Z" fill="#7E8A3A" />
-    <path d="M -6 -170 L -2 -214 L 12 -212 L 10 -168 Z" fill="#6E6A32" />
+    <path d="M -12 -154 Q 0 -166 12 -154 L 8 -140 Q 0 -146 -8 -140 Z" fill="#8A8A3A" />
+    <path d="M -5 -162 L -3 -184 L 7 -183 L 6 -161 Z" fill="#6E6A32" />
   </g>
 );
 
@@ -139,9 +137,9 @@ export const StaminaGauge: React.FC<{v: number; label: string; sub?: string; pos
         <path d={circleD(0, 0, r + 26)} fill={BRASS.dk} />
         <path d={circleD(0, 0, r + 12)} fill={BRASS.lt} />
         <path d={circleD(0, 0, r)} fill="#F6ECD2" />
-        <path d={arc(-120, -40, r * 0.8)} stroke="#D2513A" strokeWidth={r * 0.12} fill="none" />
-        <path d={arc(-40, 40, r * 0.8)} stroke="#E8A33A" strokeWidth={r * 0.12} fill="none" />
-        <path d={arc(40, 120, r * 0.8)} stroke="#4E9A5E" strokeWidth={r * 0.12} fill="none" />
+        <path d={arc(-120, -40, r * 0.8)} stroke="#D2513A" strokeWidth={r * 0.16} fill="none" />
+        <path d={arc(-40, 40, r * 0.8)} stroke="#E8A33A" strokeWidth={r * 0.16} fill="none" />
+        <path d={arc(40, 120, r * 0.8)} stroke="#4E9A5E" strokeWidth={r * 0.16} fill="none" />
         {Array.from({length: 9}).map((_, i) => {
           const a = ((-120 + i * 30) * Math.PI) / 180;
           return <path key={i} d={`M ${Math.sin(a) * r * 0.62} ${-Math.cos(a) * r * 0.62} L ${Math.sin(a) * r * 0.7} ${-Math.cos(a) * r * 0.7}`} stroke="#3A3046" strokeWidth={5} strokeLinecap="round" />;
