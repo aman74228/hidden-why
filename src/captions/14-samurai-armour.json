@@ -1,0 +1,1400 @@
+[
+ {
+  "word": "A",
+  "start": 0.227,
+  "end": 0.24,
+  "voice": "Narrator"
+ },
+ {
+  "word": "samurai",
+  "start": 0.36,
+  "end": 0.72,
+  "voice": "Narrator"
+ },
+ {
+  "word": "named",
+  "start": 0.8,
+  "end": 1.04,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 1.2,
+  "end": 1.6,
+  "voice": "Narrator"
+ },
+ {
+  "word": "spent",
+  "start": 1.84,
+  "end": 2.08,
+  "voice": "Narrator"
+ },
+ {
+  "word": "everything",
+  "start": 2.16,
+  "end": 2.56,
+  "voice": "Narrator"
+ },
+ {
+  "word": "he",
+  "start": 2.64,
+  "end": 2.72,
+  "voice": "Narrator"
+ },
+ {
+  "word": "had",
+  "start": 2.8,
+  "end": 2.96,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 3.0,
+  "end": 3.04,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 3.2,
+  "end": 3.24,
+  "voice": "Narrator"
+ },
+ {
+  "word": "suit",
+  "start": 3.28,
+  "end": 3.44,
+  "voice": "Narrator"
+ },
+ {
+  "word": "of",
+  "start": 3.48,
+  "end": 3.52,
+  "voice": "Narrator"
+ },
+ {
+  "word": "armour,",
+  "start": 3.6,
+  "end": 4.089,
+  "voice": "Narrator"
+ },
+ {
+  "word": "then",
+  "start": 4.169,
+  "end": 4.489,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hung",
+  "start": 4.569,
+  "end": 4.649,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 4.729,
+  "end": 4.769,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 4.809,
+  "end": 4.889,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 4.969,
+  "end": 5.182,
+  "voice": "Narrator"
+ },
+ {
+  "word": "post,",
+  "start": 5.396,
+  "end": 5.574,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 5.614,
+  "end": 5.854,
+  "voice": "Narrator"
+ },
+ {
+  "word": "shot",
+  "start": 5.974,
+  "end": 6.094,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it.",
+  "start": 6.174,
+  "end": 6.631,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 6.711,
+  "end": 6.871,
+  "voice": "Narrator"
+ },
+ {
+  "word": "whole",
+  "start": 7.031,
+  "end": 7.191,
+  "voice": "Narrator"
+ },
+ {
+  "word": "village",
+  "start": 7.271,
+  "end": 7.591,
+  "voice": "Narrator"
+ },
+ {
+  "word": "thought",
+  "start": 7.671,
+  "end": 7.831,
+  "voice": "Narrator"
+ },
+ {
+  "word": "he'd",
+  "start": 7.884,
+  "end": 7.991,
+  "voice": "Narrator"
+ },
+ {
+  "word": "lost",
+  "start": 8.111,
+  "end": 8.231,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 8.351,
+  "end": 8.471,
+  "voice": "Narrator"
+ },
+ {
+  "word": "mind.",
+  "start": 8.671,
+  "end": 9.216,
+  "voice": "Narrator"
+ },
+ {
+  "word": "You",
+  "start": 9.296,
+  "end": 9.376,
+  "voice": "Narrator"
+ },
+ {
+  "word": "see,",
+  "start": 9.456,
+  "end": 9.936,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 10.016,
+  "end": 10.336,
+  "voice": "Narrator"
+ },
+ {
+  "word": "had",
+  "start": 10.496,
+  "end": 10.656,
+  "voice": "Narrator"
+ },
+ {
+  "word": "never",
+  "start": 10.736,
+  "end": 10.976,
+  "voice": "Narrator"
+ },
+ {
+  "word": "lost",
+  "start": 11.056,
+  "end": 11.216,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 11.296,
+  "end": 11.376,
+  "voice": "Narrator"
+ },
+ {
+  "word": "duel.",
+  "start": 11.456,
+  "end": 11.932,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Until",
+  "start": 11.972,
+  "end": 12.212,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 12.292,
+  "end": 12.372,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stranger",
+  "start": 12.452,
+  "end": 12.852,
+  "voice": "Narrator"
+ },
+ {
+  "word": "named",
+  "start": 13.012,
+  "end": 13.172,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus",
+  "start": 13.252,
+  "end": 13.652,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stepped",
+  "start": 13.732,
+  "end": 14.052,
+  "voice": "Narrator"
+ },
+ {
+  "word": "off",
+  "start": 14.092,
+  "end": 14.132,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 14.212,
+  "end": 14.292,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ship",
+  "start": 14.372,
+  "end": 14.612,
+  "voice": "Narrator"
+ },
+ {
+  "word": "in",
+  "start": 14.652,
+  "end": 14.692,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 14.932,
+  "end": 15.039,
+  "voice": "Narrator"
+ },
+ {
+  "word": "steel",
+  "start": 15.145,
+  "end": 15.252,
+  "voice": "Narrator"
+ },
+ {
+  "word": "shell,",
+  "start": 15.332,
+  "end": 15.852,
+  "voice": "Narrator"
+ },
+ {
+  "word": "round",
+  "start": 15.892,
+  "end": 16.132,
+  "voice": "Narrator"
+ },
+ {
+  "word": "as",
+  "start": 16.212,
+  "end": 16.292,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 16.372,
+  "end": 16.412,
+  "voice": "Narrator"
+ },
+ {
+  "word": "cooking",
+  "start": 16.452,
+  "end": 16.692,
+  "voice": "Narrator"
+ },
+ {
+  "word": "pot.",
+  "start": 16.772,
+  "end": 17.3,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Everyone",
+  "start": 17.38,
+  "end": 17.78,
+  "voice": "Narrator"
+ },
+ {
+  "word": "laughed,",
+  "start": 17.86,
+  "end": 18.58,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 18.66,
+  "end": 18.74,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 18.82,
+  "end": 18.98,
+  "voice": "Narrator"
+ },
+ {
+  "word": "swore",
+  "start": 19.06,
+  "end": 19.38,
+  "voice": "Narrator"
+ },
+ {
+  "word": "he'd",
+  "start": 19.42,
+  "end": 19.62,
+  "voice": "Narrator"
+ },
+ {
+  "word": "crack",
+  "start": 19.7,
+  "end": 19.94,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 19.98,
+  "end": 20.02,
+  "voice": "Narrator"
+ },
+ {
+  "word": "in",
+  "start": 20.14,
+  "end": 20.26,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 20.34,
+  "end": 20.5,
+  "voice": "Narrator"
+ },
+ {
+  "word": "blow.",
+  "start": 20.58,
+  "end": 21.094,
+  "voice": "Narrator"
+ },
+ {
+  "word": "But",
+  "start": 21.12,
+  "end": 21.147,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 21.227,
+  "end": 21.387,
+  "voice": "Narrator"
+ },
+ {
+  "word": "blade",
+  "start": 21.627,
+  "end": 21.867,
+  "voice": "Narrator"
+ },
+ {
+  "word": "slid",
+  "start": 21.947,
+  "end": 22.187,
+  "voice": "Narrator"
+ },
+ {
+  "word": "right",
+  "start": 22.267,
+  "end": 22.427,
+  "voice": "Narrator"
+ },
+ {
+  "word": "off.",
+  "start": 22.507,
+  "end": 22.908,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Twice.",
+  "start": 22.948,
+  "end": 23.857,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Then",
+  "start": 23.897,
+  "end": 24.297,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus",
+  "start": 24.337,
+  "end": 24.537,
+  "voice": "Narrator"
+ },
+ {
+  "word": "strolled",
+  "start": 24.617,
+  "end": 24.857,
+  "voice": "Narrator"
+ },
+ {
+  "word": "over,",
+  "start": 24.937,
+  "end": 25.497,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 25.577,
+  "end": 25.657,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sat",
+  "start": 25.737,
+  "end": 25.817,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 25.897,
+  "end": 25.977,
+  "voice": "Narrator"
+ },
+ {
+  "word": "him.",
+  "start": 26.057,
+  "end": 26.646,
+  "voice": "Narrator"
+ },
+ {
+  "word": "That",
+  "start": 26.87,
+  "end": 26.886,
+  "voice": "Narrator"
+ },
+ {
+  "word": "night,",
+  "start": 26.966,
+  "end": 27.582,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 27.662,
+  "end": 27.822,
+  "voice": "Narrator"
+ },
+ {
+  "word": "held",
+  "start": 27.902,
+  "end": 28.062,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 28.182,
+  "end": 28.302,
+  "voice": "Narrator"
+ },
+ {
+  "word": "own",
+  "start": 28.382,
+  "end": 28.542,
+  "voice": "Narrator"
+ },
+ {
+  "word": "armour",
+  "start": 28.622,
+  "end": 28.862,
+  "voice": "Narrator"
+ },
+ {
+  "word": "up",
+  "start": 28.942,
+  "end": 29.022,
+  "voice": "Narrator"
+ },
+ {
+  "word": "to",
+  "start": 29.062,
+  "end": 29.102,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 29.142,
+  "end": 29.182,
+  "voice": "Narrator"
+ },
+ {
+  "word": "lamp,",
+  "start": 29.262,
+  "end": 29.742,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 29.862,
+  "end": 29.982,
+  "voice": "Narrator"
+ },
+ {
+  "word": "saw",
+  "start": 30.062,
+  "end": 30.222,
+  "voice": "Narrator"
+ },
+ {
+  "word": "why.",
+  "start": 30.302,
+  "end": 30.796,
+  "voice": "Narrator"
+ },
+ {
+  "word": "It",
+  "start": 30.836,
+  "end": 30.876,
+  "voice": "Narrator"
+ },
+ {
+  "word": "was",
+  "start": 30.956,
+  "end": 31.196,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hundreds",
+  "start": 31.236,
+  "end": 31.596,
+  "voice": "Narrator"
+ },
+ {
+  "word": "of",
+  "start": 31.676,
+  "end": 31.756,
+  "voice": "Narrator"
+ },
+ {
+  "word": "little",
+  "start": 31.836,
+  "end": 31.996,
+  "voice": "Narrator"
+ },
+ {
+  "word": "plates",
+  "start": 32.076,
+  "end": 32.476,
+  "voice": "Narrator"
+ },
+ {
+  "word": "tied",
+  "start": 32.556,
+  "end": 32.796,
+  "voice": "Narrator"
+ },
+ {
+  "word": "with",
+  "start": 32.876,
+  "end": 33.036,
+  "voice": "Narrator"
+ },
+ {
+  "word": "silk,",
+  "start": 33.116,
+  "end": 33.676,
+  "voice": "Narrator"
+ },
+ {
+  "word": "full",
+  "start": 33.756,
+  "end": 33.916,
+  "voice": "Narrator"
+ },
+ {
+  "word": "of",
+  "start": 33.996,
+  "end": 34.076,
+  "voice": "Narrator"
+ },
+ {
+  "word": "seams",
+  "start": 34.156,
+  "end": 34.556,
+  "voice": "Narrator"
+ },
+ {
+  "word": "for",
+  "start": 34.596,
+  "end": 34.636,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 34.716,
+  "end": 34.796,
+  "voice": "Narrator"
+ },
+ {
+  "word": "blade",
+  "start": 34.916,
+  "end": 35.036,
+  "voice": "Narrator"
+ },
+ {
+  "word": "to",
+  "start": 35.116,
+  "end": 35.196,
+  "voice": "Narrator"
+ },
+ {
+  "word": "catch.",
+  "start": 35.356,
+  "end": 35.783,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus's",
+  "start": 35.823,
+  "end": 36.263,
+  "voice": "Narrator"
+ },
+ {
+  "word": "was",
+  "start": 36.423,
+  "end": 36.663,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 36.743,
+  "end": 36.903,
+  "voice": "Narrator"
+ },
+ {
+  "word": "smooth",
+  "start": 37.063,
+  "end": 37.463,
+  "voice": "Narrator"
+ },
+ {
+  "word": "curve.",
+  "start": 37.543,
+  "end": 38.063,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 38.143,
+  "end": 38.223,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 38.383,
+  "end": 38.543,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sold",
+  "start": 38.623,
+  "end": 38.863,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 38.943,
+  "end": 39.023,
+  "voice": "Narrator"
+ },
+ {
+  "word": "horse",
+  "start": 39.103,
+  "end": 39.343,
+  "voice": "Narrator"
+ },
+ {
+  "word": "for",
+  "start": 39.383,
+  "end": 39.423,
+  "voice": "Narrator"
+ },
+ {
+  "word": "that",
+  "start": 39.503,
+  "end": 39.743,
+  "voice": "Narrator"
+ },
+ {
+  "word": "same",
+  "start": 39.903,
+  "end": 40.063,
+  "voice": "Narrator"
+ },
+ {
+  "word": "round",
+  "start": 40.143,
+  "end": 40.383,
+  "voice": "Narrator"
+ },
+ {
+  "word": "shell,",
+  "start": 40.463,
+  "end": 40.97,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 41.05,
+  "end": 41.13,
+  "voice": "Narrator"
+ },
+ {
+  "word": "now",
+  "start": 41.21,
+  "end": 41.37,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 41.45,
+  "end": 41.53,
+  "voice": "Narrator"
+ },
+ {
+  "word": "village",
+  "start": 41.57,
+  "end": 41.85,
+  "voice": "Narrator"
+ },
+ {
+  "word": "laughed",
+  "start": 41.93,
+  "end": 42.13,
+  "voice": "Narrator"
+ },
+ {
+  "word": "at",
+  "start": 42.17,
+  "end": 42.25,
+  "voice": "Narrator"
+ },
+ {
+  "word": "him.",
+  "start": 42.33,
+  "end": 43.005,
+  "voice": "Narrator"
+ },
+ {
+  "word": "But",
+  "start": 43.085,
+  "end": 43.165,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 43.245,
+  "end": 43.325,
+  "voice": "Narrator"
+ },
+ {
+  "word": "ship",
+  "start": 43.405,
+  "end": 43.645,
+  "voice": "Narrator"
+ },
+ {
+  "word": "had",
+  "start": 43.725,
+  "end": 43.805,
+  "voice": "Narrator"
+ },
+ {
+  "word": "brought",
+  "start": 43.885,
+  "end": 44.125,
+  "voice": "Narrator"
+ },
+ {
+  "word": "guns,",
+  "start": 44.325,
+  "end": 44.565,
+  "voice": "Narrator"
+ },
+ {
+  "word": "too.",
+  "start": 44.605,
+  "end": 45.089,
+  "voice": "Narrator"
+ },
+ {
+  "word": "If",
+  "start": 45.129,
+  "end": 45.209,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 45.289,
+  "end": 45.369,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bullet",
+  "start": 45.489,
+  "end": 45.609,
+  "voice": "Narrator"
+ },
+ {
+  "word": "went",
+  "start": 45.689,
+  "end": 45.849,
+  "voice": "Narrator"
+ },
+ {
+  "word": "through,",
+  "start": 46.089,
+  "end": 46.369,
+  "voice": "Narrator"
+ },
+ {
+  "word": "he'd",
+  "start": 46.409,
+  "end": 46.649,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sold",
+  "start": 46.729,
+  "end": 46.809,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 46.889,
+  "end": 47.049,
+  "voice": "Narrator"
+ },
+ {
+  "word": "horse",
+  "start": 47.169,
+  "end": 47.289,
+  "voice": "Narrator"
+ },
+ {
+  "word": "for",
+  "start": 47.409,
+  "end": 47.529,
+  "voice": "Narrator"
+ },
+ {
+  "word": "nothing.",
+  "start": 47.889,
+  "end": 48.129,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 48.209,
+  "end": 48.529,
+  "voice": "Narrator"
+ },
+ {
+  "word": "he",
+  "start": 48.609,
+  "end": 48.689,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hung",
+  "start": 48.769,
+  "end": 48.849,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 48.929,
+  "end": 49.009,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 49.049,
+  "end": 49.089,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 49.169,
+  "end": 49.209,
+  "voice": "Narrator"
+ },
+ {
+  "word": "post,",
+  "start": 49.249,
+  "end": 49.809,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stepped",
+  "start": 49.889,
+  "end": 50.129,
+  "voice": "Narrator"
+ },
+ {
+  "word": "back,",
+  "start": 50.209,
+  "end": 50.765,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 50.845,
+  "end": 50.925,
+  "voice": "Narrator"
+ },
+ {
+  "word": "fired.",
+  "start": 51.005,
+  "end": 52.127,
+  "voice": "Narrator"
+ },
+ {
+  "word": "No",
+  "start": 52.207,
+  "end": 52.367,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hole.",
+  "start": 52.447,
+  "end": 52.902,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Just",
+  "start": 52.942,
+  "end": 53.262,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 53.342,
+  "end": 53.502,
+  "voice": "Narrator"
+ },
+ {
+  "word": "small",
+  "start": 53.582,
+  "end": 53.902,
+  "voice": "Narrator"
+ },
+ {
+  "word": "dent.",
+  "start": 54.022,
+  "end": 54.74,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Little",
+  "start": 54.94,
+  "end": 54.98,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Nik,",
+  "start": 55.06,
+  "end": 55.38,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 55.42,
+  "end": 55.46,
+  "voice": "Narrator"
+ },
+ {
+  "word": "smith's",
+  "start": 55.54,
+  "end": 55.86,
+  "voice": "Narrator"
+ },
+ {
+  "word": "boy,",
+  "start": 55.94,
+  "end": 56.3,
+  "voice": "Narrator"
+ },
+ {
+  "word": "offered",
+  "start": 56.34,
+  "end": 56.5,
+  "voice": "Narrator"
+ },
+ {
+  "word": "to",
+  "start": 56.58,
+  "end": 56.66,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hammer",
+  "start": 56.78,
+  "end": 56.9,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it",
+  "start": 56.98,
+  "end": 57.06,
+  "voice": "Narrator"
+ },
+ {
+  "word": "flat,",
+  "start": 57.14,
+  "end": 57.605,
+  "voice": "Narrator"
+ },
+ {
+  "word": "but",
+  "start": 57.685,
+  "end": 57.765,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Vik",
+  "start": 57.845,
+  "end": 58.005,
+  "voice": "Narrator"
+ },
+ {
+  "word": "said",
+  "start": 58.125,
+  "end": 58.245,
+  "voice": "Narrator"
+ },
+ {
+  "word": "no.",
+  "start": 58.325,
+  "end": 58.843,
+  "voice": "Narrator"
+ },
+ {
+  "word": "That",
+  "start": 58.883,
+  "end": 59.123,
+  "voice": "Narrator"
+ },
+ {
+  "word": "dent",
+  "start": 59.323,
+  "end": 59.523,
+  "voice": "Narrator"
+ },
+ {
+  "word": "was",
+  "start": 59.603,
+  "end": 59.683,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 59.803,
+  "end": 59.923,
+  "voice": "Narrator"
+ },
+ {
+  "word": "proof.",
+  "start": 60.003,
+  "end": 60.61,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Real",
+  "start": 60.77,
+  "end": 60.93,
+  "voice": "Narrator"
+ },
+ {
+  "word": "samurai",
+  "start": 61.01,
+  "end": 61.41,
+  "voice": "Narrator"
+ },
+ {
+  "word": "armour",
+  "start": 61.49,
+  "end": 61.73,
+  "voice": "Narrator"
+ },
+ {
+  "word": "was",
+  "start": 61.85,
+  "end": 61.97,
+  "voice": "Narrator"
+ },
+ {
+  "word": "tested",
+  "start": 62.21,
+  "end": 62.45,
+  "voice": "Narrator"
+ },
+ {
+  "word": "just",
+  "start": 62.53,
+  "end": 62.69,
+  "voice": "Narrator"
+ },
+ {
+  "word": "like",
+  "start": 62.77,
+  "end": 62.93,
+  "voice": "Narrator"
+ },
+ {
+  "word": "this,",
+  "start": 63.01,
+  "end": 63.53,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 63.57,
+  "end": 63.65,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 63.81,
+  "end": 63.89,
+  "voice": "Narrator"
+ },
+ {
+  "word": "bullet",
+  "start": 63.97,
+  "end": 64.05,
+  "voice": "Narrator"
+ },
+ {
+  "word": "dent",
+  "start": 64.13,
+  "end": 64.45,
+  "voice": "Narrator"
+ },
+ {
+  "word": "made",
+  "start": 64.53,
+  "end": 64.61,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 64.85,
+  "end": 64.957,
+  "voice": "Narrator"
+ },
+ {
+  "word": "suit",
+  "start": 65.063,
+  "end": 65.17,
+  "voice": "Narrator"
+ },
+ {
+  "word": "worth",
+  "start": 65.29,
+  "end": 65.41,
+  "voice": "Narrator"
+ },
+ {
+  "word": "more.",
+  "start": 65.49,
+  "end": 65.915,
+  "voice": "Narrator"
+ },
+ {
+  "word": "By",
+  "start": 66.052,
+  "end": 66.292,
+  "voice": "Narrator"
+ },
+ {
+  "word": "spring,",
+  "start": 66.372,
+  "end": 67.012,
+  "voice": "Narrator"
+ },
+ {
+  "word": "everyone",
+  "start": 67.092,
+  "end": 67.492,
+  "voice": "Narrator"
+ },
+ {
+  "word": "who'd",
+  "start": 67.532,
+  "end": 67.732,
+  "voice": "Narrator"
+ },
+ {
+  "word": "laughed",
+  "start": 67.812,
+  "end": 68.052,
+  "voice": "Narrator"
+ },
+ {
+  "word": "was",
+  "start": 68.172,
+  "end": 68.292,
+  "voice": "Narrator"
+ },
+ {
+  "word": "lining",
+  "start": 68.372,
+  "end": 68.612,
+  "voice": "Narrator"
+ },
+ {
+  "word": "up",
+  "start": 68.692,
+  "end": 68.772,
+  "voice": "Narrator"
+ },
+ {
+  "word": "at",
+  "start": 68.852,
+  "end": 68.932,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 68.972,
+  "end": 69.012,
+  "voice": "Narrator"
+ },
+ {
+  "word": "smith's",
+  "start": 69.092,
+  "end": 69.412,
+  "voice": "Narrator"
+ },
+ {
+  "word": "door.",
+  "start": 69.732,
+  "end": 70.006,
+  "voice": "Narrator"
+ },
+ {
+  "word": "And",
+  "start": 70.06,
+  "end": 70.113,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one",
+  "start": 70.193,
+  "end": 70.353,
+  "voice": "Narrator"
+ },
+ {
+  "word": "by",
+  "start": 70.473,
+  "end": 70.593,
+  "voice": "Narrator"
+ },
+ {
+  "word": "one,",
+  "start": 70.673,
+  "end": 71.113,
+  "voice": "Narrator"
+ },
+ {
+  "word": "they",
+  "start": 71.153,
+  "end": 71.313,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hung",
+  "start": 71.433,
+  "end": 71.553,
+  "voice": "Narrator"
+ },
+ {
+  "word": "their",
+  "start": 71.673,
+  "end": 71.793,
+  "voice": "Narrator"
+ },
+ {
+  "word": "brand-new",
+  "start": 71.953,
+  "end": 72.273,
+  "voice": "Narrator"
+ },
+ {
+  "word": "armour",
+  "start": 72.353,
+  "end": 72.593,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 72.633,
+  "end": 72.673,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 72.833,
+  "end": 73.02,
+  "voice": "Narrator"
+ },
+ {
+  "word": "post,",
+  "start": 73.206,
+  "end": 73.473,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 73.553,
+  "end": 73.633,
+  "voice": "Narrator"
+ },
+ {
+  "word": "shot",
+  "start": 73.713,
+  "end": 73.873,
+  "voice": "Narrator"
+ },
+ {
+  "word": "it.",
+  "start": 73.953,
+  "end": 74.273,
+  "voice": "Narrator"
+ }
+]

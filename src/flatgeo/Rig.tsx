@@ -207,11 +207,14 @@ export const HandShape: React.FC<{h: Hand; r: number; c: string; mirror?: boolea
 };
 
 // ---------- head ----------
+// PalCtx (opt-in): colour overrides for a re-skinned rig (e.g. Short #14's villagers). Default {} = the cast colours.
+export const PalCtx = React.createContext<Record<string, string>>({});
 export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const bakedShade = useContext(ShapeRimCtx);
   const S = SPEC[who];
-  const pal = PAL[who] as Record<string, string>;
+  const palO = useContext(PalCtx);
+  const pal = {...(PAL[who] as Record<string, string>), ...palO};
   const R = S.headR;
   const Ry = S.headRy;
   const th = pose.headTurn ?? pose.turn ?? 0;
@@ -528,7 +531,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   // `cuff` (opt-in): cuff width/length scale; default 1 = the approved look. Short #11 passes 0.6 for Vik (cuff <= hand width).
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const S = SPEC[who];
-  const pal = PAL[who] as Record<string, string>;
+  const pal = {...(PAL[who] as Record<string, string>), ...useContext(PalCtx)};
   const th = pose.turn ?? 0;
   const sq = pose.squash ?? 1;
   const back = Math.cos(th) < -0.2;
