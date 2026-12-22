@@ -4,9 +4,12 @@
 // springs (lag) only for secondaries (quiff, tie, beard, flag cloth). Sine is used only for breathing and wind.
 // Camera: src/cine/moves.ts. Steel only touches steel.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame} from 'remotion';
+import {Captions} from '../../overlays/Captions';
+import {useFontsReady} from '../../overlays/fonts';
+import {lipSync} from '../../flatgeo/lipsync';
 import {FONT, C as TC} from '../../theme';
-import {Arm, Pose, Puppet, SPEC, headCenter} from '../../flatgeo/Rig';
+import {Arm, Mouth, Pose, Puppet, SPEC, headCenter} from '../../flatgeo/Rig';
 import {arcReach, wristDrag} from '../../flatgeo/arm2';
 import {FlatDefs, P, ShapeRimCtx, Who, circleD, ellipseD} from '../../flatgeo/style';
 import {Cam3, H, W, project, scaleAt} from '../camera';
@@ -18,7 +21,7 @@ import {DuelFlag, KATANA, Katana, KnightHelmet, KnightSword, NanbanArmour, Samur
 import {Plane, Stage} from '../Stage';
 import {HayBale, Petals, TILT_GROUND, TILT_SUN, TiltDust, TiltFar, TiltGround} from '../sets/GeoTiltyard';
 import {Blade, Dressed, Look, twoHand} from './costume14';
-import {CUTS, END14, FRAMES14, S1, S1V, S1cam, S1move, S3, S3cam, S8, S8cam, ShotId, clamp01, dAt, follow, frameOnX, impact, lerp, punch, reveal, shotAt, travel, xAt} from './plan14';
+import {CUTS, END14, FRAMES14, S1, S1V, S1cam, S1move, S3, S3cam, S8, S8cam, ShotId, T, WORDS14, clamp01, dAt, follow, frameOnX, impact, lerp, punch, reveal, shotAt, travel, xAt} from './plan14';
 
 export {FRAMES14};
 const ramp = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
@@ -168,7 +171,8 @@ const breath = (t: number, seed = 0) => 0.5 + 0.5 * Math.sin(t * 2.4 + seed); //
 // S1: frame 0 = contact. Vik's sword is solved so the contact point on the blade sits exactly on the spark.
 // negative times = S14's wind-up: it ends exactly on S1 frame 0 (the loop). Feet stay planted (legs.* constant).
 const VIK1: Key[] = [
-  K(-1.3, {'root.x': 0, 'root.lean': -2, 'spine.bend': -4, 'root.py': 104, 'root.px': -6, 'head.tilt': 2, 'head.turn': 0.85, 'root.turn': 1.0, 'prop.a': 215, 'legs.f': 150, 'legs.b': -150, 'face.eye': 1}),
+  K(-2.4, {'root.x': 0, 'root.lean': 0, 'spine.bend': 0, 'root.py': 96, 'root.px': 0, 'head.tilt': -4, 'head.turn': 0.9, 'root.turn': 1.0, 'prop.a': 330, 'legs.f': 150, 'legs.b': -150, 'face.eye': 1}), // S14: blade resting back over his shoulder
+  K(-1.3, {'root.lean': -2, 'spine.bend': -4, 'root.py': 104, 'root.px': -6, 'head.tilt': 2, 'prop.a': 215}, EASE.inOut, 0.5),
   K(-0.75, {'root.lean': -5, 'spine.bend': -7, 'root.py': 112, 'prop.a': 250, 'head.tilt': 4}, EASE.inOut, 0.4), // anticipation: coil back, blade low behind him (an upward side cut: the edge comes in under the beard)
   K(-10 * F, {'root.lean': 9, 'spine.bend': 10, 'root.py': 112, 'root.px': 16, 'head.tilt': -6, 'prop.a': 112}, EASE.inOut, 10 * F), // the swing lands on S1 frame 0
   // follow-through: the blade skids up and off (frames 1–8), he carries half a step past
@@ -191,7 +195,7 @@ const NIK1: Key[] = [
 const nikPose = (keys: Key[], t: number, frame: number, talk = true): Pose => {
   const ch = (n: string) => channel(keys, n, t);
   return {
-    eyes: 'wide', mouth: talk ? (Math.floor(t * 7.5) % 3 === 0 ? 'O' : Math.floor(t * 7.5) % 3 === 1 ? 'AI' : 'E') : 'O', look: [0.2, -0.2], headTilt: ch('head.tilt'), turn: 0.15,
+    eyes: 'wide', mouth: talk ? mouthOf(frame / FPS, NIK_W, 'O') : 'O', look: [0.2, -0.2], headTilt: ch('head.tilt'), turn: 0.15,
     browL: {lift: 0.22}, browR: {lift: 0.22}, lid: blinkLid(frame, [1.3]),
     armR: {sh: ch('armR.sh'), el: ch('armR.el'), hand: 'fist', hand2: 'grip'}, armL: {target: [-20, -110], hand: 'open', elbowDown: true},
     legL: {hip: 82, knee: 76}, legR: {hip: -82, knee: -76}, lift: -96, breathe: breath(t, 2),
@@ -220,7 +224,7 @@ const vikS1 = (t: number, frame: number, cam0: Cam3) => {
     vx += grip0[0] - 50;
   }
   const sh = [16, -380] as P;
-  const gripAt = (tt: number) => arcTrack([{t: -1.3, p: [60, -280]}, {t: -0.75, p: [-20, -270], dur: 0.4}, {t: -10 * F, p: grip0, dur: 10 * F, ease: EASE.inOut}, {t: F, p: [grip0[0] - 10, grip0[1] + 50], dur: 8 * F, ease: EASE.inOut}, {t: 0.6, p: [125, -290], dur: 0.5, ease: EASE.inOut}], sh, tt);
+  const gripAt = (tt: number) => arcTrack([{t: -2.4, p: [70, -350]}, {t: -1.3, p: [60, -280], dur: 0.5, ease: EASE.inOut}, {t: -0.75, p: [-20, -270], dur: 0.4}, {t: -10 * F, p: grip0, dur: 10 * F, ease: EASE.inOut}, {t: F, p: [grip0[0] - 10, grip0[1] + 50], dur: 8 * F, ease: EASE.inOut}, {t: 0.6, p: [125, -290], dur: 0.5, ease: EASE.inOut}], sh, tt);
   const grip = gripAt(t);
   const blade: Blade = {kind: 'katana', c: grip, a: ch('prop.a')};
   const hands = twoHand('vik', turn, blade);
@@ -464,123 +468,315 @@ export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}>
   return <SetLayers t={t} cam={cam} id={`${id}x`} kick={kick} slow={slow} fg={fg}>{body}</SetLayers>;
 };
 
-// ---------- staged shots (stills) ----------
+// ---------- the other shots (keyed acting on the VO clock; tt = time inside the shot) ----------
+const twos = (t: number) => Math.floor(t * 15) / 15;
+const byVoice = (v: string) => WORDS14.filter((w) => w.voice?.toLowerCase().startsWith(v));
+const NIK_W = byVoice('nik');
+const VIK_W = byVoice('vik');
+const mouthOf = (t: number, words: typeof WORDS14, idle: Mouth): Mouth => lipSync(twos(t), words, idle) ?? idle;
+const L = (w: string, cut: number, nth = 0) => T(w, nth) - cut; // a word's start inside its shot
+// a small spring kick (decaying, from an impulse at `at`) for secondaries: beard, flag, rivet
+const kickAt = (t: number, at: number, amp: number) => lag((x) => (x >= at && x < at + 0.08 ? amp : 0), t, {k: 160, c: 7});
+const Star: React.FC<{x: number; y: number; k: number; s?: number}> = ({x, y, k, s = 1}) => (k <= 0 || k >= 1 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${k * 90}) scale(${s * Math.sin(Math.PI * k)})`} style={{mixBlendMode: 'screen'}}>
+    <path d="M 0 -34 L 7 -7 L 34 0 L 7 7 L 0 34 L -7 7 L -34 0 L -7 -7 Z" fill="#FFF6D0" />
+  </g>
+));
 const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.ReactNode; fg?: React.ReactNode} => {
+  const t = frame / FPS;
   const vikIdle: Pose = {turn: 0.4, eyes: 'half', lidL: 0.6, lidR: 0.36, mouth: 'smirk', browR: {lift: 0.2, tilt: -4}, browL: {lift: -0.05, tilt: -13}, breathe: breath(tt)};
-  if (id === 'S2') {
-    // "hair": the free hand sweeps the quiff on an arc; the katana planted tip-down in the sand
-    const cam = frameOnX({x: 0, y: -300, d: 0}, {sx: 0.55 * W, sy: 0.55 * H, scale: 2.4}, {mm: 35, h: 380, N: 2.8, focus: 0});
+  if (id === 'S2' || id === 'S2b') {
+    // S2 "Samurai. Easy.": one katana spin, planted tip-down in the sand; on "Easy" one shoulder drops.
+    // S2b "I'm betting my hair!": closer; the free hand sweeps the quiff on an arc, the quiff springs back, a sparkle.
+    const b = id === 'S2b';
+    const t0 = b ? tt + (CUTS.S2b - CUTS.S2) : tt; // one clock for both halves
+    const easy = L('easy', CUTS.S2), hair = L('hair', CUTS.S2);
+    const KS: Key[] = [
+      K(0, {'root.lean': 0, 'head.tilt': -4, shrug: 0, 'root.px': 0}),
+      K(easy - 0.08, {'head.tilt': 6, shrug: -10, 'root.px': -8}, EASE.aosSoft, 0.3), // the shoulder drop
+      K(hair - 0.45, {'head.tilt': -8, shrug: 4, 'root.px': 4}, EASE.inOut, 0.3), // chin up for the bet
+      K(hair, {'head.tilt': -12}, EASE.aosSoft, 0.25),
+    ];
+    const ch = (n: string, x = t0) => channel(KS, n, x);
+    const PLANT: P = [-140, -250]; // the planted katana's grip (character-local)
+    const base: Pose = {
+      ...vikIdle, turn: 0.3, headTilt: ch('head.tilt'), shrug: ch('shrug'), pelvis: [ch('root.px'), 6], mouth: mouthOf(t, VIK_W, 'smirk'),
+      legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [60, 0]}, lid: blinkLid(frame, [CUTS.S2 + 1.3]),
+    };
+    // the spin: grip held out in front, blade turns 1½ times (up → round → tip down), then pushed down into the sand
+    const spinK = EASE.inOut(ramp(t0, 0.0, 0.42));
+    const plantK = EASE.out(ramp(t0, 0.42, 0.6));
+    const held: P = toSpine('vik', base, [-150, -300]);
+    const planted = toSpine('vik', base, PLANT);
+    const grip: P = plantK > 0 ? [lerp(held[0], planted[0], plantK), lerp(held[1], planted[1], plantK)] : held;
+    const aSpine = plantK > 0 ? 180 - (base.lean ?? 0) - (base.spine ?? 0) : 360 + 180 * spinK + 360 * spinK;
+    const blade: Blade = {kind: 'katana', c: grip, a: aSpine};
+    const hL0 = twoHand('vik', 0.3, blade).armL;
+    const hL = plantK > 0 ? hL0 : {...hL0, target: grip}; // the spin turns in his fingers around the grip
+    // the free hand: on the hip, then the sweep over the quiff (an arc around the shoulder), then back down
     const hc = headCenter('vik');
-    const pose: Pose = {...vikIdle, turn: 0.25, headTilt: -8, lean: -2, armR: {target: [hc[0] + 60, hc[1] - 40], hand: 'open', hand2: 'relaxed', wr: 20}, armL: {target: [-70, -250], hand: 'fist', hand2: 'grip', elbowDown: true}, hairSway: -10,
-      legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [60, 0]}, pelvis: [10, 6]};
-    return {cam: punch(cam, 1.22, 0.4)(tt), body: (
-      <>
-        <Prop x={-150} d={0} name="plant"><g transform="translate(0 -250) rotate(180)"><Katana /></g></Prop>
-        <Cast look="samurai" x={0} d={0} pose={pose} name="vik2" />
-      </>
-    )};
-  }
-  if (id === 'S4') {
-    const cam = frameOnX({x: 0, y: -440, d: 0}, {sx: 0.5 * W, sy: 0.34 * H, scale: 3.2}, {mm: 50, h: 120, N: 2.0, focus: 0});
-    const pose: Pose = {...vikIdle, turn: 0.3, headTilt: -16, headNod: -10, eyes: 'squeeze', mouth: 'AI', lean: -6, breathe: 1, armL: {target: [30, -300], hand: 'fist', hand2: 'grip'}, armR: {sh: 30, el: 60, hand: 'fist'}, hairSway: 8};
+    const shR: P = [30, -380];
+    const sweep = arcTrack([{t: 0, p: [70, -250]}, {t: hair - 0.85, p: [200, -310], dur: 0.3, ease: EASE.inOut}, {t: hair - 0.5, p: [hc[0] + 70, hc[1] - 20], dur: 0.38, ease: EASE.inOut}, {t: hair - 0.1, p: [hc[0] - 10, hc[1] - 75], dur: 0.3, ease: EASE.inOut}, {t: hair + 0.35, p: [80, -260], dur: 0.5, ease: EASE.inOut}], shR, t0);
+    const sweepX = (x: number) => arcTrack([{t: 0, p: [70, -250]}, {t: hair - 0.85, p: [200, -310], dur: 0.3, ease: EASE.inOut}, {t: hair - 0.5, p: [hc[0] + 70, hc[1] - 20], dur: 0.38, ease: EASE.inOut}, {t: hair - 0.1, p: [hc[0] - 10, hc[1] - 75], dur: 0.3, ease: EASE.inOut}, {t: hair + 0.35, p: [80, -260], dur: 0.5, ease: EASE.inOut}], shR, x)[0];
+    const pressed = t0 > hair - 0.08 && t0 < hair + 0.15 ? 1 : 0;
+    const pose: Pose = {
+      ...base, armL: {...hL, hand: plantK >= 1 ? 'fist' : hL.hand}, armR: {target: keepOut(sweep, shR, 90), pole: [1, 0.2], hand: 'open', hand2: 'relaxed', wr: wristDrag((x) => [sweepX(x), 0], t0, 0.04, 20)},
+      hairSway: quiff((x) => sweepX(x) * 0.12 + channel(KS, 'head.tilt', x), t0) - 18 * pressed,
+    };
+    const camA = frameOnX({x: 0, y: -300, d: 0}, {sx: 0.55 * W, sy: 0.55 * H, scale: 2.4}, {mm: 35, h: 380, N: 2.8, focus: 0});
+    const camB = frameOnX({x: 0, y: hc[1] + 40, d: 0}, {sx: 0.5 * W, sy: 0.42 * H, scale: 3.1}, {mm: 35, h: 420, N: 2.4, focus: 0});
+    const cam = b ? punch(camB, 1.22, hair - (CUTS.S2b - CUTS.S2) - 0.2)(tt) : camA;
+    const qp = project(cam, hc[0] + 10, hc[1] - 80, 0);
     return {cam, body: (
       <>
-        {nikStage(-520, -300, 1)}
+        <Prop x={-560} d={700} name="bale2"><HayBale /></Prop>
+        <Cast look="samurai" x={0} d={0} pose={pose} blade={blade} name={b ? 'vik2b' : 'vik2'} />
+      </>
+    ), fg: <>{b ? <Star x={qp.x} y={qp.y} k={(t0 - hair - 0.12) / 0.4} s={1.4} /> : null}{!b ? <SandPuff x={project(cam, -140, 0, 0).x} y={project(cam, -140, 0, 0).y} k={ramp(t0, 0.58, 1.0)} s={1.4} /> : null}</>};
+  }
+  if (id === 'S4') {
+    // "Ha! Told you!": low close, head thrown back, katana on the shoulder, chest out; the quiff bounces on each laugh.
+    // Behind, soft: Nik turns his flag to red. Static camera.
+    const cam = frameOnX({x: 0, y: -440, d: 0}, {sx: 0.5 * W, sy: 0.34 * H, scale: 3.2}, {mm: 50, h: 120, N: 2.0, focus: 0});
+    const KS: Key[] = [K(0, {'head.tilt': -6, nod: 0, lean: -2})];
+    [0.08, 0.3, 0.52, 0.74].forEach((s, i) => KS.push(K(s, {'head.tilt': -16 - i, nod: -10, lean: -6}, EASE.out, 0.09), K(s + 0.11, {nod: -2, lean: -4}, EASE.aosSoft, 0.1)));
+    KS.push(K(1.0, {'head.tilt': -8, nod: 0, lean: -3}, EASE.aosSoft, 0.35));
+    const ch = (n: string, x = tt) => channel(KS, n, x);
+    const pose: Pose = {
+      ...vikIdle, turn: 0.3, headTilt: ch('head.tilt'), headNod: ch('nod'), eyes: 'squeeze', mouth: mouthOf(t, VIK_W, 'AI'), lean: ch('lean'), breathe: 1, shrug: 6,
+      armL: {target: [30, -300], hand: 'fist', hand2: 'grip'}, armR: {target: [70, -240], hand: 'fist', hand2: 'relaxed'},
+      hairSway: quiff((x) => channel(KS, 'nod', x) * 2.2, tt),
+    };
+    const flip = EASE.inOut(ramp(tt, 0.55, 0.85));
+    return {cam, body: (
+      <>
+        {nikStage(-520, -300, 1 - flip, t)}
         <Cast look="samurai" x={0} d={0} pose={pose} blade={{kind: 'katana', c: [40, -300], a: -42}} name="vik4" />
       </>
     )};
   }
   if (id === 'S5') {
-    // tight on Gus's calm eyes, then reveal 2.4× on "He just stands there"
+    // tight on Gus's calm eyes (one blink), then reveal 2.4× on "He just stands there": alone, no sword, hands folded,
+    // Vik already winding up on the left. Petals drift slower.
+    const he = L('he', CUTS.S5);
     const tight = frameOnX({x: 0, y: -232, d: 0}, {sx: 0.5 * W, sy: 0.42 * H, scale: 6.4}, {mm: 50, h: 230, N: 2.2, focus: 0});
-    const cam = reveal(tight, 2.4, 1.2, 0.7)(tt);
-    const gPose: Pose = {turn: -0.15, eyes: 'open', mouth: 'smirk', look: [-0.3, 0], lid: blinkLid(frame, [Math.round((CUTS.S5 + 0.5) * FPS) / FPS]), armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt)};
-    const vPose: Pose = {...vikIdle, turn: 1.1, lean: -8, armL: {target: [40, -470], hand: 'fist', hand2: 'grip'}, armR: {target: [60, -480], hand: 'fist', hand2: 'grip'}};
+    const cam = reveal(tight, 2.4, he - 0.1, 0.7)(tt);
+    const gPose: Pose = {turn: -0.15, eyes: 'open', mouth: 'smirk', look: [-0.3 + 0.2 * sm(tt, he, he + 0.4), 0], lid: blinkLid(frame, [Math.round((CUTS.S5 + 0.6) * FPS) / FPS]), armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt), headTilt: 2 * sm(tt, he, he + 0.5)};
+    const shV: P = [16, -380];
+    const wind = (x: number) => arcTrack([{t: 0, p: [110, -330]}, {t: he - 0.2, p: [70, -470], dur: 1.0, ease: EASE.inOut}], shV, x);
+    const vGrip = wind(tt);
+    const vA = lerp(40, -40, sm(tt, he - 0.2, he + 0.8));
+    const vBlade: Blade = {kind: 'katana', c: vGrip, a: vA};
+    const vPose: Pose = {...vikIdle, turn: 1.1, lean: lerp(0, -8, sm(tt, he - 0.2, he + 0.8)), mouth: 'grimace', eyes: 'half', ...twoHand('vik', 1.1, vBlade), legL: {hip: 0, knee: 0, foot: [-110, 0]}, legR: {hip: 0, knee: 0, foot: [110, 0]}, pelvis: [0, 40]};
     return {cam, body: (
       <>
-        <Cast look="samurai" x={-330} d={200} pose={vPose} blade={{kind: 'katana', c: [50, -480], a: -60}} name="vik5" />
+        <Cast look="samurai" x={-170} d={200} pose={vPose} blade={vBlade} name="vik5" />
         <Cast look="knight" x={0} d={0} pose={gPose} name="gus5" />
       </>
     )};
   }
   if (id === 'S6a' || id === 'S6b') {
+    // S6a: diagonal slash onto the plate, sparks, the blade skids off DOWN; Gus doesn't move, only his beard wobbles.
+    // S6b: reverse angle over Gus's shoulder, Vik 20 % closer: horizontal slash, the blade skids round the belly plate
+    // and drags Vik past him in a stumble; he ends with wide eyes. Camera follows the stumble.
     const b = id === 'S6b';
-    const cam = b ? frameOnX({x: -120, y: -300, d: 0}, {sx: 0.42 * W, sy: 0.5 * H, scale: 2.2}, {mm: 35, h: 280, N: 2.8, focus: 0})
-      : frameOnX({x: -60, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.55 * H, scale: 1.7}, {mm: 35, h: 300, N: 3.2, focus: 0});
-    const gPose: Pose = {turn: b ? -1.6 : -1.2, eyes: 'open', mouth: 'smirk', look: [-0.6, 0], armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt)};
-    const vA = b ? 124 : 140;
-    const vPose: Pose = {...vikIdle, turn: 1.2, lean: 8, spine: 8, eyes: b ? 'wide' : 'half', mouth: b ? 'O' : 'grimace', ...twoHand('vik', 1.2, {kind: 'katana', c: [120, b ? -230 : -330], a: vA}), legL: {hip: 0, knee: 0, foot: [-120, 0]}, legR: {hip: 0, knee: 0, foot: [140, 0]}};
+    const tc = b ? L('slashes', CUTS.S6b) + 0.06 : L('slash', CUTS.S6a) + 0.06;
+    const shV: P = [16, -380];
+    const keys: PK[] = b
+      ? [{t: 0, p: [70, -300]}, {t: tc - 0.62, p: [-30, -300], dur: 0.3, ease: EASE.inOut}, {t: tc - 12 * F, p: [120, -230], dur: 12 * F, ease: EASE.inOut}, {t: tc + 2 * F, p: [150, -250], dur: 0.35, ease: EASE.inOut}, {t: tc + 0.6, p: [120, -260], dur: 0.4, ease: EASE.inOut}]
+      : [{t: 0, p: [100, -320]}, {t: tc - 0.6, p: [40, -440], dur: 0.3, ease: EASE.inOut}, {t: tc - 9 * F, p: [120, -330], dur: 9 * F, ease: EASE.inOut}, {t: tc + 2 * F, p: [110, -280], dur: 8 * F, ease: EASE.inOut}, {t: tc + 0.6, p: [110, -320], dur: 0.45, ease: EASE.inOut}];
+    const angK: Key[] = b
+      ? [K(0, {a: 60}), K(tc - 0.62, {a: 250}, EASE.inOut, 0.3), K(tc - 12 * F, {a: 124}, EASE.inOut, 12 * F), K(tc + 2 * F, {a: 150}, EASE.inOut, 0.35), K(tc + 0.6, {a: 165}, EASE.inOut, 0.4)]
+      : [K(0, {a: 40}), K(tc - 0.6, {a: -20}, EASE.inOut, 0.3), K(tc - 9 * F, {a: 140}, EASE.inOut, 9 * F), K(tc + 2 * F, {a: 196}, EASE.inOut, 8 * F), K(tc + 0.6, {a: 335}, EASE.inOut, 0.45)];
+    const grip = keepOut(arcTrack(keys, shV, tt), shV, 110);
+    const vBlade: Blade = {kind: 'katana', c: grip, a: channel(angK, 'a', tt)};
+    const BK: Key[] = b
+      ? [K(0, {x: 0, lean: 0}), K(tc - 6 * F, {x: 20, lean: 8}, EASE.out, 6 * F), K(tc + 2 * F, {x: 230, lean: 16}, EASE.inOut, 0.5), K(tc + 0.55, {x: 260, lean: 4}, EASE.aosSoft, 0.4)]
+      : [K(0, {x: 0, lean: 0}), K(tc - 9 * F, {x: 15, lean: 6}, EASE.out, 9 * F), K(tc + 2 * F, {x: 25, lean: 8}, EASE.aosSoft, 8 * F), K(tc + 0.6, {x: 18, lean: 3}, EASE.aosSoft, 0.4)];
+    const vx = channel(BK, 'x', tt);
+    const stumble = b ? sm(tt, tc, tc + 0.5) : 0;
+    const vx0 = b ? -340 : -320;
+    const vPose: Pose = {
+      ...vikIdle, turn: 1.2, lean: channel(BK, 'lean', tt), spine: 8, eyes: b && tt > tc + 0.3 ? 'wide' : 'half', mouth: b && tt > tc ? 'O' : 'grimace', ...twoHand('vik', 1.2, vBlade),
+      legL: {hip: 0, knee: 0, foot: [-55 + (b ? 260 * sm(tt, tc + 0.1, tc + 0.45) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc + 0.1, tc + 0.45) : 0))]},
+      legR: {hip: 0, knee: 0, foot: [85 + (b ? 200 * sm(tt, tc - 0.05, tc + 0.3) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc - 0.05, tc + 0.3) : 0))]},
+      pelvis: [0, 24 + 10 * stumble], browL: b && tt > tc + 0.3 ? {lift: 0.3, tilt: 10} : vikIdle.browL, browR: b && tt > tc + 0.3 ? {lift: 0.3, tilt: 10} : vikIdle.browR,
+      hairSway: quiff((x) => channel(BK, 'x', x) * 0.15 + channel(BK, 'lean', x), tt),
+    };
+    const wob = kickAt(tt, tc, 1);
+    const gPose: Pose = {turn: b ? -1.6 : -1.2, eyes: 'open', mouth: 'smirk', look: [-0.6, 0], headTilt: 3 * wob, headNod: 2 * wob, armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt), pelvis: [0, 12], legL: {hip: 0, knee: 0, foot: [-22, 0]}, legR: {hip: 0, knee: 0, foot: [24, 0]}};
+    const camA = frameOnX({x: -60, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.55 * H, scale: 1.7}, {mm: 35, h: 300, N: 3.2, focus: 0});
+    const camB0 = frameOnX({x: -120, y: -300, d: 0}, {sx: 0.42 * W, sy: 0.5 * H, scale: 2.2}, {mm: 35, h: 280, N: 2.8, focus: 0});
+    const cam = b ? follow(camB0, (x) => 0.55 * channel(BK, 'x', x) - 0, {k: 30, c: 10})(tt) : camA;
+    const kickS = impact(tt, [{at: tc, amp: b ? 9 : 12}]);
     const sp = b ? project(cam, -20, -70, -150) : project(cam, 20, -140, 0);
     return {cam, body: (
       <>
-        <Cast look="samurai" x={b ? -340 : -320} d={b ? 120 : 0} pose={vPose} blade={{kind: 'katana', c: [120, b ? -230 : -330], a: vA}} name="vik6" />
+        <Cast look="samurai" x={vx0 + vx} d={b ? 120 : 0} pose={vPose} blade={vBlade} name="vik6" />
         <Cast look="knight" x={b ? 40 : 120} d={b ? -150 : 0} pose={gPose} name="gus6" />
       </>
-    ), fg: <Sparks x={sp.x} y={sp.y} k={0.25} n={14} size={1} />};
+    ), fg: <g transform={kickS}><Sparks x={sp.x} y={sp.y} k={(tt - tc) / (b ? 0.3 : 0.38)} n={b ? 9 : 14} size={b ? 0.8 : 1} /></g>};
   }
   if (id === 'S7') {
-    // 85 mm macro on the breastplate; the blade's path curves around the steel, sparks trace the curve
-    const cam = frameOnX({x: 0, y: -60, d: 0}, {sx: 0.5 * W, sy: 0.5 * H, scale: 7.0}, {mm: 85, h: 260, N: 2.0, focus: 0});
-    const gPose: Pose = {turn: -0.3, eyes: 'open', mouth: 'smirk', armL: {sh: 8, el: 6}, armR: {sh: 8, el: 6}, breathe: 0.5};
-    const pts = Array.from({length: 18}, (_, i) => {
-      const u = i / 17;
-      return project(cam, -70 + 150 * u, -60 - 150 * u + 70 * Math.sin(Math.PI * u), -10);
-    });
+    // 85 mm macro on the breastplate, slow motion: the blade lands and its path curves around the steel, sparks trace
+    // the curve, one thin scratch stays; Vik's stretched reflection slides across the metal, worried. Camera travels
+    // along the curve with the blade tip.
+    const u = EASE.inOut(ramp(tt, 0.35, 2.9));
+    const curve = (v: number): [number, number] => [-100 + 200 * v, -150 + 40 * v + 32 * Math.sin(Math.PI * v)]; // across the belly plate, bulging down: nowhere near the beard
+    const tip = curve(u);
+    const cam0 = frameOnX({x: 0, y: -60, d: 0}, {sx: 0.5 * W, sy: 0.5 * H, scale: 7.0}, {mm: 85, h: 260, N: 2.0, focus: 0});
+    const cam = {...cam0, cx: cam0.cx + 0.35 * (tip[0] - curve(0)[0]), hy: cam0.hy};
+    const gPose: Pose = {turn: -0.3, eyes: 'open', mouth: 'smirk', armL: {sh: 8, el: 6}, armR: {sh: 8, el: 6}, breathe: breath(tt)};
+    const N = 24;
+    const pts = Array.from({length: N}, (_, i) => project(cam, ...curve((i / (N - 1)) * u), -10));
+    const tp = project(cam, tip[0], tip[1], -10);
+    const ang = Math.atan2(curve(Math.min(1, u + 0.02))[1] - tip[1], curve(Math.min(1, u + 0.02))[0] - tip[0]) * 180 / Math.PI;
+    const refl = project(cam, lerp(60, -40, u), -120, -5);
     return {cam, body: <Cast look="knight" x={0} d={0} pose={gPose} name="gus7" />, fg: (
       <g>
-        <path d={`M ${pts.map((p) => `${p.x} ${p.y}`).join(' L ')}`} stroke="#FFE6A0" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} style={{mixBlendMode: 'screen'}} />
-        {pts.filter((_, i) => i % 3 === 0).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={7} fill="#FFFFFF" />)}
-        <g transform={`translate(${pts[9].x} ${pts[9].y}) rotate(-50) translate(0 -40)`}><Katana /></g>
+        <g opacity={0.18} style={{mixBlendMode: 'multiply'}} transform={`translate(${refl.x} ${refl.y}) scale(0.7 1.5)`}>
+          <ellipse cx={0} cy={0} rx={90} ry={95} fill="#8A5A3C" />
+          <path d="M -95 -20 Q -80 -120 20 -125 Q 110 -110 70 -40 Q 10 -95 -95 -20 Z" fill="#232046" />
+          <ellipse cx={-30} cy={10} rx={14} ry={20} fill="#FFFFFF" /><ellipse cx={30} cy={10} rx={14} ry={20} fill="#FFFFFF" />
+          <path d="M -30 60 Q 0 45 30 60" stroke="#3A1E1A" strokeWidth={8} fill="none" />
+        </g>
+        {u > 0.02 ? <path d={`M ${pts.map((p) => `${p.x} ${p.y}`).join(' L ')}`} stroke="#8C96A3" strokeWidth={3} fill="none" opacity={0.8} /> : null}
+        {u > 0.02 ? <path d={`M ${pts.slice(-8).map((p) => `${p.x} ${p.y}`).join(' L ')}`} stroke="#FFE6A0" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} style={{mixBlendMode: 'screen'}} /> : null}
+        {u > 0.02 && u < 0.99 ? <Sparks x={tp.x} y={tp.y} k={0.25 + 0.2 * ((frame % 4) / 4)} n={10} size={0.7} dir={ang + 180} /> : null}
+        <g transform={`translate(${tp.x} ${tp.y}) rotate(${ang + 90}) scale(2.6) translate(0 ${KATANA.blade})`}><Katana /></g>
       </g>
     )};
   }
   if (id === 'S9') {
-    const cam = frameOnX({x: 0, y: -330, d: 0}, {sx: 0.5 * W, sy: 0.58 * H, scale: 2.0}, {mm: 35, h: 320, N: 2.4, focus: 0});
-    return {cam: punch(cam, 1.18, 0.6)(tt), body: (
+    // Nik leaps off the hay bale and flips his flag to steel; confetti petals; punch 1.18× on "wins". Feels like the end.
+    const wins = L('wins', CUTS.S9, 1);
+    const cam0 = frameOnX({x: 60, y: -330, d: 0}, {sx: 0.5 * W, sy: 0.58 * H, scale: 2.0}, {mm: 35, h: 320, N: 2.4, focus: 0});
+    const cam = punch(cam0, 1.18, wins - 0.15)(tt);
+    const JK: Key[] = [
+      K(0, {lift: -96, x: 0, sq: 1, hip: 82, knee: 76, arm: 150}),
+      K(0.12, {sq: 0.9, lift: -104, arm: 120}, EASE.out, 0.12), // crouch
+      K(0.24, {lift: 120, x: 70, sq: 1.06, hip: 20, knee: 30, arm: 175}, EASE.out, 0.3), // leap
+      K(0.62, {lift: 0, x: 140, sq: 1, hip: 0, knee: 0}, EASE.inOut, 0.3), // land on the sand
+      K(0.92, {sq: 0.9}, EASE.out, 0.06), K(0.98, {sq: 1}, EASE.aosSoft, 0.2),
+    ];
+    const ch = (n: string) => channel(JK, n, tt);
+    const flip = EASE.inOut(ramp(tt, 0.3, 0.6));
+    const pose: Pose = {
+      eyes: 'wide', mouth: mouthOf(t, NIK_W, 'AI'), armR: {sh: ch('arm'), el: 10, hand: 'fist', hand2: 'grip'}, armL: {sh: 130 - 20 * flip, el: 20, hand: 'open'},
+      legL: {hip: ch('hip'), knee: ch('knee')}, legR: {hip: -ch('hip'), knee: -ch('knee')}, lift: ch('lift'), squash: ch('sq'), headTilt: -10 + 6 * flip, breathe: 1,
+    };
+    const conf = Array.from({length: 26}).map((_, i) => {
+      const x0 = (i * 97) % W, start = 0.35 + (i % 7) * 0.05, k = Math.max(0, tt - start);
+      return {x: x0 + 40 * Math.sin(k * 3 + i), y: -60 + k * (420 + (i % 5) * 60), r: (k * (200 + i * 17)) % 360, c: ['#F4B6C8', '#FFDDE6', '#EEA2BA', '#B9C2CC'][i % 4], on: tt > start};
+    });
+    return {cam, body: (
       <>
         <Prop x={0} d={60} name="bale9"><HayBale /></Prop>
-        <Plane d={0} name="nik9"><g transform="translate(0 -300)"><Lit rimPx={2.5} core={12}><Puppet who="nik" rig="v2" pose={{eyes: 'wide', mouth: 'AI', armR: {sh: 165, el: 10, hand: 'fist', hand2: 'grip'}, armL: {sh: 120, el: 20, hand: 'open'}, legL: {hip: -20, knee: 40}, legR: {hip: 30, knee: 60}, headTilt: -10}} holdR={<g transform="rotate(180)"><DuelFlag t={tt} side={1} /></g>} /></Lit></g></Plane>
+        <Plane d={0} name="nik9"><g transform={`translate(${ch('x')} -150)`}><Lit rimPx={2.5} core={12}><Puppet who="nik" rig="v2" pose={pose} holdR={<g transform="rotate(180)"><DuelFlag t={tt} side={flip} /></g>} /></Lit></g></Plane>
       </>
-    ), fg: <g>{Array.from({length: 24}).map((_, i) => <ellipse key={i} cx={(i * 97) % W} cy={((i * 233) % 900) + 200} rx={9} ry={5} fill={['#F4B6C8', '#FFDDE6', '#EEA2BA'][i % 3]} />)}</g>};
+    ), fg: <g>{conf.filter((c) => c.on).map((c, i) => <rect key={i} x={c.x - 9} y={c.y - 5} width={18} height={10} rx={4} fill={c.c} transform={`rotate(${c.r} ${c.x} ${c.y})`} />)}</g>};
   }
   if (id === 'S10') {
-    // Vik's face sideways in the sand, one eyebrow rising; travel from his eyes to the shining plate
-    const cam = frameOnX({x: 0, y: -60, d: 0}, {sx: (0.55 - 0.1 * EASE.inOut(clamp01(tt / 2.6))) * W, sy: 0.55 * H, scale: 4.4 + 0.5 * EASE.inOut(clamp01(tt / 2.6))}, {mm: 50, h: 80, N: 2.0, focus: 0});
+    // "Not yet": hard cut to Vik's face sideways in the sand; the first 10 frames are still except the eyebrow rising.
+    // "smarter move": his eyes slide to Gus's breastplate; travel 0.6 s from his eyes to the shining plate, warm glint.
+    const smart = L('smarter', CUTS.S10);
+    const browK = EASE.out(ramp(tt, 0.05, 0.32));
+    const lookK = sm(tt, smart - 0.15, smart + 0.1);
+    const camA = frameOnX({x: 0, y: -60, d: 0}, {sx: 0.55 * W, sy: 0.55 * H, scale: 4.4}, {mm: 50, h: 80, N: 2.0, focus: 0});
+    const camP = {...camA, D: camA.D / 1.08};
+    const camB = frameOnX({x: 420, y: -110, d: 200}, {sx: 0.5 * W, sy: 0.5 * H, scale: 3.4}, {mm: 50, h: 80, N: 2.0, focus: 0});
+    const cam = travel(travel(camA, camP, 0.4, 1.6)(tt), camB, smart, 0.6)(tt);
     const hc = headCenter('vik');
-    const vPose: Pose = {turn: 0.2, eyes: 'half', lidL: 0.5, lidR: 0.2, browR: {lift: 0.32, tilt: -6}, browL: {lift: -0.02, tilt: -10}, mouth: 'smirk', look: [1, -0.2]};
+    const vPose: Pose = {turn: 0.2, eyes: 'half', lidL: 0.5, lidR: lerp(0.45, 0.2, browK), browR: {lift: lerp(-0.02, 0.34, browK), tilt: -6}, browL: {lift: -0.02, tilt: -10}, mouth: tt > 0.6 ? 'smirk' : 'rest', look: [lerp(0, 0.15, lookK), lerp(-0.1, 1, lookK)], lid: blinkLid(frame, [Math.round((CUTS.S10 + 1.6) * FPS) / FPS]), hairSway: kickAt(tt, 0.05, 1) * 6};
+    const gl = project(cam, 420 - 20, -120, 200);
     return {cam, body: (
       <>
         <Plane d={0} name="vik10"><g transform={`translate(0 0) rotate(-88) translate(${-hc[0]} ${-hc[1] - 50})`}><Lit rimPx={3} core={14}><Dressed look="samurai" pose={vPose} /></Lit></g></Plane>
-        <Cast look="knight" x={420} d={200} pose={{turn: -0.4, eyes: 'open', mouth: 'smirk', breathe: 0.5}} name="gus10" />
+        <Cast look="knight" x={420} d={200} pose={{turn: -0.4, eyes: 'open', mouth: 'smirk', breathe: breath(tt), lid: blinkLid(frame, [Math.round((CUTS.S10 + 3.6) * FPS) / FPS])}} name="gus10" />
       </>
-    )};
+    ), fg: <Star x={gl.x} y={gl.y} k={(tt - smart - 0.5) / 0.6} s={2.2} />};
   }
   if (id === 'S11') {
-    const cam = frameOnX({x: 0, y: -330, d: 0}, {sx: 0.5 * W, sy: 0.5 * H, scale: 1.25}, {mm: 28, h: 360, N: 4, focus: 0});
-    const vPose: Pose = {...vikIdle, turn: 0.3, eyes: 'wide', mouth: 'AI', armL: {target: [-50, -320], hand: 'fist', hand2: 'grip'}, armR: {target: [50, -320], hand: 'fist', hand2: 'grip'}};
+    // tight on the falling cloth, reveal 1.8×: the cloth drops off the middle stand (a European breastplate with samurai
+    // shoulder guards and skirt plates); Vik steps in front of it, delighted, holding Gus's breastplate to his chest.
+    const tight = frameOnX({x: 0, y: -330, d: 400}, {sx: 0.5 * W, sy: 0.45 * H, scale: 2.2}, {mm: 28, h: 360, N: 4, focus: 0});
+    const cam = reveal(tight, 1.76, 0.45, 0.7)(tt);
+    const drop = EASE.inOut(ramp(tt, 0.05, 0.45));
+    const stepK = sm(tt, 0.7, 1.25);
+    const vx = lerp(-480, -150, stepK);
+    const vPose: Pose = {
+      ...vikIdle, turn: lerp(1.0, 0.3, stepK), eyes: 'wide', mouth: tt > 1.0 ? 'AI' : 'smirk', browL: {lift: 0.3, tilt: 8}, browR: {lift: 0.3, tilt: 8}, lean: -3 * stepK,
+      armL: {target: [-50, -320], hand: 'fist', hand2: 'grip'}, armR: {target: [50, -320], hand: 'fist', hand2: 'grip'},
+      legL: {hip: 0, knee: 0, foot: [lerp(-60, 0, stepK) + (-620 - vx) * (1 - stepK) * 0 - 60 * (1 - stepK), -24 * Math.sin(Math.PI * ramp(tt, 0.7, 1.0))]}, legR: {hip: 0, knee: 0, foot: [60, -24 * Math.sin(Math.PI * ramp(tt, 0.95, 1.25))]},
+      hairSway: quiff((x) => lerp(-480, -150, sm(x, 0.7, 1.25)) * 0.05, tt), lid: blinkLid(frame, [Math.round((CUTS.S11 + 1.7) * FPS) / FPS]),
+    };
     return {cam, body: (
       <>
         <Prop x={0} d={420} name="platform"><path d="M -900 0 L 900 0 L 860 -70 L -860 -70 Z" fill="#8E5735" /></Prop>
         {[-560, 0, 560].map((x, i) => <Prop key={i} x={x} d={400} name={`stand${i}`}><g transform="translate(0 -70)">{i === 1 ? <NanbanArmour /> : <SamuraiArmourStand />}</g></Prop>)}
-        <Cast look="samurai" x={-300} d={-40} pose={vPose} name="vik11"><g transform="translate(0 -300) scale(0.9)"><KnightPlateProp /></g></Cast>
+        <Prop x={0} d={398} name="cloth">
+          <g transform="translate(0 -70)">
+            {drop < 1 ? <path d={`M -235 ${-440 * (1 - drop)} Q 0 ${-470 * (1 - drop) - 10} 235 ${-440 * (1 - drop)} L ${245 + 30 * drop} 0 Q 0 ${16} ${-245 - 30 * drop} 0 Z`} fill="#B63A33" /> : null}
+            <ellipse cx={0} cy={-6} rx={180 + 110 * drop} ry={8 + 26 * drop} fill="#9C2F2A" opacity={drop} />
+          </g>
+        </Prop>
+        <Cast look="samurai" x={vx} d={300} pose={vPose} name="vik11"><g transform="translate(0 -300) scale(0.9)"><KnightPlateProp /></g></Cast>
       </>
     )};
   }
   if (id === 'S12') {
+    // Vik crammed into Gus's short, wide armour: arms stuck out, helmet jammed low. He tries one step and only his feet
+    // move; a rivet pops off. Camera locked: the joke is the stillness.
     const cam = frameOnX({x: 0, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.5 * H, scale: 2.9}, {mm: 35, h: 300, N: 3.2, focus: 0});
-    const vPose: Pose = {turn: 0, eyes: 'wide', mouth: 'grimace', browL: {lift: 0.2, tilt: 10}, browR: {lift: 0.2, tilt: 10}, armL: {sh: 72, el: 4, hand: 'open'}, armR: {sh: 72, el: 4, hand: 'open'}, flatHair: 1, squash: 0.98};
-    return {cam, body: <Cast look="vik-in-plate" x={0} d={0} pose={vPose} tight={1} name="vik12" />, fg: null};
+    const stepK = ramp(tt, 0.55, 0.95);
+    const rivetAt = 1.05;
+    const rk = Math.max(0, tt - rivetAt);
+    const strain = kickAt(tt, rivetAt, 1);
+    const vPose: Pose = {
+      turn: 0, eyes: 'wide', mouth: mouthOf(t, VIK_W, 'grimace'), browL: {lift: 0.2, tilt: 10}, browR: {lift: 0.2, tilt: 10}, armL: {sh: 72 + 2 * strain, el: 4, hand: 'open'}, armR: {sh: 72 + 2 * strain, el: 4, hand: 'open'}, flatHair: 1, squash: 0.98,
+      legL: {hip: 0, knee: 0, foot: [-40, 0]}, legR: {hip: 0, knee: 0, foot: [40 + 26 * EASE.inOut(stepK), -22 * Math.sin(Math.PI * stepK)]}, breathe: breath(tt), lid: blinkLid(frame, [Math.round((CUTS.S12 + 1.5) * FPS) / FPS]),
+    };
+    const rv = project(cam, 60 + 200 * rk, -430 - 520 * rk + 1300 * rk * rk, 0);
+    return {cam, body: <Cast look="vik-in-plate" x={0} d={0} pose={vPose} tight={1} name="vik12" />, fg: tt > rivetAt && rk < 0.8 ? <circle cx={rv.x} cy={rv.y} r={12} fill="#DCE3EA" stroke="#6E7884" strokeWidth={3} /> : null};
   }
   if (id === 'S13') {
-    const cam = frameOnX({x: 150, y: -380, d: 0}, {sx: 0.5 * W, sy: 0.45 * H, scale: 2.05}, {mm: 50, h: 360, N: 2.0, focus: 0});
+    // Gus (in his shawl) has climbed onto the hay bale; Vik bows stiffly, Gus lifts the helmet off: the quiff is pressed
+    // flat in the helmet's shape. On "Flat" one strand springs up, then drops. Vik: flat mouth, half-lidded stare.
+    const flat = L('flat', CUTS.S13);
+    const cam = frameOnX({x: 120, y: -380, d: 0}, {sx: 0.5 * W, sy: 0.45 * H, scale: 2.05}, {mm: 50, h: 360, N: 2.0, focus: 0});
+    const GX = 230, BALE = 170;
+    const bow = sm(tt, 0, 0.3) * (1 - sm(tt, 0.7, 1.1));
+    const vPose: Pose = {turn: 0.05, eyes: 'half', lidL: 0.6, lidR: 0.6, mouth: 'MBP', look: [0, 0], lean: 16 * bow, pelvis: [0, 40 * bow], breathe: breath(tt), lid: blinkLid(frame, [Math.round((CUTS.S13 + 1.9) * FPS) / FPS])};
     const hc = headCenter('vik');
-    const vPose: Pose = {turn: 0.05, eyes: 'half', lidL: 0.6, lidR: 0.6, mouth: 'MBP', look: [0, 0], flatHair: 1, breathe: 0.5};
-    const gPose: Pose = {turn: -0.9, eyes: 'open', mouth: 'smirk', armR: {target: [-115, -265], hand: 'fist', hand2: 'grip'}, armL: {target: [-170, -265], hand: 'fist', hand2: 'grip'}, look: [-0.5, -0.4], lift: 20};
+    const onHead = fromSpine('vik', vPose, [hc[0], hc[1] + SPEC.vik.headR * 0.35]);
+    const GK: Key[] = [K(0, {r: 0, sq: 1}), K(0.0, {r: 1}, EASE.inOut, 0.42), K(0.44, {sq: 0.94}, EASE.out, 0.1), K(0.56, {sq: 1}, EASE.aosSoft, 0.25)];
+    const gPose: Pose = {turn: -0.9, eyes: 'open', mouth: 'smirk', look: [-0.5, -0.2], lift: BALE, squash: channel(GK, 'sq', tt), breathe: breath(tt), lid: blinkLid(frame, [Math.round((CUTS.S13 + 1.4) * FPS) / FPS]), legL: {hip: 0, knee: 0, foot: [-24, -BALE]}, legR: {hip: 0, knee: 0, foot: [22, -BALE]}};
+    const grabbed = tt > 0.42;
+    const carry = sm(tt, 0.46, 0.95);
+    const held: P = [GX - 70, -BALE - 120];
+    const helm: P = grabbed ? [lerp(onHead[0], held[0], carry), lerp(onHead[1], held[1], carry) - 30 * Math.sin(Math.PI * carry)] : onHead;
+    const hs = toSpine('gus', gPose, [helm[0] - GX, helm[1] + 30]);
+    const r = channel(GK, 'r', tt);
+    const reachIn = (p: P, sh: P): P => { const dx = p[0] - sh[0], dy = p[1] - sh[1], d = Math.hypot(dx, dy); return d <= 90 ? p : [sh[0] + dx * 90 / d, sh[1] + dy * 90 / d]; };
+    const polar = (from: P, to: P, sh: P, k: number): P => { // swing on an arc around the shoulder, never through it
+      const a0 = Math.atan2(from[1] - sh[1], from[0] - sh[0]), a1 = Math.atan2(to[1] - sh[1], to[0] - sh[0]);
+      let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+      const r0 = Math.hypot(from[0] - sh[0], from[1] - sh[1]), r1 = Math.hypot(to[0] - sh[0], to[1] - sh[1]);
+      const a = a0 + da * k, rr = lerp(r0, r1, k);
+      return [sh[0] + Math.cos(a) * rr, sh[1] + Math.sin(a) * rr];
+    };
+    const tL = reachIn(polar([-50, -85], [hs[0] - 34, hs[1]], [-32, -168], r), [-32, -168]);
+    const tR = reachIn(polar([45, -85], [hs[0] + 34, hs[1]], [32, -168], r), [32, -168]);
+    gPose.armL = {target: tL, pole: [-1, 0.3], hand: grabbed ? 'fist' : 'open', hand2: 'grip'};
+    gPose.armR = {target: tR, pole: [1, 0.3], hand: grabbed ? 'fist' : 'open', hand2: 'grip'};
+    const spring = tt > flat ? Math.max(0, Math.sin(Math.PI * ramp(tt, flat, flat + 0.35))) : 0;
+    vPose.flatHair = grabbed ? 1 - 0.45 * spring : 1;
     return {cam, body: (
       <>
-        <Cast look="gus" x={330} d={60} pose={gPose} name="gus13"><g transform="translate(-150 -238)"><Lit rimPx={2} core={10}><KnightHelmet who="vik" /></Lit></g></Cast>
-        <Cast look="vik-in-plate" tight={1} headwear={<g />} x={0} d={0} pose={vPose} name="vik13" />
-        
+        <Prop x={GX} d={10} name="bale13"><HayBale /></Prop>
+        <Cast look="vik-in-plate" tight={1} headwear={grabbed ? <g /> : undefined} x={0} d={0} pose={vPose} name="vik13" />
+        <Cast look="gus" x={GX} d={0} pose={gPose} name="gus13" shadow={false} />
+        {grabbed ? <Prop x={helm[0]} d={-2} name="helm13"><g transform={`translate(0 ${helm[1]}) rotate(${-20 * carry})`}><KnightHelmet who="vik" /></g></Prop> : null}
       </>
     )};
   }
@@ -590,10 +786,10 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
 const KnightPlateProp: React.FC = () => (
   <g><path d="M -70 -90 Q 0 -100 70 -90 Q 86 -10 62 70 Q 0 86 -62 70 Q -86 -10 -70 -90 Z" fill="#B9C2CC" /><path d="M -12 -80 Q -20 0 -10 64" stroke="#EEF3F8" strokeWidth={12} strokeLinecap="round" fill="none" /></g>
 );
-const nikStage = (x: number, d: number, side: number) => (
+const nikStage = (x: number, d: number, side: number, t = 0) => (
   <>
     <Prop x={x} d={d + 2400} name="baleN"><HayBale /></Prop>
-    <Plane d={d + 2390} name="nikN"><g transform={`translate(${x} -150)`}><Lit rimPx={2} core={10}><Puppet who="nik" rig="v2" pose={{eyes: 'wide', mouth: 'AI', armR: {sh: 160, el: 10, hand: 'fist', hand2: 'grip'}, legL: {hip: 82, knee: 76}, legR: {hip: -82, knee: -76}, lift: -96}} holdR={<g transform="rotate(180)"><DuelFlag t={0} side={side ? 0 : 1} /></g>} /></Lit></g></Plane>
+    <Plane d={d + 2390} name="nikN"><g transform={`translate(${x} -150)`}><Lit rimPx={2} core={10}><Puppet who="nik" rig="v2" pose={{eyes: 'wide', mouth: 'AI', armR: {sh: 160 - 30 * Math.sin(Math.PI * Math.min(1, Math.max(0, side))), el: 10, hand: 'fist', hand2: 'grip'}, legL: {hip: 82, knee: 76}, legR: {hip: -82, knee: -76}, lift: -96}} holdR={<g transform="rotate(180)"><DuelFlag t={t} side={side} /></g>} /></Lit></g></Plane>
   </>
 );
 
@@ -612,19 +808,25 @@ const Card: React.FC<{t: number; at: number; until: number; label?: string; word
   );
 };
 
+// captions at 78 % (74–82 % band), clear of faces in every shot of this Short
+const captionY = () => 0.78;
 export const Sam14: React.FC = () => {
+  useFontsReady();
   const f = useCurrentFrame();
   const t = f / FPS;
   const id = shotAt(t);
   const tt = t - CUTS[id];
+  const silent = Boolean((getInputProps() as {silent?: boolean}).silent);
   return (
     <AbsoluteFill style={{background: '#3A4F7A'}}>
       <Scene id={id} t={t} tt={id === 'S14' ? tt - (END14 - CUTS.S14) : tt} frame={f} />
-      <Grade script={{...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.07)'}} frame={f} grain={0.022} edge={0.8} />
+      <Grade script={{...SCRIPT_GOLDEN, warm: 'rgba(255,186,98,0.07)'}} frame={id === 'S14' ? f - FRAMES14 : f} grain={0.022} edge={0.8} />
       <Card t={t} at={0} until={CUTS.S2} word={'SAMURAI vs KNIGHT'} y={0.12} size={70} />
-      <Card t={t} at={CUTS.S2 + 1.0} until={CUTS.S3} label="The bet" word="VIK'S HAIR" y={0.12} />
-      {id === 'S7' ? <div style={{position: 'absolute', left: 40, top: '86%', fontFamily: FONT, fontWeight: 800, fontSize: 40, color: '#FFFFFF', letterSpacing: 4, textShadow: '0 3px 0 #1C1838'}}>CURVED STEEL</div> : null}
+      <Card t={t} at={T('betting')} until={CUTS.S3} label="The bet" word="VIK'S HAIR" y={0.12} />
+      {id === 'S7' ? <div style={{position: 'absolute', left: 40, top: '88%', fontFamily: FONT, fontWeight: 800, fontSize: 40, color: '#FFFFFF', letterSpacing: 4, textShadow: '0 3px 0 #1C1838'}}>CURVED STEEL</div> : null}
       <Card t={t} at={CUTS.S11 + 0.4} until={CUTS.S12} word={'NANBAN ARMOUR\nJAPAN, c. 1600'} y={0.12} size={54} />
+      <Captions words={WORDS14} size={68} placeAt={() => captionY()} />
+      {silent ? null : <Audio src={staticFile('vo/14-samurai-knight.mp3')} />}
     </AbsoluteFill>
   );
 };

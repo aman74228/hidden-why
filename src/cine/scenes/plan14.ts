@@ -13,11 +13,22 @@ export const dAt = (c: Cam3, s: number) => fpx(c.mm) / s - c.D;
 export const xAt = (c: Cam3, sx: number, d: number) => c.cx + (sx - W / 2) / scaleAt(c, d);
 const H = 1920;
 
-// guide clock (s): shot starts, from the brief's estimates (S5 includes the 0.35 s stop, S13 the 0.45 s hold)
+// cuts from the final eleven_v4 VO (Charlie, 37.76 s): each cut sits in the gap just before its line (cut on the action).
+// S2 is split at "I'm" (S2b) so no shot in the first 15 s runs over 3 s; S6 is two cuts by the brief.
+import CAPS from '../../captions/14-samurai-knight.json';
+export type Wd = {word: string; start: number; end: number; voice?: string};
+export const WORDS14 = CAPS as Wd[];
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+export const wAt = (w: string, nth = 0) => WORDS14.filter((x) => norm(x.word) === w)[nth];
+export const T = (w: string, nth = 0) => wAt(w, nth).start;
+export const TE = (w: string, nth = 0) => wAt(w, nth).end;
+const cut = (w: string, nth = 0, pre = 0.1) => Math.round((T(w, nth) - pre) * FPS) / FPS;
 export const CUTS = {
-  S1: 0, S2: 2.0, S3: 4.3, S4: 7.0, S5: 8.2, S6a: 11.3, S6b: 12.8, S7: 14.3, S8: 16.9, S9: 19.5, S10: 20.7, S11: 23.5, S12: 25.7, S13: 27.3, S14: 29.45,
+  S1: 0, S2: cut('samurai', 1), S2b: cut("i'm"), S3: cut('three'), S4: cut('ha'), S5: cut('but', 0, 0.12), S6a: cut('one', 0, 0.12), S6b: cut('two', 0, 0.12),
+  S7: cut('that'), S8: cut('then'), S9: cut('so'), S10: cut('not'), S11: cut('they'), S12: cut("it's"), S13: cut('and', 2), S14: cut('so', 1),
 };
-export const END14 = 30.75;
+// the loop: S14's swing lands on the frame after the last one (= S1 frame 0), a beat after "wins?"
+export const END14 = Math.round((TE('wins', 2) + 0.25) * FPS) / FPS;
 export const FRAMES14 = Math.round(END14 * FPS);
 
 // ---------- S1 / S14: 28 mm, knee height. Frame 0 = contact: the katana edge on Gus's breastplate, spark at x 55 % y 48 %.
@@ -33,14 +44,14 @@ export const S1move = path(S1wide, [[-0.27, S1cam, 0.22], [0.14, S1wide, 0.6]]);
 
 // ---------- S3: 35 mm, waist height, side on. Three sword-to-sword hits (right, left, up), one every ~0.6 s; on "gone"
 // the knight's sword flips out, spins 1.5 turns and sticks in the sand at x 85 %.
-export const S3 = {vik: {x: -350, d: 0}, gus: {x: 280, d: 0}, hits: [0.55, 1.15, 1.75], gone: 2.05, stick: {fx: 0.85}};
+export const S3 = {vik: {x: -350, d: 0}, gus: {x: 280, d: 0}, hits: [0.55, 1.15, 1.75], gone: 2.25, stick: {fx: 0.85}};
 export const S3cam = L(frameOn({x: -95, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.55 * H, scale: 1.2}, {mm: 35, h: 330, N: 4, focus: 0}));
 
 // ---------- S8: 28 mm, LOW. Gus walks in from the right (3 heavy steps), Vik swings weakly, Gus turns and sits on him.
-export const S8 = {vik: {x: 0, d: 0}, gus0: {x: 355, d: 40}, step: 50, sitX: -25, steps: [0.3, 0.75, 1.2], swing: 1.35, turn: 1.6, sit: 2.05};
+export const S8 = {vik: {x: 0, d: 0}, gus0: {x: 355, d: 40}, step: 50, sitX: -25, steps: [0.2, 0.55, 0.9], swing: 1.05, turn: 1.25, sit: T('sits') - (T('then') - 0.1) + 0.03};
 export const S8cam = L(frameOn({x: 250, y: -220, d: 0}, {sx: 0.5 * W, sy: 0.62 * H, scale: 1.7}, {mm: 28, h: 120, N: 4, focus: 0}));
 
-export const SHOT_IDS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6a', 'S6b', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S13', 'S14'] as const;
+export const SHOT_IDS = ['S1', 'S2', 'S2b', 'S3', 'S4', 'S5', 'S6a', 'S6b', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S13', 'S14'] as const;
 export type ShotId = (typeof SHOT_IDS)[number];
 export const shotAt = (t: number): ShotId => {
   let id: ShotId = 'S1';

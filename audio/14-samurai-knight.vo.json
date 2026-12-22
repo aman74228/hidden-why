@@ -1,0 +1,88 @@
+{
+ "engine": "elevenlabs",
+ "model_id": "eleven_v4",
+ "gap_s": 0.22,
+ "total_s": 37.76,
+ "words": 84,
+ "wpm": 133.6,
+ "longest_pause_alignment": [
+  0.432,
+  "move.",
+  "They",
+  29.0
+ ],
+ "longest_silence_measured": [
+  0.45,
+  35.35
+ ],
+ "pauses_over_0_4": [
+  [
+   0.432,
+   "move.",
+   "They",
+   29.0
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "start": 0.0,
+   "end": 2.647
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "start": 2.727,
+   "end": 6.036
+  },
+  {
+   "id": "03_nar",
+   "voice": "Narrator",
+   "start": 6.116,
+   "end": 8.975
+  },
+  {
+   "id": "04_vik",
+   "voice": "Vik",
+   "start": 9.055,
+   "end": 10.409
+  },
+  {
+   "id": "05_nar",
+   "voice": "Narrator",
+   "start": 10.619,
+   "end": 23.395
+  },
+  {
+   "id": "06_nik",
+   "voice": "Nik",
+   "start": 23.475,
+   "end": 25.115
+  },
+  {
+   "id": "07_nar",
+   "voice": "Narrator",
+   "start": 25.195,
+   "end": 31.594
+  },
+  {
+   "id": "08_vik",
+   "voice": "Vik",
+   "start": 31.674,
+   "end": 33.468
+  },
+  {
+   "id": "09_nar",
+   "voice": "Narrator",
+   "start": 33.548,
+   "end": 35.552
+  },
+  {
+   "id": "10_nar",
+   "voice": "Narrator",
+   "start": 35.799,
+   "end": 37.759
+  }
+ ]
+}

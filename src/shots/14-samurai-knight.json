@@ -1,0 +1,166 @@
+{
+ "slug": "14-samurai-knight",
+ "title": "Samurai vs Knight?",
+ "audio": "vo/14-samurai-knight.mp3",
+ "kind": "cine",
+ "note": "Audio/QA shot list; the visuals are src/cine/scenes/Sam14.tsx (same cut times, plan14.ts). Cues live in src/audio/14-samurai-knight.json.",
+ "payoffHold": 0,
+ "shots": [
+  {
+   "id": "S1",
+   "duration": 2.667,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus",
+    "nik"
+   ]
+  },
+  {
+   "id": "S2",
+   "duration": 1.833,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S2b",
+   "duration": 1.567,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S3",
+   "duration": 2.933,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S4",
+   "duration": 1.533,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "nik"
+   ]
+  },
+  {
+   "id": "S5",
+   "duration": 3,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "vik"
+   ]
+  },
+  {
+   "id": "S6a",
+   "duration": 1.967,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S6b",
+   "duration": 2.033,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S7",
+   "duration": 3.367,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "gus"
+   ]
+  },
+  {
+   "id": "S8",
+   "duration": 2.5,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "gus",
+    "vik"
+   ]
+  },
+  {
+   "id": "S9",
+   "duration": 1.733,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "nik"
+   ]
+  },
+  {
+   "id": "S10",
+   "duration": 4.2,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S11",
+   "duration": 2.267,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S12",
+   "duration": 1.9,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik"
+   ]
+  },
+  {
+   "id": "S13",
+   "duration": 2.233,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus"
+   ]
+  },
+  {
+   "id": "S14",
+   "duration": 2.267,
+   "set": "tiltyard14",
+   "sfx": [],
+   "onScreen": [
+    "vik",
+    "gus",
+    "nik"
+   ]
+  }
+ ]
+}

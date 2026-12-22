@@ -1,0 +1,506 @@
+[
+ {
+  "word": "Samurai",
+  "start": 0.04,
+  "end": 0.52,
+  "voice": "Nik"
+ },
+ {
+  "word": "versus",
+  "start": 0.6,
+  "end": 0.92,
+  "voice": "Nik"
+ },
+ {
+  "word": "knight!",
+  "start": 1.08,
+  "end": 1.56,
+  "voice": "Nik"
+ },
+ {
+  "word": "Who",
+  "start": 1.72,
+  "end": 1.88,
+  "voice": "Nik"
+ },
+ {
+  "word": "wins?",
+  "start": 2.12,
+  "end": 2.647,
+  "voice": "Nik"
+ },
+ {
+  "word": "Samurai.",
+  "start": 2.767,
+  "end": 3.567,
+  "voice": "Vik"
+ },
+ {
+  "word": "Easy.",
+  "start": 3.807,
+  "end": 4.447,
+  "voice": "Vik"
+ },
+ {
+  "word": "I'm",
+  "start": 4.607,
+  "end": 4.767,
+  "voice": "Vik"
+ },
+ {
+  "word": "betting",
+  "start": 4.847,
+  "end": 5.087,
+  "voice": "Vik"
+ },
+ {
+  "word": "my",
+  "start": 5.167,
+  "end": 5.327,
+  "voice": "Vik"
+ },
+ {
+  "word": "hair!",
+  "start": 5.527,
+  "end": 6.036,
+  "voice": "Vik"
+ },
+ {
+  "word": "Three",
+  "start": 6.156,
+  "end": 6.396,
+  "voice": "Narrator"
+ },
+ {
+  "word": "moves,",
+  "start": 6.476,
+  "end": 6.996,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 7.116,
+  "end": 7.196,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 7.236,
+  "end": 7.276,
+  "voice": "Narrator"
+ },
+ {
+  "word": "knight's",
+  "start": 7.356,
+  "end": 7.676,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sword",
+  "start": 7.756,
+  "end": 7.996,
+  "voice": "Narrator"
+ },
+ {
+  "word": "is",
+  "start": 8.116,
+  "end": 8.236,
+  "voice": "Narrator"
+ },
+ {
+  "word": "gone.",
+  "start": 8.476,
+  "end": 8.975,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Ha!",
+  "start": 9.095,
+  "end": 9.415,
+  "voice": "Vik"
+ },
+ {
+  "word": "Told",
+  "start": 9.775,
+  "end": 10.095,
+  "voice": "Vik"
+ },
+ {
+  "word": "you!",
+  "start": 10.175,
+  "end": 10.409,
+  "voice": "Vik"
+ },
+ {
+  "word": "But",
+  "start": 10.659,
+  "end": 10.819,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Gus",
+  "start": 10.979,
+  "end": 11.219,
+  "voice": "Narrator"
+ },
+ {
+  "word": "doesn't",
+  "start": 11.299,
+  "end": 11.619,
+  "voice": "Narrator"
+ },
+ {
+  "word": "run.",
+  "start": 11.779,
+  "end": 12.019,
+  "voice": "Narrator"
+ },
+ {
+  "word": "He",
+  "start": 12.236,
+  "end": 12.396,
+  "voice": "Narrator"
+ },
+ {
+  "word": "just",
+  "start": 12.476,
+  "end": 12.556,
+  "voice": "Narrator"
+ },
+ {
+  "word": "stands",
+  "start": 12.636,
+  "end": 12.956,
+  "voice": "Narrator"
+ },
+ {
+  "word": "there.",
+  "start": 13.036,
+  "end": 13.287,
+  "voice": "Narrator"
+ },
+ {
+  "word": "One",
+  "start": 13.647,
+  "end": 13.807,
+  "voice": "Narrator"
+ },
+ {
+  "word": "slash.",
+  "start": 13.887,
+  "end": 14.607,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Nothing.",
+  "start": 14.847,
+  "end": 15.338,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Two",
+  "start": 15.618,
+  "end": 15.698,
+  "voice": "Narrator"
+ },
+ {
+  "word": "slashes.",
+  "start": 15.858,
+  "end": 16.578,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Nothing.",
+  "start": 16.818,
+  "end": 17.315,
+  "voice": "Narrator"
+ },
+ {
+  "word": "That",
+  "start": 17.635,
+  "end": 17.795,
+  "voice": "Narrator"
+ },
+ {
+  "word": "plate",
+  "start": 17.875,
+  "end": 18.115,
+  "voice": "Narrator"
+ },
+ {
+  "word": "is",
+  "start": 18.235,
+  "end": 18.355,
+  "voice": "Narrator"
+ },
+ {
+  "word": "curved.",
+  "start": 18.515,
+  "end": 19.208,
+  "voice": "Narrator"
+ },
+ {
+  "word": "The",
+  "start": 19.262,
+  "end": 19.315,
+  "voice": "Narrator"
+ },
+ {
+  "word": "blade",
+  "start": 19.475,
+  "end": 19.635,
+  "voice": "Narrator"
+ },
+ {
+  "word": "just",
+  "start": 19.715,
+  "end": 19.795,
+  "voice": "Narrator"
+ },
+ {
+  "word": "slides",
+  "start": 19.875,
+  "end": 20.195,
+  "voice": "Narrator"
+ },
+ {
+  "word": "off.",
+  "start": 20.275,
+  "end": 20.835,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Then",
+  "start": 20.995,
+  "end": 21.155,
+  "voice": "Narrator"
+ },
+ {
+  "word": "the",
+  "start": 21.235,
+  "end": 21.315,
+  "voice": "Narrator"
+ },
+ {
+  "word": "knight",
+  "start": 21.395,
+  "end": 21.635,
+  "voice": "Narrator"
+ },
+ {
+  "word": "walks",
+  "start": 21.715,
+  "end": 21.955,
+  "voice": "Narrator"
+ },
+ {
+  "word": "in,",
+  "start": 22.035,
+  "end": 22.435,
+  "voice": "Narrator"
+ },
+ {
+  "word": "and",
+  "start": 22.515,
+  "end": 22.595,
+  "voice": "Narrator"
+ },
+ {
+  "word": "sits",
+  "start": 22.635,
+  "end": 22.835,
+  "voice": "Narrator"
+ },
+ {
+  "word": "on",
+  "start": 22.915,
+  "end": 22.995,
+  "voice": "Narrator"
+ },
+ {
+  "word": "him.",
+  "start": 23.075,
+  "end": 23.475,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 23.515,
+  "end": 23.595,
+  "voice": "Nik"
+ },
+ {
+  "word": "the",
+  "start": 23.675,
+  "end": 23.755,
+  "voice": "Nik"
+ },
+ {
+  "word": "knight",
+  "start": 23.835,
+  "end": 24.155,
+  "voice": "Nik"
+ },
+ {
+  "word": "wins!",
+  "start": 24.235,
+  "end": 25.115,
+  "voice": "Nik"
+ },
+ {
+  "word": "Not",
+  "start": 25.235,
+  "end": 25.475,
+  "voice": "Narrator"
+ },
+ {
+  "word": "yet.",
+  "start": 25.635,
+  "end": 26.195,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Some",
+  "start": 26.435,
+  "end": 26.675,
+  "voice": "Narrator"
+ },
+ {
+  "word": "real",
+  "start": 26.755,
+  "end": 26.995,
+  "voice": "Narrator"
+ },
+ {
+  "word": "samurai",
+  "start": 27.155,
+  "end": 27.635,
+  "voice": "Narrator"
+ },
+ {
+  "word": "had",
+  "start": 27.715,
+  "end": 27.795,
+  "voice": "Narrator"
+ },
+ {
+  "word": "a",
+  "start": 27.875,
+  "end": 27.955,
+  "voice": "Narrator"
+ },
+ {
+  "word": "smarter",
+  "start": 28.035,
+  "end": 28.355,
+  "voice": "Narrator"
+ },
+ {
+  "word": "move.",
+  "start": 28.435,
+  "end": 28.995,
+  "voice": "Narrator"
+ },
+ {
+  "word": "They",
+  "start": 29.427,
+  "end": 29.475,
+  "voice": "Narrator"
+ },
+ {
+  "word": "started",
+  "start": 29.555,
+  "end": 29.875,
+  "voice": "Narrator"
+ },
+ {
+  "word": "wearing",
+  "start": 29.915,
+  "end": 30.275,
+  "voice": "Narrator"
+ },
+ {
+  "word": "European",
+  "start": 30.595,
+  "end": 30.915,
+  "voice": "Narrator"
+ },
+ {
+  "word": "armour.",
+  "start": 30.995,
+  "end": 31.594,
+  "voice": "Narrator"
+ },
+ {
+  "word": "It's",
+  "start": 31.714,
+  "end": 31.954,
+  "voice": "Vik"
+ },
+ {
+  "word": "a",
+  "start": 32.034,
+  "end": 32.194,
+  "voice": "Vik"
+ },
+ {
+  "word": "bit",
+  "start": 32.354,
+  "end": 32.594,
+  "voice": "Vik"
+ },
+ {
+  "word": "tight.",
+  "start": 32.674,
+  "end": 33.468,
+  "voice": "Vik"
+ },
+ {
+  "word": "And",
+  "start": 33.588,
+  "end": 33.748,
+  "voice": "Narrator"
+ },
+ {
+  "word": "his",
+  "start": 33.828,
+  "end": 33.908,
+  "voice": "Narrator"
+ },
+ {
+  "word": "hair?",
+  "start": 33.988,
+  "end": 34.628,
+  "voice": "Narrator"
+ },
+ {
+  "word": "Flat.",
+  "start": 34.912,
+  "end": 35.552,
+  "voice": "Narrator"
+ },
+ {
+  "word": "So",
+  "start": 35.839,
+  "end": 35.999,
+  "voice": "Narrator"
+ },
+ {
+  "word": "now,",
+  "start": 36.079,
+  "end": 36.679,
+  "voice": "Narrator"
+ },
+ {
+  "word": "who",
+  "start": 36.879,
+  "end": 37.039,
+  "voice": "Narrator"
+ },
+ {
+  "word": "wins?",
+  "start": 37.119,
+  "end": 37.759,
+  "voice": "Narrator"
+ }
+]

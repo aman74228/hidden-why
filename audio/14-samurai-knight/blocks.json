@@ -1,0 +1,97 @@
+{
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "use_speaker_boost": true
+ },
+ "note": "Brief #14 eleven_v4 text sent exactly, grouped by consecutive speaker; line 5 starts a block for its 0.35 s stop, line 14 alone for the 0.45 s stop after line 13. Charlie for every voice (free plan).",
+ "blocks": [
+  {
+   "id": "01_nik",
+   "voice": "Nik",
+   "text": "[excited] Samurai versus knight! Who wins?",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "id": "02_vik",
+   "voice": "Vik",
+   "text": "[smug] Samurai. Easy. I'm betting my hair!",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "id": "03_nar",
+   "voice": "Narrator",
+   "text": "[excited] Three moves, and the knight's sword is gone.",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "id": "04_vik",
+   "voice": "Vik",
+   "text": "[laughs] Ha! Told you!",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "id": "05_nar",
+   "voice": "Narrator",
+   "text": "[calm] But Gus doesn't run. He just stands there. [deadpan] One slash. Nothing. Two slashes. Nothing. [curious] That plate is curved. The blade just slides off. [amused] Then the knight walks in, and sits on him.",
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "gap_before": 0.35
+  },
+  {
+   "id": "06_nik",
+   "voice": "Nik",
+   "text": "[excited] So the knight wins!",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "id": "07_nar",
+   "voice": "Narrator",
+   "text": "[mischievous] Not yet. Some real samurai had a smarter move. [warm] They started wearing European armour.",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "08_vik",
+   "voice": "Vik",
+   "text": "[strained] It's a bit tight.",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "id": "09_nar",
+   "voice": "Narrator",
+   "text": "[deadpan] And his hair? Flat.",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "id": "10_nar",
+   "voice": "Narrator",
+   "text": "[curious] So now, who wins?",
+   "lines": [
+    14
+   ],
+   "gap_before": 0.45
+  }
+ ]
+}

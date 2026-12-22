@@ -1,0 +1,330 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.4
+ },
+ "music": {
+  "file": "public/sfx/sam14/music.mp3",
+  "lufs": -32.0,
+  "under_speech_lufs": -32.0,
+  "between_lines_lufs": -31.2,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -21.3,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duck_db": 2
+ },
+ "cues": [
+  {
+   "name": "wind + pennant bed",
+   "file": "public/sfx/sam14/bed.wav",
+   "at_s": 0.0,
+   "len_s": 38.0,
+   "target_lufs": -34,
+   "kind": "bed (integrated)",
+   "measured_lufs": -34.0
+  },
+  {
+   "name": "S1 clang (contact frame 0)",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 0.0,
+   "len_s": 0.43,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.3
+  },
+  {
+   "name": "S1 long scrape",
+   "file": "public/sfx/sam14/scrape.wav",
+   "at_s": 0.033,
+   "len_s": 0.69,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "S2 katana into sand",
+   "file": "public/sfx/sam14/sand-stab.wav",
+   "at_s": 3.233,
+   "len_s": 0.51,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.2
+  },
+  {
+   "name": "S2b sparkle on 'hair'",
+   "file": "public/sfx/sam14/sparkle.wav",
+   "at_s": 5.667,
+   "len_s": 0.99,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "S3 clang 1",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 6.633,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S3 clang 2 (higher)",
+   "file": "public/sfx/sam14/clang2.wav",
+   "at_s": 7.233,
+   "len_s": 0.41,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.3
+  },
+  {
+   "name": "S3 clang 3 (highest)",
+   "file": "public/sfx/sam14/clang3.wav",
+   "at_s": 7.833,
+   "len_s": 0.39,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.4
+  },
+  {
+   "name": "S3 sword sticks in post",
+   "file": "public/sfx/sam14/thunk.wav",
+   "at_s": 9.033,
+   "len_s": 0.39,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.4
+  },
+  {
+   "name": "S6a clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 13.933,
+   "len_s": 0.43,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.3
+  },
+  {
+   "name": "S6a scrape",
+   "file": "public/sfx/sam14/scrape.wav",
+   "at_s": 14.0,
+   "len_s": 0.69,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "S6b clang (duller)",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at_s": 15.933,
+   "len_s": 0.38,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.3
+  },
+  {
+   "name": "S6b scrape (duller)",
+   "file": "public/sfx/sam14/scrape-dull.wav",
+   "at_s": 15.967,
+   "len_s": 0.7,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "S6b boing",
+   "file": "public/sfx/sam14/boing.wav",
+   "at_s": 16.367,
+   "len_s": 0.71,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.1
+  },
+  {
+   "name": "S7 singing scrape",
+   "file": "public/sfx/sam14/sing.wav",
+   "at_s": 17.867,
+   "len_s": 1.5,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S8 plate step 1",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at_s": 21.1,
+   "len_s": 0.57,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "S8 plate step 2",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at_s": 21.467,
+   "len_s": 0.57,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "S8 plate step 3",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at_s": 21.8,
+   "len_s": 0.57,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "S8 weak swing skids off",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at_s": 21.933,
+   "len_s": 0.38,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "S8 sit thump",
+   "file": "public/sfx/sam14/thump.wav",
+   "at_s": 22.667,
+   "len_s": 0.4,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S8 air squeak",
+   "file": "public/sfx/sam14/squeak.wav",
+   "at_s": 22.733,
+   "len_s": 0.48,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "S10 wood-block tick",
+   "file": "public/sfx/sam14/tick.wav",
+   "at_s": 25.133,
+   "len_s": 0.25,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.9
+  },
+  {
+   "name": "S11 cloth drop",
+   "file": "public/sfx/sam14/cloth.wav",
+   "at_s": 29.433,
+   "len_s": 0.81,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "S11 metal shimmer",
+   "file": "public/sfx/sam14/shimmer.wav",
+   "at_s": 29.8,
+   "len_s": 2.06,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "S12 armour creak",
+   "file": "public/sfx/sam14/creak.wav",
+   "at_s": 32.133,
+   "len_s": 0.86,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "S12 rivet ping",
+   "file": "public/sfx/sam14/ping.wav",
+   "at_s": 32.667,
+   "len_s": 0.31,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.3
+  },
+  {
+   "name": "S13 helmet pop",
+   "file": "public/sfx/sam14/pop.wav",
+   "at_s": 33.933,
+   "len_s": 0.51,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.2
+  },
+  {
+   "name": "S13 ding on 'Flat'",
+   "file": "public/sfx/sam14/ding.wav",
+   "at_s": 34.9,
+   "len_s": 0.99,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -28.2,
+  "stem_max_momentary_lufs": -20.1,
+  "true_peak_dbtp": -7.8,
+  "per_cue_max_momentary_lufs": {},
+  "files": {
+   "wind + pennant bed": "public/sfx/sam14/bed.wav",
+   "S1 clang (contact frame 0)": "public/sfx/sam14/clang.wav",
+   "S1 long scrape": "public/sfx/sam14/scrape.wav",
+   "S2 katana into sand": "public/sfx/sam14/sand-stab.wav",
+   "S2b sparkle on 'hair'": "public/sfx/sam14/sparkle.wav",
+   "S3 clang 1": "public/sfx/sam14/clang.wav",
+   "S3 clang 2 (higher)": "public/sfx/sam14/clang2.wav",
+   "S3 clang 3 (highest)": "public/sfx/sam14/clang3.wav",
+   "S3 sword sticks in post": "public/sfx/sam14/thunk.wav",
+   "S6a clang": "public/sfx/sam14/clang.wav",
+   "S6a scrape": "public/sfx/sam14/scrape.wav",
+   "S6b clang (duller)": "public/sfx/sam14/clang-dull.wav",
+   "S6b scrape (duller)": "public/sfx/sam14/scrape-dull.wav",
+   "S6b boing": "public/sfx/sam14/boing.wav",
+   "S7 singing scrape": "public/sfx/sam14/sing.wav",
+   "S8 plate step 1": "public/sfx/sam14/plate-step.wav",
+   "S8 plate step 2": "public/sfx/sam14/plate-step.wav",
+   "S8 plate step 3": "public/sfx/sam14/plate-step.wav",
+   "S8 weak swing skids off": "public/sfx/sam14/clang-dull.wav",
+   "S8 sit thump": "public/sfx/sam14/thump.wav",
+   "S8 air squeak": "public/sfx/sam14/squeak.wav",
+   "S10 wood-block tick": "public/sfx/sam14/tick.wav",
+   "S11 cloth drop": "public/sfx/sam14/cloth.wav",
+   "S11 metal shimmer": "public/sfx/sam14/shimmer.wav",
+   "S12 armour creak": "public/sfx/sam14/creak.wav",
+   "S12 rivet ping": "public/sfx/sam14/ping.wav",
+   "S13 helmet pop": "public/sfx/sam14/pop.wav",
+   "S13 ding on 'Flat'": "public/sfx/sam14/ding.wav"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -32.2,
+  "music_floor_lufs": -36,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -13.9,
+  "true_peak_dbtp": -0.9,
+  "seconds": 38.0,
+  "momentary_p5_lufs": -28.9
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -21.3,
+  "sfx_peak_dbfs": -8.7,
+  "rain_peak_dbfs": -180.0
+ }
+}

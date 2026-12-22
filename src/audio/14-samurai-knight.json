@@ -1,0 +1,192 @@
+{
+ "music": {
+  "file": "public/sfx/sam14/music.mp3",
+  "lufs": -25,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "duckHold": 0.5,
+  "integrated": -32.0,
+  "floor": -36
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "wind + pennant bed",
+   "file": "public/sfx/sam14/bed.wav",
+   "at": 0.0,
+   "lufs": -34,
+   "bed": true,
+   "dur": 38.0,
+   "offset": 0,
+   "fadeIn": 0,
+   "fadeOut": 0
+  },
+  {
+   "name": "S1 clang (contact frame 0)",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 0.0,
+   "lufs": -22
+  },
+  {
+   "name": "S1 long scrape",
+   "file": "public/sfx/sam14/scrape.wav",
+   "at": 0.04,
+   "lufs": -25
+  },
+  {
+   "name": "S2 katana into sand",
+   "file": "public/sfx/sam14/sand-stab.wav",
+   "at": 3.22,
+   "lufs": -26
+  },
+  {
+   "name": "S2b sparkle on 'hair'",
+   "file": "public/sfx/sam14/sparkle.wav",
+   "at": 5.65,
+   "lufs": -27
+  },
+  {
+   "name": "S3 clang 1",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 6.62,
+   "lufs": -24
+  },
+  {
+   "name": "S3 clang 2 (higher)",
+   "file": "public/sfx/sam14/clang2.wav",
+   "at": 7.22,
+   "lufs": -23
+  },
+  {
+   "name": "S3 clang 3 (highest)",
+   "file": "public/sfx/sam14/clang3.wav",
+   "at": 7.82,
+   "lufs": -22
+  },
+  {
+   "name": "S3 sword sticks in post",
+   "file": "public/sfx/sam14/thunk.wav",
+   "at": 9.02,
+   "lufs": -25
+  },
+  {
+   "name": "S6a clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 13.95,
+   "lufs": -22
+  },
+  {
+   "name": "S6a scrape",
+   "file": "public/sfx/sam14/scrape.wav",
+   "at": 13.99,
+   "lufs": -25
+  },
+  {
+   "name": "S6b clang (duller)",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at": 15.92,
+   "lufs": -23
+  },
+  {
+   "name": "S6b scrape (duller)",
+   "file": "public/sfx/sam14/scrape-dull.wav",
+   "at": 15.96,
+   "lufs": -26
+  },
+  {
+   "name": "S6b boing",
+   "file": "public/sfx/sam14/boing.wav",
+   "at": 16.37,
+   "lufs": -26
+  },
+  {
+   "name": "S7 singing scrape",
+   "file": "public/sfx/sam14/sing.wav",
+   "at": 17.88,
+   "lufs": -24
+  },
+  {
+   "name": "S8 plate step 1",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at": 21.1,
+   "lufs": -27
+  },
+  {
+   "name": "S8 plate step 2",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at": 21.45,
+   "lufs": -27
+  },
+  {
+   "name": "S8 plate step 3",
+   "file": "public/sfx/sam14/plate-step.wav",
+   "at": 21.8,
+   "lufs": -27
+  },
+  {
+   "name": "S8 weak swing skids off",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at": 21.95,
+   "lufs": -27
+  },
+  {
+   "name": "S8 sit thump",
+   "file": "public/sfx/sam14/thump.wav",
+   "at": 22.67,
+   "lufs": -24
+  },
+  {
+   "name": "S8 air squeak",
+   "file": "public/sfx/sam14/squeak.wav",
+   "at": 22.74,
+   "lufs": -27
+  },
+  {
+   "name": "S10 wood-block tick",
+   "file": "public/sfx/sam14/tick.wav",
+   "at": 25.13,
+   "lufs": -26
+  },
+  {
+   "name": "S11 cloth drop",
+   "file": "public/sfx/sam14/cloth.wav",
+   "at": 29.43,
+   "lufs": -26
+  },
+  {
+   "name": "S11 metal shimmer",
+   "file": "public/sfx/sam14/shimmer.wav",
+   "at": 29.8,
+   "lufs": -27
+  },
+  {
+   "name": "S12 armour creak",
+   "file": "public/sfx/sam14/creak.wav",
+   "at": 32.15,
+   "lufs": -26
+  },
+  {
+   "name": "S12 rivet ping",
+   "file": "public/sfx/sam14/ping.wav",
+   "at": 32.65,
+   "lufs": -25
+  },
+  {
+   "name": "S13 helmet pop",
+   "file": "public/sfx/sam14/pop.wav",
+   "at": 33.92,
+   "lufs": -25
+  },
+  {
+   "name": "S13 ding on 'Flat'",
+   "file": "public/sfx/sam14/ding.wav",
+   "at": 34.91,
+   "lufs": -27
+  }
+ ]
+}

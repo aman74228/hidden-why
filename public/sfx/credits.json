@@ -589,7 +589,7 @@
   "source": "original (Earshot)",
   "file": "gor13/chest-thump.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "make: kick/deep (lowpassed, cut to 0.3 s) + punch/body layer — hollow, not a drum kit",
+  "recipe": "make: kick/deep (lowpassed, cut to 0.3 s) + punch/body layer \u2014 hollow, not a drum kit",
   "license": "original (Earshot)"
  },
  {
@@ -613,7 +613,7 @@
   "source": "original (Earshot)",
   "file": "gor13/scale-clunk.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "make: step/metal ×2",
+  "recipe": "make: step/metal \u00d72",
   "license": "original (Earshot)"
  },
  {
@@ -653,7 +653,7 @@
   "source": "original (Earshot)",
   "file": "gor13/skid.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "make: step/grass ×5 quick (scuffs)",
+  "recipe": "make: step/grass \u00d75 quick (scuffs)",
   "license": "original (Earshot)"
  },
  {
@@ -693,7 +693,7 @@
   "source": "original (Earshot)",
   "file": "gor13/flops.wav",
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
-  "recipe": "make: person/fall ×10 staggered, lowpassed (soft grass)",
+  "recipe": "make: person/fall \u00d710 staggered, lowpassed (soft grass)",
   "license": "original (Earshot)"
  },
  {
@@ -759,5 +759,189 @@
   "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
   "recipe": "make: pop/soft, resampled (rising pitch step 4/4)",
   "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-clang",
+  "source": "original (Earshot)",
+  "file": "sam14/clang.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: anvil/strike 0-0.5 s + saucepan/hit -6 dB, lowpass 7 kHz, room",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-clang2",
+  "source": "original (Earshot)",
+  "file": "sam14/clang2.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: as clang, +2 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-clang3",
+  "source": "original (Earshot)",
+  "file": "sam14/clang3.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: as clang, +4 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-clang-dull",
+  "source": "original (Earshot)",
+  "file": "sam14/clang-dull.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: anvil/strike -4 st lowpass 3.5 kHz + hit/wood -6 dB",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-scrape",
+  "source": "original (Earshot)",
+  "file": "sam14/scrape.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: sword/draw 0.1-0.8 s, lowpass 7 kHz, room",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-scrape-dull",
+  "source": "original (Earshot)",
+  "file": "sam14/scrape-dull.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: sword/draw -3 st + chain/rattle -14 dB, lowpass",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-sing",
+  "source": "original (Earshot)",
+  "file": "sam14/sing.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: sword/draw 0-1.6 s + bicycle_bell/ring -5 st -16 dB, hall",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-sand-stab",
+  "source": "original (Earshot)",
+  "file": "sam14/sand-stab.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: land/dirt + tick/metal -4 st -10 dB",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-thunk",
+  "source": "original (Earshot)",
+  "file": "sam14/thunk.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: hit/wood -4 st + knock/hollow -6 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-sparkle",
+  "source": "original (Earshot)",
+  "file": "sam14/sparkle.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: shine/glint +3 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-boing",
+  "source": "original (Earshot)",
+  "file": "sam14/boing.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: jump/spring",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-plate-step",
+  "source": "original (Earshot)",
+  "file": "sam14/plate-step.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: land/dirt + chain/rattle -10 dB + tick/metal -6 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-thump",
+  "source": "original (Earshot)",
+  "file": "sam14/thump.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: hit/drop + land/dirt",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-squeak",
+  "source": "original (Earshot)",
+  "file": "sam14/squeak.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: toy/squeak +3 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-tick",
+  "source": "original (Earshot)",
+  "file": "sam14/tick.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: tick/wood",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-cloth",
+  "source": "original (Earshot)",
+  "file": "sam14/cloth.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: cloth/rustle + land/grass at 0.3 s",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-shimmer",
+  "source": "original (Earshot)",
+  "file": "sam14/shimmer.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: shine/sweep, lowpass 7 kHz, hall",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-creak",
+  "source": "original (Earshot)",
+  "file": "sam14/creak.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: door/creak 0.2-1.0 s +4 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-ping",
+  "source": "original (Earshot)",
+  "file": "sam14/ping.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: tick/metal +7 st",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-pop",
+  "source": "original (Earshot)",
+  "file": "sam14/pop.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: cork/pop",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-ding",
+  "source": "original (Earshot)",
+  "file": "sam14/ding.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: notify/single +5 st, lowpass 7 kHz",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-bed",
+  "source": "original (Earshot)",
+  "file": "sam14/bed.wav",
+  "author": "made for Vik vs Gus with Earshot 1.0.0 (github.com/Leonxlnx/earshot)",
+  "recipe": "recipe: make wind/open 40 s loop + cloth/flag scattered (pennant flutter), mixed",
+  "license": "original (Earshot)"
+ },
+ {
+  "name": "sam14-music",
+  "source": "https://opengameart.org/content/medieval-minstrel-dance",
+  "file": "sam14/music.mp3",
+  "author": "RandomMind",
+  "title": "Medieval: Minstrel Dance (Loop_Minstrel_Dance_0.wav, first 40 s)",
+  "license": "CC0"
  }
 ]
