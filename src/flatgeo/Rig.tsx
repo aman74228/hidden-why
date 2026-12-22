@@ -46,6 +46,7 @@ export type Pose = {
   mouthBlend?: number; // 0..1 weight of `mouth` over `mouthFrom`
   coatSway?: number; // deg, follow-through on tie / kurta hem
   pelvis?: P; // rig v2: hips move [x, y] while planted feet stay put
+  flatHair?: number; // opt-in (Vik): 0 = his quiff, 1 = pressed flat by a helmet (Short #14). Default undefined = unchanged
 };
 
 type Spec = {
@@ -320,16 +321,20 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       </g>
     );
   } else if (who === 'vik') {
-    hairBack = <Shape d={ellipseD(-st * R * 0.3, -Ry * 0.15, R * (1.04 + 0.12 * ast), Ry * 0.95)} c={pal.hair} rim={0} />;
+    hairBack = <Shape d={ellipseD(-st * R * 0.3, -Ry * (0.15 - 0.1 * (pose.flatHair ?? 0)), R * (1.04 + 0.12 * ast), Ry * (0.95 - 0.16 * (pose.flatHair ?? 0)))} c={pal.hair} rim={0} />;
     hairFront = back ? (
       <Shape d={ellipseD(0, -Ry * 0.1, R * 1.04, Ry * 1.0)} c={pal.hair} />
     ) : (
       <g>
         <Shape
-          d={`M ${-R * 1.03} ${-Ry * 0.1} Q ${-R * 1.1} ${-Ry * 1.05} ${-R * 0.1 + hs} ${-Ry * 1.12} Q ${R * 0.7 + sway} ${-Ry * 1.42} ${R * 1.22 + sway} ${-Ry * 1.02} Q ${R * 1.0} ${-Ry * 0.75} ${R * 1.03} ${-Ry * 0.2} Q ${R * 0.8} ${-Ry * 0.62} ${R * 0.1 + hs} ${-Ry * 0.7} Q ${-R * 0.6} ${-Ry * 0.72} ${-R * 0.88} ${-Ry * 0.2} Z`}
+          d={(pose.flatHair ?? 0) > 0 ? (() => {
+            // opt-in flattened quiff: the crown pressed down to the helmet line, the fringe pushed onto the forehead
+            const f = pose.flatHair ?? 0;
+            return `M ${-R * 1.03} ${-Ry * 0.1} Q ${-R * 1.1} ${-Ry * (1.05 - 0.12 * f)} ${-R * 0.1 + hs} ${-Ry * (1.12 - 0.24 * f)} Q ${R * 0.7 + sway} ${-Ry * (1.42 - 0.56 * f)} ${R * (1.22 - 0.3 * f) + sway} ${-Ry * (1.02 - 0.3 * f)} Q ${R * 1.0} ${-Ry * 0.75} ${R * 1.03} ${-Ry * (0.2 - 0.12 * f)} Q ${R * 0.8} ${-Ry * (0.62 - 0.3 * f)} ${R * 0.1 + hs} ${-Ry * (0.7 - 0.36 * f)} Q ${-R * 0.6} ${-Ry * (0.72 - 0.36 * f)} ${-R * 0.88} ${-Ry * (0.2 - 0.1 * f)} Z`;
+          })() : `M ${-R * 1.03} ${-Ry * 0.1} Q ${-R * 1.1} ${-Ry * 1.05} ${-R * 0.1 + hs} ${-Ry * 1.12} Q ${R * 0.7 + sway} ${-Ry * 1.42} ${R * 1.22 + sway} ${-Ry * 1.02} Q ${R * 1.0} ${-Ry * 0.75} ${R * 1.03} ${-Ry * 0.2} Q ${R * 0.8} ${-Ry * 0.62} ${R * 0.1 + hs} ${-Ry * 0.7} Q ${-R * 0.6} ${-Ry * 0.72} ${-R * 0.88} ${-Ry * 0.2} Z`}
           c={pal.hair}
         />
-        <path d={`M ${-R * 0.3 + hs} ${-Ry * 0.98} Q ${R * 0.4} ${-Ry * 1.18} ${R * 0.95 + sway} ${-Ry * 1.0}`} stroke={mix(pal.hair, '#8A7FC0', 0.35)} strokeWidth={R * 0.06} strokeLinecap="round" fill="none" />
+        <path d={`M ${-R * 0.3 + hs} ${-Ry * (0.98 - 0.2 * (pose.flatHair ?? 0))} Q ${R * 0.4} ${-Ry * (1.18 - 0.36 * (pose.flatHair ?? 0))} ${R * 0.95 + sway} ${-Ry * (1.0 - 0.14 * (pose.flatHair ?? 0))}`} stroke={mix(pal.hair, '#8A7FC0', 0.35)} strokeWidth={R * 0.06} strokeLinecap="round" fill="none" />
       </g>
     );
   } else {
@@ -515,7 +520,9 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 // `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
 // `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
 // sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode; rig?: 'v1' | 'v2'}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear, rig = 'v1'}) => {
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode; rig?: 'v1' | 'v2'; vest?: React.ReactNode; over?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear, rig = 'v1', vest, over}) => {
+  // `vest` (opt-in): body (spine) space, drawn over the torso and under the head, e.g. a breastplate under a beard.
+  // `over` (opt-in): body (spine) space, drawn after the near arms, e.g. armour parented to the arm bones. Default none.
   // `headwear` (opt-in): drawn in head space after the head (origin = head centre), e.g. Short #12's UFO cap. Default none.
   // `cuff` (opt-in): cuff width/length scale; default 1 = the approved look. Short #11 passes 0.6 for Vik (cuff <= hand width).
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -735,12 +742,14 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
           {arms.filter((a) => a.z < -0.25).map((a) => a.el)}
           {neck}
           {torso}
+          {vest}
           <g transform={`translate(0 ${S.neckY + nod - (pose.shrug ?? 0) * 0.8}) rotate(${pose.headTilt ?? 0}) translate(0 ${-S.headUp})`}>
             <Head who={who} pose={pose} />
             {headwear}
           </g>
           {mid}
           {arms.filter((a) => a.z >= -0.25).map((a) => a.el)}
+          {over}
         </g>
       </g>
     </g>
