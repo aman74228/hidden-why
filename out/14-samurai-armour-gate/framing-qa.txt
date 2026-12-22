@@ -1,0 +1,2 @@
+skipped on purpose: 1.80-6.60 scene 1: the camera on the post (prop close, smoke) | 8.45-9.73 smoke → mist hand-over | 26.24-27.98 push into the shell → glint → pull back out of the guard | 37.70-38.65 push into the flame → forge fire | 46.21-49.11 scene 6: the far field (the horse), camera travelling back to the post | 60.67-61.02 storehouse opening travel | 69.66-70.36 scene 8: the travel from the smith's door to the posts
+PASS: framing clean (card 0.12, feet 0.7, caption 0.78)

@@ -305,7 +305,8 @@ const gusX8 = (t: number) => {
 };
 
 // ---------- the scene ----------
-export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}> = ({id, t, tt, frame}) => {
+// camFn / extra / noNik (opt-in, story version of #14): re-frame a shot, add villagers, drop the old flag-waving Nik
+export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number; camFn?: (c: Cam3, tt: number) => Cam3; extra?: React.ReactNode; noNik?: boolean}> = ({id, t, tt, frame, camFn, extra, noNik}) => {
   let cam: Cam3 = S1cam;
   let kick: string | undefined;
   let body: React.ReactNode = null;
@@ -421,7 +422,7 @@ export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}>
     const vP: Pose = fold > 0.02 ? {...vPose, armR: {target: arcReach([20, -380], vh.armR.target!, [190, -330], fold), hand: 'open', hand2: 'open', pole: [-0.3, 1]}, armL: {target: lp(vh.armL.target!, [-60, -250], fold), hand: 'fist', hand2: 'relaxed', pole: [-0.3, 1]}} : {...vPose, ...vh};
     body = (
       <>
-        {nikBale(cam, NIK1, -900, 1300, false)}
+        {noNik ? null : nikBale(cam, NIK1, -900, 1300, false)}
         <Cast look="samurai" x={S8.vik.x} d={S8.vik.d} pose={vP} blade={fold > 0.02 ? null : vBlade} name="vik8" />
         <Cast look="knight" x={gx} d={S8.gus0.d} pose={gPose} name="gus8" />
         {fold > 0.02 ? <Prop x={S8.vik.x - 20} d={-60} name="kat8"><g transform="rotate(-84)"><Katana /></g></Prop> : null}
@@ -443,7 +444,8 @@ export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}>
     fg = r.fg;
     slow = id === 'S5' ? 0.35 : 1;
   }
-  return <SetLayers t={t} cam={cam} id={`${id}x`} kick={kick} slow={slow} fg={fg}>{body}</SetLayers>;
+  if (camFn) cam = camFn(cam, tt);
+  return <SetLayers t={t} cam={cam} id={`${id}x`} kick={kick} slow={slow} fg={fg}>{extra}{body}</SetLayers>;
 };
 
 // ---------- the other shots (keyed acting on the VO clock; tt = time inside the shot) ----------

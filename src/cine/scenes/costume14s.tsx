@@ -7,8 +7,8 @@ import {ARM, KnightArms, KnightHelmet, KnightVest, SamuraiArms, SamuraiVest} fro
 import {Blade} from './costume14';
 import {Katana, KnightSword} from '../props14';
 
-export type Look14 = 'samurai' | 'kimono' | 'vik-shell' | 'knight' | 'gus' | 'nik' | 'v1' | 'v2' | 'v3' | 'v4' | 'v5';
-export const whoOf14 = (l: Look14): Who => (l === 'samurai' || l === 'kimono' || l === 'vik-shell' || l === 'v1' || l === 'v2' || l === 'v4' ? 'vik' : l === 'nik' ? 'nik' : 'gus');
+export type Look14 = 'samurai' | 'kimono' | 'vik-shell' | 'knight' | 'gus' | 'nik' | 'v1' | 'v2' | 'v3' | 'v4' | 'v5' | 'tr';
+export const whoOf14 = (l: Look14): Who => (l === 'samurai' || l === 'kimono' || l === 'vik-shell' || l === 'v1' || l === 'v2' || l === 'v4' ? 'vik' : l === 'nik' ? 'nik' : 'gus'); // 'tr' (the ship's trader / merchant) is a Gus rig
 
 // Vik's plain dark-teal kimono top (no tie, cream under-collar), indigo hakama
 const KIMONO = {blazer: '#1E5A5E', shirt: '#E9DFC8', tie: '#1E5A5E', pants: '#2C3358'};
@@ -19,6 +19,7 @@ export const VILLAGER_PAL: Record<string, Record<string, string>> = {
   v2: {skin: '#D4A07A', hair: '#3A2430', blazer: '#8A4A6E', shirt: '#F0E0D0', tie: '#8A4A6E', pants: '#4A3A5A', shoe: '#3A2A3A', cheek: '#E88A7A'},
   v3: {skin: '#B07A56', beard: '#5A4A40', apron: '#3E5E7A', shirt: '#D8CCB0', sleeve: '#B07A56', pants: '#4A4048', shoe: '#2E2626', specs: '#B07A56', border: '#3E5E7A'},
   v4: {skin: '#C28C66', hair: '#1A1622', blazer: '#5A5E6E', shirt: '#DCD6C8', tie: '#5A5E6E', pants: '#3A3A4A', shoe: '#2A2230'},
+  tr: {skin: '#E0B090', beard: '#8A5A3A', apron: '#2E3E6E', shirt: '#E8E0D0', sleeve: '#2E3E6E', pants: '#3A3040', shoe: '#2A2020', specs: '#E0B090', border: '#C9A441'},
   v5: {skin: '#9A6446', beard: '#3A2A26', apron: '#5E3A24', shirt: '#C9A27A', sleeve: '#9A6446', pants: '#3E3230', shoe: '#2A2020', specs: '#9A6446', border: '#5E3A24'},
 };
 export const EXTRA14 = Array.from(new Set([...Object.values(VILLAGER_PAL).flatMap((p) => Object.values(p)), ...Object.values(KIMONO), '#6B4A2E', '#7A2E26', '#D9B45A', '#3A2A20']));
@@ -81,10 +82,14 @@ const Headband: React.FC<{who: Who}> = ({who}) => {
   const R = SPEC[who].headR;
   return <path d={`M ${-R * 1.02} ${-R * 0.48} Q 0 ${-R * 0.72} ${R * 1.02} ${-R * 0.48}`} stroke="#E8DCC4" strokeWidth={R * 0.2} fill="none" />;
 };
+const TraderHat: React.FC = () => {
+  const R = SPEC.gus.headR;
+  return <g><path d={`M ${-R * 1.6} ${-R * 0.62} Q 0 ${-R * 0.9} ${R * 1.6} ${-R * 0.62} Q 0 ${-R * 0.5} ${-R * 1.6} ${-R * 0.62} Z`} fill="#2A2230" /><path d={`M ${-R * 0.8} ${-R * 0.7} Q ${-R * 0.8} ${-R * 1.5} 0 ${-R * 1.55} Q ${R * 0.8} ${-R * 1.5} ${R * 0.8} ${-R * 0.7} Z`} fill="#2A2230" /><path d={`M ${-R * 0.8} ${-R * 0.82} L ${R * 0.8} ${-R * 0.82}`} stroke="#C9A441" strokeWidth={6} /></g>;
+};
 const BackBasket: React.FC = () => <g transform="translate(-58 -120)"><path d="M -36 -60 L 36 -60 L 28 30 L -28 30 Z" fill="#C49A5A" />{[-40, -20, 0, 20].map((y) => <path key={y} d={`M -34 ${y} L 34 ${y}`} stroke="#8E6A36" strokeWidth={4} />)}</g>;
 
 // ---------- the dresser ----------
-export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; helmet?: boolean; cloak?: boolean; sway?: number}> = ({look, pose, blade, holdR, holdL, shadow = false, helmet = true, cloak = false, sway = 0}) => {
+export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; helmet?: boolean; cloak?: boolean; sway?: number}> = ({look, pose, blade, mid, holdR, holdL, shadow = false, helmet = true, cloak = false, sway = 0}) => {
   const who = whoOf14(look);
   const sword = blade ? <g transform={`translate(${blade.c[0]} ${blade.c[1]}) rotate(${blade.a})`}>{blade.kind === 'katana' ? <Katana /> : <KnightSword />}</g> : null;
   let vest: React.ReactNode = null, over: React.ReactNode = null, headwear: React.ReactNode = null, behind: React.ReactNode = null;
@@ -95,6 +100,7 @@ export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null
   if (look === 'vik-shell') { pal = KIMONO; vest = <><KimonoFront who="vik" c={KIMONO.blazer} /><Sash who="vik" /><KnightVest pose={pose} who="vik" /></>; }
   if (look === 'knight') { vest = <>{cloak ? <Cloak sway={sway} /> : null}<KnightVest pose={pose} /></>; over = <KnightArms pose={pose} />; headwear = helmet ? <KnightHelmet /> : null; }
   if (look === 'nik') { vest = <Apron who="nik" />; headwear = <Soot />; }
+  if (look === 'tr') { pal = VILLAGER_PAL.tr; headwear = <TraderHat />; }
   if (look[0] === 'v' && look.length === 2) {
     pal = VILLAGER_PAL[look];
     if (look === 'v1') headwear = <StrawHat who="vik" />;
@@ -107,7 +113,7 @@ export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null
   return (
     <PalCtx.Provider value={pal}>
       {behind}
-      <Puppet who={who} pose={pose} rig="v2" shadow={shadow} shawl={look === 'gus' || look === 'knight'} cuff={who === 'vik' ? 0.6 : 1} vest={vest} over={over} torsoC={torsoC} mid={sword} headwear={headwear} holdR={holdR} holdL={holdL} />
+      <Puppet who={who} pose={pose} rig="v2" shadow={shadow} shawl={look === 'gus' || look === 'knight'} cuff={who === 'vik' ? 0.6 : 1} vest={vest} over={over} torsoC={torsoC} mid={sword ?? mid} headwear={headwear} holdR={holdR} holdL={holdL} />
     </PalCtx.Provider>
   );
 };

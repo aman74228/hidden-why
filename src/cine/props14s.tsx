@@ -36,7 +36,7 @@ export const ShellClip: React.FC = () => <defs><clipPath id="shellClip14"><path 
 
 // ---------- the test post: post + crossbar, the shell hangs from two cords and swings (deg) ----------
 export const POST = {h: 470, bar: 120, hang: 140};
-export const TestPost: React.FC<{swing?: number; dent?: number; shell?: boolean; s?: number}> = ({swing = 0, dent = 0, shell = true, s = 1}) => (
+export const TestPost: React.FC<{swing?: number; dent?: number; shell?: boolean; s?: number; reflect?: React.ReactNode}> = ({swing = 0, dent = 0, shell = true, s = 1, reflect}) => (
   <g transform={`scale(${s})`}>
     <path d={ellipseD(0, 4, 70, 12)} fill="#2A2236" opacity={0.25} />
     <path d={rrectD(-14, -POST.h, 28, POST.h, 6)} fill={WOOD.md} />
@@ -46,7 +46,7 @@ export const TestPost: React.FC<{swing?: number; dent?: number; shell?: boolean;
     {shell ? (
       <g transform={`translate(0 ${-POST.h + 30}) rotate(${swing})`}>
         <path d={`M -60 0 L -60 ${POST.hang - 96} M 60 0 L 60 ${POST.hang - 96}`} stroke={WOOD.rope} strokeWidth={5} />
-        <g transform={`translate(0 ${POST.hang})`}><RoundShell dent={dent} /></g>
+        <g transform={`translate(0 ${POST.hang})`}><RoundShell dent={dent} reflect={reflect} /></g>
       </g>
     ) : null}
   </g>
@@ -313,7 +313,7 @@ export const Forge: React.FC<{t: number; pump?: number}> = ({t, pump = 0}) => (
     <path d={ellipseD(0, -262, 180, 30)} fill="#5A1E14" />
     <g transform="translate(0 -262)"><Flames t={t} s={1.6} /></g>
     <path d="M -180 -900 L -120 -300 L 120 -300 L 180 -900 Z" fill={STONE.md} />
-    <g transform={`translate(-420 -140)`}>
+    <g transform={`translate(-330 -140)`}>
       <path d={`M -110 ${-50 - 30 * pump} L 110 -10 L 110 10 L -110 ${50 + 30 * pump} Q -150 0 -110 ${-50 - 30 * pump} Z`} fill="#7A4A2E" />
       <path d="M 110 0 L 160 0" stroke={IRON.dk} strokeWidth={16} />
       <path d={`M -110 ${-50 - 30 * pump} L -190 ${-110 - 40 * pump}`} stroke={WOOD.dk} strokeWidth={12} strokeLinecap="round" />
