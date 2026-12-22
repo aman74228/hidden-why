@@ -6,14 +6,15 @@ import React, {useContext, useId} from 'react';
 import {
   ContactShadow, ShapeRimCtx, EYE_WHITE, P, PAL, PUPIL, RIM, SHADOW, Shape, TEETH, TONGUE, Who, circleD, ellipseD, limbD, mix, rrectD,
 } from './style';
+import {Hand2, Hand2Shape, limb2D, solve2} from './arm2';
 
 export type Mouth = 'rest' | 'AI' | 'E' | 'O' | 'MBP' | 'FV' | 'smirk' | 'frown' | 'grimace' | 'puffed';
 export type Eyes = 'open' | 'half' | 'wide' | 'shut' | 'squeeze';
 export type Hand = 'open' | 'point' | 'fist' | 'pinch';
 export type Brow = {lift?: number; tilt?: number}; // lift in R-fractions, tilt deg (+ = inner end up)
 // FK: sh/el in deg (0 = hanging down, + = out/up). IK: `target` (body space) solves shoulder+elbow.
-export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand};
-export type Leg = {hip: number; knee: number};
+export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand; hand2?: Hand2; pole?: P};
+export type Leg = {hip: number; knee: number; foot?: P}; // foot (rig v2): planted ankle position in body space
 
 export type Pose = {
   lean?: number; // deg about the feet
@@ -44,6 +45,7 @@ export type Pose = {
   mouthFrom?: Mouth; // previous mouth, cross-blended for one frame
   mouthBlend?: number; // 0..1 weight of `mouth` over `mouthFrom`
   coatSway?: number; // deg, follow-through on tie / kurta hem
+  pelvis?: P; // rig v2: hips move [x, y] while planted feet stay put
 };
 
 type Spec = {
@@ -469,6 +471,26 @@ export const armGeom = (who: Who, th: number, side: -1 | 1, a: Arm, shrug = 0) =
   return {sp, el, wr, d2};
 };
 
+// rig v2: same inputs, pole-vector IK (never flips) and the forearm direction the hand must follow
+export const HAND2_R: Record<Who, number> = {nik: 15.5, vik: 17, gus: 17.5};
+export const shoulder2 = (who: Who, th: number, side: -1 | 1, shrug = 0): P =>
+  [SPEC[who].shX * Math.sin(side * Math.PI / 2 + th) * (0.55 + 0.45 * Math.abs(Math.cos(th))), SPEC[who].shY - shrug];
+export const armGeom2 = (who: Who, th: number, side: -1 | 1, a: Arm, shrug = 0) => {
+  const S = SPEC[who];
+  const sp = shoulder2(who, th, side, shrug);
+  let el: P, wr: P;
+  if (a.target) {
+    const q = solve2(sp, a.target, S.upper, S.fore, a.pole ?? [side * 0.55, 0.85]);
+    el = q.j; wr = q.end;
+  } else {
+    const d1 = dirOut(a.sh ?? 8, side), dd = dirOut((a.sh ?? 8) + (a.el ?? 6), side);
+    el = [sp[0] + d1[0] * S.upper, sp[1] + d1[1] * S.upper];
+    wr = [el[0] + dd[0] * S.fore, el[1] + dd[1] * S.fore];
+  }
+  const l = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1;
+  return {sp, el, wr, d2: [(wr[0] - el[0]) / l, (wr[1] - el[1]) / l] as P, sh: Math.hypot(el[0] - sp[0], el[1] - sp[1]) || 1};
+};
+
 // Joint angles (deg, FK convention) for any arm spec — IK targets become blendable angles.
 export const armAngles = (who: Who, th: number, side: -1 | 1, a: Arm): {sh: number; el: number} => {
   const {sp, el, wr} = armGeom(who, th, side, a);
@@ -493,9 +515,10 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 // `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
 // `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
 // sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear}) => {
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode; rig?: 'v1' | 'v2'}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear, rig = 'v1'}) => {
   // `headwear` (opt-in): drawn in head space after the head (origin = head centre), e.g. Short #12's UFO cap. Default none.
   // `cuff` (opt-in): cuff width/length scale; default 1 = the approved look. Short #11 passes 0.6 for Vik (cuff <= hand width).
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const S = SPEC[who];
   const pal = PAL[who] as Record<string, string>;
   const th = pose.turn ?? 0;
@@ -507,7 +530,46 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   const side3 = (side: number) => ({x: Math.sin(side * Math.PI / 2 + th), z: Math.cos(side * Math.PI / 2 + th)});
   const widthK = 0.62 + 0.38 * Math.abs(Math.cos(th));
 
+  // rig v2 arm: see arm2.tsx
+  const arm2 = (side: -1 | 1, a: Arm = {sh: 8, el: 6}) => {
+    const s3 = side3(side);
+    const {sp, el, wr, d2, sh} = armGeom2(who, th, side, a, pose.shrug ?? 0);
+    const wj = (S.armW0 + S.armW1) / 2 + 1;
+    const w1 = S.armW1 + 1;
+    const sleeve = who === 'nik' ? pal.kurta : who === 'vik' ? pal.blazer : shawl ? pal.sleeve : pal.skin;
+    const hr = HAND2_R[who];
+    const ang = Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90 + Math.max(-55, Math.min(55, side * (a.wr ?? 0)));
+    const h: Hand2 = a.hand2 ?? ({open: 'relaxed', point: 'point', fist: 'fist', pinch: 'pinch'} as const)[a.hand ?? 'open'];
+    const skin = mix(pal.skin, SHADOW, 0.06);
+    const d = limb2D(sp, el, wr, S.armW0, wj, w1);
+    const u1: P = [(el[0] - sp[0]) / sh, (el[1] - sp[1]) / sh];
+    const bend = u1[0] * d2[1] - u1[1] * d2[0];
+    const inx = d2[0] - u1[0], iny = d2[1] - u1[1], il = Math.hypot(inx, iny) || 1;
+    return {
+      z: s3.z,
+      el: (
+        <g key={`arm${side}`}>
+          {/* the arm's shade on the body, clipped to the torso, so a sleeve never melts into a same-colour jacket */}
+          {s3.z >= -0.25 && !back ? <g clipPath={`url(#tc${uid})`}><path d={d} fill={SHADOW} opacity={0.26} transform="translate(5 8)" /></g> : null}
+          <g transform={`translate(${wr[0]} ${wr[1]}) rotate(${ang})`}>
+            <g transform={`translate(0 ${hr * 0.35})`}><Hand2Shape h={h} r={hr} c={skin} mirror={side === 1} /></g>
+          </g>
+          <Shape d={d} c={sleeve} rim={2} />
+          {Math.abs(bend) > 0.6 ? <path d={`M ${el[0] + inx / il * wj * 0.62} ${el[1] + iny / il * wj * 0.62} L ${el[0] + inx / il * wj * 0.2} ${el[1] + iny / il * wj * 0.2}`} stroke={mix(sleeve, SHADOW, 0.4)} strokeWidth={2.4} strokeLinecap="round" opacity={0.7} /> : null}
+          {who === 'gus' && !shawl ? <Shape d={limb2D(sp, [(sp[0] + el[0]) / 2, (sp[1] + el[1]) / 2], el, S.armW0 + 6, S.armW0 + 4, S.armW0 + 2)} c={pal.shirt} rim={0} /> : null}
+          {who !== 'gus' ? (
+            <g transform={`translate(${wr[0]} ${wr[1]}) rotate(${Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90})`}>
+              <Shape d={rrectD(-w1 * 0.6, -w1 * 0.12, w1 * 1.2, w1 * 0.5, 4)} c={who === 'vik' ? pal.shirt : pal.trim} rim={0} />
+            </g>
+          ) : null}
+          <g transform={`translate(${wr[0] + d2[0] * hr * 0.7} ${wr[1] + d2[1] * hr * 0.7}) rotate(${ang})`}>{side === 1 ? holdR : holdL}</g>
+        </g>
+      ),
+    };
+  };
+
   const arm = (side: -1 | 1, a: Arm = {sh: 8, el: 6}) => {
+    if (rig === 'v2') return arm2(side, a);
     const s3 = side3(side);
     const {sp, el, wr, d2} = armGeom(who, th, side, a, pose.shrug ?? 0);
     const handAng = Math.atan2(d2[1], d2[0]) * 180 / Math.PI - 90 + side * (a.wr ?? 0);
@@ -542,17 +604,25 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
 
   const leg = (side: -1 | 1, l: Leg = {hip: 4, knee: 0}) => {
     const s3 = side3(side);
-    const hp: P = [S.hipX * s3.x, S.hipY];
+    const v2 = rig === 'v2';
+    const pv: P = v2 ? pose.pelvis ?? [0, 0] : [0, 0];
+    const hp: P = [S.hipX * s3.x + pv[0], S.hipY + pv[1]];
     const d1 = dirOut(l.hip, side);
-    const kn: P = [hp[0] + d1[0] * S.thigh, hp[1] + d1[1] * S.thigh];
+    let kn: P = [hp[0] + d1[0] * S.thigh, hp[1] + d1[1] * S.thigh];
     const d2 = dirOut(l.hip - l.knee, side);
-    const an: P = [kn[0] + d2[0] * S.shin, kn[1] + d2[1] * S.shin];
+    let an: P = [kn[0] + d2[0] * S.shin, kn[1] + d2[1] * S.shin];
+    if (v2) {
+      // knees point where the body faces; front view: slightly outward
+      const planted: P = l.foot ?? [an[0], an[1]];
+      const q = solve2(hp, planted, S.thigh, S.shin, [Math.sin(th) + side * 0.35 * Math.abs(Math.cos(th)), 0.05], Math.max(0.22, Math.abs(Math.sin(th))));
+      if (l.foot) { kn = q.j; an = q.end; }
+    }
     const foot = ellipseD(an[0] + side * S.legW1 * 0.35 * Math.abs(Math.cos(th)) + Math.sin(th) * S.legW1 * 0.6, an[1] - S.legW1 * 0.2, S.legW1 * 0.95, S.legW1 * 0.5);
     return {
       z: s3.z,
       el: (
         <g key={`leg${side}`}>
-          <Shape d={limbD(hp, kn, an, S.legW0, S.legW1)} c={pal.pants} rim={1} />
+          <Shape d={v2 ? limb2D(hp, kn, an, S.legW0, (S.legW0 + S.legW1) / 2 + 1, S.legW1) : limbD(hp, kn, an, S.legW0, S.legW1)} c={pal.pants} rim={1} />
           <Shape d={foot} c={pal.shoe} rim={1} />
         </g>
       ),
@@ -660,7 +730,8 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
         {legs.filter((l) => l.z < -0.25).map((l) => l.el)}
         {legs.filter((l) => l.z >= -0.25).map((l) => l.el)}
         {/* spine: torso, neck, head and arms bend together about the hips */}
-        <g transform={`rotate(${pose.spine ?? 0} 0 ${S.hipY})`}>
+        {rig === 'v2' ? <clipPath id={`tc${uid}`}><path d={torsoD} /></clipPath> : null}
+        <g transform={`${rig === 'v2' && pose.pelvis ? `translate(${pose.pelvis[0]} ${pose.pelvis[1]}) ` : ''}rotate(${pose.spine ?? 0} 0 ${S.hipY})`}>
           {arms.filter((a) => a.z < -0.25).map((a) => a.el)}
           {neck}
           {torso}

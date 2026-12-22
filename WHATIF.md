@@ -1,5 +1,7 @@
 # "What if…" strand: handoff and rules (Dec 6 2026, updated Dec 7)
 
+**Dec 22 2026: `claude/DIRECTOR.md` (repo: `.claude/skills/vvg-director/SKILL.md`) is now the standard for story, hooks, word count, acting, hands and camera. Where this file disagrees, DIRECTOR.md wins.** Style, voice, audio and workflow rules below still apply.
+
 Read this with CLAUDE.md and LESSONS.md §12 before any "What if" Short. The "What if" strand restarted on Dec 6 2026 in its own chat and Claude Code session. The ancient-engineering strand (flat geo, Brief #10 copper drill) continues separately on branch `claude/loving-meitner-r6ki6t`; don't touch its files.
 
 ## Channel and cast
@@ -23,7 +25,7 @@ Every brief gives Claude Code nothing to guess. Each shot has a spec block with:
 3. **Layout in % of frame** (x from left, y from top, size as % of frame width): every character, key prop and card.
 4. **Light:** key (colour, side), rim (colour, which edges), background (bokeh, god rays). Night shots: never crushed; mid and far layers must stay readable.
 5. **Acting:** pose, hands, expression, eye line, the action on which word, anticipation/overshoot/settle beats.
-6. **Camera move:** one move, start → end values (e.g. push-in 100% → 106%).
+6. **Camera move:** follow / reveal / punch / travel / impact from DIRECTOR.md, with its reason, hold → move → hold times and values. Slow push-ins: once per Short at most.
 7. **Cards and caption:** exact text, position, timing; caption height (62–86%, off faces).
 8. **SFX on the frame** where it lands.
 9. **Must not contain:** anything that would break the shot.
@@ -33,7 +35,7 @@ Every brief gives Claude Code nothing to guess. Each shot has a spec block with:
 - Captions on faces → auto-nudge within 62–86% height.
 - Night grades crushed to murk → every shot keeps mid/far contrast; every close-up has a rim light and bokeh.
 - Floating props → every prop is held or rests on a surface with a contact shadow.
-- Custom hand shapes (blades, mittens) → only the v3 rig hands.
+- Custom hand shapes (blades, mittens) → only the rig v2 hands (`rig="v2"`).
 - Clothing that doesn't follow the IK limbs (sleeves as separate tubes = "four arms") → sleeves are part of the arm segments.
 - Placeholder shapes (flat pill clouds, grey bars) → real v3 layered clouds or nothing.
 - Stray limb fragments at frame edges → crop on joints or keep the limb whole.
@@ -50,12 +52,12 @@ Every brief gives Claude Code nothing to guess. Each shot has a spec block with:
 - Payoff needs its 0.5 s hold → leave a 0.4–0.5 s gap after the payoff line in the VO (gaps ≤0.5 s are allowed).
 - Partial faces at frame edges read as creepy → full head, clean over-the-shoulder, or nothing.
 
-### Self-QA before every stop
+### Self-QA before every stop (plus DIRECTOR.md Part 4)
 Before sending any stills, previews or renders, Claude Code checks each frame against its shot's spec block and the pitfalls list, fixes every fail, and sends a pass/fail table (shot × check) with the stills. Aman only sees work that already passes.
 
 ## Retention rules (all Shorts, from Dec 6 analytics; LESSONS §12)
 - Engaged views were 37–59% (target 70%+); viewers leave at 6–15 s.
-- **Word budget 110–115 words** (Charlie on eleven_v4 reads ~142 wpm, so 124 words ran 51–52 s). ≤55 s hard cap. Cut the 5–20 s setup first if long.
+- **Word budget 75–90 words, 30–36 s** (since Dec 22; was 110–115). Charlie on eleven_v4 reads ~143–150 wpm.
 - Frame 1 = the strange thing already in motion; hook question ≤6 words, on screen from 0 s, same words as the VO. No cast intro, title card, establishing shot or fade-in.
 - Bet / first guess by 5 s (stake on screen); the next line is under 10 words; the first attempt is on screen by 8 s.
 - Numbers, dates and sizes only on on-screen cards. No pause over 0.5 s; no mid-video music dip.
@@ -72,7 +74,7 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 
 ## Audio (since Dec 9 2026)
 - **Own music per Short**, matched to its mood (playful, suspense, wonder…), never reused back to back. Source: Openverse. **CC0 or CC BY** allowed for music (no NC, no ND, no SA); CC BY needs a credit line in the description and an entry in public/sfx/credits.json.
-- Music stays mild (since Dec 9 v2): start at integrated −29 LUFS (~15 dB under the voice) and lower it until the quietest 5% of the mix's momentary loudness is ≤ −28 LUFS (gap loudness, `mix.momentary_p5_lufs`); expect about −32 (#12 landed at −33, #13 at −32). 2 dB duck swing under speech (150 ms attack / 400 ms release, no pumping), never louder than −27 LUFS between lines. EQ on the music, always on: high-pass at 100 Hz, −4 dB bell at 2.5 kHz (Q ~0.8), plus the −4 dB high shelf under speech. No mid-video dips.
+- Music stays mild (updated Dec 9 after #12 sounded too loud; Dec 21: #12 and #13 both needed about −32 to pass): **start at −29 LUFS integrated and lower it until the quietest 5% of the mix (momentary) is ≤ −28 LUFS; expect about −32**, −31 LUFS under speech, never louder than −27 LUFS between lines (2 dB duck swing, no pumping). Always carve the voice band: −4 dB bell at ~2.5 kHz (1–4 kHz) on the music, high-pass at 100 Hz. Tracks with a lead melody instrument need the carve most. No mid-video dips. Check on a phone speaker, not only by numbers.
 - **SFX are original**, made with Earshot (github.com/Leonxlnx/earshot; MCP + Claude Code plugin; listen/measure every cue). Library CC0 sounds only as a fallback. Still no whooshes.
 - Each brief has an audio plan: 3 music picks with links and audition rules, plus an SFX spot sheet (shot, anchor word/frame, cue, level). Claude Code places cues from the VO timestamps.
 - Run Claude Code **locally** for audio sourcing (Freesound and Jamendo block the cloud machine).
@@ -85,7 +87,9 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 | 07 | Ocean no salt | scheduled Dec 3 |
 | 08 | No oxygen for 5 s | Flow version, scheduled Dec 5 |
 | 09 | What If the Sun Disappeared? | brief written (153 words), on hold; rewrite to the rules above before building |
-| 11 | What If the Moon Fell? | VO done (~51.4 s); style gate passed Dec 7; building S1–S17 on `claude/whatif-11-moon-fell` |
+| 11 | What If the Moon Fell? | published; 13 views, 56% viewed (Dec 22) |
+| 12 | Did Aliens Build the Pyramids? | published; 1,355 views, 60% viewed (Dec 22) |
+| 13 | 100 Men vs 1 Gorilla? | published Dec 21; 1,319 views, no retention data yet (Dec 22) |
 
 Analytics so far: only the ancient-engineering Shorts got reach (Iron Pillar 960, Damascus Sword 317); everything else under 50 views. Treat the next What-if Shorts as a fair test under the new rules: if one still gets under 100 views, flag it.
 
