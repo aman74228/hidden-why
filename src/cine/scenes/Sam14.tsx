@@ -17,11 +17,11 @@ import {Grade, SCRIPT_GOLDEN} from '../grade';
 import {GroundLookCtx} from '../ground';
 import {CastShadow, LightDefs, Lit} from '../light';
 import {EASE, FPS, Key, blinkLid, channel, lag} from '../motion';
-import {DuelFlag, KATANA, Katana, KnightHelmet, KnightSword, NanbanArmour, SamuraiArmourStand} from '../props14';
+import {DuelFlag, KATANA, KSWORD, Katana, KnightHelmet, KnightSword, NanbanArmour, SamuraiArmourStand} from '../props14';
 import {Plane, Stage} from '../Stage';
-import {HayBale, Petals, TILT_GROUND, TILT_SUN, TiltDust, TiltFar, TiltGround} from '../sets/GeoTiltyard';
+import {CherryTree, HayBale, Petals, StripedTent, TILT_GROUND, TILT_SUN, TiltDust, TiltFar, TiltGround} from '../sets/GeoTiltyard';
 import {Blade, Dressed, Look, twoHand} from './costume14';
-import {CUTS, END14, FRAMES14, S1, S1V, S1cam, S1move, S3, S3cam, S8, S8cam, ShotId, T, WORDS14, clamp01, dAt, follow, frameOnX, impact, lerp, punch, reveal, shotAt, travel, xAt} from './plan14';
+import {CUTS, END14, FRAMES14, FRAME, S1, S1cam, S3, S3cam, S8, S8cam, duo, ShotId, T, WORDS14, clamp01, dAt, follow, frameOnX, impact, lerp, path, punch, reveal, shotAt, travel, xAt} from './plan14';
 
 export {FRAMES14};
 const ramp = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
@@ -103,12 +103,12 @@ export const plant = (pz: Pose): Pose => ({
   legR: pz.legR?.foot ? {...pz.legR, foot: groundToBody(pz, pz.legR.foot)} : pz.legR,
 });
 // QA recorder (scripts/qa14_rig.tsx): every Cast and camera of a frame
-export const REC14: {on: boolean; cast: {name: string; look: Look; x: number; d: number; pose: Pose}[]; cam: Cam3 | null} = {on: false, cast: [], cam: null};
+export const REC14: {on: boolean; cast: {name: string; look: Look; x: number; d: number; pose: Pose; blade?: Blade | null}[]; cam: Cam3 | null} = {on: false, cast: [], cam: null};
 const Cast: React.FC<{look: Look; x: number; d: number; pose: Pose; name: string; blade?: Blade | null; tight?: number; blur?: number; haze?: number; children?: React.ReactNode; headwear?: React.ReactNode; shadow?: boolean}> = ({
   look, x, d, pose, name, blade, tight, blur, haze = 0, children, headwear, shadow = true,
 }) => {
   const pz = plant(pose);
-  if (REC14.on) REC14.cast.push({name, look, x, d, pose: pz});
+  if (REC14.on) REC14.cast.push({name, look, x, d, pose: pz, blade});
   return (
   <Plane d={d} name={name} blur={blur} haze={haze}>
     <g transform={`translate(${x} 0)`}>
@@ -121,6 +121,13 @@ const Cast: React.FC<{look: Look; x: number; d: number; pose: Pose; name: string
 };
 const Prop: React.FC<{x: number; d: number; name: string; children: React.ReactNode; blur?: number}> = ({x, d, name, children, blur}) => (
   <Plane d={d} name={name} blur={blur}><g transform={`translate(${x} 0)`}><Lit rimPx={2} core={10}>{children}</Lit></g></Plane>
+);
+// mid-distance dressing so the sky behind a duel is never empty: blossom left (Japan), tent right (Europe)
+const Dressing: React.FC<{t: number}> = ({t}) => (
+  <>
+    <Plane d={1500} name="tree14"><g transform="translate(-760 0)"><Lit rimPx={2} core={10}><CherryTree t={t} s={1.25} /></Lit></g></Plane>
+    <Plane d={1700} name="tent14"><g transform="translate(860 0)"><Lit rimPx={2} core={10}><StripedTent t={t} /></Lit></g></Plane>
+  </>
 );
 const SetLayers: React.FC<{t: number; cam: Cam3; id: string; kick?: string; slow?: number; children: React.ReactNode; fg?: React.ReactNode}> = ({t, cam, id, kick, slow = 1, children, fg}) => (void (REC14.on && (REC14.cam = cam)), 
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
@@ -168,23 +175,24 @@ const quiff = (drive: (t: number) => number, t: number) => -lag(drive, t, {k: 12
 const tie = (drive: (t: number) => number, t: number) => -lag(drive, t, {k: 45, c: 3.5}) * 2.2;
 const breath = (t: number, seed = 0) => 0.5 + 0.5 * Math.sin(t * 2.4 + seed); // breathing only
 
-// S1: frame 0 = contact. Vik's sword is solved so the contact point on the blade sits exactly on the spark.
-// negative times = S14's wind-up: it ends exactly on S1 frame 0 (the loop). Feet stay planted (legs.* constant).
+// S1: frame 0 = contact. Overhead cut -> clang -> the blade skids DOWN off the curve -> it rings in his hands -> back to guard.
+// Negative times are S14's wind-up; it ends exactly on frame 0 with the same static camera, so the loop is seamless.
 const VIK1: Key[] = [
-  K(-2.4, {'root.x': 0, 'root.lean': 0, 'spine.bend': 0, 'root.py': 96, 'root.px': 0, 'head.tilt': -4, 'head.turn': 0.9, 'root.turn': 1.0, 'prop.a': 330, 'legs.f': 150, 'legs.b': -150, 'face.eye': 1}), // S14: blade resting back over his shoulder
-  K(-1.3, {'root.lean': -2, 'spine.bend': -4, 'root.py': 104, 'root.px': -6, 'head.tilt': 2, 'prop.a': 215}, EASE.inOut, 0.5),
-  K(-0.75, {'root.lean': -5, 'spine.bend': -7, 'root.py': 112, 'prop.a': 250, 'head.tilt': 4}, EASE.inOut, 0.4), // anticipation: coil back, blade low behind him (an upward side cut: the edge comes in under the beard)
-  K(-10 * F, {'root.lean': 9, 'spine.bend': 10, 'root.py': 112, 'root.px': 16, 'head.tilt': -6, 'prop.a': 112}, EASE.inOut, 10 * F), // the swing lands on S1 frame 0
-  // follow-through: the blade skids up and off (frames 1–8), he carries half a step past
-  K(F, {'prop.a': 196, 'root.lean': 12, 'spine.bend': 13}, EASE.inOut, 8 * F), // skids DOWN off the curve, away from Gus's face
-  K(F, {'root.x': 18}, EASE.out, 9 * F),
-  K(9 * F, {'root.lean': 6, 'spine.bend': 6, 'root.py': 104, 'head.tilt': 3}, EASE.aosSoft, 12 * F),
-  K(0.6, {'root.lean': 3, 'spine.bend': 3, 'root.py': 96, 'prop.a': 335, 'head.tilt': -2, 'root.turn': 0.9}, EASE.inOut, 0.5),
-  K(1.2, {'root.x': 0}, EASE.aos, 0.3),
+  K(-2.4, {'root.lean': -2, 'spine.bend': 0, 'root.py': 40, 'root.px': 0, 'head.tilt': 0, 'prop.a': 38}),
+  K(-0.95, {'root.lean': -4, 'spine.bend': -4, 'root.py': 58, 'root.px': -12, 'head.tilt': 6, 'prop.a': 2}, EASE.inOut, 0.42), // coil: hips back, blade up
+  K(-9 * F, {'root.px': 20, 'root.py': 72}, EASE.inOut, 6 * F), // hips lead
+  K(-8 * F, {'root.lean': 4, 'spine.bend': 6, 'head.tilt': -6, 'prop.a': S1.hit.a}, EASE.inOut, 7 * F), // body and blade arrive on contact
+  K(2 * F, {'root.lean': 7, 'spine.bend': 11, 'root.py': 78, 'prop.a': 152, 'head.tilt': 2}, EASE.out, 9 * F),
+  K(0.42, {'root.lean': -4, 'spine.bend': -3, 'root.py': 42, 'root.px': -14, 'head.tilt': 5}, EASE.aosSoft, 0.4),
+  K(0.66, {'prop.a': 34}, EASE.inOut, 0.34),
+  K(1.2, {'root.lean': -2, 'spine.bend': 0, 'root.py': 40, 'root.px': 0, 'prop.a': 38, 'head.tilt': 0}, EASE.inOut, 0.5),
 ];
 const GUS1: Key[] = [
-  K(0, {'root.lean': -4, 'head.tilt': -2, 'face.look': -0.6}),
-  K(0.35, {'head.tilt': 3, 'face.look': -0.2}, EASE.aosSoft, 0.4),
+  K(0, {'root.lean': 3, 'head.tilt': 3, 'face.look': -0.7, dust: 0}),
+  K(F, {'root.lean': 0, 'head.tilt': 0}, EASE.aosSoft, 0.35),
+  K(0.75, {'head.tilt': -9, 'face.look': -0.35, dust: 1}, EASE.inOut, 0.28), // looks down at the scratch, lifts a hand to it
+  K(1.1, {dust: 0.25}, EASE.inOut, 0.17), K(1.3, {dust: 1}, EASE.inOut, 0.17), K(1.5, {dust: 0.25}, EASE.inOut, 0.17), // brushes it off, twice
+  K(1.75, {'head.tilt': 2, 'face.look': -0.8, dust: 0}, EASE.aosSoft, 0.4), // looks back up at Vik
 ];
 const NIK1: Key[] = [
   K(0, {'armR.sh': 150, 'armR.el': 20, 'head.tilt': -6, 'flag': 0}),
@@ -202,111 +210,91 @@ const nikPose = (keys: Key[], t: number, frame: number, talk = true): Pose => {
   };
 };
 
-const vikS1 = (t: number, frame: number, cam0: Cam3) => {
-  const ch = (n: string) => channel(VIK1, n, t);
-  const turn = ch('root.turn');
+// grip position that puts the point `len` along a blade at angle `a` on world point (x, y), in Vik's/Gus's spine space
+const gripFor = (who: Who, pz: Pose, x0: number, hit: {x: number; y: number}, a: number, len: number): P => {
+  const tilt = (pz.lean ?? 0) + (pz.spine ?? 0);
+  const g: P = [hit.x - x0 - Math.sin(rad(a)) * len, hit.y + Math.cos(rad(a)) * len];
+  void tilt;
+  return toSpine(who, pz, g);
+};
+const tiltOf = (pz: Pose) => (pz.lean ?? 0) + (pz.spine ?? 0); // blade angles are authored in WORLD degrees; the sword is drawn in spine space
+const vikS1 = (t: number, frame: number) => {
+  const ch = (n: string, x = t) => channel(VIK1, n, x);
+  const at = (x: number): Pose => ({turn: 0.95, lean: ch('root.lean', x), spine: ch('spine.bend', x), pelvis: [ch('root.px', x), ch('root.py', x)]});
   const base: Pose = {
-    turn, headTurn: ch('head.turn') - turn, lean: ch('root.lean'), spine: ch('spine.bend'), pelvis: [ch('root.px'), ch('root.py')], headTilt: ch('head.tilt'),
-    eyes: 'half', lidL: 0.55, lidR: 0.32, mouth: 'grimace', browR: {lift: 0.1, tilt: -10}, browL: {lift: 0.05, tilt: -14}, look: [0.7, 0],
-    legL: {hip: 0, knee: 0, foot: [ch('legs.b') - ch('root.x'), 0]}, legR: {hip: 0, knee: 0, foot: [ch('legs.f') - ch('root.x'), 0]}, lid: blinkLid(frame, [1.6]),
-    breathe: breath(t),
+    ...at(t), headTilt: ch('head.tilt'), eyes: t > 0.02 && t < 0.75 ? 'wide' : 'half', lidL: 0.4, lidR: 0.4, mouth: 'grimace', browR: {lift: 0.05, tilt: -12}, browL: {lift: 0.05, tilt: -12}, look: [0.8, 0.1],
+    legL: {hip: 0, knee: 0, foot: [-96, 0]}, legR: {hip: 0, knee: 0, foot: [104, 0]}, lid: blinkLid(frame, [1.6]), breathe: breath(t),
   };
-  // the contact point on the blade (170 px from the grip) is the spark; solve the grip from it at frame 0, then the
-  // grip travels on an arc around the shoulder as the angle opens up
-  // Vik stands where his grip is a comfortable reach in front of his chest (spine x = 150) with the edge on the spark
-  const b0: Pose = {...base, lean: 9, spine: 10, pelvis: [16, 112]};
-  const a0 = rad(112), CONTACT = 262;
-  let vx = S1V.x;
-  let grip0: P = [0, 0];
-  for (let k = 0; k < 4; k++) {
-    const g0 = toSpine('vik', b0, toLocal(cam0, S1.spark.sx, S1.spark.sy, vx, S1V.d));
-    grip0 = [g0[0] - Math.sin(a0) * CONTACT, g0[1] + Math.cos(a0) * CONTACT];
-    vx += grip0[0] - 50;
-  }
-  const sh = [16, -380] as P;
-  const gripAt = (tt: number) => arcTrack([{t: -2.4, p: [70, -350]}, {t: -1.3, p: [60, -280], dur: 0.5, ease: EASE.inOut}, {t: -0.75, p: [-20, -270], dur: 0.4}, {t: -10 * F, p: grip0, dur: 10 * F, ease: EASE.inOut}, {t: F, p: [grip0[0] - 10, grip0[1] + 50], dur: 8 * F, ease: EASE.inOut}, {t: 0.6, p: [125, -290], dur: 0.5, ease: EASE.inOut}], sh, tt);
-  const grip = gripAt(t);
-  const blade: Blade = {kind: 'katana', c: grip, a: ch('prop.a')};
-  const hands = twoHand('vik', turn, blade);
-  const wr = wristDrag(gripAt, t, 0.04, 20);
+  const g0 = gripFor('vik', at(0), S1.vik.x, S1.hit, S1.hit.a, S1.hit.len);
+  const sh: P = [16, -380];
+  const guard: P = [112, -300];
+  const gripAt = (tt: number) => arcTrack([{t: -2.4, p: guard}, {t: -0.95, p: [92, -432], dur: 0.42, ease: EASE.inOut}, {t: -8 * F, p: g0, dur: 8 * F, ease: EASE.inOut},
+    {t: 2 * F, p: [146, -232], dur: 9 * F, ease: EASE.out}, {t: 0.34, p: [58, -254], dur: 0.28, ease: EASE.inOut}, {t: 0.82, p: [88, -306], dur: 0.3, ease: EASE.inOut}, {t: 1.2, p: guard, dur: 0.5, ease: EASE.inOut}], sh, tt);
+  const ring = t > 1 ? 6 * Math.exp(-3.2 * (t - 1)) * Math.sin((t - 1) * 46) : 0; // the steel is still ringing in his hands
+  const blade: Blade = {kind: 'katana', c: gripAt(t), a: ch('prop.a') + ring - tiltOf(base)};
+  const hands = twoHand('vik', 0.95, blade);
+  const wr = wristDrag(gripAt, t, 0.03, 14);
   const pose: Pose = {
     ...base, armL: {...hands.armL, wr: -wr}, armR: {...hands.armR, wr},
-    hairSway: quiff((tt) => channel(VIK1, 'root.x', tt) * 0.2 + channel(VIK1, 'head.tilt', tt) + channel(VIK1, 'root.lean', tt), t),
-    tieSway: tie((tt) => channel(VIK1, 'root.lean', tt) + channel(VIK1, 'root.x', tt) * 0.1, t),
+    hairSway: quiff((x) => ch('head.tilt', x) + ch('root.lean', x) * 1.6 + ch('root.px', x) * 0.3, t), coatSway: tie((x) => ch('root.lean', x) + ch('root.px', x) * 0.3, t),
   };
-  return {pose, blade, x: vx + ch('root.x')};
+  return {pose, blade};
 };
 const gusS1 = (t: number, frame: number): Pose => {
   const ch = (n: string) => channel(GUS1, n, t);
+  const d = ch('dust');
   return {
-    turn: -0.45, lean: ch('root.lean'), headTilt: ch('head.tilt'), eyes: 'open', mouth: 'smirk', look: [ch('face.look'), 0.1], lid: blinkLid(frame, [0.9]),
-    armL: {target: [-34, -110], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [32, -104], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(t, 1),
-    legL: {hip: 0, knee: 0, foot: [-22, 0]}, legR: {hip: 0, knee: 0, foot: [24, 0]}, pelvis: [0, 12],
+    turn: -0.6, lean: ch('root.lean'), headTilt: ch('head.tilt'), eyes: 'open', mouth: 'smirk', look: [ch('face.look'), 0.1 + 0.5 * d], lid: blinkLid(frame, [0.45, 2.3]),
+    armL: {target: [-30, -98], hand2: 'relaxed', pole: [-0.6, 0.8]}, armR: {target: arcReach([44, -168], [66, -92], [-14, -112], d), hand2: 'relaxed', pole: [0.8, 0.6]}, breathe: breath(t, 1),
+    legL: {hip: 0, knee: 0, foot: [-24, 0]}, legR: {hip: 0, knee: 0, foot: [26, 0]}, pelvis: [0, 8],
   };
 };
 
 // ---------- S3: three sword-to-sword hits, then the disarm ----------
-// per hit: 5 f wind-up (opposite way), 5 f swing on an arc, 2 f contact held, recoil. Hips lead each swing.
-const HIT = S3.hits; // times inside the shot
-const VIK3: Key[] = [K(0, {'root.x': 0, 'root.lean': -2, 'root.py': 62, 'spine.bend': 0, 'legs.f': 110, 'legs.b': -110, 'head.tilt': 0})];
-const GUS3: Key[] = [K(0, {'root.x': 0, 'root.lean': -3, 'legs.f': -22, 'legs.b': 24})]; // Gus parries in place: only his lean and arms move
-// contact points (world, at the duel plane) and blade angles for each hit: right (high diagonal), left (low), up
-// solved from reach: Gus parries with his grip ~70 in front of his shoulder (his arms are short), the contact sits
-// 250 up his blade; Vik's grip is 235 down his own blade from it, and Vik steps in until that grip is in comfortable reach.
-const GRIP_G = 250, GRIP_V = 235;
-const HITA = [{vA: 70, gA: -40}, {vA: 115, gA: -110}, {vA: 95, gA: -80}];
-const HITC = HITA.map(({vA, gA}, i) => {
-  const gx = S3.gus.x;
-  const g: P = i === 1 ? [gx - 90, -150] : i === 2 ? [gx - 100, -172] : [gx - 95, -215]; // the low parry is held lower, away from his shoulder
-  const p: P = [g[0] + GRIP_G * Math.sin(rad(gA)), g[1] - GRIP_G * Math.cos(rad(gA))];
-  const vg: P = [p[0] - GRIP_V * Math.sin(rad(vA)), p[1] + GRIP_V * Math.cos(rad(vA))];
-  // step Vik in until that grip sits 150 in front of his chest in his own (leaning) body frame
-  const hitPose: Pose = {turn: 1.25, lean: 9, spine: 8, pelvis: [0, 66]};
-  let rx = vg[0] - 140 - S3.vik.x;
-  for (let k = 0; k < 4; k++) rx += toSpine('vik', hitPose, [vg[0] - (S3.vik.x + rx), vg[1]])[0] - 125;
-  return {p, vA, gA, rx};
+// The beat of every hit: 7 f wind-up (hips back, blade away) -> 5 f swing (hips lead, blade last) -> 2 f stuck on contact -> recoil.
+// Geometry: Gus holds a low two-handed guard in front of his belly, blade up and forward, so steel never crosses his face.
+const HIT = S3.hits;
+const VTURN = 0.95, GTURN = -0.95;
+type Duel = {g: P; gA: number; gL: number; vA: number; vL: number};
+const DUEL: Duel[] = [
+  {g: [-74, -122], gA: -36, gL: 185, vA: 96, vL: 172}, // 1 high: Vik cuts down
+  {g: [-74, -112], gA: -74, gL: 160, vA: 126, vL: 128}, // 2 low sweep
+  {g: [-74, -124], gA: -50, gL: 180, vA: 80, vL: 150}, // 3 rising: takes the sword out of his hands
+];
+const HITC = DUEL.map((d) => {
+  const p: P = [S3.gus.x + d.g[0] + Math.sin(rad(d.gA)) * d.gL, d.g[1] - Math.cos(rad(d.gA)) * d.gL];
+  return {p, grip: [p[0] - Math.sin(rad(d.vA)) * d.vL, p[1] + Math.cos(rad(d.vA)) * d.vL] as P};
 });
+const VIK3: Key[] = [K(0, {'root.lean': -4, 'spine.bend': -4, 'root.px': -10, 'root.py': 50, 'head.tilt': 3, 'prop.a': 20})];
+const GUS3: Key[] = [K(0, {'root.lean': -2, 'root.px': 0, 'prop.a': -24})];
 HIT.forEach((h, i) => {
-  const rx = HITC[i].rx;
-  VIK3.push(K(h - 10 * F, {'root.py': 78, 'root.lean': -6, 'spine.bend': -6}, EASE.out, 5 * F)); // anticipation dip
-  VIK3.push(K(h - 5 * F, {'root.x': rx, 'root.lean': 9, 'spine.bend': 8, 'root.py': 66, 'legs.f': 110 + rx}, EASE.out, 5 * F)); // hips lead, front foot steps
-  VIK3.push(K(h + 2 * F, {'root.lean': 3, 'spine.bend': 2, 'root.py': 60, 'legs.b': -110 + rx}, EASE.aosSoft, 8 * F)); // recoil + settle, back foot follows
-  GUS3.push(K(h - (6 - i) * F, {'root.lean': -6 - i * 2}, EASE.out, 5 * F));
-  GUS3.push(K(h + 2 * F, {'root.lean': -3}, EASE.aosSoft, 8 * F));
+  const d = DUEL[i];
+  const windA = [8, 40, 150][i]; // up / back over the shoulder / low behind: each cut comes from a different side
+  VIK3.push(K(h - 14 * F, {'root.lean': -4, 'spine.bend': -4, 'root.px': -12, 'root.py': [48, 58, 78][i], 'head.tilt': 5, 'prop.a': windA}, EASE.inOut, 7 * F));
+  VIK3.push(K(h - 8 * F, {'root.px': 16, 'root.py': 68}, EASE.inOut, 6 * F)); // hips first
+  VIK3.push(K(h - 7 * F, {'root.lean': 3, 'spine.bend': [5, 7, 1][i], 'head.tilt': -4, 'prop.a': d.vA}, EASE.inOut, 6 * F)); // then shoulders and blade, on the hit
+  VIK3.push(K(h + 2 * F, i < 2 ? {'root.lean': 1, 'spine.bend': 1, 'root.px': 6, 'prop.a': d.vA - 16} : {'root.lean': 2, 'spine.bend': -2, 'root.px': 14, 'root.py': 52, 'prop.a': 14, 'head.tilt': 2}, EASE.out, i < 2 ? 4 * F : 10 * F));
+  GUS3.push(K(h - 9 * F, {'prop.a': d.gA}, EASE.inOut, 8 * F));
+  GUS3.push(K(h, {'root.lean': 3 + i, 'root.px': 4 + i * 2, 'prop.a': d.gA + 11}, EASE.out, 4 * F)); // knocked back by each hit, a little more every time
+  GUS3.push(K(h + 6 * F, {'root.lean': -1, 'root.px': 0, 'prop.a': d.gA + 3}, EASE.aosSoft, 9 * F));
 });
-const vikBladeTrack = (base: Pose, t: number): {grip: P; a: number} => {
-  // wind-up opposite, swing on an arc, hold 2 f, recoil: grip keys solved from each contact point
-  const sh: P = [16, -380];
-  const keys: PK[] = [{t: 0, p: [80, -330]}];
-  const ang: Key[] = [K(0, {'prop.a': 40})];
+const vikBody3 = (x: number): Pose => ({turn: VTURN, lean: channel(VIK3, 'root.lean', x), spine: channel(VIK3, 'spine.bend', x), pelvis: [channel(VIK3, 'root.px', x), channel(VIK3, 'root.py', x)]});
+const gusBody3 = (x: number): Pose => ({turn: GTURN, lean: channel(GUS3, 'root.lean', x), pelvis: [channel(GUS3, 'root.px', x), 8]});
+// grips are authored in the ground frame and converted with the body of the SAME moment, so the two blades really meet
+const V3SH: P = [10, -330];
+const vikGrip3 = (x: number): P => {
+  const keys: PK[] = [{t: 0, p: [112, -330]}];
   HIT.forEach((h, i) => {
-    const c = HITC[i];
-    const loc: P = [c.p[0] - (S3.vik.x + channel(VIK3, 'root.x', h)), c.p[1]];
-    const sp = toSpine('vik', base, loc);
-    const a = rad(c.vA);
-    const grip: P = [sp[0] - Math.sin(a) * GRIP_V, sp[1] + Math.cos(a) * GRIP_V]; // contact near the tip: the blade never passes Gus's head
-    const wind: P = keepOut([grip[0] - 55, grip[1] - 45], sh, 140); // wind-up: up and back, away from the strike
-    if (i === 0) keys[0].p = [wind[0] - 10, wind[1] + 25]; // the guard he starts in is close to the first wind-up
-    keys.push({t: h - 12 * F, p: wind, dur: 7 * F, ease: EASE.inOut}, {t: h - 5 * F, p: grip, dur: 5 * F, ease: EASE.inOut}, {t: h + 2 * F, p: [grip[0] - 40, grip[1] + 20], dur: 8 * F, ease: EASE.inOut});
-    ang.push(K(h - 12 * F, {'prop.a': c.vA - 45}, EASE.inOut, 7 * F), K(h - 5 * F, {'prop.a': c.vA}, EASE.out, 5 * F), K(h + 2 * F, {'prop.a': c.vA - 10}, EASE.aosSoft, 8 * F));
+    const c: P = [HITC[i].grip[0] - S3.vik.x, HITC[i].grip[1]];
+    keys.push({t: h - 14 * F, p: ([[96, -408], [66, -372], [84, -214]] as P[])[i], dur: 7 * F, ease: EASE.inOut}, {t: h - 6 * F, p: c, dur: 6 * F, ease: EASE.inOut},
+      {t: h + 2 * F, p: i < 2 ? [c[0] - 14, c[1] - 14] : [112, -292], dur: i < 2 ? 4 * F : 10 * F, ease: EASE.out});
   });
-  return {grip: keepOut(arcTrack(keys, sh, t), sh, 150), a: channel(ang, 'prop.a', t)};
+  return arcTrack(keys, V3SH, x);
 };
-const gusBladeTrack = (base: Pose, t: number): {grip: P; a: number} => {
-  const sh: P = [-20, -170];
-  const keys: PK[] = [{t: 0, p: [-100, -160]}];
-  const ang: Key[] = [K(0, {'prop.a': -20})];
-  HIT.forEach((h, i) => {
-    const c = HITC[i];
-    const loc: P = [c.p[0] - (S3.gus.x + channel(GUS3, 'root.x', h)), c.p[1]];
-    const sp = toSpine('gus', base, loc);
-    const a = rad(c.gA);
-    const grip: P = [sp[0] - Math.sin(a) * GRIP_G, sp[1] + Math.cos(a) * GRIP_G];
-    const late = (6 - i) * F; // he parries a little later each time
-    keys.push({t: h - 13 * F, p: grip, dur: 12 * F, ease: EASE.inOut}, {t: h + 2 * F, p: [grip[0] + 12, grip[1] + 10], dur: 8 * F, ease: EASE.inOut});
-    ang.push(K(h - 13 * F, {'prop.a': c.gA}, EASE.inOut, 12 * F), K(h + 2 * F, {'prop.a': c.gA + 8}, EASE.aosSoft, 8 * F));
-  });
-  return {grip: keepOut(arcTrack(keys, sh, t), [0, -168], 112), a: channel(ang, 'prop.a', t)};
+const gusGrip3 = (x: number): P => {
+  const keys: PK[] = [{t: 0, p: [-64, -120]}];
+  HIT.forEach((h, i) => { const g = DUEL[i].g; keys.push({t: h - 9 * F, p: g, dur: 8 * F, ease: EASE.inOut}, {t: h, p: [g[0] + 12, g[1] + 4], dur: 4 * F, ease: EASE.out}); });
+  return arcTrack(keys, [10, -168], x);
 };
 
 // ---------- S8: Gus walks in (3 heavy steps), Vik swings weakly, Gus turns and sits on him ----------
@@ -330,78 +318,68 @@ export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}>
     </>
   );
   if (id === 'S1' || id === 'S14') {
-    cam = S1move(tt);
+    cam = S1cam;
     kick = impact(tt, [{at: 0, amp: 16}]);
-    const v = vikS1(tt, frame, S1cam);
-    const sparkK = 0.06 + tt / 0.38; // the burst is already on frame 0
+    const v = vikS1(tt, frame);
+    const sp = project(cam, S1.hit.x, S1.hit.y, 0);
     body = (
       <>
+        <Dressing t={t} />
         {nikBale(cam, NIK1, S1.nik.x, S1.nik.d)}
-        {/* Gus is nearer, but Vik is drawn over him so the edge lies on the plate's face (steel on steel) */}
-        <Cast look="knight" x={S1.gus.x} d={S1.gus.d} pose={gusS1(tt, frame)} name="gus1" />
-        <Cast look="samurai" x={v.x} d={S1V.d} pose={v.pose} blade={v.blade} name="vik1" />
+        <Cast look="knight" x={S1.gus.x} d={4} pose={gusS1(tt, frame)} name="gus1" />
+        <Cast look="samurai" x={S1.vik.x} d={0} pose={v.pose} blade={v.blade} name="vik1" />
       </>
     );
-    const sp = project(cam, 0, 0, 0);
-    void sp;
-    fg = tt >= 0 ? <Sparks x={S1.spark.sx} y={S1.spark.sy} k={sparkK} n={16} size={1.1} dir={-40} /> : null;
+    fg = tt >= 0 ? <Sparks x={sp.x} y={sp.y} k={0.06 + tt / 0.38} n={16} size={1} dir={-40} /> : null;
   } else if (id === 'S3') {
-    const vx = channel(VIK3, 'root.x', tt), gx = channel(GUS3, 'root.x', tt);
-    const vBase: Pose = {
-      turn: 1.25, headTurn: 0, lean: channel(VIK3, 'root.lean', tt), spine: channel(VIK3, 'spine.bend', tt), pelvis: [0, channel(VIK3, 'root.py', tt)],
-      eyes: 'half', lidL: 0.4, lidR: 0.4, mouth: 'grimace', browL: {tilt: -14}, browR: {tilt: -14}, look: [1, 0], lid: blinkLid(frame, [4.9 - CUTS.S3 + CUTS.S3]),
-      legL: {hip: 0, knee: 0, foot: [channel(VIK3, 'legs.b', tt) - vx, 0]}, legR: {hip: 0, knee: 0, foot: [channel(VIK3, 'legs.f', tt) - vx, 0]}, breathe: breath(tt),
+    cam = S3cam;
+    const vb = vikBody3(tt), gb = gusBody3(tt);
+    const gone = tt >= S3.gone;
+    const vBlade: Blade = {kind: 'katana', c: toSpine('vik', vb, vikGrip3(tt)), a: channel(VIK3, 'prop.a', tt) - tiltOf(vb)};
+    const vWr = wristDrag(vikGrip3, tt, 0.02, 12);
+    const vh = twoHand('vik', VTURN, vBlade);
+    const vPose: Pose = {
+      ...vb, headTilt: channel(VIK3, 'head.tilt', tt), eyes: gone ? 'half' : 'open', lidL: 0.35, lidR: 0.35, mouth: gone ? 'smirk' : 'grimace', browL: {tilt: -14}, browR: {tilt: -14}, look: [0.9, 0.3], lid: blinkLid(frame, []),
+      legL: {hip: 0, knee: 0, foot: [-86, 0]}, legR: {hip: 0, knee: 0, foot: [106, 0]}, breathe: breath(tt), armL: {...vh.armL, wr: -vWr}, armR: {...vh.armR, wr: vWr},
+      hairSway: quiff((x) => channel(VIK3, 'root.lean', x) * 1.6 + channel(VIK3, 'root.px', x) * 0.4, tt), coatSway: tie((x) => channel(VIK3, 'root.lean', x) + channel(VIK3, 'root.px', x) * 0.3, tt),
     };
-    const gBase: Pose = {
-      turn: -1.2, lean: channel(GUS3, 'root.lean', tt), pelvis: [0, 12], eyes: 'open', mouth: 'rest', look: [-0.8, 0], lid: blinkLid(frame, [Math.round((CUTS.S3 + 1.4) * FPS) / FPS]),
-      legL: {hip: 0, knee: 0, foot: [channel(GUS3, 'legs.f', tt) - gx, 0]}, legR: {hip: 0, knee: 0, foot: [channel(GUS3, 'legs.b', tt) - gx, 0]}, breathe: breath(tt, 1),
+    const gGrip = gusGrip3(Math.min(tt, S3.gone));
+    const gA = channel(GUS3, 'prop.a', Math.min(tt, S3.gone));
+    const gBlade: Blade = {kind: 'ksword', c: toSpine('gus', gb, gGrip), a: gA - tiltOf(gb)};
+    const gh = twoHand('gus', GTURN, gBlade);
+    // sword gone: both hands jump open where the hilt was, then sink; he looks at the sword flying, then at his palms
+    const openK = EASE.inOut(ramp(tt, S3.gone, S3.gone + 15 * F)), sink = EASE.inOut(ramp(tt, S3.gone + 0.5, S3.gone + 0.85));
+    const free = (side: -1 | 1): Arm => ({target: arcReach([side * 30, -168], arcReach([side * 30, -168], (side < 0 ? gh.armL : gh.armR).target!, [side < 0 ? -104 : -58, side < 0 ? -188 : -150], openK), [side < 0 ? -92 : -48, -118], sink), hand2: 'open', pole: [side * 0.2, 1]});
+    const gPose: Pose = {
+      ...gb, eyes: gone ? 'wide' : 'open', mouth: gone ? 'O' : 'rest', headTilt: gone ? 8 * openK - 12 * sink : 0, look: [-0.7, gone ? lerp(-0.8, 0.6, sink) : 0], lid: blinkLid(frame, []),
+      legL: {hip: 0, knee: 0, foot: [-24, 0]}, legR: {hip: 0, knee: 0, foot: [26, 0]}, breathe: breath(tt, 1), ...(gone ? {armL: free(-1), armR: free(1)} : gh),
     };
-    const vb = vikBladeTrack(vBase, tt);
-    const vBlade: Blade = {kind: 'katana', c: vb.grip, a: vb.a};
-    const vh = twoHand('vik', 1.25, vBlade);
-    const vwr = wristDrag((x) => vikBladeTrack(vBase, x).grip, tt, 0.03, 18);
-    const vPose: Pose = {...vBase, armL: {...vh.armL, wr: -vwr}, armR: {...vh.armR, wr: vwr}, hairSway: quiff((x) => channel(VIK3, 'root.x', x) * 0.15 + channel(VIK3, 'root.lean', x), tt), tieSway: tie((x) => channel(VIK3, 'root.lean', x) * 2, tt)};
-    const gone = S3.gone;
-    const gb = gusBladeTrack(gBase, Math.min(tt, gone));
-    const hasSword = tt < gone;
-    const gBlade: Blade | null = hasSword ? {kind: 'ksword', c: gb.grip, a: gb.a} : null;
-    // Gus's arming sword is one-handed (his arms are too short to two-hand it): near hand on the hilt, the other at his belly
-    const oneHand = (b: Blade) => ({armL: twoHand('gus', -1.2, b).armL, armR: {target: [22, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true} as Arm});
-    // on "gone" the hands fly open on arcs from where they held the hilt (6 f), no pop
-    const lastG = oneHand({kind: 'ksword', c: gusBladeTrack(gBase, gone - 0.001).grip, a: gusBladeTrack(gBase, gone - 0.001).a});
-    const openK = EASE.inOut(ramp(tt, gone, gone + 14 * F));
-        const gArms = hasSword ? oneHand(gBlade!) : {
-      armL: {target: arcReach([-16, -168], lastG.armL.target!, [-60, -235], openK), hand: 'open', hand2: 'open'} as Arm,
-      armR: {target: arcReach([16, -168], lastG.armR.target!, [34, -128], openK), hand: 'open', hand2: 'open'} as Arm};
-    const gPose: Pose = {...gBase, ...gArms, eyes: hasSword ? 'open' : 'wide', mouth: hasSword ? 'rest' : 'O'};
-    // the flying sword: from Gus's grip at "gone", up and over, 1.5 turns, sticks in the sand at x 85 %
-    const fly = ramp(tt, gone, gone + 0.7);
-    const startW = fromSpine('gus', gPose, gb.grip);
-    const start: P = [S3.gus.x + channel(GUS3, 'root.x', gone) + startW[0], startW[1]];
-    const endX = xAt(S3cam, S3.stick.fx * W, 0) + 260;
-    const sx = lerp(start[0], endX, fly), sy = lerp(start[1], -140, fly) - 260 * Math.sin(Math.PI * fly);
-    const spin = gb.a + 540 * EASE.out(fly);
-    // camera follows Vik as he drives right, then the flying sword
-    const mid = (x: number) => (S3.vik.x + channel(VIK3, 'root.x', x) + S3.gus.x + channel(GUS3, 'root.x', x)) / 2;
-    const subj = (x: number) => (x < gone ? mid(x) : lerp(mid(gone), (mid(gone) + endX) / 2, EASE.inOut(ramp(x, gone, gone + 0.7))));
-    cam = follow(S3cam, subj, {k: 40, c: 11})(tt);
-    kick = impact(tt, HIT.map((h, i) => ({at: h, amp: [10, 12, 18][i]})));
-    const hitK = HIT.map((h) => (tt - h) / 0.3);
-    const cp = HIT.map((_, i) => project(cam, HITC[i].p[0], HITC[i].p[1], 0));
+    // the flying sword: ballistic, 1.5 turns plus the rest to point-down, stuck in the sand between them, quivering
+    const fly = ramp(tt, S3.gone, S3.land);
+    const s0: P = [S3.gus.x + gusGrip3(S3.gone)[0], gusGrip3(S3.gone)[1]];
+    const a0 = channel(GUS3, 'prop.a', S3.gone);
+    const quiver = tt > S3.land ? 7 * Math.exp(-7 * (tt - S3.land)) * Math.sin((tt - S3.land) * 60) : 0;
+    // local origin = hilt; at rest the blade points down with 26 px of it in the sand
+    const mid: P = [Math.sin(rad(a0)) * 130, -Math.cos(rad(a0)) * 130];
+    const m0: P = [s0[0] + mid[0], s0[1] + mid[1]], m1: P = [S3.stickX, -(KSWORD.blade - 26) + 130];
+    const mp: P = [lerp(m0[0], m1[0], EASE.out(fly)) - 50 * Math.sin(Math.PI * fly), lerp(m0[1], m1[1], fly) - 4 * 300 * fly * (1 - fly)];
+    const rotA = lerp(a0, -540, fly) + quiver;
+    kick = impact(tt, [...HIT.map((h, i) => ({at: h, amp: [9, 11, 18][i]})), {at: S3.land, amp: 8}]);
+    const cp = HITC.map((c) => project(cam, c.p[0], c.p[1], 0));
+    const lp = project(cam, S3.stickX, 0, 0);
     body = (
       <>
-        <Prop x={-700} d={900} name="bale3"><HayBale /></Prop>
-        <Cast look="knight" x={S3.gus.x + gx} d={S3.gus.d + 20} pose={gPose} blade={gBlade} name="gus3" />
-        <Cast look="samurai" x={S3.vik.x + vx} d={S3.vik.d} pose={vPose} blade={vBlade} name="vik3" />
-        {!hasSword ? (
-          <Plane d={-10} name="flysword"><g transform={`translate(${sx} ${sy}) rotate(${spin})`}><g transform="translate(0 -150)"><Lit rimPx={2} core={8}><KnightSword /></Lit></g></g></Plane>
-        ) : null}
+        <Dressing t={t} />
+        <Cast look="knight" x={S3.gus.x} d={4} pose={gPose} blade={gone ? null : gBlade} name="gus3" />
+        <Cast look="samurai" x={S3.vik.x} d={0} pose={vPose} blade={vBlade} name="vik3" />
+        {gone ? <Plane d={-6} name="flysword"><g transform={`translate(${mp[0]} ${mp[1]}) rotate(${rotA}) translate(0 130)`}><Lit rimPx={2} core={8}><KnightSword cut={tt >= S3.land ? 26 : 0} /></Lit></g></Plane> : null}
       </>
     );
-    fg = <>{hitK.map((k, i) => <Sparks key={i} x={cp[i].x} y={cp[i].y} k={k} n={12} size={0.8 + i * 0.15} />)}{fly >= 1 ? <SandPuff x={project(cam, endX, 0, -10).x} y={project(cam, endX, 0, -10).y} k={ramp(tt, gone + 0.7, gone + 1.2)} /> : null}</>;
+    fg = <>{HIT.map((h, i) => <Sparks key={i} x={cp[i].x} y={cp[i].y} k={(tt - h + F) / 0.3} n={12} size={0.75 + i * 0.15} />)}<SandPuff x={lp.x} y={lp.y} k={ramp(tt, S3.land, S3.land + 0.45)} s={1.2} /></>;
   } else if (id === 'S8') {
     const gx = gusX8(tt);
-    cam = follow(S8cam, (x) => (gusX8(x) + S8.vik.x) / 2 - 90 * EASE.inOut(ramp(x, S8.sit - 0.3, S8.sit + 0.1)), {k: 30, c: 10})(tt); // settles on the pile so Vik's head, quiff and hand read
+    void S8cam;
+    cam = path(duo(-130, 440, {mm: 28, h: 150}), [[0.35, duo(-130, 330, {mm: 28, h: 150}), 0.8], [S8.sit - 0.5, duo(-340, 262, {mm: 28, h: 150, maxH: 420}), 0.6]])(tt); // closes in with his walk, then settles on the pile
     kick = impact(tt, [...S8.steps.map((s) => ({at: s, amp: 8})), {at: S8.sit, amp: 18}]);
     const turnK = EASE.inOut(ramp(tt, S8.turn, S8.turn + 0.3));
     const sitK = EASE.inOut(ramp(tt, S8.sit - 0.2, S8.sit));
@@ -446,7 +424,7 @@ export const Scene: React.FC<{id: ShotId; t: number; tt: number; frame: number}>
         {nikBale(cam, NIK1, -900, 1300, false)}
         <Cast look="samurai" x={S8.vik.x} d={S8.vik.d} pose={vP} blade={fold > 0.02 ? null : vBlade} name="vik8" />
         <Cast look="knight" x={gx} d={S8.gus0.d} pose={gPose} name="gus8" />
-        {fold > 0.02 ? <Prop x={S8.vik.x - 380} d={-20} name="kat8"><g transform="rotate(-84)"><Katana /></g></Prop> : null}
+        {fold > 0.02 ? <Prop x={S8.vik.x - 20} d={-60} name="kat8"><g transform="rotate(-84)"><Katana /></g></Prop> : null}
       </>
     );
     const pp = (x: number) => project(cam, x, 0, S8.gus0.d);
@@ -498,41 +476,41 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
       K(hair, {'head.tilt': -12}, EASE.aosSoft, 0.25),
     ];
     const ch = (n: string, x = t0) => channel(KS, n, x);
-    const PLANT: P = [-140, -250]; // the planted katana's grip (character-local)
+    const PX = -124; // the planted katana stands one hand's width clear of his body
+    const TURN = 0.18; // near front view: both arms are in front of the body, nothing hides behind the head
     const base: Pose = {
-      ...vikIdle, turn: 0.3, headTilt: ch('head.tilt'), shrug: ch('shrug'), pelvis: [ch('root.px'), 6], mouth: mouthOf(t, VIK_W, 'smirk'),
-      legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [60, 0]}, lid: blinkLid(frame, [CUTS.S2 + 1.3]),
+      ...vikIdle, turn: TURN, headTilt: ch('head.tilt'), shrug: ch('shrug'), pelvis: [ch('root.px'), 6], mouth: mouthOf(t, VIK_W, 'smirk'),
+      legL: {hip: 0, knee: 0, foot: [-44, 0]}, legR: {hip: 0, knee: 0, foot: [46, 0]}, lid: blinkLid(frame, [CUTS.S2 + 1.3]),
     };
-    // the spin: grip held out in front, blade turns 1½ times (up → round → tip down), then pushed down into the sand
-    const spinK = EASE.inOut(ramp(t0, 0.0, 0.42));
-    const plantK = EASE.out(ramp(t0, 0.42, 0.6));
-    const held: P = toSpine('vik', base, [-150, -300]);
-    const planted = toSpine('vik', base, PLANT);
-    const grip: P = plantK > 0 ? [lerp(held[0], planted[0], plantK), lerp(held[1], planted[1], plantK)] : held;
-    const aSpine = plantK > 0 ? 180 - (base.lean ?? 0) - (base.spine ?? 0) : 360 + 180 * spinK + 360 * spinK;
-    const blade: Blade = {kind: 'katana', c: grip, a: aSpine};
-    const hL0 = twoHand('vik', 0.3, blade).armL;
-    const hL = plantK > 0 ? hL0 : {...hL0, target: grip}; // the spin turns in his fingers around the grip
-    // the free hand: on the hip, then the sweep over the quiff (an arc around the shoulder), then back down
-    const hc = headCenter('vik');
-    const shR: P = [30, -380];
-    const sweep = arcTrack([{t: 0, p: [70, -250]}, {t: hair - 0.85, p: [200, -310], dur: 0.3, ease: EASE.inOut}, {t: hair - 0.5, p: [hc[0] + 70, hc[1] - 20], dur: 0.38, ease: EASE.inOut}, {t: hair - 0.1, p: [hc[0] - 10, hc[1] - 75], dur: 0.3, ease: EASE.inOut}, {t: hair + 0.35, p: [80, -260], dur: 0.5, ease: EASE.inOut}], shR, t0);
-    const sweepX = (x: number) => arcTrack([{t: 0, p: [70, -250]}, {t: hair - 0.85, p: [200, -310], dur: 0.3, ease: EASE.inOut}, {t: hair - 0.5, p: [hc[0] + 70, hc[1] - 20], dur: 0.38, ease: EASE.inOut}, {t: hair - 0.1, p: [hc[0] - 10, hc[1] - 75], dur: 0.3, ease: EASE.inOut}, {t: hair + 0.35, p: [80, -260], dur: 0.5, ease: EASE.inOut}], shR, x)[0];
-    const pressed = t0 > hair - 0.08 && t0 < hair + 0.15 ? 1 : 0;
+    // blade up -> swings down on his outside -> stabs into the sand on the SFX (0.55 s), quivers
+    const spinK = EASE.inOut(ramp(t0, 0.06, 0.4)), stab = EASE.inOut(ramp(t0, 0.4, 0.55));
+    const quiver = t0 > 0.55 ? 3 * Math.exp(-8 * (t0 - 0.55)) * Math.sin((t0 - 0.55) * 60) : 0;
+    const grip = toSpine('vik', base, [PX, lerp(-300, -226, stab)]);
+    const blade: Blade = {kind: 'katana', c: grip, a: lerp(8, -180, spinK) + quiver - tiltOf(base)};
+    // the wrist sits just above the middle of the handle; before the stab the handle hangs below the guard, after it points up
+    const hy = lerp(8, -62, spinK);
+    const hL: Arm = {target: [grip[0] + 9, grip[1] + hy - 14], hand2: 'grip', pole: [-0.7, -0.6]};
+    // free hand: fist on the hip -> lifts past his chest -> over the quiff from front to back -> rests on the hip again
+    const shR: P = [44, -380];
+    const sweepAt = (x: number) => arcTrack([{t: 0, p: [70, -258]}, {t: hair - 1.02, p: [166, -268], dur: 0.34, ease: EASE.inOut}, {t: hair - 0.68, p: [112, -446], dur: 0.36, ease: EASE.inOut},
+      {t: hair - 0.3, p: [44, -512], dur: 0.44, ease: EASE.inOut}, {t: hair + 0.36, p: [96, -440], dur: 0.3, ease: EASE.inOut}], shR, x);
+    const touching = sm(t0, hair - 0.14, hair + 0.02) * (1 - sm(t0, hair + 0.2, hair + 0.3));
     const pose: Pose = {
-      ...base, armL: {...hL, hand: plantK >= 1 ? 'fist' : hL.hand}, armR: {target: keepOut(sweep, shR, 90), pole: [1, 0.2], hand: 'open', hand2: 'relaxed', wr: wristDrag((x) => [sweepX(x), 0], t0, 0.04, 20)},
-      hairSway: quiff((x) => sweepX(x) * 0.12 + channel(KS, 'head.tilt', x), t0) - 18 * pressed,
+      ...base, armL: hL, armR: {target: sweepAt(t0), pole: [1, 0.9], hand2: t0 < hair - 0.95 ? 'fist' : 'relaxed', wr: wristDrag(sweepAt, t0, 0.03, 18)},
+      hairSway: quiff((x) => channel(KS, 'head.tilt', x) + 26 * sm(x, hair - 0.1, hair + 0.18) * (1 - sm(x, hair + 0.22, hair + 0.28)), t0) - 14 * touching,
+      coatSway: tie((x) => channel(KS, 'root.px', x), t0),
     };
-    const camA = frameOnX({x: 0, y: -300, d: 0}, {sx: 0.55 * W, sy: 0.55 * H, scale: 2.4}, {mm: 35, h: 380, N: 2.8, focus: 0});
-    const camB = frameOnX({x: 0, y: hc[1] + 40, d: 0}, {sx: 0.5 * W, sy: 0.42 * H, scale: 3.1}, {mm: 35, h: 420, N: 2.4, focus: 0});
-    const cam = b ? punch(camB, 1.22, hair - (CUTS.S2b - CUTS.S2) - 0.2)(tt) : camA;
-    const qp = project(cam, hc[0] + 10, hc[1] - 80, 0);
+    const camA = duo(-250, 250, {maxH: 545});
+    const camB = frameOnX({x: 0, y: -540, d: 0}, {sx: 0.5 * W, sy: 0.225 * H, scale: 2.72}, {mm: 35, h: 380, N: 2.8, focus: 0});
+    const cam = b ? punch(camB, 1.1, hair - (CUTS.S2b - CUTS.S2) - 0.05)(tt) : camA;
+    const qp = project(cam, 40, -545, 0);
+    const pp2 = project(cam, PX, 0, 0);
     return {cam, body: (
       <>
-        <Prop x={-560} d={700} name="bale2"><HayBale /></Prop>
+        <Dressing t={t} />
         <Cast look="samurai" x={0} d={0} pose={pose} blade={blade} name={b ? 'vik2b' : 'vik2'} />
       </>
-    ), fg: <>{b ? <Star x={qp.x} y={qp.y} k={(t0 - hair - 0.12) / 0.4} s={1.4} /> : null}{!b ? <SandPuff x={project(cam, -140, 0, 0).x} y={project(cam, -140, 0, 0).y} k={ramp(t0, 0.58, 1.0)} s={1.4} /> : null}</>};
+    ), fg: <>{b ? <Star x={qp.x} y={qp.y} k={(t0 - hair - 0.12) / 0.4} s={1.4} /> : null}{!b ? <SandPuff x={pp2.x} y={pp2.y} k={ramp(t0, 0.53, 0.95)} s={1.3} /> : null}</>};
   }
   if (id === 'S4') {
     // "Ha! Told you!": low close, head thrown back, katana on the shoulder, chest out; the quiff bounces on each laugh.
@@ -550,6 +528,7 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     const flip = EASE.inOut(ramp(tt, 0.55, 0.85));
     return {cam, body: (
       <>
+        <Dressing t={t} />
         {nikStage(-520, -300, 1 - flip, t)}
         <Cast look="samurai" x={0} d={0} pose={pose} blade={{kind: 'katana', c: [40, -300], a: -42}} name="vik4" />
       </>
@@ -560,46 +539,63 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     // Vik already winding up on the left. Petals drift slower.
     const he = L('he', CUTS.S5);
     const tight = frameOnX({x: 0, y: -232, d: 0}, {sx: 0.5 * W, sy: 0.42 * H, scale: 6.4}, {mm: 50, h: 230, N: 2.2, focus: 0});
-    const cam = reveal(tight, 2.4, he - 0.1, 0.7)(tt);
+    const cam = travel(tight, duo(-372, 116, {maxH: 490}), he - 0.1, 0.7)(tt); // the reveal ends on BOTH fighters, whole
     const gPose: Pose = {turn: -0.15, eyes: 'open', mouth: 'smirk', look: [-0.3 + 0.2 * sm(tt, he, he + 0.4), 0], lid: blinkLid(frame, [Math.round((CUTS.S5 + 0.6) * FPS) / FPS]), armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt), headTilt: 2 * sm(tt, he, he + 0.5)};
     const shV: P = [16, -380];
-    const wind = (x: number) => arcTrack([{t: 0, p: [110, -330]}, {t: he - 0.2, p: [70, -470], dur: 1.0, ease: EASE.inOut}], shV, x);
+    const wind = (x: number) => arcTrack([{t: 0, p: [110, -330]}, {t: he - 0.2, p: [92, -432], dur: 1.0, ease: EASE.inOut}], shV, x);
     const vGrip = wind(tt);
-    const vA = lerp(40, -40, sm(tt, he - 0.2, he + 0.8));
+    const vA = lerp(36, 8, sm(tt, he - 0.2, he + 0.8));
     const vBlade: Blade = {kind: 'katana', c: vGrip, a: vA};
-    const vPose: Pose = {...vikIdle, turn: 1.1, lean: lerp(0, -8, sm(tt, he - 0.2, he + 0.8)), mouth: 'grimace', eyes: 'half', ...twoHand('vik', 1.1, vBlade), legL: {hip: 0, knee: 0, foot: [-110, 0]}, legR: {hip: 0, knee: 0, foot: [110, 0]}, pelvis: [0, 40]};
+    const vPose: Pose = {...vikIdle, turn: 1.1, lean: lerp(0, -8, sm(tt, he - 0.2, he + 0.8)), mouth: 'grimace', eyes: 'half', ...twoHand('vik', 1.1, vBlade), legL: {hip: 0, knee: 0, foot: [-90, 0]}, legR: {hip: 0, knee: 0, foot: [100, 0]}, pelvis: [0, 40]};
     return {cam, body: (
       <>
-        <Cast look="samurai" x={-170} d={200} pose={vPose} blade={vBlade} name="vik5" />
+        <Dressing t={t} />
+        <Cast look="samurai" x={-262} d={6} pose={vPose} blade={vBlade} name="vik5" />
         <Cast look="knight" x={0} d={0} pose={gPose} name="gus5" />
       </>
     )};
   }
-  if (id === 'S6a' || id === 'S6b') {
+  if (id === 'S6a') {
+    // the same cut as the hook, played on the VO's "slash": wind-up, clang, skid, ringing hands. Gus never moves his feet.
+    const x = tt - (L('slash', CUTS.S6a) + 0.06);
+    const v = vikS1(x, frame);
+    const cam = duo(-322, 282, {mm: 28, h: 150});
+    const wob = kickAt(tt, L('slash', CUTS.S6a) + 0.06, 1);
+    const sp = project(cam, S1.hit.x, S1.hit.y, 0);
+    const g: Pose = {...gusS1(-1, frame), turn: -0.5, headTilt: 3 * wob, look: [-0.5, 0], armL: {target: [-34, -96], hand2: 'relaxed', pole: [-0.6, 0.8]}, armR: {target: [18, -92], hand2: 'relaxed', pole: [0.8, 0.6]}};
+    return {cam, body: (
+      <>
+        <Dressing t={t} />
+        <Cast look="knight" x={S1.gus.x} d={4} pose={g} name="gus6" />
+        <Cast look="samurai" x={S1.vik.x} d={0} pose={v.pose} blade={v.blade} name="vik6" />
+      </>
+    ), fg: x >= 0 ? <g transform={impact(x, [{at: 0, amp: 12}])}><Sparks x={sp.x} y={sp.y} k={0.06 + x / 0.38} n={14} /></g> : null};
+  }
+  if (id === 'S6b') {
     // S6a: diagonal slash onto the plate, sparks, the blade skids off DOWN; Gus doesn't move, only his beard wobbles.
     // S6b: reverse angle over Gus's shoulder, Vik 20 % closer: horizontal slash, the blade skids round the belly plate
     // and drags Vik past him in a stumble; he ends with wide eyes. Camera follows the stumble.
-    const b = id === 'S6b';
+    const b = true as boolean;
     const tc = b ? L('slashes', CUTS.S6b) + 0.06 : L('slash', CUTS.S6a) + 0.06;
     const shV: P = [16, -380];
     const keys: PK[] = b
-      ? [{t: 0, p: [70, -300]}, {t: tc - 0.62, p: [-30, -300], dur: 0.3, ease: EASE.inOut}, {t: tc - 12 * F, p: [120, -230], dur: 12 * F, ease: EASE.inOut}, {t: tc + 2 * F, p: [150, -250], dur: 0.35, ease: EASE.inOut}, {t: tc + 0.6, p: [120, -260], dur: 0.4, ease: EASE.inOut}]
+      ? [{t: 0, p: [70, -300]}, {t: tc - 0.62, p: [-30, -300], dur: 0.3, ease: EASE.inOut}, {t: tc - 12 * F, p: [120, -230], dur: 12 * F, ease: EASE.inOut}, {t: tc + 2 * F, p: [138, -240], dur: 0.56, ease: EASE.inOut}, {t: tc + 0.6, p: [120, -260], dur: 0.4, ease: EASE.inOut}]
       : [{t: 0, p: [100, -320]}, {t: tc - 0.6, p: [40, -440], dur: 0.3, ease: EASE.inOut}, {t: tc - 9 * F, p: [120, -330], dur: 9 * F, ease: EASE.inOut}, {t: tc + 2 * F, p: [110, -280], dur: 8 * F, ease: EASE.inOut}, {t: tc + 0.6, p: [110, -320], dur: 0.45, ease: EASE.inOut}];
     const angK: Key[] = b
-      ? [K(0, {a: 60}), K(tc - 0.62, {a: 250}, EASE.inOut, 0.3), K(tc - 12 * F, {a: 124}, EASE.inOut, 12 * F), K(tc + 2 * F, {a: 150}, EASE.inOut, 0.35), K(tc + 0.6, {a: 165}, EASE.inOut, 0.4)]
+      ? [K(0, {a: 60}), K(tc - 0.62, {a: 250}, EASE.inOut, 0.3), K(tc - 12 * F, {a: 98}, EASE.inOut, 12 * F), K(tc + 2 * F, {a: 122}, EASE.inOut, 0.56), K(tc + 0.6, {a: 138}, EASE.inOut, 0.4)]
       : [K(0, {a: 40}), K(tc - 0.6, {a: -20}, EASE.inOut, 0.3), K(tc - 9 * F, {a: 140}, EASE.inOut, 9 * F), K(tc + 2 * F, {a: 196}, EASE.inOut, 8 * F), K(tc + 0.6, {a: 335}, EASE.inOut, 0.45)];
     const grip = keepOut(arcTrack(keys, shV, tt), shV, 110);
     const vBlade: Blade = {kind: 'katana', c: grip, a: channel(angK, 'a', tt)};
     const BK: Key[] = b
-      ? [K(0, {x: 0, lean: 0}), K(tc - 6 * F, {x: 20, lean: 8}, EASE.out, 6 * F), K(tc + 2 * F, {x: 230, lean: 16}, EASE.inOut, 0.5), K(tc + 0.55, {x: 260, lean: 4}, EASE.aosSoft, 0.4)]
+      ? [K(0, {x: 0, lean: 0}), K(tc - 6 * F, {x: 20, lean: 8}, EASE.out, 6 * F), K(tc + 2 * F, {x: 92, lean: 15}, EASE.inOut, 0.5), K(tc + 0.55, {x: 100, lean: 5}, EASE.aosSoft, 0.4)]
       : [K(0, {x: 0, lean: 0}), K(tc - 9 * F, {x: 15, lean: 6}, EASE.out, 9 * F), K(tc + 2 * F, {x: 25, lean: 8}, EASE.aosSoft, 8 * F), K(tc + 0.6, {x: 18, lean: 3}, EASE.aosSoft, 0.4)];
     const vx = channel(BK, 'x', tt);
     const stumble = b ? sm(tt, tc, tc + 0.5) : 0;
-    const vx0 = b ? -340 : -320;
+    const vx0 = b ? -300 : -320;
     const vPose: Pose = {
       ...vikIdle, turn: 1.2, lean: channel(BK, 'lean', tt), spine: 8, eyes: b && tt > tc + 0.3 ? 'wide' : 'half', mouth: b && tt > tc ? 'O' : 'grimace', ...twoHand('vik', 1.2, vBlade),
-      legL: {hip: 0, knee: 0, foot: [-55 + (b ? 260 * sm(tt, tc + 0.1, tc + 0.45) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc + 0.1, tc + 0.45) : 0))]},
-      legR: {hip: 0, knee: 0, foot: [85 + (b ? 200 * sm(tt, tc - 0.05, tc + 0.3) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc - 0.05, tc + 0.3) : 0))]},
+      legL: {hip: 0, knee: 0, foot: [-55 + (b ? 100 * sm(tt, tc + 0.1, tc + 0.45) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc + 0.1, tc + 0.45) : 0))]},
+      legR: {hip: 0, knee: 0, foot: [85 + (b ? 84 * sm(tt, tc - 0.05, tc + 0.3) : 0) - vx, -30 * Math.sin(Math.PI * (b ? ramp(tt, tc - 0.05, tc + 0.3) : 0))]},
       pelvis: [0, 24 + 10 * stumble], browL: b && tt > tc + 0.3 ? {lift: 0.3, tilt: 10} : vikIdle.browL, browR: b && tt > tc + 0.3 ? {lift: 0.3, tilt: 10} : vikIdle.browR,
       hairSway: quiff((x) => channel(BK, 'x', x) * 0.15 + channel(BK, 'lean', x), tt),
     };
@@ -607,13 +603,14 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     const gPose: Pose = {turn: b ? -1.6 : -1.2, eyes: 'open', mouth: 'smirk', look: [-0.6, 0], headTilt: 3 * wob, headNod: 2 * wob, armL: {target: [-30, -112], hand: 'fist', hand2: 'relaxed', elbowDown: true}, armR: {target: [28, -106], hand: 'fist', hand2: 'relaxed', elbowDown: true}, breathe: breath(tt), pelvis: [0, 12], legL: {hip: 0, knee: 0, foot: [-22, 0]}, legR: {hip: 0, knee: 0, foot: [24, 0]}};
     const camA = frameOnX({x: -60, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.55 * H, scale: 1.7}, {mm: 35, h: 300, N: 3.2, focus: 0});
     const camB0 = frameOnX({x: -120, y: -300, d: 0}, {sx: 0.42 * W, sy: 0.5 * H, scale: 2.2}, {mm: 35, h: 280, N: 2.8, focus: 0});
-    const cam = b ? follow(camB0, (x) => 0.55 * channel(BK, 'x', x) - 0, {k: 30, c: 10})(tt) : camA;
+    void camB0;
+    const cam = b ? follow(duo(-400, 130, {maxH: 500}), (x) => 0.4 * channel(BK, 'x', x), {k: 30, c: 10})(tt) : camA;
     const kickS = impact(tt, [{at: tc, amp: b ? 9 : 12}]);
-    const sp = b ? project(cam, -20, -70, -150) : project(cam, 20, -140, 0);
+    const sp = b ? project(cam, -18, -100, 0) : project(cam, 20, -140, 0);
     return {cam, body: (
       <>
-        <Cast look="samurai" x={vx0 + vx} d={b ? 120 : 0} pose={vPose} blade={vBlade} name="vik6" />
-        <Cast look="knight" x={b ? 40 : 120} d={b ? -150 : 0} pose={gPose} name="gus6" />
+        <Cast look="samurai" x={vx0 + vx} d={b ? 6 : 0} pose={vPose} blade={vBlade} name="vik6" />
+        <Cast look="knight" x={b ? 50 : 120} d={b ? 0 : 0} pose={gPose} name="gus6" />
       </>
     ), fg: <g transform={kickS}><Sparks x={sp.x} y={sp.y} k={(tt - tc) / (b ? 0.3 : 0.38)} n={b ? 9 : 14} size={b ? 0.8 : 1} /></g>};
   }
@@ -631,15 +628,8 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     const pts = Array.from({length: N}, (_, i) => project(cam, ...curve((i / (N - 1)) * u), -10));
     const tp = project(cam, tip[0], tip[1], -10);
     const ang = Math.atan2(curve(Math.min(1, u + 0.02))[1] - tip[1], curve(Math.min(1, u + 0.02))[0] - tip[0]) * 180 / Math.PI;
-    const refl = project(cam, lerp(60, -40, u), -120, -5);
     return {cam, body: <Cast look="knight" x={0} d={0} pose={gPose} name="gus7" />, fg: (
       <g>
-        <g opacity={0.18} style={{mixBlendMode: 'multiply'}} transform={`translate(${refl.x} ${refl.y}) scale(0.7 1.5)`}>
-          <ellipse cx={0} cy={0} rx={90} ry={95} fill="#8A5A3C" />
-          <path d="M -95 -20 Q -80 -120 20 -125 Q 110 -110 70 -40 Q 10 -95 -95 -20 Z" fill="#232046" />
-          <ellipse cx={-30} cy={10} rx={14} ry={20} fill="#FFFFFF" /><ellipse cx={30} cy={10} rx={14} ry={20} fill="#FFFFFF" />
-          <path d="M -30 60 Q 0 45 30 60" stroke="#3A1E1A" strokeWidth={8} fill="none" />
-        </g>
         {u > 0.02 ? <path d={`M ${pts.map((p) => `${p.x} ${p.y}`).join(' L ')}`} stroke="#8C96A3" strokeWidth={3} fill="none" opacity={0.8} /> : null}
         {u > 0.02 ? <path d={`M ${pts.slice(-8).map((p) => `${p.x} ${p.y}`).join(' L ')}`} stroke="#FFE6A0" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} style={{mixBlendMode: 'screen'}} /> : null}
         {u > 0.02 && u < 0.99 ? <Sparks x={tp.x} y={tp.y} k={0.25 + 0.2 * ((frame % 4) / 4)} n={10} size={0.7} dir={ang + 180} /> : null}
@@ -682,7 +672,7 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     const smart = L('smarter', CUTS.S10);
     const browK = EASE.out(ramp(tt, 0.05, 0.32));
     const lookK = sm(tt, smart - 0.15, smart + 0.1);
-    const camA = frameOnX({x: 0, y: -60, d: 0}, {sx: 0.55 * W, sy: 0.55 * H, scale: 4.4}, {mm: 50, h: 80, N: 2.0, focus: 0});
+    const camA = frameOnX({x: 0, y: -60, d: 0}, {sx: 0.62 * W, sy: 0.5 * H, scale: 4.3}, {mm: 50, h: 80, N: 2.0, focus: 0});
     const camP = {...camA, D: camA.D / 1.08};
     const camB = frameOnX({x: 420, y: -110, d: 200}, {sx: 0.5 * W, sy: 0.5 * H, scale: 3.4}, {mm: 50, h: 80, N: 2.0, focus: 0});
     const cam = travel(travel(camA, camP, 0.4, 1.6)(tt), camB, smart, 0.6)(tt);
@@ -700,7 +690,7 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
     // tight on the falling cloth, reveal 1.8×: the cloth drops off the middle stand (a European breastplate with samurai
     // shoulder guards and skirt plates); Vik steps in front of it, delighted, holding Gus's breastplate to his chest.
     const tight = frameOnX({x: 0, y: -330, d: 400}, {sx: 0.5 * W, sy: 0.45 * H, scale: 2.2}, {mm: 28, h: 360, N: 4, focus: 0});
-    const cam = reveal(tight, 1.76, 0.45, 0.7)(tt);
+    const cam = travel(tight, {...tight, cx: -70, D: tight.D * 1.8}, 0.45, 0.7)(tt);
     const drop = EASE.inOut(ramp(tt, 0.05, 0.45));
     const stepK = sm(tt, 0.7, 1.25);
     const vx = lerp(-480, -150, stepK);
@@ -727,7 +717,7 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
   if (id === 'S12') {
     // Vik crammed into Gus's short, wide armour: arms stuck out, helmet jammed low. He tries one step and only his feet
     // move; a rivet pops off. Camera locked: the joke is the stillness.
-    const cam = frameOnX({x: 0, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.5 * H, scale: 2.9}, {mm: 35, h: 300, N: 3.2, focus: 0});
+    const cam = frameOnX({x: 0, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.46 * H, scale: 1.84}, {mm: 35, h: 300, N: 3.2, focus: 0});
     const stepK = ramp(tt, 0.55, 0.95);
     const rivetAt = 1.05;
     const rk = Math.max(0, tt - rivetAt);
@@ -737,7 +727,7 @@ const staged = (id: ShotId, tt: number, frame: number): {cam: Cam3; body: React.
       legL: {hip: 0, knee: 0, foot: [-40, 0]}, legR: {hip: 0, knee: 0, foot: [40 + 26 * EASE.inOut(stepK), -22 * Math.sin(Math.PI * stepK)]}, breathe: breath(tt), lid: blinkLid(frame, [Math.round((CUTS.S12 + 1.5) * FPS) / FPS]),
     };
     const rv = project(cam, 60 + 200 * rk, -430 - 520 * rk + 1300 * rk * rk, 0);
-    return {cam, body: <Cast look="vik-in-plate" x={0} d={0} pose={vPose} tight={1} name="vik12" />, fg: tt > rivetAt && rk < 0.8 ? <circle cx={rv.x} cy={rv.y} r={12} fill="#DCE3EA" stroke="#6E7884" strokeWidth={3} /> : null};
+    return {cam, body: <><Dressing t={t} /><Cast look="vik-in-plate" x={0} d={0} pose={vPose} tight={1} name="vik12" /></>, fg: tt > rivetAt && rk < 0.8 ? <circle cx={rv.x} cy={rv.y} r={12} fill="#DCE3EA" stroke="#6E7884" strokeWidth={3} /> : null};
   }
   if (id === 'S13') {
     // Gus (in his shawl) has climbed onto the hay bale; Vik bows stiffly, Gus lifts the helmet off: the quiff is pressed
@@ -809,7 +799,7 @@ const Card: React.FC<{t: number; at: number; until: number; label?: string; word
 };
 
 // captions at 78 % (74–82 % band), clear of faces in every shot of this Short
-const captionY = () => 0.78;
+const captionY = () => FRAME.caption;
 export const Sam14: React.FC = () => {
   useFontsReady();
   const f = useCurrentFrame();

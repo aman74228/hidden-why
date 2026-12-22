@@ -520,7 +520,8 @@ export const handPos = (who: Who, pose: Pose, side: -1 | 1): P => {
 // `mid`: drawn in body space between the torso/head and the front arms (a prop held against the chest).
 // `shawl` (opt-in, Gus only): the model-sheet outfit, a cream shawl with saffron border over a brown robe and tan
 // sleeves that are the arm segments themselves. Default off = the look the ancient strand's renders were approved with.
-export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode; rig?: 'v1' | 'v2'; vest?: React.ReactNode; over?: React.ReactNode}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear, rig = 'v1', vest, over}) => {
+export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: React.ReactNode; holdL?: React.ReactNode; mid?: React.ReactNode; shawl?: boolean; cuff?: number; headwear?: React.ReactNode; rig?: 'v1' | 'v2'; vest?: React.ReactNode; over?: React.ReactNode; torsoC?: string}> = ({who, pose, shadow = true, holdR, holdL, mid, shawl = false, cuff = 1, headwear, rig = 'v1', vest, over, torsoC}) => {
+  // `torsoC` (opt-in, Vik): body colour under a `vest`, so no jacket shows round the armour. Default = his blazer.
   // `vest` (opt-in): body (spine) space, drawn over the torso and under the head, e.g. a breastplate under a beard.
   // `over` (opt-in): body (spine) space, drawn after the near arms, e.g. armour parented to the arm bones. Default none.
   // `headwear` (opt-in): drawn in head space after the head (origin = head centre), e.g. Short #12's UFO cap. Default none.
@@ -668,7 +669,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
   } else if (who === 'vik') {
     torso = (
       <g>
-        <Shape d={torsoD} c={pal.blazer} />
+        <Shape d={torsoD} c={torsoC ?? pal.blazer} />
         {showFront ? (
           <g>
             <path d={`M ${ox - 26} ${top} L ${ox} ${top + 92} L ${ox + 26} ${top} Z`} fill={pal.shirt} />

@@ -31,21 +31,24 @@ export const CUTS = {
 export const END14 = Math.round((TE('wins', 2) + 0.25) * FPS) / FPS;
 export const FRAMES14 = Math.round(END14 * FPS);
 
-// ---------- S1 / S14: 28 mm, knee height. Frame 0 = contact: the katana edge on Gus's breastplate, spark at x 55 % y 48 %.
-// Gus right (48 % tall) slightly nearer; Vik left (68 % tall, full lunge); Nik on the hay bale behind, between them.
-export const S1 = {gus: {x: 0, d: -95, sGus: 2.97}, vik: {d: 0, fx: 0.14, s: 2.2}, nik: {x: -120, d: 1250}, spark: {sx: 0.55 * W, sy: 0.48 * H}};
-export const S1cam = L(frameOn({x: S1.gus.x, y: -120, d: S1.gus.d}, {sx: 0.76 * W, sy: 0.41 * H, scale: S1.gus.sGus}, {mm: 28, h: 170, N: 5.6, focus: 0}));
-const S1Vd = dAt(S1cam, S1.vik.s);
-export const S1V = {x: xAt(S1cam, S1.vik.fx * W, S1Vd), d: S1Vd};
-// impact at 0 (16 px), then travel 12 % toward Vik as he recoils (0.14 → 0.74 s). S14 (negative t) starts on that
-// wider framing and travels back onto the contact framing, landing 2 frames before the hit (it rides the swing in), so the loop cut is invisible.
-const S1wide = {...S1cam, cx: S1cam.cx - (0.2 * W) / scaleAt(S1cam, 0)};
-export const S1move = path(S1wide, [[-0.27, S1cam, 0.22], [0.14, S1wide, 0.6]]);
+// ---------- FRAME: the layout every shot uses (fractions of 1080x1920) ----------
+//   title card 0.08-0.16 | heads, hair, helmets never above 0.20 | feet on 0.70 | caption 0.78 | below 0.84 = app buttons
+//   faces, hands and hilts stay inside x 0.05-0.95 (a blade tip may cross the edge only while it is swinging)
+export const FRAME = {cardY: 0.12, headTop: 0.2, feet: 0.7, caption: 0.78, side: 0.05};
+// frame a duel: world x0..x1 is everything that must be seen (feet to feet, elbows, hilts); feet land on FRAME.feet
+export const duo = (x0: number, x1: number, o: {mm?: number; h?: number; maxH?: number; feet?: number} = {}): Cam3 => {
+  const fit = ((1 - 2 * FRAME.side) * W) / (x1 - x0);
+  const tall = (((o.feet ?? FRAME.feet) - FRAME.headTop) * H) / (o.maxH ?? 540);
+  return L(frameOn({x: (x0 + x1) / 2, y: 0, d: 0}, {sx: W / 2, sy: (o.feet ?? FRAME.feet) * H, scale: Math.min(fit, tall)}, {mm: o.mm ?? 35, h: o.h ?? 300, N: 4, focus: 0}));
+};
 
-// ---------- S3: 35 mm, waist height, side on. Three sword-to-sword hits (right, left, up), one every ~0.6 s; on "gone"
-// the knight's sword flips out, spins 1.5 turns and sticks in the sand at x 85 %.
-export const S3 = {vik: {x: -350, d: 0}, gus: {x: 280, d: 0}, hits: [0.55, 1.15, 1.75], gone: 2.25, stick: {fx: 0.85}};
-export const S3cam = L(frameOn({x: -95, y: -260, d: 0}, {sx: 0.5 * W, sy: 0.55 * H, scale: 1.2}, {mm: 35, h: 330, N: 4, focus: 0}));
+// ---------- S1 / S14: frame 0 = contact, the katana on Gus's plate. Both fighters whole, title above them. ----------
+export const S1 = {gus: {x: 185}, vik: {x: -205}, nik: {x: 30, d: 1150}, hit: {x: 185 - 60, y: -132, a: 122, len: 205}};
+export const S1cam = duo(-336, 284);
+
+// ---------- S3: three sword-to-sword hits; the third flicks the knight's sword up; it lands point-down between them. ----------
+export const S3 = {vik: {x: -262}, gus: {x: 222}, hits: [0.55, 1.15, 1.75], gone: 1.8, land: 2.62, stickX: 10};
+export const S3cam = duo(-388, 320);
 
 // ---------- S8: 28 mm, LOW. Gus walks in from the right (3 heavy steps), Vik swings weakly, Gus turns and sits on him.
 export const S8 = {vik: {x: 0, d: 0}, gus0: {x: 355, d: 40}, step: 50, sitX: -25, steps: [0.2, 0.55, 0.9], swing: 1.05, turn: 1.25, sit: T('sits') - (T('then') - 0.1) + 0.03};
@@ -58,6 +61,6 @@ export const shotAt = (t: number): ShotId => {
   for (const s of SHOT_IDS) if (t >= CUTS[s]) id = s;
   return id;
 };
-export {follow, impact, punch, reveal, travel};
+export {follow, impact, path, punch, reveal, travel};
 // framing helper with the house look (DOF / haze / bg dim)
 export const frameOnX = (p: Parameters<typeof frameOn>[0], at: Parameters<typeof frameOn>[1], lens: Parameters<typeof frameOn>[2]): Cam3 => L(frameOn(p, at, lens));

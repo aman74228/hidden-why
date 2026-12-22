@@ -1,13 +1,13 @@
 # "What if…" strand: handoff and rules (Dec 6 2026, updated Dec 7)
 
-**Dec 22 2026: `claude/DIRECTOR.md` (repo: `.claude/skills/vvg-director/SKILL.md`) is now the standard for story, hooks, word count, acting, hands and camera. Where this file disagrees, DIRECTOR.md wins.** Style, voice, audio and workflow rules below still apply.
+**Dec 22 2026: `claude/DIRECTOR.md` (repo: `.claude/skills/vvg-director/SKILL.md`) is now the standard for story, hooks, word count, acting, hands and camera. Where this file disagrees, DIRECTOR.md wins.** **Format since Dec 22 (evening): one narrator tells one tale, characters never speak, Vik / Gus / Nik are named in every story, 200-235 words, 75-95 s.** Style, voice, audio and workflow rules below still apply.
 
 Read this with CLAUDE.md and LESSONS.md §12 before any "What if" Short. The "What if" strand restarted on Dec 6 2026 in its own chat and Claude Code session. The ancient-engineering strand (flat geo, Brief #10 copper drill) continues separately on branch `claude/loving-meitner-r6ki6t`; don't touch its files.
 
 ## Channel and cast
 - Channel: **Vik vs Gus** (renamed from Hidden Why, Nov 29 2026). English, global audience, 9:16 Shorts.
 - **Nik** asks the question (small kid, orange kurta, cowlick). **Vik** bets and always loses, never celebrates after the turn (tall, teal suit, red tie, smug). **Gus** never explains, only shows the answer in the world (short, round, white beard, round glasses; **cream shawl with saffron border over a brown robe, tan sleeves**, per CHARACTERS.md and sheet.png; never the brown apron).
-- Format: Nik's question → Vik's bet with a stake on screen → Gus demonstrates in the world → Vik loses → loop line back to the question.
+- Old format (until #13): Nik's question → Vik's bet → Gus demonstrates → Vik loses → loop. **New format: see DIRECTOR.md Part 1.**
 
 ## Style: flat geo v3, exactly as in the Short #8 v3 rebuild
 - **Peg-doll was rejected on Dec 6 2026.** Don't use src/pegdoll.
@@ -57,9 +57,9 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 
 ## Retention rules (all Shorts, from Dec 6 analytics; LESSONS §12)
 - Engaged views were 37–59% (target 70%+); viewers leave at 6–15 s.
-- **Word budget 75–90 words, 30–36 s** (since Dec 22; was 110–115). Charlie on eleven_v4 reads ~143–150 wpm.
-- Frame 1 = the strange thing already in motion; hook question ≤6 words, on screen from 0 s, same words as the VO. No cast intro, title card, establishing shot or fade-in.
-- Bet / first guess by 5 s (stake on screen); the next line is under 10 words; the first attempt is on screen by 8 s.
+- **Word budget 200–235 words, 75–95 s** (storyteller format, since Dec 22). Charlie on eleven_v4 reads ~143–150 wpm.
+- Frame 1 = the strange thing already in motion; a short hook card on screen from 0 s. No cast intro, title card, establishing shot or fade-in.
+- The strange act is on screen from frame 0 and its result stays hidden until the test scene.
 - Numbers, dates and sizes only on on-screen cards. No pause over 0.5 s; no mid-video music dip.
 - Loop: the last line leads back into the hook; the last shot matches shot 1; no end card, no fade-out.
 - Upload: title contains the searchable noun; #shorts + 1–2 topic hashtags; one-line description ending "Voice: elevenlabs.io" while on the free plan.
@@ -70,7 +70,7 @@ Before sending any stills, previews or renders, Claude Code checks each frame ag
 - Free plan = non-commercial use with attribution. Before monetizing, Starter (~$5/mo) and re-render kept VOs.
 - On any 401/402/403/"unusual activity" error: stop immediately, no retries.
 - Takes vary ±0.5 s per re-render; don't chase length with repeated re-takes. Keep earlier takes and assemble the best blocks.
-- Script to render: `scripts/vo_blocks.py` (blocks file per Short, assembles with 0.25–0.4 s gaps).
+- Storyteller format: send the whole script as ONE request so the voice flows. `scripts/vo_blocks.py` is only for old multi-voice Shorts.
 
 ## Audio (since Dec 9 2026)
 - **Own music per Short**, matched to its mood (playful, suspense, wonder…), never reused back to back. Source: Openverse. **CC0 or CC BY** allowed for music (no NC, no ND, no SA); CC BY needs a credit line in the description and an entry in public/sfx/credits.json.

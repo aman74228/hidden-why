@@ -1,55 +1,61 @@
 ---
 name: vvg-director
-description: Story, hook, acting, arm/hand and camera standard for every Vik vs Gus Short. Read before writing a brief or script, posing a character, planning a camera move, or running self-QA. Wins over WHATIF.md, briefs and any installed skill where they conflict.
+description: Storyteller format, constant cast, acting, arm/hand and camera standard for every Vik vs Gus Short. Read before writing a brief or script, posing a character, planning a camera move, or running self-QA. Wins over WHATIF.md, briefs and any installed skill where they conflict.
 ---
 
 # Vik vs Gus: director's standard (Dec 22 2026)
 
-## Why this exists (our own numbers)
-- **Early leak.** Pyramids lost 27% of the viewers it had at 3 s by 11 s; Iron Pillar lost 26%. That is where we explained the bet and began the lesson.
-- **Late cliff.** Pyramids lost 30% of its remaining viewers between 34 s and 38 s. On screen: a 4.3 s static logbook shot, a small Gus facing away, then a second proof. The argument was already won, so there was nothing left to wait for.
-- **Pattern to break:** our scripts were a list of facts ("and then, and then"). A viewer stays for an unanswered question, not for one more proof.
+## Why this exists
+- **Early leak.** Pyramids lost 27% of the viewers it had at 3 s by 11 s; Iron Pillar lost 26%.
+- **Late cliff.** Pyramids lost 30% of its remaining viewers between 34 s and 38 s, on a still shot after the argument was already won.
+- **Dec 22, #14 first cut:** 14 separate lines, 3 voices, 15 cuts in 38 s. Aman: "every line is a cut", nothing is explained, no flow. The reference he likes ("He Poured Ants on His Orange Trees") has one narrator, ~274 words in 76 s, no pauses, about 6 hard cuts, one hero, and explains why.
 
-# PART 1: STORY
+# PART 1: STORY (storyteller format, since Dec 22 2026; replaces the 75-90 word, one-contest format)
 
-## The shape: one contest, one question, one twist
-One Short = one physical contest whose result stays unknown until the last 5 seconds. Facts only enter as the reason the contest changes.
+**Every Short is one tale told by one storyteller, like a Panchatantra story.** Characters never speak. They act, silently and clearly.
 
-| Beat | Time | Job |
+## The cast is constant in every tale
+- **Vik**: the hero. Proud, stubborn, sure of himself. He wants something, gets laughed at, learns.
+- **Gus**: the calm one who already has the answer (a stranger, a craftsman, a neighbour). He never explains.
+- **Nik**: the small boy with one little action that matters.
+- They change jobs and costumes, never faces, builds or natures. The narrator names each one when he first appears, with a job: "a samurai named Vik", "a stranger named Gus", "little Nik, the smith's boy".
+
+## Shape (75-95 s, 200-235 words)
+| Beat | About | Job |
 |---|---|---|
-| 1. Hook | 0-2 s | The contest is ALREADY happening, big and moving. Question ≤8 words. |
-| 2. Stake | 2-5 s | Vik picks the popular side and risks something he would hate to lose. |
-| 3. First blow | 5-9 s | Vik's side visibly WINS. This is the head fake: the viewer thinks they know the answer. |
-| 4. Turn | 9-16 s | "But…" Gus changes ONE thing. Do not say why yet. |
-| 5. Squeeze | 16-24 s | The result starts to swing. One line gives the reason, on the moment it shows. |
-| 6. Twist | 24-30 s | A result nobody bet on, but fair. |
-| 7. Payoff + loop | 30-35 s | Vik loses the stake in a visual joke; the last line re-opens the question. |
+| 1. Strange act | 0-10 s | The hero does something that looks mad. The viewer asks "why?" Hide the result. |
+| 2. "You see…" | 10-25 s | Go back: who he is, what he wants, what arrives to upset it. |
+| 3. Failure | 25-33 s | He tries his way and loses, funny and visible. |
+| 4. He sees why | 33-47 s | The real explanation, shown with objects in his hands. |
+| 5. He changes | 47-55 s | It costs him something, and people laugh at him. |
+| 6. The test | 55-70 s | The opening scene again, now understood. This time we see the result. |
+| 7. The truth | 70-84 s | What real people did, and why it worked. |
+| 8. Echo | 84-95 s | Those who laughed now do the same mad act. The last words repeat the first line's words, so it loops. |
 
 ## Script rules
-- **75-90 words, 30-36 s.** (Was 110-115.) Average 6-8 words a line, never over 12. Mix 3-word and 10-word lines.
-- Join every beat with **but** or **therefore**. If only "and then" fits, cut the beat.
-- **Always one open question.** Open the next one before closing the last. Write the open question beside every line in the brief; a line with none is cut.
-- **One fact that matters, one number at most.** Extra proof goes in the pinned comment.
-- After the answer is clear, the Short has 5 s to end. No second proof.
-- Give the reason after the viewer sees the effect, never before.
-- Debate topics: finish on something people can still argue about.
-- Never tease what the video does not deliver. Never invent a fact for drama.
+- Read it aloud as one breath of story. Sentences link with **so, but, until, then, because**. If two sentences can swap places, the story is broken.
+- Plain words a ten-year-old knows. Long and short sentences mixed. No slogans, no lists of facts, no jokes that stop the story.
+- Every event causes the next. Every object that matters is seen before it is needed.
+- Explain **why** once, properly, with one everyday comparison.
+- Invented people are fine, but the turning point and the "truth" beat must be real, with a source. The narrator marks the real part ("Real samurai armour was…").
+- Something must be at risk until beat 6, and it must cost the hero something.
 
-## Hook rules
-- Write 8 hooks in at least 3 types, choose 1: impossible sight / head-to-head / "you believe X" / result first / something about to break.
-- Muted test: from frame 1 alone, a stranger can say who is fighting what.
-- Frame 1 subject ≥35% of frame height and mid-action. No establishing shot, no character standing and talking.
-- The on-screen question uses the same words as the voice.
+## Story gate (all must pass before the VO is made)
+1. Say the story in three sentences. Does each one cause the next?
+2. After the first sentence, is there one question everyone would ask? Is it answered only in beat 6?
+3. Could someone who has watched explain the "why" to a friend?
+4. Does the last sentence echo the first?
+5. Muted: can you follow who wants what?
 
-## Voice rules
-Direct pace AND tone per line in the brief: fast on chaos, a short stop before the turn, low and slow on the twist. Two neighbouring lines never share the same tag. No drag, no gap over 0.5 s.
+## Voice
+One continuous take for the whole script, never line by line. Warm storyteller, amused, close to the mic, moving forward all the time. No gap over 0.25 s except one held beat after the test. Never stretched or sped up.
 
-## Script gate (all must pass before the VO is made)
-1. Can the ending be guessed at 10 s? If yes, rewrite the twist.
-2. Delete any line: does the story still work? Then leave it out.
-3. Is something at risk on screen in every shot?
-4. Read aloud: does the rhythm change at least 4 times?
-5. No two shots in a row share size, side and energy.
+## Scenes, not shots
+- **7-9 scenes for the whole Short, at most 8 hard cuts.** A scene lasts 6-14 s and covers a whole paragraph.
+- Inside a scene the camera travels and people keep acting. Something new enters, turns or changes every 2-3 s, without a cut.
+- **Never cut because a new sentence starts.** Move between places by a hand-over: smoke, a door, a flame that becomes another flame, following someone out of one place into the next, a shape that matches.
+- Start each picture 3-5 frames BEFORE its words, so the eye leads the ear.
+- Every noun and verb the narrator says is on screen at that moment.
 
 # PART 2: ACTING AND PHYSICS
 
@@ -91,17 +97,39 @@ Our last Shorts used a 3-8% push-in on nearly every shot, which reads as a still
 | hard cut | new idea | cut on the action, not after it |
 
 - Move = hold → move → hold. The action finishes inside a hold.
-- At least 4 of these moves per Short and at least 3 different kinds. Slow push-in: once at most.
+- At least 3 different kinds of move per Short. Slow push-in: once at most.
 - Parallax must show: one near, one middle, one far layer in every moving shot.
-- Shot length 1.2-3 s, uneven. No shot over 3 s unless something new happens inside it.
+- Follow the "Scenes, not shots" rules in Part 1. A long scene is held together by `path()` with 3-5 stops, each stop reached just before the words that need it.
 - Sizes alternate wide / medium / close. The main subject is ≥35% of frame height in at least 70% of shots.
 - Following text or a prop, the camera ends with it in the middle 80% of the frame.
 
+# PART 3B: FRAMING (every shot, no exceptions)
+Use `duo(x0, x1)` and `FRAME` from `src/cine/scenes/plan14.ts` (move them to `src/cine/framing.ts` for the next Short). Do not hand-tune `frameOn` numbers for a full-body shot.
+- Bands: title card 8-16% from the top, heads and hair start at 20% or lower, feet on 70%, caption 78%, nothing important below 84%.
+- A title card never touches a head, hair or helmet. If it would, the camera moves, not the card.
+- Faces, hands and sword hilts stay 5% inside both sides. Decide what must be seen, then set x0 and x1 around it.
+- Two people in a shot = both whole. Never crop one of them to make the other bigger.
+- No camera move may push someone out of frame. If a `travel` or `punch` does, make it smaller or drop it.
+- Body height: 35-50% of the frame for two people, 50-60% for one, chest-up only for a face or hand moment.
+- Fill the sky behind a wide shot with mid-distance set pieces (`Dressing`), not with a closer camera.
+- Zoomed-in shots: at most 3 per Short, never two in a row.
+
+# PART 3C: COSTUMES AND HELD PROPS
+- A sleeve must visibly start at the shoulder. Anything worn on the arm is attached to the upper-arm bone and turns fully with it.
+- A costume keeps chest, waist and skirt as three shapes. Set `torsoC` so the old jacket never shows.
+- Turn fighters 0.95 or less. Beyond that both shoulders collapse into the chest.
+- Hold a sword at least 100 px in front of the near shoulder. `twoHand()` closes the palms on the handle.
+- Short arms (Gus) hold the hilt low, in front of the belly, blade up and forward. Never at the face.
+- A blade never sweeps across a face. Pull the hilt in first, then lift.
+- Choose the elbow `pole` so the arm never points along it. If it must cross, stretch the arm out and go slowly.
+
 # PART 4: SELF-QA (send as one table, fix fails first)
-- Script gate passed; words and seconds stated.
+- Story gate passed; words and seconds stated. Hard cuts counted (max 8) and listed with their reason.
+- **Run the framing check (`scripts/qa/framing14.tsx`; copy and adapt it for the next Short). It must say PASS. Pose QA alone passed a video with heads cut off, so it is not enough.**
+- **Then look at a full-size contact sheet yourself, 2 frames a second, and answer for each shot: is anyone cut off, is anything covering a face, does each arm start at a shoulder, is each hand on its prop?**
 - Contact sheet at 6 frames a second for every shot with an arm action: elbow visible, hand in line with forearm, arc not straight, no jump.
 - No elbow moves more than 25% of arm length in one frame.
 - Feet drift ≤2 px while planted.
 - Every hold still has life (blink, breath, settle, reaction).
-- Camera table: shot, move, reason. A move with no reason is removed.
+- Camera table: scene, stops, reason. A move with no reason is removed.
 - Muted watch-through: the story is clear without sound.

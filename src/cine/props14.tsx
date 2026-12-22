@@ -23,37 +23,34 @@ const torsoFrame = (who: Who, pose: Pose) => {
 
 // ---------- Vik the samurai: red lacquer cuirass of laced lames + skirt plates ----------
 export const SamuraiVest: React.FC<{pose: Pose}> = ({pose}) => {
-  const {tw, bw, top, bot, ox, back} = torsoFrame('vik', pose);
+  const {tw, bw, top, bot, ox} = torsoFrame('vik', pose);
   const sway = pose.coatSway ?? 0;
-  const rows = 6;
-  const h = bot - top + 14;
+  const waist = bot - 34; // the cuirass stops at a sash: chest / waist / skirt read as three shapes, never one tube
+  const rows = 4, h = waist - top - 4;
+  const wAt = (k: number) => (tw * 1.1 + (bw * 0.96 - tw * 1.1) * k);
   return (
     <g>
-      {/* skirt plates (kusazuri) over the hips and thighs, swinging with the coat spring */}
+      {/* skirt plates (kusazuri): flare out from the sash and swing with the coat spring */}
       {[-1.5, -0.5, 0.5, 1.5].map((k, i) => {
-        const x = k * bw * 0.26 + ox * 0.4;
+        const x = k * bw * 0.27;
         return (
-          <g key={i} transform={`rotate(${sway * 0.8 + k * 3} ${x} ${bot})`}>
-            {[0, 1, 2].map((r) => <path key={r} d={rrectD(x - bw * 0.14, bot - 4 + r * 26, bw * 0.28, 28, 5)} fill={r % 2 ? ARM.redDk : ARM.red} />)}
-            <path d={`M ${x} ${bot} l 0 80`} stroke={ARM.lace} strokeWidth={3} strokeDasharray="6 9" opacity={0.8} />
+          <g key={i} transform={`rotate(${sway * 0.8 - k * 7} ${x} ${waist + 16})`}>
+            <path d={rrectD(x - bw * 0.145, waist + 14, bw * 0.29, 66, 7)} fill={i % 2 ? ARM.red : ARM.redDk} />
+            {[0, 1].map((r) => <path key={r} d={`M ${x - bw * 0.13} ${waist + 38 + r * 20} l ${bw * 0.26} 0`} stroke={ARM.lace} strokeWidth={3} opacity={0.55} />)}
           </g>
         );
       })}
-      {/* cuirass lames */}
-      {Array.from({length: rows}).map((_, r) => {
-        const y = top + 6 + (h * r) / rows;
-        const w = (tw + (bw - tw) * (r / rows)) * 1.06;
-        return <path key={r} d={rrectD(-w / 2, y, w, h / rows + 3, 7)} fill={r % 2 ? ARM.red : ARM.redLt} />;
-      })}
+      <path d={`M ${-wAt(0) / 2} ${top + 14} Q ${-wAt(0) / 2} ${top + 2} ${-wAt(0) / 2 + 14} ${top + 2} L ${wAt(0) / 2 - 14} ${top + 2} Q ${wAt(0) / 2} ${top + 2} ${wAt(0) / 2} ${top + 14} L ${wAt(1) / 2} ${waist + 6} L ${-wAt(1) / 2} ${waist + 6} Z`} fill={ARM.red} />
+      {/* light from the sun side */}
+      <path d={`M ${ox + tw * 0.08} ${top + 4} L ${wAt(0) / 2 - 12} ${top + 4} Q ${wAt(0) / 2 - 3} ${top + 6} ${wAt(0) / 2 - 3} ${top + 16} L ${wAt(1) / 2 - 3} ${waist + 4} L ${ox + bw * 0.06} ${waist + 4} Z`} fill={ARM.redLt} opacity={0.75} />
       {Array.from({length: rows - 1}).map((_, r) => {
-        const y = top + 6 + (h * (r + 1)) / rows;
-        const w = (tw + (bw - tw) * ((r + 1) / rows)) * 1.06;
-        return <path key={`s${r}`} d={`M ${-w / 2 + 4} ${y} L ${w / 2 - 4} ${y}`} stroke={ARM.redDk} strokeWidth={3} />;
+        const k = (r + 1) / rows, y = top + 4 + h * k;
+        return <path key={r} d={`M ${-wAt(k) / 2 + 3} ${y} Q ${ox} ${y + 7} ${wAt(k) / 2 - 3} ${y}`} stroke={ARM.redDk} strokeWidth={4} fill="none" />;
       })}
-      {/* dark lacing columns */}
-      {(back ? [-0.25, 0.25] : [-0.22, 0.22]).map((u, i) => <path key={`l${i}`} d={`M ${u * tw + ox * 0.6} ${top + 12} L ${u * bw + ox * 0.6} ${bot + 10}`} stroke={ARM.lace} strokeWidth={4} strokeDasharray="7 12" opacity={0.85} />)}
-      {/* gold edge at the top */}
-      <path d={`M ${-tw * 0.5} ${top + 8} Q 0 ${top + 2} ${tw * 0.5} ${top + 8}`} stroke={ARM.gold} strokeWidth={5} fill="none" />
+      <path d={`M ${-tw * 0.42} ${top + 5} Q ${ox * 0.6} ${top + 26} ${tw * 0.42} ${top + 5}`} stroke={ARM.gold} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {/* sash */}
+      <path d={rrectD(-wAt(1) / 2 - 3, waist, wAt(1) + 6, 22, 9)} fill={ARM.lace} />
+      <path d={rrectD(ox - 9, waist - 2, 18, 26, 6)} fill={ARM.gold} />
     </g>
   );
 };
@@ -96,12 +93,13 @@ const ArmPlates: React.FC<{who: Who; pose: Pose; kind: 'sode' | 'plate'}> = ({wh
     const ang = deg(Math.atan2(g.el[1] - g.sp[1], g.el[0] - g.sp[0])) - 90;
     const L = g.sh;
     if (kind === 'sode') {
-      // three laced lames hanging from the shoulder, along the upper arm
+      // a short guard that rides ON the upper arm bone (rotates fully with it), so the arm always visibly starts at the shoulder
       out.push(
-        <g key={side} transform={`translate(${g.sp[0]} ${g.sp[1] - 6}) rotate(${Math.max(-35, Math.min(35, ang * 0.6))})`}>
-          {[0, 1, 2].map((r) => <path key={r} d={rrectD(-24, r * 20, 48, 23, 5)} fill={r % 2 ? ARM.redDk : ARM.red} />)}
-          <path d="M 0 3 l 0 60" stroke={ARM.lace} strokeWidth={3} strokeDasharray="6 9" />
-          <path d="M -24 1 L 24 1" stroke={ARM.gold} strokeWidth={4} />
+        <g key={side} transform={`translate(${g.sp[0]} ${g.sp[1]}) rotate(${ang})`}>
+          <path d={rrectD(-21, -14, 42, 56, 13)} fill={ARM.redDk} />
+          <path d={rrectD(-21, -14, 42, 34, 13)} fill={ARM.redLt} />
+          <path d="M -20 21 L 20 21" stroke={ARM.lace} strokeWidth={3} opacity={0.6} />
+          <path d="M -18 39 L 18 39" stroke={ARM.gold} strokeWidth={5} strokeLinecap="round" />
         </g>,
       );
     } else {
@@ -141,7 +139,7 @@ export const KnightHelmet: React.FC<{who?: Who; low?: number}> = ({who = 'gus', 
 };
 
 // ---------- swords (local: grip centre at the origin, the blade points along -y) ----------
-export const KATANA = {blade: 282, grip: 80, guard: 0}; // blade ≈ 0.55 of Vik's height
+export const KATANA = {blade: 252, grip: 80, guard: 0}; // blade ≈ 0.55 of Vik's height
 export const Katana: React.FC = () => (
   <g>
     <path d={`M -7 -10 Q -20 -150 -42 -${KATANA.blade} Q -30 -${KATANA.blade - 30} -24 -${KATANA.blade - 60} Q -6 -140 7 -10 Z`} fill="#DCE4EA" />
@@ -154,9 +152,9 @@ export const Katana: React.FC = () => (
   </g>
 );
 export const KSWORD = {blade: 300, grip: 70};
-export const KnightSword: React.FC = () => (
+export const KnightSword: React.FC<{cut?: number}> = ({cut = 0}) => ( // cut: px of the tip hidden in the sand
   <g>
-    <path d={`M -10 -14 L -9 -${KSWORD.blade - 26} L 0 -${KSWORD.blade} L 9 -${KSWORD.blade - 26} L 10 -14 Z`} fill="#DCE4EA" />
+    <path d={cut > 0 ? `M -10 -14 L -9 -${KSWORD.blade - cut} L 9 -${KSWORD.blade - cut} L 10 -14 Z` : `M -10 -14 L -9 -${KSWORD.blade - 26} L 0 -${KSWORD.blade} L 9 -${KSWORD.blade - 26} L 10 -14 Z`} fill="#DCE4EA" />
     <path d={`M 0 -18 L 0 -${KSWORD.blade - 30}`} stroke="#9AA6B2" strokeWidth={3} />
     <path d={rrectD(-46, -18, 92, 12, 5)} fill={ARM.steelDk} />
     <path d={rrectD(-7, -8, 14, KSWORD.grip, 5)} fill="#6E4A2E" />
@@ -189,11 +187,13 @@ export const NanbanArmour: React.FC = () => (
   <g>
     <path d="M -8 0 L -8 -520 L 8 -520 L 8 0 Z" fill="#5E3A24" />
     <path d="M -120 0 L 120 0 L 100 -30 L -100 -30 Z" fill="#5E3A24" />
-    {[-1, 0, 1].map((k) => <path key={k} d={rrectD(k * 62 - 30, -230, 60, 110, 8)} fill={k ? ARM.redDk : ARM.red} />)}
+    {/* samurai skirt plates tucked under the breastplate */}
+    {[-1.5, -0.5, 0.5, 1.5].map((k) => <g key={k} transform={`rotate(${-k * 6} ${k * 46} -270)`}><path d={rrectD(k * 46 - 24, -280, 48, 120, 9)} fill={k % 1 && Math.abs(k) > 1 ? ARM.redDk : ARM.red} />{[0, 1, 2].map((r) => <path key={r} d={`M ${k * 46 - 20} ${-232 + r * 26} l 40 0`} stroke={ARM.lace} strokeWidth={4} opacity={0.5} />)}</g>)}
     <path d="M -110 -470 Q 0 -500 110 -470 Q 130 -360 96 -250 Q 0 -220 -96 -250 Q -130 -360 -110 -470 Z" fill="#6E747E" />
     <path d="M 0 -490 L 0 -232" stroke="#C9D0D8" strokeWidth={10} strokeLinecap="round" />
     <path d="M -60 -470 Q -80 -360 -50 -260" stroke="#AEB6C0" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
-    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 150} -470) rotate(${s * 8})`}>{[0, 1, 2].map((r) => <path key={r} d={rrectD(-40, r * 30, 80, 32, 6)} fill={r % 2 ? ARM.redDk : ARM.red} />)}</g>)}
+    <path d={rrectD(-102, -272, 204, 24, 10)} fill={ARM.lace} />
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 112} -486) rotate(${-s * 14})`}>{[0, 1, 2].map((r) => <path key={r} d={rrectD(-36, r * 32, 72, 36, 9)} fill={r % 2 ? ARM.redDk : ARM.redLt} />)}<path d="M -34 2 L 34 2" stroke={ARM.gold} strokeWidth={6} strokeLinecap="round" /></g>)}
   </g>
 );
 // a plain samurai armour on a stand (the two flanking the Nanban one)
