@@ -2,6 +2,7 @@
 // Limbs are tapered curves through the joint, so they bend smoothly. Face: eyes,
 // separate brows, 6 lip-sync mouths + smirk/frown/grimace/puffed, 3 hand shapes.
 // Origin = between the feet on the ground; units = px at scale 1.
+import {GusSideCtx, GusSideHead, isSide} from './GusSide';
 import React, {useContext, useId} from 'react';
 import {
   ContactShadow, ShapeRimCtx, EYE_WHITE, P, PAL, PUPIL, RIM, SHADOW, Shape, TEETH, TONGUE, Who, circleD, ellipseD, limbD, mix, rrectD,
@@ -212,6 +213,7 @@ export const PalCtx = React.createContext<Record<string, string>>({});
 export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const bakedShade = useContext(ShapeRimCtx);
+  const sideOn = useContext(GusSideCtx);
   const S = SPEC[who];
   const palO = useContext(PalCtx);
   const pal = {...(PAL[who] as Record<string, string>), ...palO};
@@ -419,6 +421,15 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       </g>
     ) : null;
 
+  if (sideOn && who === 'gus' && isSide(th)) {
+    const near = Math.sin(th) > 0 ? pose.browL : pose.browR; // the brow on the side we can see
+    return (
+      <g transform={Math.sin(th) < 0 ? 'scale(-1 1)' : undefined}>
+        <GusSideHead R={R} skin={skin} beard={pal.beard} specs={pal.specs} cheek={pal.cheek} lid={Math.max(baseLid, pose.lid ?? 0)} eyes={eyes} look={look as P} brow={near?.lift ?? 0} tilt={near?.tilt ?? 0}
+          mouth={<MouthShape m={pose.mouth ?? 'rest'} s={S.mouthS * R * 1.5 * 1.7} col={MOUTH_IN} skin={skin} id={id} />} />
+      </g>
+    );
+  }
   return (
     <g>
       {hairBack}

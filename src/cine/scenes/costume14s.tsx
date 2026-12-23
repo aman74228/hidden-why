@@ -1,9 +1,10 @@
 // Short #14 story version: costumes. Cast faces/builds never change; outfits come from vests (spine space),
 // headwear (head space) and PalCtx colour overrides (opt-in, Rig.tsx). The five villagers are re-skinned cast rigs.
-import React from 'react';
+import React, {useContext} from 'react';
+import {GusSideCtx, isSide} from '../../flatgeo/GusSide';
 import {Pose, Puppet, PalCtx, SPEC} from '../../flatgeo/Rig';
 import {Who, ellipseD, rrectD} from '../../flatgeo/style';
-import {ARM, KnightArms, KnightHelmet, KnightVest, SamuraiArms, SamuraiVest} from '../props14';
+import {ARM, KnightArms, KnightHelmet, KnightHelmetSide, KnightVestSide, KnightVest, SamuraiArms, SamuraiVest} from '../props14';
 import {Blade} from './costume14';
 import {Katana, KnightSword} from '../props14';
 
@@ -91,6 +92,7 @@ const BackBasket: React.FC = () => <g transform="translate(-58 -120)"><path d="M
 // ---------- the dresser ----------
 export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; helmet?: boolean; cloak?: boolean; sway?: number}> = ({look, pose, blade, mid, holdR, holdL, shadow = false, helmet = true, cloak = false, sway = 0}) => {
   const who = whoOf14(look);
+  const side = useContext(GusSideCtx) && isSide(pose.turn ?? 0);
   const sword = blade ? <g transform={`translate(${blade.c[0]} ${blade.c[1]}) rotate(${blade.a})`}>{blade.kind === 'katana' ? <Katana /> : <KnightSword />}</g> : null;
   let vest: React.ReactNode = null, over: React.ReactNode = null, headwear: React.ReactNode = null, behind: React.ReactNode = null;
   let pal: Record<string, string> = {};
@@ -98,7 +100,7 @@ export const Dressed14: React.FC<{look: Look14; pose: Pose; blade?: Blade | null
   if (look === 'samurai') { vest = <SamuraiVest pose={pose} />; over = <SamuraiArms pose={pose} />; torsoC = ARM.redDk; pal = KIMONO; }
   if (look === 'kimono') { pal = KIMONO; vest = <><KimonoFront who="vik" c={KIMONO.blazer} /><Sash who="vik" /></>; }
   if (look === 'vik-shell') { pal = KIMONO; vest = <><KimonoFront who="vik" c={KIMONO.blazer} /><Sash who="vik" /><KnightVest pose={pose} who="vik" /></>; }
-  if (look === 'knight') { vest = <>{cloak ? <Cloak sway={sway} /> : null}<KnightVest pose={pose} /></>; over = <KnightArms pose={pose} />; headwear = helmet ? <KnightHelmet /> : null; }
+  if (look === 'knight') { vest = <>{cloak ? <Cloak sway={sway} /> : null}{side ? <KnightVestSide pose={pose} /> : <KnightVest pose={pose} />}</>; over = <KnightArms pose={pose} />; headwear = helmet ? (side ? <g transform={Math.sin(pose.turn ?? 0) < 0 ? 'scale(-1 1)' : undefined}><KnightHelmetSide /></g> : <KnightHelmet />) : null; }
   if (look === 'nik') { vest = <Apron who="nik" />; headwear = <Soot />; }
   if (look === 'tr') { pal = VILLAGER_PAL.tr; headwear = <TraderHat />; }
   if (look[0] === 'v' && look.length === 2) {

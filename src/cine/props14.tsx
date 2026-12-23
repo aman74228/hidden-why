@@ -124,6 +124,38 @@ const ArmPlates: React.FC<{who: Who; pose: Pose; kind: 'sode' | 'plate'}> = ({wh
 };
 
 // open-face helmet (head space, origin = head centre): glasses and beard always show
+// ---- side view (facing +x; mirrored by the dresser): sallet with a brim, ridge, neck guard; a real breast + back plate ----
+export const KnightHelmetSide: React.FC = () => {
+  const R = SPEC.gus.headR;
+  return (
+    <g>
+      <path d={`M ${R * 1.02} ${-R * 0.36} C ${R * 1.0} ${-R * 1.02} ${R * 0.5} ${-R * 1.3} ${-R * 0.02} ${-R * 1.3} C ${-R * 0.72} ${-R * 1.3} ${-R * 1.12} ${-R * 0.86} ${-R * 1.1} ${-R * 0.2} L ${-R * 1.38} ${R * 0.16} Q ${-R * 0.98} ${R * 0.2} ${-R * 0.72} ${-R * 0.02} L ${-R * 0.5} ${-R * 0.3} Z`} fill={ARM.steel} />
+      <path d={`M ${-R * 0.42} ${-R * 1.24} C ${-R * 0.95} ${-R * 1.0} ${-R * 1.12} ${-R * 0.6} ${-R * 1.1} ${-R * 0.2} L ${-R * 1.38} ${R * 0.16} Q ${-R * 0.98} ${R * 0.2} ${-R * 0.72} ${-R * 0.02} C ${-R * 0.86} ${-R * 0.5} ${-R * 0.76} ${-R * 0.9} ${-R * 0.42} ${-R * 1.24} Z`} fill={ARM.steelDk} opacity={0.6} />
+      <path d={`M ${-R * 0.78} ${-R * 1.04} Q ${-R * 0.1} ${-R * 1.52} ${R * 0.72} ${-R * 1.0}`} stroke={ARM.steelLine} strokeWidth={R * 0.07} fill="none" strokeLinecap="round" />
+      <path d={`M ${R * 0.12} ${-R * 1.1} Q ${R * 0.6} ${-R * 1.0} ${R * 0.78} ${-R * 0.62}`} stroke={ARM.steelLt} strokeWidth={R * 0.12} strokeLinecap="round" fill="none" />
+      <path d={`M ${-R * 0.62} ${-R * 0.34} L ${R * 1.02} ${-R * 0.44} Q ${R * 1.4} ${-R * 0.4} ${R * 1.44} ${-R * 0.27} Q ${R * 1.1} ${-R * 0.26} ${-R * 0.6} ${-R * 0.2} Z`} fill={ARM.steelDk} />
+      <path d={circleD(-R * 0.36, -R * 0.27, R * 0.05)} fill={ARM.steelLt} />
+      <path d={`M ${-R * 0.3} ${-R * 0.2} L ${-R * 0.02} ${R * 0.6}`} stroke="#6B4A2E" strokeWidth={R * 0.07} strokeLinecap="round" />
+    </g>
+  );
+};
+export const KnightVestSide: React.FC<{pose: Pose}> = ({pose}) => {
+  const {top, bot} = torsoFrame('gus', pose);
+  const y0 = top + 2, h = bot - top + 4, br = 1 + 0.03 * (pose.breathe ?? 0);
+  return (
+    <g transform={Math.sin(pose.turn ?? 0) < 0 ? 'scale(-1 1)' : undefined}>
+      <path d={`M -48 ${y0 + 6} Q -20 ${y0 - 8} 0 ${y0 - 4} L 4 ${y0 + h} Q -30 ${y0 + h + 10} -56 ${y0 + h} Q -72 ${y0 + h * 0.45} -48 ${y0 + 6} Z`} fill={ARM.steelDk} />
+      <path d={`M -14 ${y0 - 4} Q 16 ${y0 - 10} 42 ${y0 + 2} Q ${88 * br} ${y0 + h * 0.42} ${64 * br} ${y0 + h * 0.86} L 56 ${y0 + h} Q 24 ${y0 + h + 14} -10 ${y0 + h + 4} Q -28 ${y0 + h * 0.5} -14 ${y0 - 4} Z`} fill={ARM.steel} />
+      <path d={`M -14 ${y0 + 8} Q -26 ${y0 + h * 0.5} -9 ${y0 + h}`} stroke={ARM.steelLine} strokeWidth={5} fill="none" />
+      {[0.34, 0.72].map((u) => <g key={u}><path d={rrectD(-42, y0 + h * u, 34, 10, 4)} fill="#6B4A2E" /><path d={rrectD(-24, y0 + h * u - 3, 13, 16, 3)} fill="#C9A441" /></g>)}
+      <path d={`M 42 ${y0 + 16} Q 66 ${y0 + h * 0.42} 48 ${y0 + h * 0.82}`} stroke={ARM.steelLt} strokeWidth={11} fill="none" strokeLinecap="round" />
+      {/* two belly lames flare out over the hips */}
+      <path d={`M -58 ${y0 + h - 4} Q 0 ${y0 + h + 14} 58 ${y0 + h - 4} L 66 ${y0 + h + 14} Q 0 ${y0 + h + 34} -64 ${y0 + h + 14} Z`} fill={ARM.steel} />
+      <path d={`M -58 ${y0 + h - 3} Q 0 ${y0 + h + 15} 58 ${y0 + h - 3}`} stroke={ARM.steelLine} strokeWidth={4} fill="none" />
+      <path d={`M -34 ${y0 + 4} Q 6 ${y0 + 20} 42 ${y0 + 4} L 34 ${y0 - 8} L -26 ${y0 - 8} Z`} fill={ARM.cream} />
+    </g>
+  );
+};
 export const KnightHelmet: React.FC<{who?: Who; low?: number}> = ({who = 'gus', low = 0}) => {
   const R = SPEC[who].headR;
   const y = low * R * 0.35; // `low`: jammed down (Vik in Gus's helmet)

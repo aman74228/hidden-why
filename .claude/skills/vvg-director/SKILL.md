@@ -84,6 +84,36 @@ One continuous take for the whole script, never line by line. Warm storyteller, 
 - In crowds, offset timing by 2-6 frames and vary 3+ poses. No clones moving in step.
 - No character is frozen: a listener reacts within 8 frames of a hit or a line.
 
+# PART 2B: PHYSICS, SMOKE, GUNS, SIDE VIEWS (use the kit, never hand-roll these)
+All of it is in `src/cine/physics.tsx`; working examples are scenes 1, 5, 6 and 8 of `Story14.tsx`.
+
+**Physics**
+- A hit starts from REST. `kick(k)` for recoil, `pendulum(k)` for anything hanging. Never start a swing at full tilt.
+- The force goes away from the blow, and travels through the body with 1-2 frames of delay per part: gun → shoulder → spine → hips → back foot. The back foot slides once, kicks up dust and stays there.
+- Falling = `fall()`, thrown = `toss()`. Gravity speeds up; never `EASE.inOut` on anything in the air. A person hit from above dips at the knees and pops back up.
+- Broken things fly away from the force, bounce and stay on the ground. Never a neat ring, never pieces that vanish. Part of the object is left standing.
+- A hanging thing has three motions: the cords swing, the object trails behind them, the post shudders.
+- An object is always held, standing, hanging or falling. If nobody holds it, it may not float.
+
+**Smoke and dust**
+- `blast()` from the muzzle, `bank()` round an object, `wisp()` off a hot barrel, `wipe()` for a hand-over. Always drawn with `<Puffs>`.
+- Many small opaque puffs in three passes (shade, body, light). Never big see-through ovals, never one cloud that fades as a whole. Smoke ends by shrinking and tearing apart.
+- It leaves the muzzle as a narrow fast jet, brakes, billows, rises, drifts with the wind. Flash first (4 frames), smoke from frame 2.
+- If smoke hides something for the story, check every frame: the hidden spot stays covered until the word that reveals it.
+- No smoke on a face.
+
+**Long guns**
+- `shooter()` / `holdGun()`: butt in the near shoulder, near hand on the grip, far hand under the barrel, cheek on the stock. Never held out one-handed.
+- Leave a visible gap between muzzle and target (at least one body width).
+
+**Side views**
+- Past about 40 degrees Gus uses the drawn profile (`GusSideCtx`, `GusSide.tsx`, `KnightHelmetSide`, `KnightVestSide`). Never turn the front face further than that.
+- Never hold a pose between turn 0.6 and 0.75. Pass through it during a move.
+- New costume or hat for Gus = also draw its side version, then check `GusTurn14` (the turnaround sheet).
+- A forearm that works in front of a table or pot is drawn in front of it, elbow to fist. A hand alone looks cut off.
+
+**Light:** glows and light beams are gradients that fade to nothing. No flat circles, no boxes. A shadow over the whole scene is a screen tint, not a rectangle in the world.
+
 # PART 3: CAMERA
 Our last Shorts used a 3-8% push-in on nearly every shot, which reads as a still image. Use `src/cine/moves.ts`.
 

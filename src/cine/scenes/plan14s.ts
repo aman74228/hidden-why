@@ -35,9 +35,9 @@ export const on = (x: number, y: number, d: number, sy: number, scale: number, m
 // ---------- world layout ----------
 export const FX = 0, HX = 1100, PX = -1500; // the post field is on the far side of the village from the harbour
 export const POST = {x: PX + 330, d: 0};
-export const VIK_SHOOT = {x: PX - 210, d: 0};
+export const VIK_SHOOT = {x: PX - 290, d: 0}; // the muzzle stops ~230 short of the shell: you can see the gap he shoots across
 // FR1: frame 0 and the very last frame (the loop): Vik + gun + the post, both whole
-export const FR1 = duo(PX - 340, PX + 440, {maxH: 560});
+export const FR1 = duo(PX - 410, PX + 450, {maxH: 560});
 
 // ---------- the duel (Sam14 shots, time-shifted) ----------
 const ctA = TOLD('slash') - OLD.S6a + 0.06; // contact inside S6a

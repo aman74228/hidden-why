@@ -3,6 +3,7 @@
 import React from 'react';
 import {P, circleD, ellipseD, rrectD} from '../flatgeo/style';
 import {ARM} from './props14';
+import {hash, toss} from './physics';
 
 export const WOOD = {dk: '#5E3A24', md: '#7E5233', lt: '#A0703F', pale: '#C99A62', rope: '#C9A86A'};
 export const IRON = {dk: '#3B3F4A', md: '#5D6470', lt: '#8E97A4'};
@@ -36,19 +37,24 @@ export const ShellClip: React.FC = () => <defs><clipPath id="shellClip14"><path 
 
 // ---------- the test post: post + crossbar, the shell hangs from two cords and swings (deg) ----------
 export const POST = {h: 470, bar: 120, hang: 140};
-export const TestPost: React.FC<{swing?: number; dent?: number; shell?: boolean; s?: number; reflect?: React.ReactNode}> = ({swing = 0, dent = 0, shell = true, s = 1, reflect}) => (
+// swing = the cords' angle (deg, + = the shell's foot goes LEFT), lag = the shell's own angle on the cords (it trails them),
+// shudder = the post itself shaking (deg), twist = the shell turning on its cords (-1..1)
+export const TestPost: React.FC<{swing?: number; lag?: number; shudder?: number; twist?: number; dent?: number; shell?: boolean; s?: number; reflect?: React.ReactNode}> = ({swing = 0, lag = 0, shudder = 0, twist = 0, dent = 0, shell = true, s = 1, reflect}) => (
   <g transform={`scale(${s})`}>
     <path d={ellipseD(0, 4, 70, 12)} fill="#2A2236" opacity={0.25} />
-    <path d={rrectD(-14, -POST.h, 28, POST.h, 6)} fill={WOOD.md} />
-    <path d={rrectD(-14, -POST.h, 9, POST.h, 4)} fill={WOOD.lt} opacity={0.6} />
-    <path d={rrectD(-POST.bar, -POST.h + 10, POST.bar * 2, 22, 6)} fill={WOOD.dk} />
-    <path d={rrectD(-POST.bar, -POST.h + 10, POST.bar * 2, 7, 4)} fill={WOOD.lt} opacity={0.5} />
-    {shell ? (
-      <g transform={`translate(0 ${-POST.h + 30}) rotate(${swing})`}>
-        <path d={`M -60 0 L -60 ${POST.hang - 96} M 60 0 L 60 ${POST.hang - 96}`} stroke={WOOD.rope} strokeWidth={5} />
-        <g transform={`translate(0 ${POST.hang})`}><RoundShell dent={dent} reflect={reflect} /></g>
-      </g>
-    ) : null}
+    <g transform={`rotate(${shudder})`}>
+      <path d={rrectD(-14, -POST.h, 28, POST.h, 6)} fill={WOOD.md} />
+      <path d={rrectD(-14, -POST.h, 9, POST.h, 4)} fill={WOOD.lt} opacity={0.6} />
+      <path d={rrectD(-POST.bar, -POST.h + 10, POST.bar * 2, 22, 6)} fill={WOOD.dk} />
+      <path d={rrectD(-POST.bar, -POST.h + 10, POST.bar * 2, 7, 4)} fill={WOOD.lt} opacity={0.5} />
+      {shell ? (
+        <g transform={`translate(0 ${-POST.h + 30}) rotate(${swing})`}>
+          {[-60, 60].map((x) => <path key={x} d={rrectD(x - 7, -16, 14, 12, 4)} fill={WOOD.rope} />)}
+          <path d={`M -60 0 L -60 ${POST.hang - 80} M 60 0 L 60 ${POST.hang - 80}`} stroke={WOOD.rope} strokeWidth={5} />
+          <g transform={`translate(0 ${POST.hang - 80}) rotate(${lag}) translate(0 80) scale(${1 - 0.16 * Math.abs(twist)} 1) skewY(${3 * twist})`}><RoundShell dent={dent} reflect={reflect} /></g>
+        </g>
+      ) : null}
+    </g>
   </g>
 );
 
@@ -68,29 +74,14 @@ export const Matchlock: React.FC<{cord?: number; t?: number}> = ({cord = 0.4, t 
 );
 
 // ---------- muzzle flash and smoke (screen space helpers draw in world units: origin = the muzzle) ----------
-export const Flash: React.FC<{k: number; s?: number}> = ({k, s = 1}) => (k <= 0 || k >= 1 ? null : (
-  <g transform={`scale(${s * (0.6 + 0.8 * k)})`} opacity={1 - k} style={{mixBlendMode: 'screen'}}>
-    <circle r={90} fill="#FFE7A0" opacity={0.7} />
-    <path d="M 0 -40 L 150 0 L 0 40 L 40 0 Z" fill="#FFF6D6" />
-    <circle r={40} fill="#FFFFFF" />
+export const Flash: React.FC<{k: number; s?: number}> = ({k, s = 1}) => (k < 0 || k >= 1 ? null : (
+  <g transform={`scale(${s * (1.1 - 0.5 * k)})`} opacity={1 - k * k}>
+    <circle cx={20} r={120} fill="#FFC65A" opacity={0.35} style={{mixBlendMode: 'screen'}} />
+    <path d="M -8 -16 L 52 -70 L 60 -30 L 150 -52 L 118 -14 L 214 0 L 118 14 L 150 52 L 60 30 L 52 70 L -8 16 Z" fill="#FFB23A" />
+    <path d="M -4 -9 L 48 -34 L 64 -14 L 146 0 L 64 14 L 48 34 L -4 9 Z" fill="#FFF6D6" />
   </g>
 ));
-// a rolling smoke cloud: k = seconds since the shot; drifts +x and up, grows, thins
-export const Smoke: React.FC<{k: number; seed?: number; n?: number; spread?: number; fade?: number; dir?: number}> = ({k, seed = 0, n = 14, spread = 1, fade = 4, dir = 1}) => {
-  if (k < 0) return null;
-  const a = Math.max(0, 1 - k / fade);
-  return (
-    <g opacity={a}>
-      {Array.from({length: n}).map((_, i) => {
-        const r0 = ((i * 37 + seed * 13) % 17) / 17, r1 = ((i * 53 + seed * 7) % 19) / 19;
-        const x = dir * (40 + i * 22 * spread + k * (60 + 40 * r0)) + 30 * sin(k * 0.8 + i);
-        const y = -20 - (r1 - 0.5) * 120 * spread - k * (20 + 30 * r1);
-        const r = (50 + 60 * r0) * spread * (1 + k * 0.45);
-        return <circle key={i} cx={x} cy={y} r={r} fill={i % 3 ? '#E9E4EE' : '#D3CEDC'} opacity={0.82} />;
-      })}
-    </g>
-  );
-};
+// smoke: see physics.tsx (blast / bank / wisp / wipe drawn with <Puffs>)
 
 // ---------- village pieces ----------
 export const House: React.FC<{w?: number; h?: number; roof?: string; wall?: string; door?: boolean}> = ({w = 520, h = 300, roof = '#4A3B52', wall = '#E8D8B8', door = true}) => (
@@ -216,19 +207,24 @@ export const GunCrate: React.FC<{open?: number}> = ({open = 0}) => (
     <g transform={`translate(-160 -120) rotate(${-100 * open})`}><path d={rrectD(0, -18, 320, 18, 5)} fill={WOOD.lt} /></g>
   </g>
 );
-export const ClayJar: React.FC<{burst?: number}> = ({burst = 0}) => {
-  if (burst <= 0) return (
+// k = seconds since the bullet: it bursts AWAY from the gun (+x), pieces arc, land, bounce and lie still; the foot stays standing
+export const ClayJar: React.FC<{k?: number}> = ({k = -1}) => {
+  const body = 'M -50 -230 L 50 -230 Q 46 -200 80 -160 Q 120 -90 70 -10 Q 0 8 -70 -10 Q -120 -90 -80 -160 Q -46 -200 -50 -230 Z';
+  if (k < 0) return (
     <g>
-      <path d="M -50 -230 L 50 -230 Q 46 -200 80 -160 Q 120 -90 70 -10 Q 0 8 -70 -10 Q -120 -90 -80 -160 Q -46 -200 -50 -230 Z" fill="#B8643E" />
+      <path d={body} fill="#B8643E" />
       <path d="M -40 -200 Q -96 -120 -56 -24" stroke="#D88A5E" strokeWidth={14} fill="none" strokeLinecap="round" />
     </g>
   );
-  const k = Math.min(1, burst);
+  const SH = ['M -30 -20 L 24 -30 L 34 12 L -8 28 Z', 'M -20 -26 L 28 -8 L 10 26 L -26 14 Z', 'M -14 -16 L 18 -12 L 8 18 Z', 'M -36 -10 L 10 -26 L 38 2 L 0 24 Z', 'M -10 -12 L 14 -6 L -2 14 Z'];
   return (
     <g>
-      {Array.from({length: 9}).map((_, i) => {
-        const a = (-160 + i * 20) * Math.PI / 180, r = 40 + 260 * k;
-        return <path key={i} d="M -26 -18 L 30 -24 L 22 20 L -20 24 Z" fill={i % 2 ? '#B8643E' : '#9A4E30'} transform={`translate(${Math.cos(a) * r} ${-110 + Math.sin(a) * r + 380 * k * k}) rotate(${i * 50 + 200 * k})`} />;
+      <path d="M -86 -62 L -52 -44 L -30 -74 L 4 -40 L 34 -66 L 60 -36 L 88 -52 Q 88 -28 70 -10 Q 0 8 -70 -10 Q -88 -30 -86 -62 Z" fill="#9A4E30" />
+      <path d={ellipseD(4, -40, 66, 12)} fill="#5E2A1C" opacity={0.6} />
+      {Array.from({length: 17}).map((_, i) => {
+        const u = hash(i, 2), v = hash(i, 3), x0 = -66 + 132 * u, y0 = -70 - 150 * v;
+        const q = toss(k, [x0, y0], [130 + 520 * hash(i, 4) + x0 * 2.2, -260 - 620 * hash(i, 5)], {floor: -8 + 14 * (hash(i, 6) - 0.5), spin: 900 * (hash(i, 7) - 0.4)});
+        return <path key={i} d={SH[i % 5]} fill={['#B8643E', '#9A4E30', '#C97A50'][i % 3]} transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${q.a.toFixed(1)}) scale(${(0.7 + 0.5 * u).toFixed(2)})`} />;
       })}
     </g>
   );
@@ -312,7 +308,14 @@ export const Forge: React.FC<{t: number; pump?: number}> = ({t, pump = 0}) => (
     <path d={rrectD(-260, -260, 520, 30, 10)} fill={STONE.lt} />
     <path d={ellipseD(0, -262, 180, 30)} fill="#5A1E14" />
     <g transform="translate(0 -262)"><Flames t={t} s={1.6} /></g>
-    <path d="M -180 -900 L -120 -300 L 120 -300 L 180 -900 Z" fill={STONE.md} />
+    {/* smoke hood: wide mouth over the fire, brick flue above, on two posts */}
+    {[-214, 190].map((x) => <path key={x} d={rrectD(x, -400, 24, 150, 4)} fill={WOOD.dk} />)}
+    <path d="M -230 -392 L 230 -392 L 92 -540 L 84 -760 L -84 -760 L -92 -540 Z" fill="#8C6A5C" />
+    <path d="M 60 -392 L 230 -392 L 92 -540 L 84 -760 L 40 -760 L 44 -540 Z" fill="#5E4448" opacity={0.45} />
+    <path d="M -186 -440 L 186 -440 M -140 -490 L 140 -490 M -90 -545 L 90 -545 M -88 -600 L 88 -600 M -86 -655 L 86 -655 M -84 -710 L 84 -710" stroke="#5E4448" strokeWidth={5} opacity={0.7} />
+    <path d="M -60 -440 l 0 48 M 50 -440 l 0 48 M -100 -440 l -40 48 M 0 -490 l 0 50 M 90 -490 l 30 50 M -40 -545 l 0 55 M -30 -600 l 0 55 M 30 -655 l 0 55 M -20 -710 l 0 55" stroke="#5E4448" strokeWidth={5} opacity={0.55} />
+    <path d={rrectD(-240, -404, 480, 22, 6)} fill={STONE.dk} />
+    <path d={rrectD(-98, -778, 196, 24, 6)} fill={STONE.dk} />
     <g transform={`translate(-330 -140)`}>
       <path d={`M -110 ${-50 - 30 * pump} L 110 -10 L 110 10 L -110 ${50 + 30 * pump} Q -150 0 -110 ${-50 - 30 * pump} Z`} fill="#7A4A2E" />
       <path d="M 110 0 L 160 0" stroke={IRON.dk} strokeWidth={16} />

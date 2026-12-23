@@ -6,7 +6,10 @@ import {AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame} from 'r
 import {Captions} from '../../overlays/Captions';
 import {useFontsReady} from '../../overlays/fonts';
 import {FONT, C as TC} from '../../theme';
-import {Mouth, Pose, SPEC} from '../../flatgeo/Rig';
+import {Arm, HAND2_R, Mouth, Pose, SPEC, armGeom2} from '../../flatgeo/Rig';
+import {GusSideCtx} from '../../flatgeo/GusSide';
+import {Hand2Shape, limb2D} from '../../flatgeo/arm2';
+import {Puff, Puffs, SMOKE, bank, blast, fall, hash, kick, pendulum, toss, wipe, wisp} from '../physics';
 import {FlatDefs, P, ShapeRimCtx, Who, ellipseD, rrectD} from '../../flatgeo/style';
 import {Cam3, H, W, mixCam, project, scaleAt} from '../camera';
 import {Grade, SCRIPT_GOLDEN} from '../grade';
@@ -20,7 +23,7 @@ import {Katana} from '../props14';
 import {OilLamp} from '../props12';
 import {
   Anvil, ArmourOnStand, Basket, Cart, ClayJar, Coins, CookPot, Flames, Flash, Forge, GunCrate, Hammer, HayPile, Horse, House, IRON, Knife, Ladle,
-  Matchlock, Pier, PracticeSwords, Purse, RoomBack, RoundShell, Sea, ShellClip, ShipBow, Smoke, StoreWall, TeaCup, TestPost, WOOD, Lantern, Fence,
+  Matchlock, Pier, PracticeSwords, Purse, RoomBack, RoundShell, Sea, ShellClip, ShipBow, StoreWall, TeaCup, TestPost, WOOD, Lantern, Fence,
 } from '../props14s';
 import {Blade, twoHand} from './costume14';
 import {Dressed14, EXTRA14, Look14, whoOf14} from './costume14s';
@@ -68,6 +71,14 @@ const toSpine = (who: Who, pz: Pose, p: P): P => {
   const pv = pz.pelvis ?? [0, 0];
   q = [q[0] - pv[0], q[1] - pv[1]];
   return rot(q, -(pz.spine ?? 0), [0, SPEC[who].hipY]);
+};
+// spine space → character-local (the inverse of toSpine): where a held thing really is, with lean, bend and pelvis applied
+const fromSpine = (who: Who, pz: Pose, p: P): P => {
+  const sq = pz.squash ?? 1, pv = pz.pelvis ?? [0, 0];
+  let q = rot(p, pz.spine ?? 0, [0, SPEC[who].hipY]);
+  q = [(q[0] + pv[0]) / Math.sqrt(sq), (q[1] + pv[1]) * sq];
+  q = rot(q, pz.lean ?? 0);
+  return [q[0], q[1] - (pz.lift ?? 0)];
 };
 const groundToBody = (pz: Pose, p: P): P => {
   const sq = pz.squash ?? 1;
@@ -138,33 +149,82 @@ const person = (look: string, t: number, frame: number, mood: Mood, turn: number
   };
 };
 
-// ---------- the matchlock in Vik's hands (spine space). a = barrel angle (deg, 0 = level, + = down) ----------
-const gunHold = (who: Who, g: P, a: number, cord: number, t: number) => {
-  const fore = rot([150, 0], a);
+// ---------- the matchlock, held like a long gun: butt in the NEAR shoulder, near hand on the grip, far hand under the barrel,
+// cheek down on the stock. g = grip point (spine space), a = barrel angle (deg, + = down) ----------
+const GUN = {vik: {s: 0.86, aim: [46, -374] as P}, gus: {s: 0.62, aim: [8, -140] as P}, nik: {s: 0.6, aim: [8, -140] as P}};
+const palmTo = (who: Who, turn: number, side: -1 | 1, p: P, pole: P): Arm => {
+  const reach = HAND2_R[who] * 0.95;
+  let w: P = p;
+  for (let k = 0; k < 20; k++) {
+    const {d2} = armGeom2(who, turn, side, {target: w, pole}, 0);
+    w = [w[0] + (p[0] - d2[0] * reach - w[0]) * 0.55, w[1] + (p[1] - d2[1] * reach - w[1]) * 0.55];
+  }
+  return {target: w, hand: 'fist', hand2: 'grip', pole};
+};
+const holdGun = (who: Who, turn: number, g: P, a: number, cord: number, t: number) => {
+  const gs = GUN[who].s;
+  const on = (x: number, y: number): P => { const q = rot([x * gs, y * gs], a); return [g[0] + q[0], g[1] + q[1]]; };
+  const near = turn > 0 ? -1 : 1;
+  const nearArm = palmTo(who, turn, near as -1 | 1, on(-2, 6), [-0.45, 1]), farArm = palmTo(who, turn, -near as -1 | 1, on(112, 4), [0.05, 1]);
   return {
-    mid: <g transform={`translate(${g[0]} ${g[1]}) rotate(${a})`}><Matchlock cord={cord} t={t} /></g>,
-    armR: {target: g, hand: 'fist' as const, pole: [0.2, 1] as P},
-    armL: {target: [g[0] + fore[0], g[1] + fore[1]] as P, hand: 'fist' as const, pole: [0.2, 1] as P},
-    muzzle: (pz: Pose, x: number): P => {
-      const m = rot([274, -7], a);
-      const sp: P = [g[0] + m[0], g[1] + m[1]];
-      void who;
-      return [x + sp[0] - (pz.pelvis?.[0] ?? 0), sp[1] - (pz.lift ?? 0)];
-    },
+    mid: <g transform={`translate(${g[0]} ${g[1]}) rotate(${a}) scale(${gs})`}><Matchlock cord={cord} t={t} /></g>,
+    arms: near < 0 ? {armL: nearArm, armR: farArm} : {armL: farArm, armR: nearArm},
+    muzzle: (pz: Pose): P => fromSpine(who, pz, on(278, -8)),
+    lock: (pz: Pose): P => fromSpine(who, pz, on(-4, -26)),
   };
 };
-// Vik with the gun at the post (scenes 1, 6, 8). k: 'aim' | 'recoil' | 'down' | 'blow'
-const vikGun = (t: number, frame: number, phase: {aim: number; recoil: number; down: number; blow: number}, cord: number) => {
-  const a = lerp(13, -6, phase.recoil) * (1 - phase.down) + lerp(13, 62, phase.down) * phase.down - 0 * phase.blow;
-  const g: P = lp([28, -352], [40, -300], phase.down);
-  const gh = gunHold('vik', [g[0] - 8 * phase.recoil, g[1] - 6 * phase.recoil], a, cord, t);
+// a standing shooter. k = seconds since his shot (< 0 = not yet). The kick runs gun → shoulder → spine → hips → back foot:
+// each part starts a frame or two after the last, and the back foot slides and stays where it stopped.
+const shooter = (who: Who, t: number, k: number, o: {down?: number; blow?: number; cord?: number; turn?: number} = {}) => {
+  const {down = 0, blow = 0, cord = 0.4, turn = 0.9} = o;
+  const r = kick(k), rs = kick(k - 0.03, {rise: 0.06, damp: 4, w: 5.5}), rh = kick(k - 0.06, {rise: 0.08, damp: 3.6, w: 5});
+  const m = who === 'vik' ? 1 : 0.5, aimG = GUN[who].aim;
+  const g0 = lp(lp(aimG, who === 'vik' ? [30, -268] : [6, -108], down), [78, -236], blow);
+  const g: P = [g0[0] - 24 * m * r * (1 - down), g0[1] - 12 * m * r * (1 - down)];
+  const a = lerp(lerp(7, 46, down), -86, blow) - 17 * r * (1 - down);
+  const gh = holdGun(who, turn, g, a, cord, t);
+  const slide = 34 * m * EASE.out(ramp(k, 0.05, 0.24));
+  const up = 1 - Math.max(down, blow);
   const pose: Pose = {
-    turn: 0.9, lean: -5 * phase.recoil + 8 * phase.blow, eyes: phase.recoil > 0.5 ? 'squeeze' : phase.blow > 0.5 ? 'half' : 'half', lidL: 0.4, lidR: 0.4, mouth: phase.blow > 0.5 ? 'puffed' : phase.recoil > 0.3 ? 'grimace' : 'smirk',
-    look: [0.9, 0.15 + 0.5 * phase.down], headNod: 10 * phase.blow, headTilt: 4 * phase.blow, breathe: breath(t, 6), lid: blinkLid(frame, [2.4, 6.1, 49.0, 72.4]),
-    browL: {tilt: -10}, browR: {tilt: -10}, armR: gh.armR, armL: gh.armL, legL: {hip: 0, knee: 0, foot: [-70, 0]}, legR: {hip: 0, knee: 0, foot: [80, 0]},
+    turn, lean: 3 * up - 9 * rs, spine: 4 * up - 7 * rs, pelvis: [-14 * m * rh, 14 * m * up + 16 * m * Math.abs(rh)], headTilt: 7 * up - 9 * rh, headNod: 9 * m * up - 7 * r,
+    hairSway: 26 * kick(k - 0.05, {rise: 0.07, damp: 3.2, w: 11}), coatSway: 8 * rh, ...gh.arms,
+    legL: {hip: 0, knee: 0, foot: [(who === 'vik' ? -74 : -34) - slide, 0]}, legR: {hip: 0, knee: 0, foot: [who === 'vik' ? 78 : 34, 0]},
   };
-  return {pose, mid: gh.mid, muzzle: gh.muzzle(pose, VIK_SHOOT.x)};
+  return {pose, mid: gh.mid, muzzle: gh.muzzle(pose), lock: gh.lock(pose), heel: (who === 'vik' ? -74 : -34) - slide};
 };
+// Vik with the gun at the post (scenes 1, 6, 8)
+const vikGun = (t: number, frame: number, k: number, o: {down?: number; blow?: number; cord?: number} = {}) => {
+  const sh = shooter('vik', t, k, o), r = kick(k), blow = o.blow ?? 0, down = o.down ?? 0;
+  const pose: Pose = {
+    ...sh.pose, eyes: k >= 0 && k < 0.3 ? 'squeeze' : 'half', lidL: 0.35, lidR: 0.35, mouth: blow > 0.7 ? 'puffed' : r > 0.2 ? 'grimace' : k < 0 ? 'rest' : 'smirk',
+    look: [0.9, 0.1 + 0.4 * down], breathe: breath(t, 6), lid: blinkLid(frame, [2.4, 6.1, 49.0, 72.4]), browL: {tilt: -10}, browR: {tilt: -10},
+  };
+  return {...sh, pose};
+};
+// everything a shot throws into the air, in world units: x = the shooter's x. reach = how far the jet runs
+const DUST = {shade: '#A98455', body: '#D9B982', light: '#EFD9AC'};
+const ShotFx: React.FC<{k: number; x: number; muzzle: P; heel: number; reach?: number; size?: number; seed?: number; d?: number; life?: number}> = ({k, x, muzzle, heel, reach = 330, size = 1, seed = 0, d = -4, life}) => (k < 0 ? null : (
+  <>
+    <Plane d={d} name={`smk${seed}`}>
+      <g transform={`translate(${x + muzzle[0]} ${muzzle[1]}) rotate(6)`}><Puffs p={blast(k, {seed, reach, size, life})} /></g>
+      <g transform={`translate(${x + heel} 0) rotate(-168)`}><Puffs p={blast(k - 0.07, {seed: seed + 60, n: 9, reach: 80 * size, size: 0.38 * size, life: 0.8, wind: 0})} c={DUST} /></g>
+    </Plane>
+    <Plane d={d - 2} name={`fl${seed}`}><g transform={`translate(${x + muzzle[0]} ${muzzle[1]}) rotate(5)`}><Flash k={k / 0.13} s={size} /></g></Plane>
+  </>
+));
+// the ball strikes steel: bright chips fly back off the plate and fall
+const Chips: React.FC<{k: number; at: P; d?: number}> = ({k, at, d = -3}) => (k < 0 || k > 0.55 ? null : (
+  <Plane d={d} name="chips"><g transform={`translate(${at[0]} ${at[1]})`}>
+    {Array.from({length: 11}).map((_, i) => {
+      const v: P = [-(180 + 620 * hash(i, 21)), -420 + 700 * hash(i, 22)], q = toss(k, [0, 0], v, {floor: 300, g: 2400}), b = toss(Math.max(0, k - 0.03), [0, 0], v, {floor: 300, g: 2400});
+      return <path key={i} d={`M ${b.x} ${b.y} L ${q.x} ${q.y}`} stroke={i % 2 ? '#FFE9A8' : '#FFB648'} strokeWidth={6 * (1 - k / 0.55)} strokeLinecap="round" />;
+    })}
+  </g></Plane>
+));
+// the hanging shell after a hit: starts at rest, swings away from the gun, its foot trails, the post shudders
+const hangFx = (k: number, amp = 25) => ({
+  swing: -pendulum(k, {amp}), lag: pendulum(k, {amp}) * 0.55 - pendulum(k - 0.1, {amp}) * 0.55, shudder: k > 0 ? 1.5 * Math.exp(-7 * k) * Math.sin(46 * k) : 0, twist: k > 0 ? Math.exp(-0.7 * k) * Math.sin(3.1 * k) : 0,
+});
 
 // ---------- worlds ----------
 const VILLAGE_FLOOR: GroundLook = {...TILT_GROUND, flowers: ['#F2C14E', '#FFF1E6']};
@@ -227,17 +287,9 @@ const Layers: React.FC<{world: 'village' | 'room' | 'store'; t: number; cam: Cam
     </svg>
   );
 };
-// screen-space smoke wall (the hand-over): c = 0..1 coverage, x drift
-const SmokeWall: React.FC<{c: number; t: number; tint?: string}> = ({c, t, tint = '#ECE7EF'}) => (c <= 0 ? null : (
-  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
-    <g opacity={Math.min(0.85, c * 1.15)}>
-      {Array.from({length: 22}).map((_, i) => {
-        const x = ((i * 197) % 1300) - 110 + 60 * Math.sin(t * 0.6 + i), y = ((i * 331) % 2100) - 90 - 40 * t;
-        return <circle key={i} cx={x} cy={y} r={(180 + (i % 5) * 50) * (0.3 + 0.9 * c)} fill={i % 3 ? tint : '#D6D0DE'} opacity={0.9} />;
-      })}
-      <rect x={0} y={0} width={W} height={H} fill={tint} opacity={0.5 * clamp01((c - 0.55) / 0.45)} /> {/* never a flat frame: the set shows through at the peak */}
-    </g>
-  </svg>
+// screen-space smoke wipe (the hand-over): c = 0..1, rolls in as real puffs, fully covers for two frames, then breaks up
+const SmokeWall: React.FC<{c: number; t: number}> = ({c, t}) => (c <= 0 ? null : (
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}><Puffs p={wipe(c, t)} /></svg>
 ));
 const Bloom: React.FC<{k: number; x?: number; y?: number; color?: string}> = ({k, x = W / 2, y = H * 0.45, color = '#FFE6A8'}) => (k <= 0 ? null : (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}}>
@@ -253,14 +305,14 @@ const Bloom: React.FC<{k: number; x?: number; y?: number; color?: string}> = ({k
 // ====================================================================================================================
 const CPOST = on(POST.x, -300, 0, 0.42, 2.05);
 const CVIL = duo(PX - 1080, PX - 60, {maxH: 600});
-const postField = (t: number, frame: number, o: {mood: Mood; nik: 'peek' | 'ears' | 'idle'; cart?: boolean; crowd?: boolean; dent?: number; swing?: number; basket?: number; shell?: boolean; reflect?: React.ReactNode}) => (
+const postField = (t: number, frame: number, o: {mood: Mood; nik: 'peek' | 'ears' | 'idle'; cart?: boolean; crowd?: boolean; dent?: number; hang?: ReturnType<typeof hangFx>; basket?: number; shell?: boolean; reflect?: React.ReactNode}) => (
   <>
     <Prop x={PX - 780} d={330} name="cart"><Cart /></Prop>
     {o.crowd === false ? null : VILL.map((v, i) => <Cast key={v} look={v} x={PX - 1080 + i * 105 + (i % 2) * 20} d={420 + (i % 2) * 40} pose={person(v, t, frame, o.mood, 0.45 - (i % 3) * 0.1)} name={`pf-${v}`} shadow={false} />)}
     <Prop x={PX - 640} d={300} name="cart-front"><path d={rrectD(-240, -190, 480, 72, 8)} fill={WOOD.md} opacity={0} /></Prop>
     {o.basket !== undefined ? <Prop x={PX - 640 + 300 * EASE.out(o.basket)} d={250} name="basket"><g transform={`translate(0 -40) rotate(${200 * o.basket}) translate(0 40)`}><Basket s={0.8} /></g></Prop> : null}
     <Cast look="nik" x={PX - 560} d={160} pose={nikPose(t, frame, o.nik)} name="nik-pf" />
-    <Prop x={POST.x} d={POST.d} name="post"><TestPost swing={o.swing ?? 0} dent={o.dent ?? 0} shell={o.shell ?? true} reflect={o.reflect} /></Prop>
+    <Prop x={POST.x} d={POST.d} name="post"><TestPost {...(o.hang ?? {})} dent={o.dent ?? 0} shell={o.shell ?? true} reflect={o.reflect} /></Prop>
   </>
 );
 const nikPose = (t: number, frame: number, m: 'peek' | 'ears' | 'idle' | 'pump' | 'wind' | 'swing' | 'caught', k = 0): Pose => {
@@ -274,21 +326,22 @@ const nikPose = (t: number, frame: number, m: 'peek' | 'ears' | 'idle' | 'pump' 
 
 const scene1 = (t: number, frame: number) => {
   const cam = path(FR1, [[1.8, CPOST, 0.75], [6.35, CVIL, 0.9]])(t);
-  const ph = {aim: 1, recoil: 1 - EASE.out(ramp(t, 0, 0.45)), down: sm(t, 1.0, 1.6), blow: sm(t, 7.3, 7.7) * (1 - sm(t, 8.5, 8.9))};
-  const v = vikGun(t, frame, ph, 0.2);
-  const shot = 0; // the shot happened at t = 0
-  const smokeK = t - shot;
-  const swing = 14 * Math.exp(-0.9 * t) * Math.cos(t * 4.2);
-  const fg = <Flash k={t / 0.25} />;
-  void fg;
+  const k = t + 0.05; // the hammer fell a frame before the video starts: frame 0 is the peak of the kick
+  const down = sm(t, 0.95, 1.55), blow = sm(t, 6.75, 7.3) * (1 - sm(t, 8.5, 8.9));
+  const gunAt = (x: number) => vikGun(x, 0, x + 0.05, {down: sm(x, 0.95, 1.55), blow: sm(x, 6.75, 7.3)});
+  const v = vikGun(t, frame, k, {down, blow, cord: 0.2});
+  // the smoke keeps rolling round the shell until the camera leaves: you see its rim swing, never the spot the ball struck
+  const cloud = bank(k - 0.06, {off: 7.2, w: 120, h: 165, n: 46, size: 1.02, wind: 16});
   return {
     world: 'village' as const, cam, kick: impact(t, [{at: 0, amp: 18}]), card: true, ship: 0,
     body: (
       <>
-        {postField(t, frame, {mood: t > 6.5 ? 'gasp' : 'idle', nik: 'peek', swing, basket: ramp(t, 6.6, 8.2)})}
+        {postField(t, frame, {mood: t > 6.5 ? 'gasp' : 'idle', nik: 'peek', hang: hangFx(k, 24), basket: ramp(t, 6.6, 8.2)})}
         <Cast look="kimono" x={VIK_SHOOT.x} d={0} pose={v.pose} mid={v.mid} name="vik1" />
-        <Plane d={-4} name="smoke1"><g transform={`translate(${v.muzzle[0]} ${v.muzzle[1]})`}><Smoke k={smokeK} spread={1.6} fade={9} n={16} /></g></Plane>
-        <Plane d={-6} name="flash1"><g transform={`translate(${v.muzzle[0]} ${v.muzzle[1]})`}><Flash k={t / 0.2} /></g></Plane>
+        <ShotFx k={k + 0.03} x={VIK_SHOOT.x} muzzle={gunAt(0).muzzle} heel={-74} seed={1} life={2.6} />
+        <Plane d={-5} name="bank1"><g transform={`translate(${POST.x - 38} -296)`}><Puffs p={cloud} /></g></Plane>
+        <Plane d={-5} name="wisp1"><g transform={`translate(${VIK_SHOOT.x} 0)`}><Puffs p={wisp(t, (x) => gunAt(x).muzzle, {from: 0.25, to: 2.0, size: 1.7})} /></g></Plane>
+        {t > 7.3 && t < 8.6 ? <Plane d={-5} name="blow1"><g transform={`translate(${VIK_SHOOT.x + v.muzzle[0]} ${v.muzzle[1]}) rotate(-12)`}><Puffs p={blast(t - 7.35, {seed: 9, n: 12, reach: 150, size: 0.45, life: 1.1})} /></g></Plane> : null}
       </>
     ),
   };
@@ -306,8 +359,8 @@ const scene2 = (t: number, frame: number) => {
   const C2a = duo(HX - 760, HX - 60, {maxH: 580});
   const C2b = duo(HX - 760, HX + 160, {maxH: 600});
   const C2d = duo(HX - 330, HX + 330, {d: 300, maxH: 600});
-  const C2e = duo(HX - 580, HX + 460, {d: 200, maxH: 620});
-  const C2f = duo(HX - 520, HX + 360, {d: 80, maxH: 580});
+  const C2e = duo(HX - 620, HX + 600, {d: 200, maxH: 620});
+  const C2f = duo(HX - 600, HX + 520, {d: 80, maxH: 580});
   const pk0 = sm(t, T('stepped') - 0.1, T('ship') + 0.7);
   const [gpx0, glift0] = GUS_PLANK(pk0);
   const C2c = on(gpx0 - 40, -glift0 - 170, 590, 0.5, 1.9, 85, 300); // follows Gus down the plank
@@ -336,10 +389,10 @@ const scene2 = (t: number, frame: number) => {
   const tap = EASE.aos(ramp(t, T('pot') - 0.2, T('pot') + 0.05)) * (1 - sm(t, T('pot') + 0.3, T('pot') + 0.6));
   // the five: gathered near the pot, they spread into a ring on "swore"
   const crowd: {v: Look14; x: number; d: number; turn: number}[] = [
-    {v: 'v1', x: HX - 500, d: 420, turn: 0.4}, {v: 'v2', x: HX - 140, d: 300, turn: 0.6}, {v: 'v3', x: HX - 380, d: 470, turn: 0.4}, {v: 'v4', x: HX + 360, d: 420, turn: -0.5}, {v: 'v5', x: HX + 20, d: 520, turn: -0.2},
+    {v: 'v1', x: HX - 500, d: 420, turn: 0.4}, {v: 'v2', x: HX - 90, d: 300, turn: 0.6}, {v: 'v3', x: HX - 215, d: 480, turn: 0.4}, {v: 'v4', x: HX + 340, d: 420, turn: -0.5}, {v: 'v5', x: HX + 40, d: 560, turn: 0.2},
   ];
   // the others gather when the laughing starts (they walk in from both sides; v2 is already at the pot)
-  const gather = (i: number) => (i === 1 ? 0 : (i % 2 ? 1 : -1) * 700 * (1 - sm(t, T('pot') - 0.1 + i * 0.05, T('everyone') + 0.05 + i * 0.04)));
+  const gather = (i: number) => (i === 1 ? 0 : (i % 2 ? 1 : -1) * 1050 * (1 - sm(t, T('pot') - 0.1 + i * 0.05, T('everyone') + 0.05 + i * 0.04)));
   const ringed = crowd.map((c, i) => ({...c, x: c.x + gather(i) + (i % 2 ? 1 : -1) * 60 * ring, d: c.d + 80 * ring}));
   const v2 = ringed[1];
   const ladleTo: P = [gx - v2.x - 30, -150];
@@ -351,14 +404,19 @@ const scene2 = (t: number, frame: number) => {
         <Prop x={HX + 70} d={250} name="potfire"><PotOnFire14 t={t} /></Prop>
         {ringed.map((c, i) => (i === 1 ? null : <Cast key={c.v} look={c.v} x={c.x} d={c.d} pose={person(c.v, t, frame, laugh ? 'laugh' : 'idle', c.turn)} name={`h-${c.v}`} />))}
         <Cast look="v2" x={v2.x} d={v2.d} pose={{...person('v2', t, frame, laugh ? 'laugh' : 'smile', 0.6), armR: {target: lp([60, -250], ladleTo, tap), hand: 'fist', pole: [0.4, 1]}}} holdR={<g transform="rotate(90)"><Ladle /></g>} name="h-v2" />
-        <Cast look="nik" x={HX + 440 + 700 * (1 - sm(t, T('pot'), T('everyone') + 0.2))} d={520} pose={person('nik', t, frame, laugh ? 'laugh' : 'idle', -0.5)} name="h-nik" />
+        <Cast look="nik" x={HX + 440 + 900 * (1 - sm(t, T('pot'), T('everyone') + 0.2))} d={520} pose={person('nik', t, frame, laugh ? 'laugh' : 'idle', -0.5)} name="h-nik" />
         <Cast look="knight" x={gx} d={gd} pose={gPose} cloak helmet={false} name="gus2" />
         <Cast look="samurai" x={vx} d={40} pose={vPose} blade={blade} name="vik2" />
-        {/* the bow's shadow over Vik */}
-        <Plane d={30} name="shipshade"><path d={`M ${HX - 900} -1200 L ${HX + 900} -1200 L ${HX + 900} 40 L ${HX - 900} 40 Z`} fill="#1E2244" opacity={0.32 * shipK * (1 - sm(t, T('gus'), T('round')))} /></Plane>
       </>
     ),
-    fg: <SmokeWall c={1 - sm(t, SC.s2, SC.s2 + 0.8)} t={t} tint="#E4EAF0" />,
+    fg: (
+      <>
+        {/* the bow's shadow falls over the whole frame (no box: it is a screen tint that rolls in from the ship's side) */}
+        <defs><linearGradient id="shade14s" x1="1" y1="0" x2="0" y2="0.25"><stop offset={clamp01(1.5 * shipK - 0.5)} stopColor="#1E2244" stopOpacity={0.36} /><stop offset={clamp01(1.5 * shipK)} stopColor="#1E2244" stopOpacity={0} /></linearGradient></defs>
+        {shipK > 0 ? <rect x={-80} y={-80} width={W + 160} height={H + 160} fill={shipK < 0.99 ? 'url(#shade14s)' : '#1E2244'} opacity={(shipK < 0.99 ? 1 : 0.36) * (1 - sm(t, T('gus') + 0.2, T('ship')))} /> : null}
+        <SmokeWall c={1 - ramp(t, SC.s2, SC.s2 + 0.75)} t={t} />
+      </>
+    ),
   };
 };
 const PotOnFire14: React.FC<{t: number}> = ({t}) => (
@@ -407,10 +465,11 @@ const Lamellar: React.FC<{leak?: number; glint?: number}> = ({leak = 0, glint = 
   <g>
     {leak > 0 ? (
       <g style={{mixBlendMode: 'screen'}} opacity={leak}>
+        <defs><linearGradient id="leak14s"><stop offset="0" stopColor="#FFE9B0" stopOpacity={0.7} /><stop offset="1" stopColor="#FFD98A" stopOpacity={0} /></linearGradient></defs>
         {[0, 1, 2, 3].map((i) => (
           <g key={i}>
             <path d={`M ${-AW / 2 - 4} ${seamY(i) - 2} L ${AW / 2 + 4} ${seamY(i) - 2} L ${AW / 2 + 4} ${seamY(i) + 2} L ${-AW / 2 - 4} ${seamY(i) + 2} Z`} fill="#FFF1C0" />
-            <path d={`M ${AW / 2 - 10} ${seamY(i)} L ${AW / 2 + 90} ${seamY(i) - 18} L ${AW / 2 + 90} ${seamY(i) + 18} Z`} fill="#FFD98A" opacity={0.3} />
+            <path d={`M ${AW / 2 - 10} ${seamY(i)} L ${AW / 2 + 90} ${seamY(i) - 18} L ${AW / 2 + 90} ${seamY(i) + 18} Z`} fill="url(#leak14s)" />
           </g>
         ))}
       </g>
@@ -536,9 +595,17 @@ const scene4 = (t: number, frame: number) => {
   const stuck = s > S4.stuck && s < S4.free;
   // the stuck tug: the hand pulls, the tip doesn't; the knife pivots on the seam
   const tug = stuck ? Math.min(1, (s - S4.stuck) / 0.12) * (Math.floor((s - S4.stuck) * 15) % 2 ? 1 : 0.6) : 0;
-  const kAng = track(s, [[0, 0], [S4.knifeUp, -48, 0.4], [S4.stuck, -42, 0.1], [S4.free, -52, 0.14], [S4.free + 0.08, -22, 0.45], [S4.potDown + 0.05, -70, 0.4], [S4.glide1 - 0.04, -70, 0.24], [S4.glide1 + 0.2, -70, 0.19], [S4.glide2, -72, 0.22], [S4.look0 + 0.1, -62, 0.5]]) + 10 * tug;
-  const knifeOrigin: P = [tip[0] - Math.cos(rad(kAng)) * 100, tip[1] - Math.sin(rad(kAng)) * 100];
-  const handW: P = [knifeOrigin[0] - Math.cos(rad(kAng)) * 18 - 12 * tug, knifeOrigin[1] - Math.sin(rad(kAng)) * 18 + 6 * tug];
+  let kAng = track(s, [[0, 0], [S4.knifeUp, -48, 0.4], [S4.stuck, -42, 0.1], [S4.free, -52, 0.14], [S4.free + 0.08, -22, 0.45], [S4.potDown + 0.05, -70, 0.4], [S4.glide1 - 0.04, -70, 0.24], [S4.glide1 + 0.2, -70, 0.19], [S4.glide2, -72, 0.22], [S4.look0 + 0.1, -62, 0.5]]) + 10 * tug;
+  let knifeOrigin: P = [tip[0] - Math.cos(rad(kAng)) * 100, tip[1] - Math.sin(rad(kAng)) * 100];
+  let handW: P = [knifeOrigin[0] - Math.cos(rad(kAng)) * 18 - 12 * tug, knifeOrigin[1] - Math.sin(rad(kAng)) * 18 + 6 * tug];
+  // the fist never drops through the bench top: keep it above and let the knife tilt to suit
+  const handMax = RM.bench.top - 20;
+  if (s > S4.knifeUp + 0.1 && handW[1] > handMax) {
+    const dy = tip[1] - handMax, dx = Math.sqrt(Math.max(30 * 30, 118 * 118 - dy * dy)) * (Math.cos(rad(kAng)) >= 0 ? 1 : -1);
+    kAng = Math.atan2(dy, dx) * 180 / Math.PI;
+    knifeOrigin = [tip[0] - Math.cos(rad(kAng)) * 100, tip[1] - Math.sin(rad(kAng)) * 100];
+    handW = [knifeOrigin[0] - Math.cos(rad(kAng)) * 18, knifeOrigin[1] - Math.sin(rad(kAng)) * 18];
+  }
   const tickJolt = tk.reduce((a, x) => a + (s > x && s < x + 3 * F ? 1 : 0), 0) + (s > S4.stuck && s < S4.stuck + 3 * F ? 1 : 0);
   // ---- the pot: on the brazier → in his left hand → set down on the bench (dome up, the shell's outline)
   // the pot swings on an arc around his left shoulder (arm's length, under it), so the elbow never folds through
@@ -561,7 +628,7 @@ const scene4 = (t: number, frame: number) => {
   const base: Pose = {
     turn, lean, headNod, breathe: breath(s, 1), lid: blinkLid(frame, [SC.s4 + 0.5, SC.s4 + 2.6, SC.s4 + 5.9, SC.s4 + 8.8].map(fr)),
     eyes: s > S4.saw && s < S4.saw + 0.9 ? 'wide' : s > S4.look0 + 0.3 ? 'wide' : s > S4.stuck && s < S4.free + 0.3 ? 'squeeze' : 'open',
-    mouth: s > S4.saw && s < S4.saw + 0.9 ? 'O' : s > S4.stuck && s < S4.free ? 'grimace' : s > S4.look0 + 0.35 ? 'O' : 'rest',
+    mouth: s > S4.saw && s < S4.saw + 0.9 ? 'O' : s > S4.stuck && s < S4.free ? 'grimace' : s > S4.look0 + 0.35 ? 'O' : s > S4.saw ? 'frown' : 'rest',
     browL: s > S4.saw && s < S4.saw + 0.9 ? {lift: 0.35, tilt: 10} : s > S4.look0 + 0.2 ? {lift: 0.4, tilt: 12} : {lift: 0, tilt: -4}, browR: s > S4.saw && s < S4.saw + 0.9 ? {lift: 0.35, tilt: 10} : s > S4.look0 + 0.2 ? {lift: 0.4, tilt: 12} : {lift: 0, tilt: -4},
     look: s < S4.lower1 ? [0.6, -0.4] : s < S4.potGo ? [0.6, 0.5] : s < S4.potUp ? [-0.8, 0.3] : s < S4.look0 ? [0.3, 0.55] : [0.25, lerp(0.55, -0.5, sm(s, S4.look0, S4.look0 + 0.9))],
     legL: {hip: 0, knee: 0, foot: [-50, 0]}, legR: {hip: 0, knee: 0, foot: [55, 0]},
@@ -588,7 +655,7 @@ const scene4 = (t: number, frame: number) => {
       <>
         <Prop x={RM.rack.x} d={RM.rack.d} name="rack"><SwordRack glint={glint * flick} /></Prop>
         <Prop x={RM.lamp.x} d={RM.lamp.d} name="lamp"><LampStand t={t} /></Prop>
-        <Plane d={RM.lamp.d - 2} name="lampglow"><circle cx={RM.lamp.x} cy={RM.flameY} r={150 * flick} fill="#FFB24A" opacity={0.16} style={{mixBlendMode: 'screen'}} /></Plane>
+        <Plane d={RM.lamp.d - 2} name="lampglow"><defs><radialGradient id="lamp14s"><stop offset="0" stopColor="#FFE0A0" stopOpacity={0.75} /><stop offset="0.3" stopColor="#FFB24A" stopOpacity={0.34} /><stop offset="1" stopColor="#FF9A3A" stopOpacity={0} /></radialGradient></defs><circle cx={RM.lamp.x} cy={RM.flameY} r={330 * flick} fill="url(#lamp14s)" style={{mixBlendMode: 'screen'}} /></Plane>
         <Cast look="kimono" x={RM.vik.x} d={RM.vik.d} pose={vPose} mid={held} name="vik4" />
         {/* carried: drawn before the bench, so the bench hides its lower half */}
         {potCarried ? <Prop x={potNow[0]} d={RM.vik.d - 3} y={potNow[1]} name="pot4c"><g transform="scale(0.75)"><CookPot /></g></Prop> : null}
@@ -607,7 +674,19 @@ const scene4 = (t: number, frame: number) => {
           const a1 = lerp(-8, 62, EASE.inOut(k)), pts = Array.from({length: 13}, (_, j) => onPot(lerp(-8, a1, j / 12), 5));
           return <Plane key={i} d={RM.bench.d - 9} name={`glide${i}`}><path d={'M ' + pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L ')} stroke="#FFF1C0" strokeWidth={7} strokeLinecap="round" fill="none" opacity={0.85 * fade} /></Plane>;
         })}
-        {knifeHeld ? <Plane d={RM.bench.d - 11} name="fist"><g transform={`translate(${handW[0]} ${handW[1]})`}><circle r={17} fill="#C3825A" /><path d={ellipseD(-4, -6, 7, 4)} fill="#D9966A" opacity={0.7} /></g></Plane> : null}
+        {/* his forearm works IN FRONT of the bench, pot and armour: elbow to fist is drawn again on this plane (the upper arm stays behind his chest) */}
+        {knifeHeld ? (() => {
+          const g = armGeom2('vik', turn, 1, armR, 0), w = (q: P): P => { const z = fromSpine('vik', vPose, q); return [z[0] + RM.vik.x, z[1]]; };
+          const S = SPEC.vik, J = w(g.el), C = handW, an = Math.atan2(C[1] - J[1], C[0] - J[0]) * 180 / Math.PI - 90;
+          const Ck: P = [C[0] - (C[0] - J[0]) * 0.12, C[1] - (C[1] - J[1]) * 0.12];
+          return (
+            <Plane d={RM.bench.d - 11} name="fist"><Lit rimPx={2} core={8}><g>
+              <g transform={`translate(${Ck[0]} ${Ck[1]}) rotate(${an})`}><Hand2Shape h="grip" r={17} c="#C3825A" mirror /></g>
+              <path d={limb2D(J, [(J[0] + Ck[0]) / 2, (J[1] + Ck[1]) / 2], Ck, (S.armW0 + S.armW1) / 2 + 1, S.armW0 * 0.78, S.armW1 + 1)} fill="#1E5A5E" />
+              <g transform={`translate(${Ck[0]} ${Ck[1]}) rotate(${an})`}><path d={rrectD(-11, -4, 22, 9, 4)} fill="#E9DFC8" /></g>
+            </g></Lit></Plane>
+          );
+        })() : null}
         </>}
       </>
     ),
@@ -640,14 +719,19 @@ const scene5 = (t: number, frame: number) => {
   const s = t - SC.s5;
   const fireC = on(FX - 150, -330, 120, 0.45, 3.4);
   const C5b = duo(FX - 640, FX + 200, {d: 40, maxH: 420});
-  const C5c = duo(FX + 160, FX + 1180, {d: 60, maxH: 640});
-  const C5d = duo(FX + 200, FX + 1180, {d: 120, maxH: 620});
+  const C5c = duo(FX + 200, FX + 1240, {d: 60, maxH: 640});
+  const C5d = duo(FX + 240, FX + 1260, {d: 120, maxH: 620});
   const C6a = duo(HX - 420, HX + 900, {d: 120, maxH: 640});
   const cam = path(fireC, [[0.12, C5b, 0.7], [T('horse') - SC.s5 - 0.1, C5c, 1.1], [T('now') - SC.s5 - 0.15, C5d, 0.6], [SC.s6 - SC.s5 + 0.25, C6a, 1.5]])(s);
-  const hits = [0.55, 0.95, 1.35];
+  const hits = [0.34, 0.7];
+  const GO = 0.92; // the smith takes the shell off the anvil, walks and climbs with it over his head: it is always in his hands
   const hk = hits.reduce((a, h) => Math.max(a, EASE.aos(ramp(s, h - 0.18, h)) * (1 - ramp(s, h, h + 0.2))), 0);
   const pump = (Math.floor(s * 3) % 2) ? sm((s * 3) % 1, 0, 1) : 1 - sm((s * 3) % 1, 0, 1);
-  const drop = sm(t, T('shell', 1) - 0.25, T('shell', 1) + 0.1);
+  // the shell is LET GO and falls (gravity, no easing); it lands on the word, his knees give, he pops back up
+  const FALL = 0.2, landT = T('shell', 1) + 0.03, relT = landT - FALL, sh5 = fall(t - relT, 300, {g: (2 * 300) / (FALL * FALL), bounce: 0});
+  const drop = t < landT ? 0 : 1, dl = t - landT, sag = dl > 0 ? Math.exp(-7 * dl) * Math.cos(15 * dl) : 0;
+  // the sale: the buyer throws a purse to Vik; Vik throws it up to the smith
+  const buyT = T('horse') + 0.05, payT = relT - 0.62, FLY = 0.36;
   const out = sm(t, T('and', 4) - 0.1, T('and', 4) + 0.45);
   const vikIn = drop > 0.6;
   const vx0 = FX + 560, vstep = walk(t, SC.s6 - 0.1, vx0 + 90 * out, HX - 120, 6, 0.32, 40);
@@ -655,34 +739,41 @@ const scene5 = (t: number, frame: number) => {
   const laugh = t > T('now') && t < SC.s6 + 1.2;
   const tap = EASE.aos(ramp(t, T('him', 1) - 0.25, T('him', 1))) * (1 - sm(t, T('him', 1) + 0.2, T('him', 1) + 0.5));
   const vPose: Pose = {
-    ...person('vik', t, frame, 'smile', 0.5), eyes: drop > 0.2 && drop < 0.95 ? 'squeeze' : 'half', lidL: 0.45, lidR: 0.35, mouth: drop > 0.2 && drop < 0.95 ? 'grimace' : 'smirk',
-    lean: -4 * out, headNod: -6 * out, shrug: -4 * out, armL: {sh: 14, el: 20 + 40 * out, hand: 'fist'}, armR: {sh: 14, el: 20 + 40 * out, hand: 'fist'},
-    ...(t > SC.s6 - 0.1 ? {...vstep.legs, pelvis: [0, vstep.dip]} : {legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [70, 0]}}),
+    ...person('vik', t, frame, 'smile', 0.5), eyes: t > relT + 0.06 && dl < 0.35 ? 'squeeze' : 'half', lidL: 0.45, lidR: 0.35, mouth: t > relT + 0.06 && dl < 0.35 ? 'grimace' : 'smirk',
+    lean: -4 * out + 3 * sag, headNod: -6 * out + 16 * sag, shrug: -4 * out, hairSway: -22 * sag, armL: {sh: 14 + 26 * Math.max(0, sag), el: 20 + 40 * out, hand: 'fist'},
+    armR: t > buyT && t < relT + 0.02 ? {target: lp(lp(lp([72, -212], [108, -318], sm(t, buyT, buyT + 0.3)), [120, -430], sm(t, payT - 0.2, payT + 0.02)), [72, -212], sm(t, payT + 0.14, relT)), hand: 'fist', pole: [0.4, 1]} : {sh: 14 + 26 * Math.max(0, sag), el: 20 + 40 * out, hand: 'fist'},
+    ...(t > SC.s6 - 0.1 ? {...vstep.legs, pelvis: [0, vstep.dip]} : {pelvis: [0, 46 * sag + 6], legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [70, 0]}}),
   };
-  const smithX = FX + 60 + 380 * sm(s, 1.6, 2.2);
-  const onCrate = s > 2.2;
+  const smithK = sm(s, GO, GO + 0.75), smithUp = 244 * sm(s, GO + 0.3, GO + 0.66);
+  const smithX = FX + 60 + 380 * smithK;
   const smithPose: Pose = {
-    ...person('v5', t, frame, laugh ? 'laugh' : 'idle', s < 1.6 ? -0.3 : 0.6), lift: onCrate ? 110 : 0,
-    armR: s < 1.6 ? {target: [40, lerp(-280, -170, hk)], hand: 'fist', pole: [0.4, 1]} : {target: [70, lerp(-300, -200, drop)], hand: 'open', pole: [0.4, 1]},
-    armL: s < 1.6 ? {target: [-10, -140], hand: 'fist', pole: [-0.3, 1]} : {target: [-10, lerp(-300, -200, drop)], hand: 'open', pole: [-0.3, 1]},
+    ...person('v5', t, frame, laugh ? 'laugh' : 'idle', lerp(-0.3, 0.6, sm(s, GO - 0.05, GO + 0.25))), lift: smithUp + 16 * Math.abs(Math.sin(smithK * Math.PI * 3)) * (1 - ramp(s, GO + 0.3, GO + 0.5)),
+    armR: s < GO ? {target: [lerp(56, 112, hk) + 18 * Math.sin(Math.PI * hk), lerp(-246, -128, hk)], hand: 'fist', pole: [0.5, 1]} : {target: [lerp(lerp(56, 86, sm(s, GO, GO + 0.25)), 80, clamp01(dl / 0.2)), lerp(lerp(-246, -250, sm(s, GO, GO + 0.25)), -226, clamp01((t - relT) / 0.15))], hand: 'open', pole: [0.5, 1]},
+    armL: s < GO ? {target: [-10, -140], hand: 'fist', pole: [-0.4, 1]} : {target: [lerp(-10, 40, sm(s, GO, GO + 0.3)), lerp(lerp(-140, -246, sm(s, GO, GO + 0.3)), -222, clamp01((t - relT) / 0.15))], hand: 'open', pole: [-0.4, 1]},
   };
-  const shellY = lerp(-640, -300, drop);
-  const horseX = lerp(FX + 640, FX + 900, sm(t, T('horse') - 0.3, T('shell', 1))); // led away, in frame (C5c), looking back
-  const crowdX = [FX + 860, FX + 980, FX + 1100, FX + 760, FX + 1220];
+  const shellY = -300 - sh5.y;
+  const horseX = lerp(FX + 760, FX + 860, sm(t, T('horse') - 0.3, T('shell', 1))); // led away, in frame (C5c), looking back
+  const crowdX = [FX + 930, FX + 1050, FX + 1170, FX + 805, FX + 1290];
   return {
-    world: 'village' as const, cam, ship: 1, kick: impact(s, [...hits.map((h) => ({at: h, amp: 5})), {at: T('shell', 1) + 0.1 - SC.s5, amp: 12}]),
+    world: 'village' as const, cam, ship: 1, kick: impact(s, [...hits.map((h) => ({at: h, amp: 5})), {at: landT - SC.s5, amp: 12}]),
     body: (
       <>
         <Prop x={FX - 150} d={120} name="forge"><Forge t={t} pump={pump} /></Prop>
         <Cast look="nik" x={FX - 600} d={60} pose={nikPose(t, frame, 'pump', pump)} name="nik5" />
-        <Prop x={FX - 40} d={40} name="anvil"><Anvil />{s < 1.6 ? <g transform="translate(0 -200) scale(0.7)"><RoundShell /></g> : null}</Prop>
-        <Prop x={FX + 440} d={40} name="crate"><path d={rrectD(-70, -110, 140, 110, 6)} fill={WOOD.md} /><path d={rrectD(-70, -110, 140, 14, 5)} fill={WOOD.lt} /></Prop>
-        <Cast look="v1" x={horseX + 210} d={380} pose={{...person('v1', t, frame, 'idle', 0.6), armL: {target: [-60, -260], hand: 'fist', pole: [-0.4, 1]}}} name="v1-5" />
-        <Prop x={horseX} d={400} name="horse"><g transform="scale(-1 1) scale(0.95)"><Horse t={t} look={sm(t, T('horse'), T('horse') + 0.5)} blink={blinkLid(frame, [fr(T('that', 1) + 0.1)])} walk={t} /></g></Prop>
+        <Prop x={FX - 40} d={40} name="anvil"><Anvil />{s < GO ? <g transform="translate(0 -200) scale(0.7)"><RoundShell /></g> : null}</Prop>
+        <Prop x={FX + 440} d={40} name="crate">{[[-86, -124, 172], [-70, -244, 140]].map(([x, y, w]) => <g key={y}><path d={rrectD(x, y, w, 122, 6)} fill={WOOD.md} /><path d={rrectD(x, y, w, 14, 5)} fill={WOOD.lt} /><path d={`M ${x + 10} ${y + 112} L ${x + w - 10} ${y + 24}`} stroke={WOOD.dk} strokeWidth={8} opacity={0.6} /></g>)}</Prop>
+        <Cast look="v1" x={horseX + 330} d={380} pose={{...person('v1', t, frame, 'idle', 0.6), armL: {target: [-60, -260], hand: 'fist', pole: [-0.4, 1]}}} name="v1-5" />
+        <Prop x={horseX} d={400} name="horse"><g transform="scale(-1 1) scale(0.95)"><Horse t={t} look={0} blink={blinkLid(frame, [fr(T('that', 1) + 0.1)])} walk={t} /></g></Prop>
         {VILL.slice(0, 4).map((v, i) => <Cast key={v} look={v} x={crowdX[i] + 700 * (1 - sm(t, T('shell', 1) - 0.1 + i * 0.08, T('now') - 0.05 + i * 0.06))} d={260 + (i % 2) * 70} pose={v === 'v2' ? {...person(v, t, frame, laugh ? 'laugh' : 'idle', -0.5), armR: {target: lp([60, -250], [-160, -330], tap), hand: 'fist', pole: [0.4, 1]}} : person(v, t, frame, laugh ? 'laugh' : 'idle', -0.5)} holdR={v === 'v2' ? <g transform="rotate(90)"><Ladle /></g> : undefined} name={`c5-${v}`} />)}
         <Cast look={vikIn ? 'vik-shell' : 'kimono'} x={vx} d={0} pose={vPose} name="vik5" />
-        <Cast look="v5" x={smithX} d={30} pose={smithPose} holdR={s < 1.6 ? <Hammer /> : undefined} name="smith5" />
-        {!vikIn && s > 1.6 ? <Prop x={vx} d={-4} y={shellY} name="shell-drop"><RoundShell /></Prop> : null}
+        <Cast look="v5" x={smithX} d={30} pose={smithPose} holdR={s < GO ? <Hammer /> : undefined} name="smith5" />
+        {!vikIn && s >= GO ? <Prop x={t < relT ? lerp(FX - 40, smithX + 120, sm(s, GO, GO + 0.25)) : vx} d={-4} y={t < relT ? lerp(-160, -356 - smithUp, sm(s, GO, GO + 0.25)) : shellY} name="shell-drop"><g transform={`rotate(${t < relT ? 3.5 * Math.sin(t * 7) : 0})`}><RoundShell /></g></Prop> : null}
+        {[[buyT, horseX + 260, -300, vx + 118, -326], [payT, vx + 128, -444, FX + 470, -262]].map(([t0, x0, y0, x1, y1], i) => {
+          const k = (t - t0) / FLY, held = i === 0 && k >= 1 && t < payT, lies = i === 1 && k >= 1; // it lands on the crate and stays there
+          if (k < 0 || (k > 1 && !held && !lies)) return null;
+          const u = Math.min(1, k);
+          return <Prop key={i} x={held ? vx + lerp(118, 128, sm(t, payT - 0.2, payT + 0.02)) : lerp(x0, x1, u)} y={held ? lerp(-326, -444, sm(t, payT - 0.2, payT + 0.02)) : lerp(y0, y1, u) - 4 * 95 * u * (1 - u)} d={-8} name={`purse${i}`}><g transform={`translate(0 20) rotate(${held ? 0 : -200 * (1 - u)})`}><Purse /></g></Prop>;
+        })}
       </>
     ),
     fg: <Bloom k={1 - sm(s, 0, 0.3)} />,
@@ -696,36 +787,37 @@ const scene5 = (t: number, frame: number) => {
 // is 25 % of the frame; his finger, his grin in the steel; Nik's big hammer, caught; he polishes round the dent.
 // ====================================================================================================================
 const scene67 = (t: number, frame: number) => {
-  const C6a = duo(HX - 330, HX + 720, {d: 120, maxH: 620});
-  const C6b = duo(HX - 280, HX + 960, {d: 120, maxH: 600});
+  const C6a = duo(HX - 380, HX + 560, {d: 120, maxH: 620});
+  const C6b = duo(HX + 10, HX + 1050, {d: 60, maxH: 520});
   const horseC = on(PX + 640, -230, 1100, 0.55, 0.95, 50, 360);
   const fired = T('fired');
   const shellY = -470 + 30 + 140;
   const dentW: P = [POST.x - 40, shellY - 18];
   const dentC = on(dentW[0], dentW[1], -2, 0.45, 9);
-  const C7b = duo(POST.x - 560, POST.x + 240, {maxH: 600});
+  const C7b = duo(POST.x - 600, POST.x + 200, {maxH: 600});
   const cam = path(C6a, [
     [T('if') - 0.2, C6b, 0.6], [T('he\'d', 2) - 0.2, horseC, 1.0], [T('so', 1) - 0.15, FR1, 1.0],
     [T('no') + 0.1, dentC, 1.5], [T('little', 1) - 0.35, C7b, 0.8],
   ])(t);
   // the trader + the jar
-  const jarBurst = ramp(t, T('bullet') + 0.02, T('bullet') + 0.6);
+  const jarK = t - T('bullet') - 0.03;
   const trAim = sm(t, T('if') - 0.4, T('if'));
   const trPose: Pose = {...person('tr', t, frame, 'idle', 0.9), mouth: 'smirk'};
-  const trGun = gunHold('gus', [30, -150], lerp(70, 6, trAim), 0.6, t);
+  const trS = shooter('gus', t, t - T('bullet'), {down: 1 - trAim, cord: 0.6});
   const laugh = t < T('if') + 0.1;
   const stopped = t > T('bullet') + 0.1;
   // Vik: walks in (from scene 5) → hangs the shell on the post → steps back → aims → fires
   const hang = sm(t, T('hung', 1) - 0.1, T('post', 1) + 0.15);
-  const back = walk(t, T('stepped', 1) - 0.1, POST.x - 170, VIK_SHOOT.x, 3, 0.26, 40);
+  const back = walk(t, T('stepped', 1) - 0.1, POST.x - 170, VIK_SHOOT.x, 4, Math.min(0.24, (T('back') + 0.25 - T('stepped', 1)) / 4), 76);
   const vxHang = POST.x - 170;
   const atPost = t < T('stepped', 1) - 0.1;
   const shot = t >= fired;
-  const ph = {aim: 1, recoil: shot ? 1 - EASE.out(ramp(t, fired, fired + 0.45)) : 0, down: shot ? sm(t, fired + 0.8, fired + 1.3) : 0, blow: 0};
-  const v = vikGun(t, frame, ph, sm(t, T('back') + 0.1, fired));
+  const kS = t - fired + 0.05;
+  const settled = T('back') + 0.32; // his feet stop, then the gun comes up
+  const v = vikGun(t, frame, shot ? kS : -1, {down: shot ? sm(t, fired + 0.8, fired + 1.3) : 1 - sm(t, settled - 0.2, settled + 0.15), cord: sm(t, T('back') + 0.1, fired)});
   // scene 7: Vik back at the post (out of frame during the push), finger to the dent, then the hammer catch + polish
   const s7 = t > T('no');
-  const vx7 = POST.x - 150;
+  const vx7 = POST.x - 246;
   const catchK = sm(t, T('but', 2) - 0.05, T('but', 2) + 0.2);
   const polish = t > T('that', 2);
   const pol = polish ? (Math.floor((t - T('that', 2)) * 4) % 4) : 0;
@@ -738,25 +830,23 @@ const scene67 = (t: number, frame: number) => {
     legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [60, 0]},
   };
   const nikWind = sm(t, T('offered') - 0.2, T('flat') - 0.1);
-  const nikX = POST.x - 440 + 120 * sm(t, T('little', 1) - 0.2, T('boy') + 0.2);
+  const nikX = POST.x - 610 + 170 * sm(t, T('little', 1) - 0.2, T('boy') + 0.2);
   const nik7: Pose = {...person('nik', t, frame, catchK > 0.5 ? 'gasp' : 'idle', 0.6), mouth: catchK > 0.5 ? 'O' : 'grimace', eyes: catchK > 0.5 ? 'wide' : 'open', lean: -10 * nikWind, armR: {target: lp([40, -150], [40, -330], nikWind), hand: 'fist', pole: [0.3, 1]}, armL: {target: lp([-20, -150], [20, -320], nikWind), hand: 'fist', pole: [-0.3, 1]}};
-  const swing = shot ? 16 * Math.exp(-0.8 * (t - fired)) * Math.cos((t - fired) * 4.2) : 0;
-  const smokeK = shot ? t - fired : -1;
-  const reflect = s7 ? <g transform="translate(10 -46) scale(0.34)"><circle r={60} fill="#C3825A" /><path d="M -60 -20 Q -40 -80 0 -76 Q 50 -80 62 -30 Q 20 -60 -60 -20 Z" fill="#2B2244" /><path d="M -26 18 Q 0 38 28 16" stroke="#5E1F31" strokeWidth={8} fill="none" strokeLinecap="round" /></g> : undefined;
+  const reflect = s7 ? <g transform="translate(24 -40) scale(0.3 0.42)" opacity={0.8}><circle r={60} fill="#C3825A" /><path d={ellipseD(-22, -6, 11, 12)} fill="#FFFFFF" /><path d={ellipseD(20, -6, 11, 12)} fill="#FFFFFF" /><path d={ellipseD(-24, -5, 6, 8)} fill="#2B2244" /><path d={ellipseD(18, -5, 6, 8)} fill="#2B2244" /><path d="M -60 -20 Q -40 -80 0 -76 Q 50 -80 62 -30 Q 20 -60 -60 -20 Z" fill="#2B2244" /><path d="M -26 18 Q 0 38 28 16" stroke="#5E1F31" strokeWidth={8} fill="none" strokeLinecap="round" /></g> : undefined;
   return {
     world: 'village' as const, cam, ship: 1, kick: impact(t, [{at: fired, amp: 18}, {at: T('bullet') + 0.02, amp: 8}]), close: t > T('no') + 0.4 && t < T('little', 1) - 0.2,
     body: (
       <>
         {/* harbour */}
         <Prop x={HX + 250} d={80} name="crate6"><GunCrate open={sm(t, T('ship', 1), T('guns') + 0.2)} /></Prop>
-        <Prop x={HX + 820} d={0} name="jar"><ClayJar burst={jarBurst} /></Prop>
-        <Cast look="tr" x={HX + 360} d={40} pose={{...trPose, armR: trGun.armR, armL: trGun.armL}} mid={trGun.mid} name="trader" />
-        {t > T('bullet') && t < T('bullet') + 0.25 ? <Plane d={36} name="jflash"><g transform={`translate(${HX + 360 + trGun.muzzle(trPose, 0)[0]} ${trGun.muzzle(trPose, 0)[1]})`}><Flash k={(t - T('bullet')) / 0.2} s={0.6} /></g></Plane> : null}
-        {VILL.map((vv, i) => <Cast key={vv} look={vv} x={HX - 190 + i * 90} d={220 + (i % 2) * 80} pose={person(vv, t, frame, laugh ? 'laugh' : stopped ? 'stop' : 'idle', 0.5)} name={`c6-${vv}`} />)}
+        <Prop x={HX + 820} d={0} name="jar"><ClayJar k={jarK} /></Prop>
+        <Cast look="tr" x={HX + 360} d={40} pose={{...trPose, ...trS.pose, eyes: jarK > -0.03 && jarK < 0.2 ? 'squeeze' : 'open'}} mid={trS.mid} name="trader" />
+        <ShotFx k={t - T('bullet') + 0.02} x={HX + 360} muzzle={shooter('gus', 0, 0.05).muzzle} heel={-34} seed={2} size={0.72} reach={300} d={34} life={1.7} />
+        {VILL.map((vv, i) => <Cast key={vv} look={vv} x={HX - 370 + i * 115 + (i > 2 ? 110 : 0)} d={220 + (i % 2) * 80} pose={person(vv, t, frame, laugh ? 'laugh' : stopped ? 'stop' : 'idle', 0.5)} name={`c6-${vv}`} />)}
         {/* the far field */}
         <Prop x={PX + 640} d={1100} name="horse6"><g transform="scale(0.9)"><HayPile /><g transform="translate(60 0)"><Horse t={t} hay blink={blinkLid(frame, [fr(T('nothing') - 0.3)])} /></g></g></Prop>
         {/* the post field: the same set and framing as scene 1 */}
-        {postField(t, frame, {mood: shot ? 'gasp' : 'idle', nik: s7 ? 'idle' : 'ears', swing, dent: t > T('no') ? 1 : 0, shell: hang > 0.9 || t > T('post', 1), reflect: t > T('one', 2) ? reflect : undefined})}
+        {postField(t, frame, {mood: shot ? 'gasp' : 'idle', nik: s7 ? 'idle' : 'ears', hang: s7 ? {swing: hangFx(kS).swing * (1 - sm(t, T('no'), T('no') + 0.7)), lag: 0, shudder: 0, twist: 0} : hangFx(shot ? kS : -1), dent: shot ? 1 : 0, shell: hang > 0.9 || t > T('post', 1), reflect: t > T('one', 2) ? reflect : undefined})}
         {s7 ? (
           <>
             <Cast look="kimono" x={vx7} d={-10} pose={vik7} name="vik7" holdL={catchK > 0.6 ? <g transform="rotate(-20)"><Hammer s={2.2} /></g> : undefined} />
@@ -765,10 +855,11 @@ const scene67 = (t: number, frame: number) => {
         ) : atPost ? (
           <Cast look="kimono" x={vxHang} d={-10} pose={{...person('vik', t, frame, 'smile', 0.8), armR: {target: lp([50, -260], [140, -500], hang), hand: 'fist', pole: [0.3, 1]}, armL: {target: lp([-20, -260], [100, -500], hang), hand: 'fist', pole: [-0.3, 1]}}} mid={hang < 0.9 && t > T('hung', 1) - 0.4 ? <g transform={`translate(${lerp(70, 160, hang)} ${lerp(-260, -430, hang)}) scale(0.9)`}><RoundShell /></g> : undefined} name="vik6" />
         ) : (
-          <Cast look="kimono" x={t < T('back') + 0.2 ? back.x : VIK_SHOOT.x} d={0} pose={t < T('back') + 0.2 ? {...v.pose, ...back.legs} : v.pose} mid={v.mid} name="vik6s" />
+          <Cast look="kimono" x={t < settled ? back.x : VIK_SHOOT.x} d={0} pose={t < settled ? {...v.pose, legL: back.legs.legR, legR: back.legs.legL, pelvis: [0, 14 + 22 * (1 - sm(t, settled - 0.25, settled)) + back.dip]} /* he backs away: the trailing foot is his near one, so it is already in the shooting stance */ : v.pose} mid={v.mid} name="vik6s" />
         )}
-        {shot ? <Plane d={-4} name="smoke6"><g transform={`translate(${v.muzzle[0]} ${v.muzzle[1]})`}><Smoke k={smokeK} spread={1.6} fade={2.2} n={16} /></g></Plane> : null}
-        {shot ? <Plane d={-6} name="flash6"><g transform={`translate(${v.muzzle[0]} ${v.muzzle[1]})`}><Flash k={(t - fired) / 0.2} /></g></Plane> : null}
+        {shot ? <ShotFx k={kS + 0.03} x={VIK_SHOOT.x} muzzle={vikGun(fired, 0, 0.05).muzzle} heel={-74} seed={1} life={1.9} /> : null}
+        {shot ? <Chips k={kS - 0.02} at={[POST.x - 60, dentW[1]]} /> : null}
+        {shot ? <Plane d={-5} name="bank6"><g transform={`translate(${POST.x - 38} -296)`}><Puffs p={bank(kS - 0.06, {off: 0.1, w: 120, h: 165, n: 46, size: 1.02, wind: 16})} /></g></Plane> : null}
       </>
     ),
   };
@@ -809,11 +900,13 @@ const POSTS8 = [PX - 3700, PX - 2600, PX - 1500];
 const scene8 = (t: number, frame: number) => {
   const C8a = duo(FX - 300, FX + 720, {d: 140, maxH: 600});
   const shots = [T('one', 4), T('hung', 2), T('armour', 3)];
-  const pair = (i: number) => duo(POSTS8[i] - 160, POSTS8[i] + 480, {d: 150, maxH: 600});
+  const pair = (i: number) => duo(POSTS8[i] - 250, POSTS8[i] + 500, {d: 150, maxH: 600});
+  const shot8 = POSTS8.map((_, i) => shooter('vik', t, t - shots[i] + 0.03, {cord: 0.6}));
+  const mz8 = shooter('vik', 0, 0.05);
   const cam = path(C8a, [[T('and', 7) - 0.4, pair(0), 0.7], [shots[0] + 0.22, pair(1), 0.5], [shots[1] + 0.22, pair(2), 0.5], [shots[2] + 0.28, FR1, 0.7]])(t);
   const vStep = walk(t, T('armour', 3) + 0.6, VIK_SHOOT.x - 200, VIK_SHOOT.x, 2, 0.28, 40);
   const aimK = sm(t, T('and', 8) - 0.1, T('shot', 1));
-  const v = vikGun(t, frame, {aim: 1, recoil: 0, down: 1 - aimK, blow: 0}, sm(t, T('and', 8), T('it', 6) + 0.1));
+  const v = vikGun(t, frame, -1, {down: 1 - aimK, cord: sm(t, T('and', 8), T('it', 6) + 0.1)});
   return {
     world: 'village' as const, cam, ship: 0,
     body: (
@@ -826,12 +919,13 @@ const scene8 = (t: number, frame: number) => {
         {/* the row of posts: the villagers fire left to right (each points only at its post) */}
         {POSTS8.map((px, i) => (
           <React.Fragment key={i}>
-            <Prop x={px + 330} d={150} name={`p8-${i}`}><TestPost dent={t > shots[i] ? 1 : 0} swing={t > shots[i] ? 12 * Math.exp(-(t - shots[i])) * Math.cos((t - shots[i]) * 4) : 0} s={0.9} /></Prop>
-            <Cast look={VILL[[0, 1, 3][i]]} x={px} d={150} pose={{...person(VILL[[0, 1, 3][i]], t, frame, 'idle', 0.9), ...gunHold('vik', [28, -352], 13, 0.6, t)}} mid={gunHold('vik', [28, -352], 13, 0.6, t).mid} name={`s8-${i}`} />
-            {t > shots[i] && t < shots[i] + 2.4 ? <Plane d={146} name={`sm8-${i}`}><g transform={`translate(${px + 300} -360)`}><Smoke k={t - shots[i]} spread={1.1} fade={2.4} n={10} /><Flash k={(t - shots[i]) / 0.2} s={0.8} /></g></Plane> : null}
+            <Prop x={px + 390} d={150} name={`p8-${i}`}><TestPost dent={t > shots[i] ? 1 : 0} {...hangFx(t - shots[i])} s={0.95} /></Prop>
+            <Cast look={VILL[[0, 1, 3][i]]} x={px - 130} d={150} pose={{...person(VILL[[0, 1, 3][i]], t, frame, 'idle', 0.9), ...shot8[i].pose, eyes: t > shots[i] && t < shots[i] + 0.25 ? 'squeeze' : 'open', mouth: t > shots[i] ? 'grimace' : 'rest'}} mid={shot8[i].mid} name={`s8-${i}`} />
+            <ShotFx k={t - shots[i]} x={px - 130} muzzle={mz8.muzzle} heel={-74} seed={11 + i} reach={300} d={146} life={2} />
+            <Chips k={t - shots[i] - 0.03} at={[px + 320, -300]} d={147} />
           </React.Fragment>
         ))}
-        {postField(t, frame, {mood: 'idle', nik: 'ears', swing: 0, dent: 0, crowd: false})}
+        {postField(t, frame, {mood: 'idle', nik: 'ears', dent: 0, crowd: false})}
         <Cast look="kimono" x={t < T('armour', 3) + 1.2 ? vStep.x : VIK_SHOOT.x} d={0} pose={{...v.pose, ...(t < T('armour', 3) + 1.2 ? vStep.legs : {})}} mid={v.mid} name="vik8" />
       </>
     ),
@@ -854,7 +948,8 @@ const Card: React.FC<{show: boolean; k: number; label?: string; word: string; si
 
 // ---------- which scene is on screen (and the hand-over overlaps) ----------
 export const sceneAt = (t: number) => (t < SC.s2 ? 's1' : t < SC.duel ? 's2' : t < SC.s4 ? 'duel' : t < SC.s5 ? 's4' : t < SC.s6 ? 's5' : t < SC.store ? 's6' : t < SC.s8 ? 'store' : 's8');
-export const StoryFrame: React.FC<{t: number; frame: number}> = ({t, frame}) => {
+export const StoryFrame: React.FC<{t: number; frame: number}> = (p) => <GusSideCtx.Provider value><StoryFrameIn {...p} /></GusSideCtx.Provider>;
+const StoryFrameIn: React.FC<{t: number; frame: number}> = ({t, frame}) => {
   const id = sceneAt(t);
   if (REC14S.on) { REC14S.scene = id; REC14S.close = false; REC14S.card = false; }
   if (id === 'duel') {
@@ -884,7 +979,7 @@ const StoryFrameScene: React.FC<{id: string; t: number; frame: number}> = ({id, 
   const rr = r as {world: 'village' | 'room' | 'store'; cam: Cam3; kick?: string; body: React.ReactNode; fg?: React.ReactNode; ship?: number; plank?: number; close?: boolean; card?: boolean};
   if (REC14S.on) { REC14S.close = Boolean(rr.close); REC14S.card = Boolean(rr.card); }
   // scene 1's smoke wall (the hand-over to the sea mist)
-  const wall = id === 's1' ? <SmokeWall c={sm(t, 8.45, SC.s2)} t={t} /> : null;
+  const wall = id === 's1' ? <SmokeWall c={ramp(t, SC.s2 - 0.7, SC.s2 - 0.03)} t={t} /> : null;
   return (
     <>
       <Layers world={rr.world} t={t} cam={rr.cam} id={`${id}y`} kick={rr.kick} fg={rr.fg} ship={rr.ship ?? 0} plank={rr.plank ?? 1}>{rr.body}</Layers>
@@ -911,4 +1006,4 @@ export const Story14: React.FC = () => {
     </AbsoluteFill>
   );
 };
-export const _unused14s = {scaleAt, punch, Petals: null, REC14, END, Ground, Lit, Tufts};
+export const _unused14s = {SMOKE, _p: null as Puff | null, scaleAt, punch, Petals: null, REC14, END, Ground, Lit, Tufts};
