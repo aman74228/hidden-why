@@ -1,0 +1,340 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.3
+ },
+ "music": {
+  "file": "public/sfx/story14/music.mp3",
+  "lufs": -32.0,
+  "under_speech_lufs": -32.0,
+  "between_lines_lufs": -34.4,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -21.3,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duck_db": 2
+ },
+ "cues": [
+  {
+   "name": "S1 shot (frame 0) crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 0.0,
+   "len_s": 2.18,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.6
+  },
+  {
+   "name": "S1 shot (frame 0) steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 0.067,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S1 shot (frame 0) cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 0.233,
+   "len_s": 2.6,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "S2 sword planted in the sand",
+   "file": "public/sfx/sam14/sand-stab.wav",
+   "at_s": 11.333,
+   "len_s": 0.51,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.2
+  },
+  {
+   "name": "S2 ladle rings the pot",
+   "file": "public/sfx/story14/potring.wav",
+   "at_s": 16.533,
+   "len_s": 1.83,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "duel clang on 'slid'",
+   "file": "public/sfx/sam14/clang2.wav",
+   "at_s": 21.933,
+   "len_s": 0.41,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "duel clang on 'twice'",
+   "file": "public/sfx/sam14/clang3.wav",
+   "at_s": 22.933,
+   "len_s": 0.39,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.1
+  },
+  {
+   "name": "duel landing on 'sat'",
+   "file": "public/sfx/sam14/thump.wav",
+   "at_s": 25.733,
+   "len_s": 0.4,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "S5 hammer on the shell 1",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at_s": 38.367,
+   "len_s": 0.38,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.1
+  },
+  {
+   "name": "S5 hammer on the shell 2",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at_s": 38.867,
+   "len_s": 0.38,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.1
+  },
+  {
+   "name": "S5 ladle taps Vik's shell",
+   "file": "public/sfx/sam14/ping.wav",
+   "at_s": 42.3,
+   "len_s": 0.31,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.3
+  },
+  {
+   "name": "S6 trader's shot crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 45.467,
+   "len_s": 2.18,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -23.3
+  },
+  {
+   "name": "S6 clay jar shatters",
+   "file": "public/sfx/story14/jar.wav",
+   "at_s": 45.533,
+   "len_s": 1.13,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.5
+  },
+  {
+   "name": "S6 shell hung: cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 48.867,
+   "len_s": 2.6,
+   "target_lufs": -31,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -31.0
+  },
+  {
+   "name": "S6 Vik's shot crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 50.967,
+   "len_s": 2.18,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.6
+  },
+  {
+   "name": "S6 Vik's shot steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 51.0,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S6 Vik's shot cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 51.167,
+   "len_s": 2.6,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "S7 Nik lands from the heave",
+   "file": "public/sfx/sam14/thump.wav",
+   "at_s": 57.033,
+   "len_s": 0.4,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "S7 Vik catches the handle",
+   "file": "public/sfx/sam14/thunk.wav",
+   "at_s": 57.733,
+   "len_s": 0.39,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.3
+  },
+  {
+   "name": "store coins set down",
+   "file": "public/sfx/story14/coins.wav",
+   "at_s": 65.167,
+   "len_s": 1.95,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "S8 shot 1 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 70.633,
+   "len_s": 2.18,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.6
+  },
+  {
+   "name": "S8 shot 1 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 70.7,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S8 shot 1 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 70.867,
+   "len_s": 2.6,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "S8 shot 2 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 71.4,
+   "len_s": 2.18,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.6
+  },
+  {
+   "name": "S8 shot 2 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 71.467,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S8 shot 2 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 71.633,
+   "len_s": 2.6,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "S8 shot 3 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at_s": 72.333,
+   "len_s": 2.17,
+   "target_lufs": -22,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -22.6
+  },
+  {
+   "name": "S8 shot 3 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at_s": 72.367,
+   "len_s": 0.43,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.0
+  },
+  {
+   "name": "S8 shot 3 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at_s": 72.533,
+   "len_s": 1.97,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -26.5,
+  "stem_max_momentary_lufs": -19.9,
+  "true_peak_dbtp": -7.3,
+  "per_cue_max_momentary_lufs": {},
+  "files": {
+   "S1 shot (frame 0) crack": "public/sfx/story14/crack.wav",
+   "S1 shot (frame 0) steel clang": "public/sfx/sam14/clang.wav",
+   "S1 shot (frame 0) cords creak": "public/sfx/story14/creak.wav",
+   "S2 sword planted in the sand": "public/sfx/sam14/sand-stab.wav",
+   "S2 ladle rings the pot": "public/sfx/story14/potring.wav",
+   "duel clang on 'slid'": "public/sfx/sam14/clang2.wav",
+   "duel clang on 'twice'": "public/sfx/sam14/clang3.wav",
+   "duel landing on 'sat'": "public/sfx/sam14/thump.wav",
+   "S5 hammer on the shell 1": "public/sfx/sam14/clang-dull.wav",
+   "S5 hammer on the shell 2": "public/sfx/sam14/clang-dull.wav",
+   "S5 ladle taps Vik's shell": "public/sfx/sam14/ping.wav",
+   "S6 trader's shot crack": "public/sfx/story14/crack.wav",
+   "S6 clay jar shatters": "public/sfx/story14/jar.wav",
+   "S6 shell hung: cords creak": "public/sfx/story14/creak.wav",
+   "S6 Vik's shot crack": "public/sfx/story14/crack.wav",
+   "S6 Vik's shot steel clang": "public/sfx/sam14/clang.wav",
+   "S6 Vik's shot cords creak": "public/sfx/story14/creak.wav",
+   "S7 Nik lands from the heave": "public/sfx/sam14/thump.wav",
+   "S7 Vik catches the handle": "public/sfx/sam14/thunk.wav",
+   "store coins set down": "public/sfx/story14/coins.wav",
+   "S8 shot 1 crack": "public/sfx/story14/crack.wav",
+   "S8 shot 1 steel clang": "public/sfx/sam14/clang.wav",
+   "S8 shot 1 cords creak": "public/sfx/story14/creak.wav",
+   "S8 shot 2 crack": "public/sfx/story14/crack.wav",
+   "S8 shot 2 steel clang": "public/sfx/sam14/clang.wav",
+   "S8 shot 2 cords creak": "public/sfx/story14/creak.wav",
+   "S8 shot 3 crack": "public/sfx/story14/crack.wav",
+   "S8 shot 3 steel clang": "public/sfx/sam14/clang.wav",
+   "S8 shot 3 cords creak": "public/sfx/story14/creak.wav"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -32.2,
+  "music_floor_lufs": -37,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -0.9,
+  "seconds": 74.5,
+  "momentary_p5_lufs": -25.7
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -21.3,
+  "sfx_peak_dbfs": -7.4,
+  "rain_peak_dbfs": -180.0
+ }
+}

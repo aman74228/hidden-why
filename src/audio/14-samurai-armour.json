@@ -1,0 +1,193 @@
+{
+ "music": {
+  "file": "public/sfx/story14/music.mp3",
+  "lufs": -25,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "duckHold": 0.5,
+  "integrated": -32.0,
+  "floor": -37
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "S1 shot (frame 0) crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 0,
+   "lufs": -22
+  },
+  {
+   "name": "S1 shot (frame 0) steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 0.05,
+   "lufs": -24
+  },
+  {
+   "name": "S1 shot (frame 0) cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 0.22,
+   "lufs": -29
+  },
+  {
+   "name": "S2 sword planted in the sand",
+   "file": "public/sfx/sam14/sand-stab.wav",
+   "at": 11.34,
+   "lufs": -26
+  },
+  {
+   "name": "S2 ladle rings the pot",
+   "file": "public/sfx/story14/potring.wav",
+   "at": 16.55,
+   "lufs": -26
+  },
+  {
+   "name": "duel clang on 'slid'",
+   "file": "public/sfx/sam14/clang2.wav",
+   "at": 21.95,
+   "lufs": -24
+  },
+  {
+   "name": "duel clang on 'twice'",
+   "file": "public/sfx/sam14/clang3.wav",
+   "at": 22.95,
+   "lufs": -24
+  },
+  {
+   "name": "duel landing on 'sat'",
+   "file": "public/sfx/sam14/thump.wav",
+   "at": 25.74,
+   "lufs": -26
+  },
+  {
+   "name": "S5 hammer on the shell 1",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at": 38.38,
+   "lufs": -26
+  },
+  {
+   "name": "S5 hammer on the shell 2",
+   "file": "public/sfx/sam14/clang-dull.wav",
+   "at": 38.86,
+   "lufs": -25
+  },
+  {
+   "name": "S5 ladle taps Vik's shell",
+   "file": "public/sfx/sam14/ping.wav",
+   "at": 42.31,
+   "lufs": -28
+  },
+  {
+   "name": "S6 trader's shot crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 45.47,
+   "lufs": -23
+  },
+  {
+   "name": "S6 clay jar shatters",
+   "file": "public/sfx/story14/jar.wav",
+   "at": 45.52,
+   "lufs": -25
+  },
+  {
+   "name": "S6 shell hung: cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 48.85,
+   "lufs": -31
+  },
+  {
+   "name": "S6 Vik's shot crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 50.96,
+   "lufs": -22
+  },
+  {
+   "name": "S6 Vik's shot steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 51.01,
+   "lufs": -24
+  },
+  {
+   "name": "S6 Vik's shot cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 51.18,
+   "lufs": -29
+  },
+  {
+   "name": "S7 Nik lands from the heave",
+   "file": "public/sfx/sam14/thump.wav",
+   "at": 57.04,
+   "lufs": -29
+  },
+  {
+   "name": "S7 Vik catches the handle",
+   "file": "public/sfx/sam14/thunk.wav",
+   "at": 57.72,
+   "lufs": -27
+  },
+  {
+   "name": "store coins set down",
+   "file": "public/sfx/story14/coins.wav",
+   "at": 65.15,
+   "lufs": -27
+  },
+  {
+   "name": "S8 shot 1 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 70.64,
+   "lufs": -22
+  },
+  {
+   "name": "S8 shot 1 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 70.69,
+   "lufs": -24
+  },
+  {
+   "name": "S8 shot 1 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 70.86,
+   "lufs": -29
+  },
+  {
+   "name": "S8 shot 2 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 71.4,
+   "lufs": -22
+  },
+  {
+   "name": "S8 shot 2 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 71.45,
+   "lufs": -24
+  },
+  {
+   "name": "S8 shot 2 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 71.62,
+   "lufs": -29
+  },
+  {
+   "name": "S8 shot 3 crack",
+   "file": "public/sfx/story14/crack.wav",
+   "at": 72.32,
+   "lufs": -22
+  },
+  {
+   "name": "S8 shot 3 steel clang",
+   "file": "public/sfx/sam14/clang.wav",
+   "at": 72.37,
+   "lufs": -24
+  },
+  {
+   "name": "S8 shot 3 cords creak",
+   "file": "public/sfx/story14/creak.wav",
+   "at": 72.54,
+   "lufs": -29
+  }
+ ]
+}

@@ -943,5 +943,48 @@
   "author": "RandomMind",
   "title": "Medieval: Minstrel Dance (Loop_Minstrel_Dance_0.wav, first 40 s)",
   "license": "CC0"
+ },
+ {
+  "name": "story14-crack",
+  "file": "story14/crack.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make 'a single old musket gunshot crack, sharp and dry, outdoors' (gunshot/rifle, take 2, lead 0.28 s trimmed)",
+  "license": "original"
+ },
+ {
+  "name": "story14-creak",
+  "file": "story14/creak.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make 'rope creaking under a swinging weight' (swing/creak, take 1, first 2.6 s, 0.7 s fade)",
+  "license": "original"
+ },
+ {
+  "name": "story14-coins",
+  "file": "story14/coins.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make 'a handful of gold coins set down on wood, clinking' (coins/floor, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "story14-jar",
+  "file": "story14/jar.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make 'a clay pot shattering' (break/glass, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "story14-potring",
+  "file": "story14/potring.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make 'a metal ladle striking an iron cooking pot, ringing' (pot/clang, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "story14-music",
+  "file": "story14/music.mp3",
+  "source": "https://opengameart.org/content/medieval-minstrel-dance",
+  "author": "RandomMind",
+  "title": "Medieval: Minstrel Dance (the sam14 40 s cut, three copies joined with 1.5 s crossfades to 76 s)",
+  "license": "CC0"
  }
 ]

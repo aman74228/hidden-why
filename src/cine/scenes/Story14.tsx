@@ -6,7 +6,7 @@ import {AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame} from 'r
 import {Captions} from '../../overlays/Captions';
 import {useFontsReady} from '../../overlays/fonts';
 import {FONT, C as TC} from '../../theme';
-import {Arm, HAND2_R, Mouth, Pose, SPEC, armGeom2} from '../../flatgeo/Rig';
+import {Arm, HAND2_R, Leg, Mouth, Pose, SPEC, armGeom2} from '../../flatgeo/Rig';
 import {GusSideCtx} from '../../flatgeo/GusSide';
 import {Hand2Shape, limb2D} from '../../flatgeo/arm2';
 import {Puff, Puffs, SMOKE, bank, blast, fall, hash, kick, pendulum, toss, wipe, wisp} from '../physics';
@@ -107,10 +107,100 @@ const walk = (t: number, t0: number, x0: number, x1: number, n: number, dur = 0.
   return {x: bx, dip, legs: {legL: {hip: 0, knee: 0, foot: [feet[0][0] - bx, feet[0][1]] as P}, legR: {hip: 0, knee: 0, foot: [feet[1][0] - bx, feet[1][1]] as P}}};
 };
 
+// ---------- acting helpers (DIRECTOR Part 2: eyes first, anticipation, action on an arc, overshoot, settle) ----------
+// a key-pose channel: holds between keys, each move anticipates and overshoots once (EASE.aos), then settles
+const act = (t: number, keys: NK[]) => track(t, keys, EASE.aos);
+// a hand moved from key to key ROUND its shoulder (never a straight line), soft anticipation and overshoot
+type HKey = [number, P, number?];
+const handArc = (t: number, sh: P, keys: HKey[], ease: (x: number) => number = EASE.aosSoft): P => {
+  let v = keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [at, to, dur = 0.3] = keys[i];
+    if (t <= at) break;
+    v = flatArc(sh, v, to, ease(clamp01((t - at) / dur)));
+  }
+  return v;
+};
+const shoulderOf = (who: Who, turn: number, side: -1 | 1): P => armGeom2(who, turn, side, {sh: 0, el: 0}, 0).sp;
+// a laugh that BUILDS: a short inhale (anticipation), the burst, then it rolls on and dies. Every person has their own
+// style, start (2-6 frames apart) and rhythm, so no two laugh in step. k-blended arms: no pops between idle and laugh.
+type LaughStyle = 'knee' | 'belly' | 'back' | 'shake' | 'point' | 'hop' | 'chuckle';
+const LAUGH: Record<string, LaughStyle> = {v1: 'knee', v2: 'point', v3: 'belly', v4: 'back', v5: 'shake', nik: 'hop', gus: 'chuckle', tr: 'chuckle', vik: 'chuckle'};
+const laughK = (look: string, t: number, t0: number, t1: number) => {
+  const s = SEED[look] ?? 0, on = t0 + (2 + ((s * 5) % 5)) / 30;
+  return {k: EASE.aosSoft(ramp(t, on - 0.08, on + 0.3)) * (1 - sm(t, t1 + 0.1 * (s % 3), t1 + 0.55 + 0.1 * (s % 3))), inhale: Math.sin(Math.PI * ramp(t, on - 0.22, on - 0.02)), ph: (t - on) * Math.PI * 2 * (2.6 + 0.35 * (s % 4))};
+};
+const laughPose = (look: string, t: number, frame: number, t0: number, t1: number, turn: number, extra: Pose = {}): Pose => {
+  const {k, inhale, ph} = laughK(look, t, t0, t1);
+  const st = LAUGH[look] ?? 'shake', b = Math.sin(ph), b2 = Math.sin(ph * 0.5);
+  const base = person(look, t, frame, k > 0.25 ? 'laugh' : 'idle', turn);
+  const arms: Record<LaughStyle, [number, number, number, number]> = { // armL sh, el, armR sh, el (laughing)
+    knee: [6, 14, 34, 96], belly: [22, 104, 20, 108], back: [42, 58, 46, 54], shake: [16, 88, 18, 92], point: [16, 70, 60, 20], hop: [40, 70, 44, 66], chuckle: [12, 60, 14, 64],
+  };
+  const [aLs, aLe, aRs, aRe] = arms[st];
+  const lean = {knee: 14, belly: 4, back: -9, shake: 2, point: 3, hop: 0, chuckle: 2}[st];
+  return {
+    ...base,
+    mouth: k > 0.25 ? (b > 0 ? 'AI' : 'E') : inhale > 0.3 ? 'O' : base.mouth, eyes: k > 0.25 ? 'squeeze' : inhale > 0.3 ? 'wide' : base.eyes,
+    lean: -3 * inhale + k * (lean + 2.5 * b), headNod: -5 * inhale + k * (st === 'back' ? -8 + 3 * b : 3 + 3 * b), headTilt: k * (6 * b2 * (SEED[look] % 2 ? 1 : -1)), shrug: 6 * inhale + k * (5 + 4 * b),
+    squash: st === 'hop' ? 1 - 0.05 * k * Math.max(0, b) : 1, pelvis: [0, k * (st === 'knee' ? 18 : 4) * (0.7 + 0.3 * b)],
+    armL: {sh: lerp(8, aLs + 4 * b, k), el: lerp(10, aLe + 6 * b, k), hand: k > 0.4 ? (st === 'back' || st === 'hop' ? 'open' : 'fist') : undefined},
+    armR: {sh: lerp(8, aRs + 4 * b2, k), el: lerp(12, aRe + 6 * b, k), hand: k > 0.4 ? (st === 'point' ? 'point' : 'open') : undefined},
+    ...extra,
+  };
+};
+// a ring of lines round a struck pot (it rings)
+const RingLines: React.FC<{k: number}> = ({k}) => (k <= 0 || k > 1 ? null : (
+  <g opacity={1 - k}>{[0, 1, 2].map((i) => <path key={i} d={`M ${-30 - 40 * k - 22 * i} ${-20 - 30 * i} Q ${-60 - 50 * k - 26 * i} ${10} ${-30 - 40 * k - 22 * i} ${40 + 30 * i}`} stroke="#FFF1C8" strokeWidth={7 - 2 * i} fill="none" strokeLinecap="round" transform={`translate(${6 * Math.sin(k * 60)} 0)`} />)}
+    {[0, 1, 2].map((i) => <path key={`r${i}`} d={`M ${30 + 40 * k + 22 * i} ${-20 - 30 * i} Q ${60 + 50 * k + 26 * i} ${10} ${30 + 40 * k + 22 * i} ${40 + 30 * i}`} stroke="#FFF1C8" strokeWidth={7 - 2 * i} fill="none" strokeLinecap="round" />)}</g>
+));
+
+// planted strides that carry on from segment to segment: each step lifts the TRAILING foot on an arc, the other stays put;
+// the last step of a segment closes the stance round the stop. g(x) = ground height (a plank), so feet land on it.
+type Stride = [number, number, number, number?]; // [t0, x1, steps, s per step]
+const stride = (t: number, x0: number, segs: Stride[], w = 30, g: (x: number) => number = () => 0) => {
+  const feet: P[] = [[x0 - w, 0], [x0 + w, 0]];
+  let bx = x0, dip = 0, moving = 0;
+  for (const [t0, x1, n, dur = 0.32] of segs) {
+    const dir = Math.sign(x1 - bx) || 1, from = bx;
+    for (let i = 0; i < n; i++) {
+      const k = EASE.inOut(ramp(t, t0 + i * dur, t0 + (i + 1) * dur));
+      if (k <= 0) break;
+      const bTo = lerp(from, x1, (i + 1) / n);
+      const back = dir > 0 ? (feet[0][0] <= feet[1][0] ? 0 : 1) : (feet[0][0] >= feet[1][0] ? 0 : 1), other = feet[1 - back];
+      const to = i === n - 1 ? 2 * x1 - other[0] : bTo + dir * w;
+      const fx0 = feet[back][0];
+      feet[back] = [lerp(fx0, to, k), -24 * Math.sin(Math.PI * k)];
+      bx = lerp(bx, bTo, k);
+      dip += 9 * Math.sin(Math.PI * k);
+      if (k < 1) moving = 1;
+      if (k < 1) break;
+    }
+  }
+  dip += 0.22 * Math.max(0, Math.abs(feet[0][0] - feet[1][0]) - 2 * w); // a long stride lowers the hips
+  const ga = g(feet[0][0]), gb = g(feet[1][0]);
+  const lift = Math.min(ga, gb) + 0.05 * Math.abs(ga - gb); // the hips ride over the LOWER foot (the uphill knee bends)
+  const leg = (f: P): Leg => ({hip: 0, knee: 0, foot: [f[0] - bx, f[1] - (g(f[0]) - lift) - lift]});
+  return {x: bx, lift, dip, moving, legs: {legL: leg(feet[0][0] <= feet[1][0] ? feet[0] : feet[1]), legR: leg(feet[0][0] <= feet[1][0] ? feet[1] : feet[0])}};
+};
+
 // ---------- recorder for the framing QA (scripts/qa/framing14s.tsx) ----------
 export const REC14S: {on: boolean; cast: {name: string; look: Look14; x: number; d: number; pose: Pose}[]; cam: Cam3 | null; close: boolean; scene: string; card: boolean} = {on: false, cast: [], cam: null, close: false, scene: '', card: false};
+// planted feet must stay reachable: if a pose (lean, laugh, a long stance) would stretch a leg past its length, the hips
+// drop just enough (the knees bend) instead of the foot sliding
+const reachFeet = (who: Who, pz: Pose): Pose => {
+  const S = SPEC[who], Lg = (S.thigh + S.shin) * 0.985, pv = pz.pelvis ?? [0, 0], th = pz.turn ?? 0;
+  let need = 0;
+  ([pz.legL, pz.legR] as const).forEach((l, j) => {
+    if (!l?.foot) return;
+    const hx = S.hipX * (j ? 1 : -1) * Math.abs(Math.cos(th)) + pv[0], dx = l.foot[0] - hx, dy = l.foot[1] - (S.hipY + pv[1]);
+    if (Math.abs(dx) >= Lg) return;
+    need = Math.max(need, dy - Math.sqrt(Lg * Lg - dx * dx));
+  });
+  return need > 0 ? {...pz, pelvis: [pv[0], pv[1] + need]} : pz;
+};
 const Cast: React.FC<{look: Look14; x: number; d: number; pose: Pose; name: string; blade?: Blade | null; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; cloak?: boolean; helmet?: boolean; shadow?: boolean; haze?: number}> = ({look, x, d, pose, name, blade, mid, holdR, holdL, cloak, helmet, shadow = true, haze = 0}) => {
-  const pz = plant(pose);
+  const pz = reachFeet(whoOf14(look), plant(pose));
   if (REC14S.on) REC14S.cast.push({name, look, x, d, pose: pz});
   const body = <Dressed14 look={look} pose={pz} blade={blade} mid={mid} holdR={holdR} holdL={holdL} cloak={cloak} helmet={helmet} />;
   return (
@@ -305,13 +395,13 @@ const Bloom: React.FC<{k: number; x?: number; y?: number; color?: string}> = ({k
 // ====================================================================================================================
 const CPOST = on(POST.x, -300, 0, 0.42, 2.05);
 const CVIL = duo(PX - 1080, PX - 60, {maxH: 600});
-const postField = (t: number, frame: number, o: {mood: Mood; nik: 'peek' | 'ears' | 'idle'; cart?: boolean; crowd?: boolean; dent?: number; hang?: ReturnType<typeof hangFx>; basket?: number; shell?: boolean; reflect?: React.ReactNode}) => (
+const postField = (t: number, frame: number, o: {mood: Mood; nik: 'peek' | 'ears' | 'idle' | 'none'; nikPose?: Pose; cart?: boolean; crowd?: boolean; dent?: number; hang?: ReturnType<typeof hangFx>; basket?: number; shell?: boolean; reflect?: React.ReactNode}) => (
   <>
     <Prop x={PX - 780} d={330} name="cart"><Cart /></Prop>
     {o.crowd === false ? null : VILL.map((v, i) => <Cast key={v} look={v} x={PX - 1080 + i * 105 + (i % 2) * 20} d={420 + (i % 2) * 40} pose={person(v, t, frame, o.mood, 0.45 - (i % 3) * 0.1)} name={`pf-${v}`} shadow={false} />)}
     <Prop x={PX - 640} d={300} name="cart-front"><path d={rrectD(-240, -190, 480, 72, 8)} fill={WOOD.md} opacity={0} /></Prop>
     {o.basket !== undefined ? <Prop x={PX - 640 + 300 * EASE.out(o.basket)} d={250} name="basket"><g transform={`translate(0 -40) rotate(${200 * o.basket}) translate(0 40)`}><Basket s={0.8} /></g></Prop> : null}
-    <Cast look="nik" x={PX - 560} d={160} pose={nikPose(t, frame, o.nik)} name="nik-pf" />
+    {o.nik === 'none' ? null : <Cast look="nik" x={PX - 560} d={160} pose={o.nikPose ?? nikPose(t, frame, o.nik)} name="nik-pf" />}
     <Prop x={POST.x} d={POST.d} name="post"><TestPost {...(o.hang ?? {})} dent={o.dent ?? 0} shell={o.shell ?? true} reflect={o.reflect} /></Prop>
   </>
 );
@@ -320,7 +410,7 @@ const nikPose = (t: number, frame: number, m: 'peek' | 'ears' | 'idle' | 'pump' 
   const hc: P = [0, SPEC.nik.neckY - SPEC.nik.headUp];
   if (m === 'peek') return {...base, eyes: 'wide', mouth: 'O', armL: {target: [hc[0] - 14, hc[1] + 6], hand: 'open', pole: [-0.5, 1]}, armR: {target: [hc[0] + 18, hc[1] - 2], hand: 'open', pole: [0.5, 1]}, look: [0.7, 0]};
   if (m === 'ears') return {...base, eyes: 'squeeze', mouth: 'grimace', armL: {target: [hc[0] - 60, hc[1]], hand: 'open', pole: [-1, 0.6]}, armR: {target: [hc[0] + 60, hc[1]], hand: 'open', pole: [1, 0.6]}};
-  if (m === 'pump') return {...base, turn: -0.6, eyes: 'open', mouth: 'grimace', lean: 6 + 8 * k, armL: {target: [-90, -170 + 40 * k], hand: 'fist', pole: [0, 1]}, armR: {target: [-80, -160 + 40 * k], hand: 'fist', pole: [0, 1]}};
+  if (m === 'pump') return {...base, turn: -0.6, eyes: 'open', mouth: 'grimace', lean: 6 + 8 * k, armL: {target: [-90, -170 + 40 * k], hand: 'fist', pole: [0, 1]}, armR: {target: [-56, -150 + 36 * k], hand: 'fist', pole: [0, 1]}};
   return {...base, mouth: 'rest', eyes: 'open'};
 };
 
@@ -353,6 +443,7 @@ const scene1 = (t: number, frame: number) => {
 // all five laugh; the crowd makes a ring as the camera follows; Vik draws.
 // ====================================================================================================================
 const GUS_PLANK = (k: number): [number, number, number] => [lerp(HX + 830, HX + 200, k), lerp(600, 0, k), 590];
+const plankG = (x: number) => clamp01((x - (HX + 200)) / 630) * 600; // the gangplank's height under x
 const scene2 = (t: number, frame: number) => {
   const shipK = sm(t, T('until') - 0.05, T('until') + 0.9);
   const plankK = sm(t, T('stranger') + 0.2, T('named', 1) + 0.1);
@@ -361,52 +452,82 @@ const scene2 = (t: number, frame: number) => {
   const C2d = duo(HX - 330, HX + 330, {d: 300, maxH: 600});
   const C2e = duo(HX - 620, HX + 600, {d: 200, maxH: 620});
   const C2f = duo(HX - 600, HX + 520, {d: 80, maxH: 580});
-  const pk0 = sm(t, T('stepped') - 0.1, T('ship') + 0.7);
-  const [gpx0, glift0] = GUS_PLANK(pk0);
-  const C2c = on(gpx0 - 40, -glift0 - 170, 590, 0.5, 1.9, 85, 300); // follows Gus down the plank
+  // ---- Gus: real steps down the plank (feet land on it), a small bounce in his armour on every step, then two steps to
+  //      the pot (and into depth), then aside as the ring forms
+  const pT0 = T('gus') - 0.1, pDur = (T('ship') + 0.7 - pT0) / 13;
+  const fT0 = T('ship') + 0.72, rT0 = T('swore') - 0.1;
+  const gw = stride(t, HX + 830, [[pT0, HX + 200, 13, pDur], [fT0, HX + 180, 2, 0.26], [rT0, HX + 80, 3, 0.3]], 18, plankG);
+  const gd = lerp(590, 300, sm(t, fT0, fT0 + 0.52)) - 200 * sm(t, rT0, rT0 + 0.9);
+  const C2c = on(gw.x - 40, -gw.lift - 170, 590, 0.5, 1.9, 85, 300); // follows Gus down the plank
   const cam = path(C2a, [[T('until') - 0.2, C2b, 0.8], [T('gus') - 0.15, C2c, 0.8], [T('round') - 0.4, C2d, 0.7], [T('everyone') - 0.1, C2e, 0.7], [T('swore') - 0.1, C2f, 1.1]])(t);
-  // Vik: sword raised → planted point-down beside the practice swords ("duel.") → smug → draws on "blow"
-  const plant = sm(t, T('duel') - 0.45, T('duel') - 0.05);
-  const draw = EASE.aos(ramp(t, T('blow') - 0.25, T('blow') + 0.15));
-  const grip: P = draw > 0 ? lp([70, -250], [70, -330], draw) : lp([60, -360], [70, -250], plant);
-  const ang = draw > 0 ? lerp(180, 40, draw) : lerp(0, 180, plant);
+  const gTurn = act(t, [[0, -1.25], [fT0 - 0.15, -0.45, 0.45]]);
+  const bob = gw.moving ? Math.sin(gw.dip * 0.35) : 0;
+  const tapT = T('pot');
+  const gPose: Pose = {
+    ...person('gus', t, frame, t > T('everyone') ? 'smile' : 'idle', gTurn), lift: gw.lift, mouth: 'smirk', ...gw.legs, pelvis: [0, gw.dip * 0.8],
+    squash: 1 - 0.025 * gw.dip / 9, coatSway: 7 * bob, headNod: act(t, [[0, 0], [tapT + 0.12, 7, 0.25], [tapT + 0.45, 0, 0.4]]) + 2 * bob, // a calm nod when the pot rings
+    armL: {sh: 10 + 6 * bob, el: 14}, armR: {sh: 10 - 6 * bob, el: 18},
+  };
+  // ---- Vik plants his sword WITH WEIGHT on "duel": eyes down, the sword rises (anticipation, he leans back), he drives it
+  //      down on an arc, hips drop, the point bites, dust, the knees give and come back (overshoot, settle)
+  const D = T('duel');
+  const imp = D - 0.12;
+  const vw = stride(t, HX - 330, [[T('swore') + 0.05, HX - 270, 2, 0.3]], 60);
+  const vx = vw.x;
+  const rSh = shoulderOf('vik', 0.7, 1);
+  const grip0: P = handArc(t, rSh, [[0, [150, -300]], [D - 0.66, [165, -420], 0.24], [D - 0.44, [100, -248], 0.34]], EASE.inOut);
+  const draw = EASE.aos(ramp(t, T('blow') - 0.28, T('blow') + 0.12));
+  const grip: P = lp(grip0, [170, -318], draw);
+  const ang = draw > 0 ? lerp(180, 40, draw) : lerp(0, 180, sm(t, D - 0.4, imp));
   const blade: Blade = {kind: 'katana', c: grip, a: ang};
-  const vx = HX - 330 + 60 * sm(t, T('swore'), T('swore') + 0.8);
+  const th = twoHand('vik', 0.7, blade);
+  const both = sm(t, T('swore') - 0.35, T('swore') + 0.05); // the free hand comes onto the hilt as he swears
+  const lSh = shoulderOf('vik', 0.7, -1), lRest: P = [-80, -212];
+  const plantK = t - imp;
+  const sag = plantK > 0 ? Math.exp(-8 * plantK) * Math.sin(Math.PI * Math.min(1, plantK / 0.1) + 0) : 0;
   const vMood = t > T('everyone') ? 'stop' : 'smile';
   const vPose: Pose = {
     ...person('samurai', t, frame, vMood, 0.7), eyes: 'half', lidL: 0.45, lidR: 0.4, mouth: draw > 0.2 ? 'grimace' : t > T('everyone') && t < T('swore') ? 'frown' : 'smirk', browL: {tilt: -12}, browR: {tilt: -4, lift: 0.2},
-    ...(draw > 0 ? twoHand('vik', 0.7, blade) : {armR: {target: [grip[0], grip[1] - 0], hand: 'fist', pole: [0.3, 1]}, armL: plant > 0.5 ? {target: [-30, -250], hand: 'fist', pole: [-0.3, 1]} : {sh: 8, el: 30}}),
-    legL: {hip: 0, knee: 0, foot: [-80, 0]}, legR: {hip: 0, knee: 0, foot: [90, 0]},
+    look: [0.6, t > D - 0.75 && t < D + 0.2 ? 0.7 : 0.1], // eyes go to the ground first
+    lean: act(t, [[0, 0], [D - 0.66, -3, 0.24], [D - 0.42, 5, 0.3], [D + 0.3, 3, 0.5], [T('blow') - 0.3, -3, 0.2], [T('blow') - 0.1, 6, 0.25]]),
+    headNod: act(t, [[0, 0], [D - 0.7, 8, 0.2], [D + 0.4, 2, 0.4]]) + 10 * sag,
+    pelvis: [0, 12 + vw.dip + 28 * Math.max(0, sag) + 10 * sm(t, D - 0.36, imp) * (1 - sm(t, D + 0.1, D + 0.5))],
+    hairSway: 20 * (plantK > 0 ? Math.exp(-5 * plantK) * Math.sin(14 * plantK) : 0) - 14 * draw * (1 - ramp(t, T('blow') + 0.1, T('blow') + 0.6)),
+    armR: {target: lp(grip, th.armR.target!, Math.max(both, draw > 0 ? 1 : 0)), hand: 'fist', hand2: 'grip', pole: [-0.6, 0.8]},
+    armL: {target: flatArc(lSh, lRest, th.armL.target!, both), hand: both > 0.6 ? 'fist' : undefined, hand2: both > 0.6 ? 'grip' : 'relaxed', pole: [-0.5, 1]},
+    ...vw.legs,
   };
-  // Gus: down the plank (lift), then forward to the pot
-  const pk = sm(t, T('stepped') - 0.1, T('ship') + 0.7);
-  const [gpx, glift, gd0] = GUS_PLANK(pk);
-  const fwd = sm(t, T('ship') + 0.7, T('shell') + 0.2);
-  const ring = sm(t, T('swore') - 0.1, T('one', 0) + 0.2);
-  const gx = lerp(gpx, HX + 200, fwd) - 120 * ring, gd = lerp(gd0, 300, fwd) - 200 * ring;
-  const gPose: Pose = {...person('gus', t, frame, t > T('everyone') ? 'smile' : 'idle', -0.6), lift: glift, mouth: 'smirk', armL: {sh: 10, el: 14}, armR: {sh: 10, el: 18}, legL: {hip: 0, knee: 0, foot: [-26, 0]}, legR: {hip: 0, knee: 0, foot: [26, 0]}};
-  const laugh = t > T('everyone') && t < T('swore') + 0.4;
-  const tap = EASE.aos(ramp(t, T('pot') - 0.2, T('pot') + 0.05)) * (1 - sm(t, T('pot') + 0.3, T('pot') + 0.6));
-  // the five: gathered near the pot, they spread into a ring on "swore"
-  const crowd: {v: Look14; x: number; d: number; turn: number}[] = [
-    {v: 'v1', x: HX - 500, d: 420, turn: 0.4}, {v: 'v2', x: HX - 90, d: 300, turn: 0.6}, {v: 'v3', x: HX - 215, d: 480, turn: 0.4}, {v: 'v4', x: HX + 340, d: 420, turn: -0.5}, {v: 'v5', x: HX + 40, d: 560, turn: 0.2},
+  // ---- the five: they walk in from both sides when the pot rings, laugh each in their own way, spread into a ring
+  const tap = handArc(t, shoulderOf('vik', 0.6, 1), [[0, [90, -232]], [tapT - 0.34, [150, -392], 0.2], [tapT - 0.12, [130, -292], 0.11], [tapT + 0.25, [92, -236], 0.45]], EASE.aosSoft);
+  const STRIKE = (Math.atan2(-245 - -292, (HX + 8) - (HX - 260 + 130)) * 180) / Math.PI;
+  const ladleA = track(t, [[0, 80], [tapT - 0.34, -30, 0.2], [tapT - 0.12, STRIKE, 0.11], [tapT + 0.25, 80, 0.45]]);
+  const ringK = t - (tapT - 0.02);
+  const lT0 = T('everyone') + 0.05, lT1 = T('swore') + 0.35;
+  const crowd: {v: Look14; x: number; d: number; turn: number; from: number}[] = [
+    {v: 'v1', x: HX - 540, d: 430, turn: 0.4, from: -1}, {v: 'v2', x: HX - 260, d: 272, turn: 0.6, from: -1}, {v: 'v3', x: HX - 130, d: 480, turn: 0.35, from: -1}, {v: 'v4', x: HX + 420, d: 430, turn: -0.45, from: 1}, {v: 'v5', x: HX + 520, d: 520, turn: -0.3, from: 1},
   ];
-  // the others gather when the laughing starts (they walk in from both sides; v2 is already at the pot)
-  const gather = (i: number) => (i === 1 ? 0 : (i % 2 ? 1 : -1) * 1050 * (1 - sm(t, T('pot') - 0.1 + i * 0.05, T('everyone') + 0.05 + i * 0.04)));
-  const ringed = crowd.map((c, i) => ({...c, x: c.x + gather(i) + (i % 2 ? 1 : -1) * 60 * ring, d: c.d + 80 * ring}));
+  const ringed = crowd.map((c, i) => {
+    const g0 = i === 1 ? T('ship') : T('round') - 0.35 + i * 0.07, sp = (c.x - (c.x + c.from * 1050)) / 6;
+    const short = ['v3', 'v5'].includes(c.v), sw = short ? 16 : 32;
+    const w = c.from === 99 ? stride(t, c.x, [[T('swore') - 0.05 + 0.06 * i, c.x - 50, 2, 0.3]], sw) : stride(t, c.x + c.from * 680, [[g0, c.x, short ? 13 : 8, short ? 0.12 : 0.19], [T('swore') - 0.05 + 0.06 * i, c.x + c.from * 60, short ? 3 : 2, short ? 0.2 : 0.3]], sw);
+    void sp;
+    return {...c, x: w.x, w, d: c.d + 70 * sm(t, T('swore') - 0.05 + 0.06 * i, T('swore') + 0.6 + 0.06 * i)};
+  });
   const v2 = ringed[1];
-  const ladleTo: P = [gx - v2.x - 30, -150];
+  const nikW = stride(t, HX + 1300, [[T('round') - 0.4, HX + 300, 12, 0.11]], 16);
   return {
-    world: 'village' as const, cam, ship: shipK, plank: plankK,
+    world: 'village' as const, cam, ship: shipK, plank: plankK, kick: impact(t, [{at: imp, amp: 10}]),
     body: (
       <>
         <Prop x={HX - 660} d={90} name="bokken"><PracticeSwords n={5} t={t} /></Prop>
-        <Prop x={HX + 70} d={250} name="potfire"><PotOnFire14 t={t} /></Prop>
-        {ringed.map((c, i) => (i === 1 ? null : <Cast key={c.v} look={c.v} x={c.x} d={c.d} pose={person(c.v, t, frame, laugh ? 'laugh' : 'idle', c.turn)} name={`h-${c.v}`} />))}
-        <Cast look="v2" x={v2.x} d={v2.d} pose={{...person('v2', t, frame, laugh ? 'laugh' : 'smile', 0.6), armR: {target: lp([60, -250], ladleTo, tap), hand: 'fist', pole: [0.4, 1]}}} holdR={<g transform="rotate(90)"><Ladle /></g>} name="h-v2" />
-        <Cast look="nik" x={HX + 440 + 900 * (1 - sm(t, T('pot'), T('everyone') + 0.2))} d={520} pose={person('nik', t, frame, laugh ? 'laugh' : 'idle', -0.5)} name="h-nik" />
-        <Cast look="knight" x={gx} d={gd} pose={gPose} cloak helmet={false} name="gus2" />
+        <Prop x={HX + 70} d={250} name="potfire"><PotOnFire14 t={t} /><g transform="translate(0 -150)"><RingLines k={ringK / 0.7} /></g></Prop>
+        {ringed.map((c, i) => (i === 1 ? null : <Cast key={c.v} look={c.v} x={c.x} d={c.d} pose={{...laughPose(c.v, t, frame, lT0, lT1, c.w.moving ? c.from * -1.1 : c.turn), ...c.w.legs, pelvis: [0, c.w.dip]}} name={`h-${c.v}`} />))}
+        <Cast look="v2" x={v2.x} d={v2.d} pose={{...laughPose('v2', t, frame, lT0, lT1, 0.6), ...v2.w.legs, eyes: ringK > 0 && ringK < 0.4 ? 'squeeze' : t < lT0 ? 'open' : 'squeeze', armR: {target: tap, hand: 'fist', hand2: 'grip', pole: [-0.6, 0.8]}}} name="h-v2" />
+        <Prop x={v2.x + tap[0]} y={tap[1]} d={v2.d + 1} name="ladle2"><g transform={`rotate(${ladleA + 90})`}><g transform="translate(0 -150) scale(1 -1)"><Ladle /></g></g></Prop>
+        <Cast look="nik" x={nikW.x} d={520} pose={{...laughPose('nik', t, frame, lT0, lT1, nikW.moving ? 1.1 : -0.5), ...nikW.legs, pelvis: [0, nikW.dip * 0.6]}} name="h-nik" />
+        <Cast look="knight" x={gw.x} d={gd} pose={gPose} cloak helmet={false} name="gus2" />
         <Cast look="samurai" x={vx} d={40} pose={vPose} blade={blade} name="vik2" />
+        {plantK > 0 && plantK < 1.2 ? <Plane d={36} name="plantdust"><g transform={`translate(${vx + 100} -4)`}><g transform="rotate(-172)"><Puffs p={blast(plantK, {seed: 31, n: 10, reach: 90, size: 0.42, life: 0.9, wind: 0})} c={DUST} /></g><g transform="rotate(-8)"><Puffs p={blast(plantK, {seed: 37, n: 10, reach: 90, size: 0.42, life: 0.9, wind: 0})} c={DUST} /></g></g></Plane> : null}
       </>
     ),
     fg: (
@@ -719,13 +840,13 @@ const scene5 = (t: number, frame: number) => {
   const s = t - SC.s5;
   const fireC = on(FX - 150, -330, 120, 0.45, 3.4);
   const C5b = duo(FX - 640, FX + 200, {d: 40, maxH: 420});
-  const C5c = duo(FX + 200, FX + 1240, {d: 60, maxH: 640});
-  const C5d = duo(FX + 240, FX + 1260, {d: 120, maxH: 620});
+  const C5c = duo(FX + 250, FX + 1720, {d: 60, maxH: 640});
+  const C5d = duo(FX + 240, FX + 1580, {d: 120, maxH: 620});
   const C6a = duo(HX - 420, HX + 900, {d: 120, maxH: 640});
   const cam = path(fireC, [[0.12, C5b, 0.7], [T('horse') - SC.s5 - 0.1, C5c, 1.1], [T('now') - SC.s5 - 0.15, C5d, 0.6], [SC.s6 - SC.s5 + 0.25, C6a, 1.5]])(s);
-  const hits = [0.34, 0.7];
-  const GO = 0.92; // the smith takes the shell off the anvil, walks and climbs with it over his head: it is always in his hands
-  const hk = hits.reduce((a, h) => Math.max(a, EASE.aos(ramp(s, h - 0.18, h)) * (1 - ramp(s, h, h + 0.2))), 0);
+  const hits = [0.28, 0.76];
+  const GO = 1.0; // the smith takes the shell off the anvil, walks and climbs with it over his head: it is always in his hands
+  const hk = track(s, [[0, 0], [hits[0] - 0.25, 1, 0.25], [hits[0] + 0.03, 0, 0.26], [hits[1] - 0.25, 1, 0.25], [hits[1] + 0.03, 0, 0.2]]); // raised (0) -> struck (1): 6-7 frames down, it bounces back up
   const pump = (Math.floor(s * 3) % 2) ? sm((s * 3) % 1, 0, 1) : 1 - sm((s * 3) % 1, 0, 1);
   // the shell is LET GO and falls (gravity, no easing); it lands on the word, his knees give, he pops back up
   const FALL = 0.2, landT = T('shell', 1) + 0.03, relT = landT - FALL, sh5 = fall(t - relT, 300, {g: (2 * 300) / (FALL * FALL), bounce: 0});
@@ -737,23 +858,30 @@ const scene5 = (t: number, frame: number) => {
   const vx0 = FX + 560, vstep = walk(t, SC.s6 - 0.1, vx0 + 90 * out, HX - 120, 6, 0.32, 40);
   const vx = t < SC.s6 - 0.1 ? vx0 + 90 * out : vstep.x;
   const laugh = t > T('now') && t < SC.s6 + 1.2;
-  const tap = EASE.aos(ramp(t, T('him', 1) - 0.25, T('him', 1))) * (1 - sm(t, T('him', 1) + 0.2, T('him', 1) + 0.5));
+  const hT = T('him', 1);
+  const tapH = handArc(t, shoulderOf('vik', -0.5, -1), [[0, [-50, -232]], [hT - 0.45, [-120, -400], 0.24], [hT - 0.18, [-195, -322], 0.16], [hT + 0.2, [-50, -232], 0.5]]);
+  const ladleA5 = track(t, [[0, 100], [hT - 0.45, 230, 0.24], [hT - 0.18, 172, 0.16], [hT + 0.2, 100, 0.5]]);
+  const vHand = handArc(t, shoulderOf('vik', 0.5, 1), [[0, [70, -210]], [buyT - 0.12, [108, -318], 0.3], [payT - 0.32, [92, -292], 0.18], [payT - 0.14, [125, -430], 0.27], [payT + 0.15, [70, -210], 0.45]]);
   const vPose: Pose = {
     ...person('vik', t, frame, 'smile', 0.5), eyes: t > relT + 0.06 && dl < 0.35 ? 'squeeze' : 'half', lidL: 0.45, lidR: 0.35, mouth: t > relT + 0.06 && dl < 0.35 ? 'grimace' : 'smirk',
     lean: -4 * out + 3 * sag, headNod: -6 * out + 16 * sag, shrug: -4 * out, hairSway: -22 * sag, armL: {sh: 14 + 26 * Math.max(0, sag), el: 20 + 40 * out, hand: 'fist'},
-    armR: t > buyT && t < relT + 0.02 ? {target: lp(lp(lp([72, -212], [108, -318], sm(t, buyT, buyT + 0.3)), [120, -430], sm(t, payT - 0.2, payT + 0.02)), [72, -212], sm(t, payT + 0.14, relT)), hand: 'fist', pole: [0.4, 1]} : {sh: 14 + 26 * Math.max(0, sag), el: 20 + 40 * out, hand: 'fist'},
+    armR: {target: vHand, hand: 'fist', pole: [-0.6, 0.8]},
     ...(t > SC.s6 - 0.1 ? {...vstep.legs, pelvis: [0, vstep.dip]} : {pelvis: [0, 46 * sag + 6], legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [70, 0]}}),
   };
   const smithK = sm(s, GO, GO + 0.75), smithUp = 244 * sm(s, GO + 0.3, GO + 0.66);
   const smithX = FX + 60 + 380 * smithK;
   const smithPose: Pose = {
     ...person('v5', t, frame, laugh ? 'laugh' : 'idle', lerp(-0.3, 0.6, sm(s, GO - 0.05, GO + 0.25))), lift: smithUp + 16 * Math.abs(Math.sin(smithK * Math.PI * 3)) * (1 - ramp(s, GO + 0.3, GO + 0.5)),
-    armR: s < GO ? {target: [lerp(56, 112, hk) + 18 * Math.sin(Math.PI * hk), lerp(-246, -128, hk)], hand: 'fist', pole: [0.5, 1]} : {target: [lerp(lerp(56, 86, sm(s, GO, GO + 0.25)), 80, clamp01(dl / 0.2)), lerp(lerp(-246, -250, sm(s, GO, GO + 0.25)), -226, clamp01((t - relT) / 0.15))], hand: 'open', pole: [0.5, 1]},
-    armL: s < GO ? {target: [-10, -140], hand: 'fist', pole: [-0.4, 1]} : {target: [lerp(-10, 40, sm(s, GO, GO + 0.3)), lerp(lerp(-140, -246, sm(s, GO, GO + 0.3)), -222, clamp01((t - relT) / 0.15))], hand: 'open', pole: [-0.4, 1]},
+    armR: s < GO ? {target: flatArc(shoulderOf('gus', -0.3, 1), [92, -236], [112, -128], hk), hand: 'fist', pole: [0.5, 1]} : {target: [lerp(lerp(92, 86, sm(s, GO, GO + 0.25)), 80, clamp01(dl / 0.2)), lerp(lerp(-236, -250, sm(s, GO, GO + 0.25)), -226, clamp01((t - relT) / 0.15))], hand: 'open', pole: [0.5, 1]},
+    armL: s < GO ? {target: [-10, -140], hand: 'fist', pole: [-0.4, 1]} : {target: lp(flatArc(shoulderOf('gus', -0.3, -1), [-10, -140], [14, -238], sm(s, GO, GO + 0.6)), [14, -216], clamp01((t - relT) / 0.15)), hand: 'open', pole: [-0.4, 1]},
   };
   const shellY = -300 - sh5.y;
-  const horseX = lerp(FX + 760, FX + 860, sm(t, T('horse') - 0.3, T('shell', 1))); // led away, in frame (C5c), looking back
-  const crowdX = [FX + 930, FX + 1050, FX + 1170, FX + 805, FX + 1290];
+  const horseX = 0; void horseX;
+  const crowdX = [FX + 1070, FX + 850, FX + 1270, FX + 1480], crowdD = [330, 290, 230, 345];
+  // the trader (off the ship) buys the horse and leads it away; it walks on its own legs and looks back once
+  const trW = stride(t, FX + 1250, [[T('horse') - 0.25, FX + 2150, 11, 0.17]], 18);
+  const hd = 400 + 260 * clamp01((trW.x - (FX + 1250)) / 900); // it walks away into the distance
+  const hx = trW.x - 380, hWalk = (hx - (FX + 700)) / 55, hLook = track(t, [[0, 0], [T('that', 1) - 0.15, 0.3, 0.4], [T('round', 1) + 0.2, 0, 0.5]]);
   return {
     world: 'village' as const, cam, ship: 1, kick: impact(s, [...hits.map((h) => ({at: h, amp: 5})), {at: landT - SC.s5, amp: 12}]),
     body: (
@@ -762,17 +890,24 @@ const scene5 = (t: number, frame: number) => {
         <Cast look="nik" x={FX - 600} d={60} pose={nikPose(t, frame, 'pump', pump)} name="nik5" />
         <Prop x={FX - 40} d={40} name="anvil"><Anvil />{s < GO ? <g transform="translate(0 -200) scale(0.7)"><RoundShell /></g> : null}</Prop>
         <Prop x={FX + 440} d={40} name="crate">{[[-86, -124, 172], [-70, -244, 140]].map(([x, y, w]) => <g key={y}><path d={rrectD(x, y, w, 122, 6)} fill={WOOD.md} /><path d={rrectD(x, y, w, 14, 5)} fill={WOOD.lt} /><path d={`M ${x + 10} ${y + 112} L ${x + w - 10} ${y + 24}`} stroke={WOOD.dk} strokeWidth={8} opacity={0.6} /></g>)}</Prop>
-        <Cast look="v1" x={horseX + 330} d={380} pose={{...person('v1', t, frame, 'idle', 0.6), armL: {target: [-60, -260], hand: 'fist', pole: [-0.4, 1]}}} name="v1-5" />
-        <Prop x={horseX} d={400} name="horse"><g transform="scale(-1 1) scale(0.95)"><Horse t={t} look={0} blink={blinkLid(frame, [fr(T('that', 1) + 0.1)])} walk={t} /></g></Prop>
-        {VILL.slice(0, 4).map((v, i) => <Cast key={v} look={v} x={crowdX[i] + 700 * (1 - sm(t, T('shell', 1) - 0.1 + i * 0.08, T('now') - 0.05 + i * 0.06))} d={260 + (i % 2) * 70} pose={v === 'v2' ? {...person(v, t, frame, laugh ? 'laugh' : 'idle', -0.5), armR: {target: lp([60, -250], [-160, -330], tap), hand: 'fist', pole: [0.4, 1]}} : person(v, t, frame, laugh ? 'laugh' : 'idle', -0.5)} holdR={v === 'v2' ? <g transform="rotate(90)"><Ladle /></g> : undefined} name={`c5-${v}`} />)}
+        <Prop x={hx} d={hd} name="horse"><g transform="scale(-1 1) scale(0.95)"><Horse t={t} look={hLook} blink={blinkLid(frame, [fr(T('that', 1) + 0.1)])} walk={hWalk} /></g></Prop>
+        <Plane d={hd + 6} name="rope"><path d={`M ${hx + 300} -300 Q ${hx + 330} -170 ${trW.x - 36} -118`} stroke="#6B4A2E" strokeWidth={5} fill="none" strokeLinecap="round" /></Plane>
+        <Cast look="tr" x={trW.x} d={hd + 12} pose={{...person('tr', t, frame, 'smile', track(t, [[0, -0.45], [T('horse') - 0.5, 0.9, 0.35]])), ...trW.legs, pelvis: [0, trW.dip], armL: {target: [-40, -118], hand: 'fist', pole: [-0.4, 1]}}} name="tr5" />
+        {VILL.slice(0, 4).map((v, i) => {
+          const short = v === 'v3', cw = stride(t, crowdX[i] + (short ? 720 : 1000), [[T('shell', 1) - 0.55 + [0.07, -0.2, 0.14, 0.21][i], crowdX[i], short ? 11 : 10, short ? 0.12 : 0.11]], short ? 16 : 32);
+          const lp5 = laughPose(v, t, frame, T('now'), SC.s6 + 1.2, cw.moving ? -1.1 : -0.5);
+          return <Cast key={v} look={v} x={cw.x} d={crowdD[i]} pose={{...lp5, ...cw.legs, pelvis: [0, (lp5.pelvis?.[1] ?? 0) + cw.dip], ...(v === 'v2' ? {armL: {target: tapH, hand: 'fist', pole: [0.4, 1]}} : {})}} name={`c5-${v}`} />;
+        })}
+        {(() => { const c = crowdX[1] + 0 * 1; return <Prop x={c + tapH[0]} y={tapH[1]} d={crowdD[1] - 1} name="ladle5"><g transform={`rotate(${ladleA5 + 90})`}><g transform="translate(0 -150) scale(1 -1)"><Ladle /></g></g></Prop>; })()}
         <Cast look={vikIn ? 'vik-shell' : 'kimono'} x={vx} d={0} pose={vPose} name="vik5" />
         <Cast look="v5" x={smithX} d={30} pose={smithPose} holdR={s < GO ? <Hammer /> : undefined} name="smith5" />
         {!vikIn && s >= GO ? <Prop x={t < relT ? lerp(FX - 40, smithX + 120, sm(s, GO, GO + 0.25)) : vx} d={-4} y={t < relT ? lerp(-160, -356 - smithUp, sm(s, GO, GO + 0.25)) : shellY} name="shell-drop"><g transform={`rotate(${t < relT ? 3.5 * Math.sin(t * 7) : 0})`}><RoundShell /></g></Prop> : null}
-        {[[buyT, horseX + 260, -300, vx + 118, -326], [payT, vx + 128, -444, FX + 470, -262]].map(([t0, x0, y0, x1, y1], i) => {
+        {[[buyT, trW.x - 40, -120, vx + 118, -326], [payT, vx + 128, -444, FX + 470, -262]].map(([t0, x0, y0, x1, y1], i) => {
           const k = (t - t0) / FLY, held = i === 0 && k >= 1 && t < payT, lies = i === 1 && k >= 1; // it lands on the crate and stays there
           if (k < 0 || (k > 1 && !held && !lies)) return null;
           const u = Math.min(1, k);
-          return <Prop key={i} x={held ? vx + lerp(118, 128, sm(t, payT - 0.2, payT + 0.02)) : lerp(x0, x1, u)} y={held ? lerp(-326, -444, sm(t, payT - 0.2, payT + 0.02)) : lerp(y0, y1, u) - 4 * 95 * u * (1 - u)} d={-8} name={`purse${i}`}><g transform={`translate(0 20) rotate(${held ? 0 : -200 * (1 - u)})`}><Purse /></g></Prop>;
+          const ph = fromSpine('vik', vPose, vHand);
+          return <Prop key={i} x={held ? vx + ph[0] : lerp(x0, x1, u)} y={held ? ph[1] : lerp(y0, y1, u) - 4 * 95 * u * (1 - u)} d={-8} name={`purse${i}`}><g transform={`translate(0 20) rotate(${held ? 0 : -200 * (1 - u)})`}><Purse /></g></Prop>;
         })}
       </>
     ),
@@ -794,10 +929,10 @@ const scene67 = (t: number, frame: number) => {
   const shellY = -470 + 30 + 140;
   const dentW: P = [POST.x - 40, shellY - 18];
   const dentC = on(dentW[0], dentW[1], -2, 0.45, 9);
-  const C7b = duo(POST.x - 600, POST.x + 200, {maxH: 600});
+  const C7b = duo(POST.x - 780, POST.x + 90, {maxH: 600});
   const cam = path(C6a, [
     [T('if') - 0.2, C6b, 0.6], [T('he\'d', 2) - 0.2, horseC, 1.0], [T('so', 1) - 0.15, FR1, 1.0],
-    [T('no') + 0.1, dentC, 1.5], [T('little', 1) - 0.35, C7b, 0.8],
+    [T('no') + 0.1, dentC, 1.5], [T('little', 1) - 0.3, C7b, 0.6],
   ])(t);
   // the trader + the jar
   const jarK = t - T('bullet') - 0.03;
@@ -806,32 +941,96 @@ const scene67 = (t: number, frame: number) => {
   const trS = shooter('gus', t, t - T('bullet'), {down: 1 - trAim, cord: 0.6});
   const laugh = t < T('if') + 0.1;
   const stopped = t > T('bullet') + 0.1;
-  // Vik: walks in (from scene 5) → hangs the shell on the post → steps back → aims → fires
-  const hang = sm(t, T('hung', 1) - 0.1, T('post', 1) + 0.15);
-  const back = walk(t, T('stepped', 1) - 0.1, POST.x - 170, VIK_SHOOT.x, 4, Math.min(0.24, (T('back') + 0.25 - T('stepped', 1)) / 4), 76);
+  // Vik hangs the shell: he holds it by its two cords, looks up at the bar, dips (anticipation), lifts on an arc, hooks
+  // both cords over the bar (a touch high, then down onto it), lets go; it sways from rest and settles; only then he steps
+  // back to the gun leaning on its rest, picks it up and raises it.
   const vxHang = POST.x - 170;
-  const atPost = t < T('stepped', 1) - 0.1;
+  const hk0 = T('hung', 1) - 0.32, hook = T('it', 4) + 0.06, rel = hook + 0.12, swayK = t - rel;
+  const sway = {swing: swayK > 0 ? -pendulum(swayK, {amp: 7, w: 7, damp: 5.2}) : 0, lag: swayK > 0 ? pendulum(swayK - 0.06, {amp: 4, w: 7, damp: 5.2}) : 0, shudder: swayK > 0 ? 0.8 * Math.exp(-9 * swayK) * Math.sin(40 * swayK) : 0, twist: 0};
+  const backT0 = Math.max(rel + 0.5, T('stepped', 1) - 0.25), nB = 4, bDur = 0.17;
+  const back = stride(t, vxHang, [[backT0, VIK_SHOOT.x, nB, bDur]], 58);
+  const arrive = backT0 + nB * bDur, tp = arrive + 0.22; // he takes the gun at tp
+  const atPost = t < backT0;
   const shot = t >= fired;
   const kS = t - fired + 0.05;
-  const settled = T('back') + 0.32; // his feet stop, then the gun comes up
-  const v = vikGun(t, frame, shot ? kS : -1, {down: shot ? sm(t, fired + 0.8, fired + 1.3) : 1 - sm(t, settled - 0.2, settled + 0.15), cord: sm(t, T('back') + 0.1, fired)});
+  const settled = tp;
+  const v = vikGun(t, frame, shot ? kS : -1, {down: shot ? sm(t, fired + 0.8, fired + 1.3) : 1 - sm(t, tp + 0.04, fired - 0.06), cord: sm(t, tp, fired)});
+  // the gun on its rest = exactly where it will be in his hands at tp (so the pick-up has no jump)
+  const restGun = vikGun(tp, 0, -1, {down: 1});
+  const restPose = reachFeet('vik', plant(restGun.pose));
+  const cordHands = (k: number): [P, P] => [[lerp(118, 110, k), lerp(-318, -440, k)], [lerp(214, 230, k), lerp(-318, -440, k)]];
+  const liftK = act(t, [[0, 0], [hk0, -0.12, 0.16], [hk0 + 0.16, 1.04, 0.42], [hook - 0.04, 1, 0.1]]); // dip, lift (overshoot over the bar), down onto it
+  const handsUp = cordHands(liftK);
+  const letGo = sm(t, rel, rel + 0.55);
+  const shL = shoulderOf('vik', 0.8, -1), shR = shoulderOf('vik', 0.8, 1);
+  const vHang: Pose = {
+    ...person('vik', t, frame, 'smile', 0.8), mouth: 'smirk', eyes: 'half', lidL: 0.4, lidR: 0.3, look: [0.5, t > hk0 - 0.3 && t < rel ? -0.8 : 0.1],
+    headNod: act(t, [[0, 0], [hk0 - 0.3, -6, 0.2], [rel + 0.1, 0, 0.4]]), lean: act(t, [[0, 0], [hk0, 3, 0.16], [hk0 + 0.16, -4, 0.42], [rel, 0, 0.4]]),
+    pelvis: [0, act(t, [[0, 6], [hk0, 22, 0.16], [hk0 + 0.16, 0, 0.42], [rel, 6, 0.4]])],
+    armL: {target: flatArc(shL, handsUp[0], [-70, -205], letGo), hand: letGo > 0.2 ? 'open' : 'fist', pole: [-0.6, 0.8]},
+    armR: {target: flatArc(shR, handsUp[1], [80, -205], letGo), hand: letGo > 0.2 ? 'open' : 'fist', pole: [-0.6, 0.8]},
+    legL: {hip: 0, knee: 0, foot: [-56, 0]}, legR: {hip: 0, knee: 0, foot: [58, 0]},
+  };
+  const hungYet = t >= hook;
+  const freeShell = !hungYet && t > SC.s6 ? (() => { const hm = lp(handsUp[0], handsUp[1], 0.5); const c = fromSpine('vik', vHang, hm); return {x: vxHang + c[0], y: c[1]}; })() : null;
+  // stepping back: relaxed arms (IK, no pops), then both hands go to the gun on its rest and close on it at tp
+  const gunArms = restGun.pose;
+  const reachK = sm(t, arrive - 0.06, tp);
+  const vBack: Pose = {
+    ...person('vik', t, frame, 'smile', 0.85), mouth: 'smirk', eyes: 'half', lidL: 0.4, lidR: 0.3, ...back.legs, pelvis: [0, 6 + back.dip + 18 * reachK],
+    lean: 6 * reachK,
+    armL: {target: flatArc(shL, [-70, -205], gunArms.armL!.target!, reachK), hand: reachK > 0.8 ? 'fist' : 'open', hand2: reachK > 0.8 ? 'grip' : undefined, pole: lp([-0.6, 0.8], gunArms.armL!.pole!, reachK)},
+    armR: {target: flatArc(shR, [80, -205], gunArms.armR!.target!, reachK), hand: reachK > 0.8 ? 'fist' : 'open', hand2: reachK > 0.8 ? 'grip' : undefined, pole: lp([-0.6, 0.8], gunArms.armR!.pole!, reachK)},
+  };
   // scene 7: Vik back at the post (out of frame during the push), finger to the dent, then the hammer catch + polish
   const s7 = t > T('no');
+  const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]], scale = (a: P, k: number): P => [a[0] * k, a[1] * k];
+  const bump = (x: number, a: number, b: number) => (x > a && x < b ? Math.sin(Math.PI * (x - a) / (b - a)) : 0);
   const vx7 = POST.x - 246;
-  const catchK = sm(t, T('but', 2) - 0.05, T('but', 2) + 0.2);
-  const polish = t > T('that', 2);
-  const pol = polish ? (Math.floor((t - T('that', 2)) * 4) % 4) : 0;
-  const polishP: P[] = [[-14, -8], [10, -14], [16, 8], [-8, 14]];
-  const fingerTo: P = [dentW[0] - vx7, dentW[1]];
+  // Nik drags the big hammer in (head scraping behind him), crouches, heaves it up with his whole body (his feet leave the
+  // ground), wobbles under it; it tips toward Vik, who catches the handle behind his back without looking.
+  const cT = T('but', 2) + 0.03, hA = T('offered') - 0.12, hL = hA + 0.26;
+  const nW = stride(t, POST.x - 940, [[T('little', 1) - 0.15, POST.x - 486, 6, 0.24], [hL + 0.5, POST.x - 500, 1, 0.18], [hL + 0.74, POST.x - 478, 1, 0.18], [hL + 0.98, POST.x - 466, 1, 0.16]], 20);
+  const HS = 1.9, HL = 120 * HS; // hammer scale, grip-to-head length
+  const nikAng = act(t, [[0, -104], [hA, -110, 0.26], [hL, 18, 0.55], [hL + 0.56, -10, 0.24], [hL + 0.73, 11, 0.22], [hL + 0.97, -4, 0.2], [cT - 0.16, 22, 0.17]]) + (nW.moving && t < hA ? 3 * Math.sin(t * 26) : 0);
+  const heave = act(t, [[0, 0], [hA, -0.08, 0.26], [hL, 1, 0.6]]);
+  const hop = t > hL + 0.22 && t < hL + 0.56 ? 30 * Math.sin(Math.PI * (t - hL - 0.22) / 0.34) : 0;
+  const nikSh = shoulderOf('nik', 0.6, 1);
+  const nO: P = add(flatArc(nikSh, [-44, -112], [46, -96], clamp01(heave)), [0.8 * (nikAng - 0) * heave * 0.4, 0]);
+  const dOf = (a: number): P => [Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)];
+  const released = t >= cT;
+  const relK = sm(t, cT, cT + 0.4);
+  const nik7: Pose = {
+    ...person('nik', t, frame, released ? 'gasp' : 'idle', 0.6), ...nW.legs,
+    ...(hop > 0 ? {legL: {hip: 0, knee: 0, foot: [nW.legs.legL!.foot![0] + 4, -hop * 0.8]}, legR: {hip: 0, knee: 0, foot: [nW.legs.legR!.foot![0] - 4, -hop * 0.8]}} : {}),
+    lift: hop,
+    mouth: released ? 'O' : t > hA ? 'grimace' : 'grimace', eyes: released ? 'wide' : t > hA && t < hL + 0.5 ? 'squeeze' : 'open', look: [0.4, t > hL ? -0.9 : 0.2],
+    lean: t < hA ? 12 : lerp(act(t, [[0, 12], [hA, 16, 0.26], [hL, -6, 0.45]]) - 0.35 * nikAng * sm(t, hL, hL + 0.4), 0, relK),
+    pelvis: [0, (t < hA ? nW.dip + 6 : 0) + act(t, [[0, 0], [hA, 24, 0.26], [hL, -2, 0.3], [hL + 0.45, 10, 0.18], [hL + 0.65, 3, 0.3]])],
+    armR: {target: lp(nO, [34, -112], relK), hand: released ? 'open' : 'fist', pole: [1, 0.1]},
+    armL: {target: lp(add(nO, scale(dOf(nikAng), 34 - 22 * Math.sin(Math.PI * clamp01(heave)))), [-30, -112], relK), hand: released ? 'open' : 'fist', pole: [1, 0.1]},
+  };
+  const nikP = reachFeet('nik', plant(nik7));
+  // the catch: Vik's back hand swings to the spot the handle will be at cT; from then on he holds it and it settles
+  const gripAt = 0.55 * HL;
+  const wC: P = (() => { const a = 22; const o = fromSpine('nik', nikP, nO); return [nW.x + o[0] + dOf(a)[0] * gripAt, o[1] + dOf(a)[1] * gripAt]; })();
+  const vShL = shoulderOf('vik', 0.85, -1), vShR = shoulderOf('vik', 0.85, 1);
+  const hold7: P = [-120, -262];
+  const vikHandL = handArc(t, vShL, [[0, [-40, -214]], [cT - 0.38, [wC[0] - vx7, wC[1] + 0], 0.38], [cT + 0.1, hold7, 0.6]]);
+  const polishT = T('that', 2), pu = t - polishT;
+  const fingerTo: P = [dentW[0] - vx7 - 75, dentW[1] + 6];
+  const circ: P = [dentW[0] - vx7 - 34 + 40 * Math.cos(pu * 2 * Math.PI * 1.4), dentW[1] + 28 * Math.sin(pu * 2 * Math.PI * 1.4)];
+  const vikHandR: P = t < polishT ? flatArc(vShR, [60, -250], fingerTo, sm(t, T('just') - 0.1, T('one', 2))) : lp(fingerTo, circ, sm(t, polishT, polishT + 0.35));
   const vik7: Pose = {
-    ...person('vik', t, frame, 'smile', 0.85), eyes: 'half', lidL: 0.4, lidR: 0.3, mouth: 'smirk', browL: {tilt: -12}, browR: {tilt: -2, lift: 0.2},
-    armR: polish ? {target: [fingerTo[0] + polishP[pol][0] - 30, fingerTo[1] + polishP[pol][1]], hand: 'open', pole: [0.3, 1]} : {target: lp([60, -250], [fingerTo[0] - 75, fingerTo[1] + 6], sm(t, T('just') - 0.1, T('one', 2))), hand: 'point', pole: [0.3, 1]},
-    armL: catchK > 0 ? {target: lp([-30, -260], [-120, -470], catchK), hand: 'fist', pole: [-0.5, 1]} : {sh: 8, el: 16},
+    ...person('vik', t, frame, 'smile', 0.85), eyes: 'half', lidL: 0.4, lidR: 0.3, mouth: 'smirk', browL: {tilt: -12}, browR: {tilt: -2, lift: 0.2 + 0.3 * bump(t, cT, cT + 0.6)}, look: [0.6, 0.15],
+    armR: {target: vikHandR, hand: t < polishT ? 'point' : 'open', pole: [-0.6, 0.8]},
+    armL: {target: vikHandL, hand: released ? 'fist' : 'open', pole: [-0.5, 1]},
     legL: {hip: 0, knee: 0, foot: [-60, 0]}, legR: {hip: 0, knee: 0, foot: [60, 0]},
   };
-  const nikWind = sm(t, T('offered') - 0.2, T('flat') - 0.1);
-  const nikX = POST.x - 610 + 170 * sm(t, T('little', 1) - 0.2, T('boy') + 0.2);
-  const nik7: Pose = {...person('nik', t, frame, catchK > 0.5 ? 'gasp' : 'idle', 0.6), mouth: catchK > 0.5 ? 'O' : 'grimace', eyes: catchK > 0.5 ? 'wide' : 'open', lean: -10 * nikWind, armR: {target: lp([40, -150], [40, -330], nikWind), hand: 'fist', pole: [0.3, 1]}, armL: {target: lp([-20, -150], [20, -320], nikWind), hand: 'fist', pole: [-0.3, 1]}};
+  const vikP = reachFeet('vik', plant(vik7));
+  // the hammer in the world: in Nik's hands, then in Vik's (swinging from the catch and settling upright)
+  const hamAng = released ? 6 + 16 * Math.exp(-4.5 * (t - cT)) * Math.cos(8 * (t - cT)) : nikAng;
+  const hamO: P = released ? (() => { const w = fromSpine('vik', vikP, vikHandL); const d = dOf(hamAng); return [vx7 + w[0] - d[0] * gripAt, w[1] - d[1] * gripAt]; })() : (() => { const o = fromSpine('nik', nikP, nO); return [nW.x + o[0], o[1]]; })();
   const reflect = s7 ? <g transform="translate(24 -40) scale(0.3 0.42)" opacity={0.8}><circle r={60} fill="#C3825A" /><path d={ellipseD(-22, -6, 11, 12)} fill="#FFFFFF" /><path d={ellipseD(20, -6, 11, 12)} fill="#FFFFFF" /><path d={ellipseD(-24, -5, 6, 8)} fill="#2B2244" /><path d={ellipseD(18, -5, 6, 8)} fill="#2B2244" /><path d="M -60 -20 Q -40 -80 0 -76 Q 50 -80 62 -30 Q 20 -60 -60 -20 Z" fill="#2B2244" /><path d="M -26 18 Q 0 38 28 16" stroke="#5E1F31" strokeWidth={8} fill="none" strokeLinecap="round" /></g> : undefined;
   return {
     world: 'village' as const, cam, ship: 1, kick: impact(t, [{at: fired, amp: 18}, {at: T('bullet') + 0.02, amp: 8}]), close: t > T('no') + 0.4 && t < T('little', 1) - 0.2,
@@ -846,16 +1045,23 @@ const scene67 = (t: number, frame: number) => {
         {/* the far field */}
         <Prop x={PX + 640} d={1100} name="horse6"><g transform="scale(0.9)"><HayPile /><g transform="translate(60 0)"><Horse t={t} hay blink={blinkLid(frame, [fr(T('nothing') - 0.3)])} /></g></g></Prop>
         {/* the post field: the same set and framing as scene 1 */}
-        {postField(t, frame, {mood: shot ? 'gasp' : 'idle', nik: s7 ? 'idle' : 'ears', hang: s7 ? {swing: hangFx(kS).swing * (1 - sm(t, T('no'), T('no') + 0.7)), lag: 0, shudder: 0, twist: 0} : hangFx(shot ? kS : -1), dent: shot ? 1 : 0, shell: hang > 0.9 || t > T('post', 1), reflect: t > T('one', 2) ? reflect : undefined})}
+        {postField(t, frame, {mood: shot ? 'gasp' : 'idle', nik: t > T('little', 1) - 0.4 ? 'none' : 'ears', nikPose: t > T('no') ? (() => { const e = nikPose(t, frame, 'ears'), k = sm(t, T('no'), T('no') + 0.6), sh = shoulderOf('nik', 0.45, 1), shl = shoulderOf('nik', 0.45, -1); return {...e, eyes: k > 0.4 ? 'open' : 'squeeze', mouth: k > 0.4 ? 'rest' : 'grimace', armL: {...e.armL!, target: flatArc(shl, e.armL!.target!, [-34, -100], k)}, armR: {...e.armR!, target: flatArc(sh, e.armR!.target!, [34, -100], k)}} as Pose; })() : undefined, hang: s7 ? {swing: hangFx(kS).swing * (1 - sm(t, T('no'), T('no') + 0.7)), lag: 0, shudder: 0, twist: 0} : shot ? hangFx(kS) : sway, dent: shot ? 1 : 0, shell: t >= hook, reflect: t > T('one', 2) ? reflect : undefined})}
         {s7 ? (
           <>
-            <Cast look="kimono" x={vx7} d={-10} pose={vik7} name="vik7" holdL={catchK > 0.6 ? <g transform="rotate(-20)"><Hammer s={2.2} /></g> : undefined} />
-            {catchK < 0.6 ? <Cast look="nik" x={nikX} d={-20} pose={nik7} holdR={<Hammer s={2.2} />} name="nik7" /> : <Cast look="nik" x={nikX} d={-20} pose={{...nik7, armR: {sh: 10, el: 10}, armL: {sh: 8, el: 10}}} name="nik7" />}
+            <Cast look="kimono" x={vx7} d={-10} pose={vik7} name="vik7" />
+            {t > T('little', 1) - 0.4 ? <Cast look="nik" x={nW.x} d={-20} pose={nik7} name="nik7" /> : null}
+            {t > T('little', 1) - 0.4 ? <Prop x={hamO[0]} y={hamO[1]} d={-19} name="hammer7"><g transform={`rotate(${hamAng})`}><Hammer s={HS} /></g></Prop> : null}
           </>
         ) : atPost ? (
-          <Cast look="kimono" x={vxHang} d={-10} pose={{...person('vik', t, frame, 'smile', 0.8), armR: {target: lp([50, -260], [140, -500], hang), hand: 'fist', pole: [0.3, 1]}, armL: {target: lp([-20, -260], [100, -500], hang), hand: 'fist', pole: [-0.3, 1]}}} mid={hang < 0.9 && t > T('hung', 1) - 0.4 ? <g transform={`translate(${lerp(70, 160, hang)} ${lerp(-260, -430, hang)}) scale(0.9)`}><RoundShell /></g> : undefined} name="vik6" />
+          <>
+            <Cast look="kimono" x={vxHang} d={-10} pose={vHang} name="vik6" />
+            {freeShell ? <Prop x={freeShell.x} d={-12} y={freeShell.y} name="shell6"><path d="M -48 0 L -60 60 M 48 0 L 60 60" stroke={WOOD.rope} strokeWidth={5} /><g transform="translate(0 140)"><RoundShell /></g></Prop> : null}
+          </>
         ) : (
-          <Cast look="kimono" x={t < settled ? back.x : VIK_SHOOT.x} d={0} pose={t < settled ? {...v.pose, legL: back.legs.legR, legR: back.legs.legL, pelvis: [0, 14 + 22 * (1 - sm(t, settled - 0.25, settled)) + back.dip]} /* he backs away: the trailing foot is his near one, so it is already in the shooting stance */ : v.pose} mid={v.mid} name="vik6s" />
+          <>
+            {t < tp ? <Prop x={VIK_SHOOT.x} d={1} y={0} name="gunrest"><path d="M 150 0 L 150 -150 M 150 -150 L 134 -176 M 150 -150 L 166 -176" stroke={WOOD.dk} strokeWidth={9} strokeLinecap="round" fill="none" /><g transform={`translate(0 ${-(restPose.lift ?? 0)})`}><g transform={`translate(${restPose.pelvis?.[0] ?? 0} ${restPose.pelvis?.[1] ?? 0})`}>{restGun.mid}</g></g></Prop> : null}
+            <Cast look="kimono" x={t < tp ? back.x : VIK_SHOOT.x} d={0} pose={t < tp ? vBack : v.pose} mid={t < tp ? undefined : v.mid} name="vik6s" />
+          </>
         )}
         {shot ? <ShotFx k={kS + 0.03} x={VIK_SHOOT.x} muzzle={vikGun(fired, 0, 0.05).muzzle} heel={-74} seed={1} life={1.9} /> : null}
         {shot ? <Chips k={kS - 0.02} at={[POST.x - 60, dentW[1]]} /> : null}
@@ -869,23 +1075,43 @@ const scene67 = (t: number, frame: number) => {
 // STOREHOUSE (hard cut in, hard cut out): armours on stands, each with one dent; card TAMESHI: BULLET-TESTED ARMOUR;
 // on "worth more" a merchant puts coins in front of the dented one.
 // ====================================================================================================================
+const STANDS = [
+  {x: -1300, h: 400, helmet: 1, c: 1, dent: [34, -40] as [number, number]},
+  {x: -860, h: 450, helmet: 0, c: 0, dent: [-46, 10] as [number, number]},
+  {x: -430, h: 380, helmet: 2, c: 3, dent: [20, 30] as [number, number]},
+  {x: 0, h: 430, helmet: 0, c: 2, dent: [-40, -18] as [number, number]},
+  {x: 440, h: 410, helmet: 1, c: 4, dent: null},
+];
 const store = (t: number, frame: number) => {
   const s = t - SC.store;
-  const xs = [-1080, -720, -360, 0, 360];
-  const A = duo(-1260, -560, {d: 150, maxH: 470});
-  const B = duo(-360, 440, {d: 150, maxH: 470});
+  const A = duo(-1500, -640, {d: 150, maxH: 440});
+  const B = duo(-470, 520, {d: 150, maxH: 440});
   const cam = path(A, [[0.3, B, 2.2]])(s);
-  const coin = sm(t, T('worth') - 0.25, T('worth') + 0.1);
-  const mx = 60;
-  const mw = walk(t, SC.store + 1.6, 900, 60, 7, 0.28, 22);
+  // the merchant walks in, stops by the dented suit, bends to look at the dent, straightens, then crouches and sets the
+  // coins down in front of it
+  const st = SC.store + 1.3;
+  const mw = stride(t, 620, [[st + 0.1, 190, 13, 0.14]], 14);
+  const bend = act(t, [[0, 0], [T('bullet') - 0.35, -0.1, 0.15], [T('bullet') - 0.2, 1, 0.45], [T('made') + 0.05, 0.25, 0.35], [T('worth') - 0.45, 0.85, 0.4]]);
+  const putK = sm(t, T('worth') - 0.4, T('worth') + 0.02);
+  const mSh = shoulderOf('gus', -0.7, -1);
+  const mHand = handArc(t, mSh, [[0, [-56, -92]], [T('worth') - 0.45, [-100, -92], 0.45], [T('more') + 0.1, [-56, -92], 0.4]]);
+  const mPose: Pose = {
+    ...person('tr', t, frame, 'smile', -0.65), ...mw.legs,
+    pelvis: [0, mw.dip + 9 * bend], lean: -18 * bend, headNod: 10 * sm(t, T('bullet') - 0.2, T('bullet') + 0.2) * (1 - sm(t, T('made'), T('made') + 0.3)),
+    look: [-0.6, bend > 0.5 ? 0.5 : 0], eyes: t > T('bullet') && t < T('made') ? 'wide' : 'open', mouth: t > T('bullet') && t < T('made') ? 'O' : 'smirk',
+    armL: {target: mHand, hand: putK > 0.95 && t > T('worth') ? 'open' : 'fist', pole: [-0.4, 1]},
+  };
+  const mP = reachFeet('gus', plant(mPose));
+  const coinsDown = t > T('worth') + 0.02;
+  const cw = fromSpine('gus', mP, [-100, -92]);
   return {
     world: 'store' as const, cam, card: s > 0.35,
     body: (
       <>
         <Plane d={480} name="lanterns">{[-900, -200, 500].map((x, i) => <g key={i} transform={`translate(${x} -900) rotate(${4 * Math.sin(t * 1.3 + i)})`}><Lantern t={t} /></g>)}</Plane>
-        {xs.map((x, i) => <Prop key={i} x={x} d={150} name={`stand${i}`}><ArmourOnStand dent={i !== 4} hue={i} /></Prop>)}
-        <Cast look="tr" x={s < 3.6 ? mw.x : mx} d={60} pose={{...person('tr', t, frame, 'smile', -0.6), ...mw.legs, armR: {target: lp([30, -100], [-70, -40], coin), hand: 'open', pole: [0.3, 1]}}} holdR={coin < 0.9 ? <Coins n={6} /> : undefined} name="merchant" />
-        {coin > 0.9 ? <Prop x={-10} d={110} name="coins"><Coins n={9} /></Prop> : null}
+        {STANDS.map((a, i) => <Prop key={i} x={a.x} d={150 + (i % 2) * 10} name={`stand${i}`}><g transform="scale(1.3)"><ArmourOnStand dent={a.dent} c={a.c} h={a.h} helmet={a.helmet} /></g></Prop>)}
+        <Cast look="tr" x={mw.x} d={90} pose={mPose} holdL={coinsDown ? undefined : <Coins n={6} />} name="merchant" />
+        {coinsDown ? <Prop x={190 + cw[0]} d={88} name="coins"><Coins n={9} /></Prop> : null}
       </>
     ),
   };
@@ -898,7 +1124,7 @@ const store = (t: number, frame: number) => {
 // ====================================================================================================================
 const POSTS8 = [PX - 3700, PX - 2600, PX - 1500];
 const scene8 = (t: number, frame: number) => {
-  const C8a = duo(FX - 300, FX + 720, {d: 140, maxH: 600});
+  const C8a = duo(FX - 280, FX + 960, {d: 140, maxH: 600});
   const shots = [T('one', 4), T('hung', 2), T('armour', 3)];
   const pair = (i: number) => duo(POSTS8[i] - 250, POSTS8[i] + 500, {d: 150, maxH: 600});
   const shot8 = POSTS8.map((_, i) => shooter('vik', t, t - shots[i] + 0.03, {cord: 0.6}));
@@ -913,9 +1139,19 @@ const scene8 = (t: number, frame: number) => {
       <>
         {/* the smith's door and the queue */}
         <Cast look="v5" x={FX - 160} d={140} pose={person('v5', t, frame, 'smile', 0.6)} name="smith8" />
-        {VILL.slice(0, 4).map((vv, i) => <Cast key={vv} look={vv} x={FX + 60 + i * 110} d={160} pose={{...person(vv, t, frame, 'smile', -0.6), armR: {sh: 30, el: 60, hand: 'fist'}}} holdR={<Purse />} name={`q-${vv}`} />)}
-        <Prop x={FX + 580} d={220} name="seatpot"><g transform="translate(0 -70) scale(0.55)"><CookPot /></g></Prop>
-        <Cast look="gus" x={FX + 580} d={210} pose={{...person('gus', t, frame, 'smile', -0.4), lift: 130, legL: {hip: 70, knee: 70}, legR: {hip: -70, knee: -70}, armR: {target: [20, -150 + 20 * sm(t % 3, 1.2, 1.6)], hand: 'fist', pole: [0.3, 1]}}} holdR={<TeaCup />} name="gus8" />
+        {VILL.slice(0, 4).map((vv, i) => {
+          const q = stride(t, FX + 20 + i * 190, [[T('lining') - 0.1 + [0.1, 0, 0.17, 0.07][i], FX - 40 + i * 190, 2, 0.22]], vv === 'v3' ? 16 : 26);
+          return <Cast key={vv} look={vv} x={q.x} d={150 + (i % 2) * 30} pose={{...person(vv, t, frame, 'smile', -0.6), ...q.legs, pelvis: [0, q.dip], armR: {sh: 30, el: 60, hand: 'fist'}}} holdR={<Purse />} name={`q-${vv}`} />;
+        })}
+        <Prop x={FX + 850} d={220} name="seatpot"><g transform="translate(0 -62) scale(0.55)"><CookPot /></g></Prop>
+        {(() => {
+          // Gus SITS on the upturned pot (his short legs dangle and swing a little) and sips his tea
+          const sip = act(t, [[0, 0], [T('everyone') + 0.1, 1, 0.5], [T('door') - 0.2, 0, 0.5]]);
+                    return <Cast look="gus" x={FX + 850} d={210} pose={{...person('gus', t, frame, 'smile', -0.4), lift: 62, lean: 4 * sip,
+            legL: {hip: 78 + 6 * Math.sin(t * 2.4), knee: -84 - 6 * Math.sin(t * 2.4)}, legR: {hip: 72 + 6 * Math.sin(t * 2.4 + 1.6), knee: -80 - 6 * Math.sin(t * 2.4 + 1.6)},
+            eyes: sip > 0.7 ? 'half' : 'open', headNod: -8 * sip,
+            armL: {target: flatArc([-55, -168], [-40, -100], [-96, -194], sip), hand: 'fist', pole: [0.2, 1]}, armR: {target: [36, -96], hand: 'fist', pole: [0.3, 1]}}} holdL={<TeaCup />} name="gus8" />;
+        })()}
         {/* the row of posts: the villagers fire left to right (each points only at its post) */}
         {POSTS8.map((px, i) => (
           <React.Fragment key={i}>

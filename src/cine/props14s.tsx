@@ -338,15 +338,45 @@ export const Hammer: React.FC<{s?: number}> = ({s = 1}) => (
 );
 
 // ---------- storehouse: dark wooden wall, a row of real armours on stands, each with one dent ----------
-export const ArmourOnStand: React.FC<{dent?: boolean; hue?: number}> = ({dent = true, hue = 0}) => (
-  <g>
-    <path d={rrectD(-8, -420, 16, 420, 4)} fill={WOOD.dk} />
-    <path d={rrectD(-120, -440, 240, 16, 6)} fill={WOOD.dk} />
-    <g transform="translate(0 -300) scale(0.95)"><RoundShell dent={dent ? 1 : 0} /></g>
-    {[-1, 0, 1].map((k) => <path key={k} d={rrectD(k * 58 - 28, -196, 56, 90, 6)} fill={[ARM.redDk, '#2E3656', '#3E5A44'][hue % 3]} />)}
-    {[-1, 1].map((k) => <path key={k} d={rrectD(k * 112 - 28, -420, 56, 90, 10)} fill={[ARM.red, '#3A4A7A', '#4E7A5A'][hue % 3]} />)}
-  </g>
-);
+// a dressed armour stand. h = stand height, helmet 0 = horned kabuto, 1 = round helmet with a neck guard, 2 = tall eboshi;
+// lace / plate colours by c; dent = where the single bullet dent sits on the cuirass (or null).
+const STAND_C = [
+  {lace: '#7A231F', plate: '#A3322B', lt: '#C9503F'},
+  {lace: '#2E3656', plate: '#3A4A7A', lt: '#5A6CA0'},
+  {lace: '#3E5A44', plate: '#4E7A5A', lt: '#6E9C78'},
+  {lace: '#5A3A22', plate: '#2B2B33', lt: '#4A4A58'},
+  {lace: '#6A4A8A', plate: '#8A3A3A', lt: '#B05A50'},
+];
+export const ArmourOnStand: React.FC<{dent?: [number, number] | null; c?: number; h?: number; helmet?: number}> = ({dent = [-40, -18], c = 0, h = 420, helmet = 0}) => {
+  const C = STAND_C[c % STAND_C.length], top = -h, shellY = top + 120;
+  return (
+    <g>
+      <path d={ellipseD(0, 4, 110, 14)} fill="#1E1626" opacity={0.3} />
+      <path d={rrectD(-70, -16, 140, 18, 5)} fill={WOOD.dk} />
+      <path d={rrectD(-8, top, 16, h, 4)} fill={WOOD.dk} />
+      <path d={rrectD(-120, top - 20, 240, 16, 6)} fill={WOOD.dk} />
+      {/* skirt (kusazuri): laced rows */}
+      {[-1, 0, 1].map((k) => <g key={k}><path d={rrectD(k * 58 - 28, shellY + 104, 56, 96, 6)} fill={C.plate} />{[0, 1, 2].map((r) => <path key={r} d={rrectD(k * 58 - 28, shellY + 112 + r * 30, 56, 5, 2)} fill={C.lace} />)}</g>)}
+      {/* shoulder guards (sode) */}
+      {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 112} ${top - 6}) rotate(${k * 6})`}><path d={rrectD(-30, 0, 60, 100, 10)} fill={C.plate} />{[0, 1, 2].map((r) => <path key={r} d={rrectD(-30, 18 + r * 26, 60, 5, 2)} fill={C.lace} />)}<path d={rrectD(-30, 0, 60, 12, 6)} fill={C.lt} /></g>)}
+      <g transform={`translate(0 ${shellY}) scale(0.95)`}><RoundShell /></g>
+      {dent ? (
+        <g transform={`translate(${dent[0]} ${shellY + dent[1]})`}>
+          <path d={ellipseD(0, 0, 15, 12)} fill={ARM.steelDk} />
+          <path d="M -12 -4 Q -4 -13 8 -9" stroke={ARM.steelLt} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M -14 6 Q 0 14 12 6" stroke={ARM.steelLine} strokeWidth={3} fill="none" opacity={0.7} />
+          <path d={circleD(2, 1, 4)} fill="#5A6270" />
+        </g>
+      ) : null}
+      {/* helmet on the top of the stand */}
+      <g transform={`translate(0 ${top - 24})`}>
+        {helmet === 0 ? <g><path d="M -64 0 Q -66 -74 0 -80 Q 66 -74 64 0 Z" fill={C.plate} /><path d="M -84 0 Q 0 -16 84 0 L 76 18 Q 0 6 -76 18 Z" fill={C.lace} /><path d="M -10 -76 Q -60 -130 -70 -170 Q -30 -120 0 -96 Q 30 -120 70 -170 Q 60 -130 10 -76 Z" fill={ARM.gold} /></g> : null}
+        {helmet === 1 ? <g><path d="M -70 0 Q -70 -86 0 -90 Q 70 -86 70 0 Z" fill={ARM.steelDk} /><path d="M -40 -70 Q -20 -84 10 -82" stroke={ARM.steelLt} strokeWidth={8} fill="none" strokeLinecap="round" /><path d="M -96 0 L 96 0 L 84 34 L -84 34 Z" fill={C.plate} /><path d="M -90 16 L 90 16" stroke={C.lace} strokeWidth={5} /></g> : null}
+        {helmet === 2 ? <g><path d="M -58 0 Q -60 -60 -30 -110 Q 0 -150 30 -112 Q 58 -60 58 0 Z" fill="#2B2B33" /><path d="M -74 0 Q 0 -14 74 0 L 68 16 Q 0 4 -68 16 Z" fill={C.plate} /><path d={circleD(0, -60, 12)} fill={ARM.gold} /></g> : null}
+      </g>
+    </g>
+  );
+};
 export const StoreWall: React.FC<{w?: number}> = ({w = 4000}) => (
   <g>
     <path d={`M ${-w / 2} -1600 L ${w / 2} -1600 L ${w / 2} 0 L ${-w / 2} 0 Z`} fill="#3E2C2A" />
