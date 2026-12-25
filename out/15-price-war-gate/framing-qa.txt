@@ -1,0 +1,2 @@
+skipped on purpose: 8.68-9.30 white crystals hand-over | 14.30-14.90 shop window hand-over | 15.92-16.27 push into the far window | 27.05-27.50 door → street dissolve | 33.75-34.30 ripple circle hand-over | 47.10-47.70 Vik jumps up and runs past the lens; night → morning dissolve | 52.98-53.58 scene 5: camera travel from the yard to the dock | 73.70-74.40 workshop → town dissolve
+PASS: framing clean (card 0.12, feet 0.7, caption 0.78)

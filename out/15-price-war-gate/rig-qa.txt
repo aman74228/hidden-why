@@ -1,0 +1,6 @@
+npx tsx scripts/qa/rig15.tsx s1 s4   (hand-over frames skipped; LIST=1 listed nothing over the limits)
+| scene | max elbow jump / frame (≤25 %) | planted-foot drift (≤2 px) | hand reach / arm (≤1.08) | max wrist bend |
+|---|---|---|---|---|
+| s1 | 20.5 % (t2 R f228) | 0.50 px (t4 L f167) | 1.00 (vik L f240) | 0° |
+| s4 | 21.4 % (gus L f1247) | 0.50 px (gus R f1397) | 1.07 (gus L f1175) | 0° |
+Gus turn held in |0.6–0.75|: at most 1 frame in a row (whole film).

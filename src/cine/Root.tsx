@@ -15,6 +15,8 @@ import {FRAMES14, Sam14} from './scenes/Sam14';
 import {CastSheet14s} from './scenes/CastSheet14s';
 import {GusTurn14} from './scenes/GusTurn14';
 import {FRAMES14S, Story14} from './scenes/Story14';
+import {CastSheet15, GusTurn15} from './scenes/CastSheet15';
+import {FRAMES15, Story15} from './scenes/Story15';
 
 const resolve3 = (id: string) => {
   const s = SHOTS3.find((x) => x.id === id)!;
@@ -33,6 +35,9 @@ export const CineRoot: React.FC = () => (
     <Composition id="12-pyramid-aliens" component={Pyr12} width={1080} height={1920} fps={30} durationInFrames={FRAMES12} />
     <Composition id="13-gorilla" component={Gor13} width={1080} height={1920} fps={30} durationInFrames={FRAMES13} />
     <Composition id="14-samurai-armour" component={Story14} width={1080} height={1920} fps={30} durationInFrames={FRAMES14S} />
+    <Composition id="15-price-war" component={Story15} width={1080} height={1920} fps={30} durationInFrames={FRAMES15} />
+    <Composition id="CastSheet15" component={CastSheet15} width={2400} height={1500} fps={30} durationInFrames={1} />
+    <Composition id="GusTurn15" component={GusTurn15} width={2400} height={1100} fps={30} durationInFrames={1} />
     <Composition id="GusTurn14" component={GusTurn14} width={2400} height={1100} fps={30} durationInFrames={1} />
     <Composition id="CastSheet14s" component={CastSheet14s} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="14-samurai-knight" component={Sam14} width={1080} height={1920} fps={30} durationInFrames={FRAMES14} />

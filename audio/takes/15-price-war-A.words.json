@@ -1,0 +1,1217 @@
+[
+ {
+  "word": "A",
+  "start": 0.074,
+  "end": 0.08
+ },
+ {
+  "word": "shopkeeper",
+  "start": 0.16,
+  "end": 0.64
+ },
+ {
+  "word": "named",
+  "start": 0.72,
+  "end": 0.96
+ },
+ {
+  "word": "Vik",
+  "start": 1.04,
+  "end": 1.44
+ },
+ {
+  "word": "spent",
+  "start": 1.52,
+  "end": 1.76
+ },
+ {
+  "word": "his",
+  "start": 1.88,
+  "end": 2.0
+ },
+ {
+  "word": "last",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "coins",
+  "start": 2.4,
+  "end": 2.72
+ },
+ {
+  "word": "buying",
+  "start": 2.8,
+  "end": 3.12
+ },
+ {
+  "word": "jars",
+  "start": 3.2,
+  "end": 3.52
+ },
+ {
+  "word": "from",
+  "start": 3.6,
+  "end": 3.68
+ },
+ {
+  "word": "the",
+  "start": 3.76,
+  "end": 3.84
+ },
+ {
+  "word": "men",
+  "start": 3.96,
+  "end": 4.08
+ },
+ {
+  "word": "trying",
+  "start": 4.16,
+  "end": 4.4
+ },
+ {
+  "word": "to",
+  "start": 4.48,
+  "end": 4.56
+ },
+ {
+  "word": "ruin",
+  "start": 4.64,
+  "end": 4.88
+ },
+ {
+  "word": "him.",
+  "start": 4.96,
+  "end": 5.56
+ },
+ {
+  "word": "Then",
+  "start": 5.6,
+  "end": 5.76
+ },
+ {
+  "word": "he",
+  "start": 5.84,
+  "end": 5.92
+ },
+ {
+  "word": "asked",
+  "start": 6.0,
+  "end": 6.16
+ },
+ {
+  "word": "for",
+  "start": 6.24,
+  "end": 6.32
+ },
+ {
+  "word": "more.",
+  "start": 6.68,
+  "end": 7.08
+ },
+ {
+  "word": "The",
+  "start": 7.12,
+  "end": 7.2
+ },
+ {
+  "word": "town",
+  "start": 7.28,
+  "end": 7.52
+ },
+ {
+  "word": "thought",
+  "start": 7.6,
+  "end": 7.68
+ },
+ {
+  "word": "he'd",
+  "start": 7.76,
+  "end": 7.84
+ },
+ {
+  "word": "gone",
+  "start": 7.92,
+  "end": 8.16
+ },
+ {
+  "word": "mad.",
+  "start": 8.56,
+  "end": 9.0
+ },
+ {
+  "word": "You",
+  "start": 9.04,
+  "end": 9.12
+ },
+ {
+  "word": "see,",
+  "start": 9.2,
+  "end": 9.68
+ },
+ {
+  "word": "Vik",
+  "start": 9.76,
+  "end": 9.92
+ },
+ {
+  "word": "made",
+  "start": 10.0,
+  "end": 10.32
+ },
+ {
+  "word": "bromide,",
+  "start": 10.36,
+  "end": 11.12
+ },
+ {
+  "word": "a",
+  "start": 11.2,
+  "end": 11.28
+ },
+ {
+  "word": "salt",
+  "start": 11.44,
+  "end": 11.6
+ },
+ {
+  "word": "for",
+  "start": 11.68,
+  "end": 11.76
+ },
+ {
+  "word": "bad",
+  "start": 11.88,
+  "end": 12.0
+ },
+ {
+  "word": "nerves,",
+  "start": 12.08,
+  "end": 12.72
+ },
+ {
+  "word": "and",
+  "start": 12.8,
+  "end": 12.88
+ },
+ {
+  "word": "sold",
+  "start": 13.0,
+  "end": 13.12
+ },
+ {
+  "word": "it",
+  "start": 13.2,
+  "end": 13.28
+ },
+ {
+  "word": "for",
+  "start": 13.36,
+  "end": 13.52
+ },
+ {
+  "word": "thirty-six",
+  "start": 13.6,
+  "end": 14.08
+ },
+ {
+  "word": "cents.",
+  "start": 14.16,
+  "end": 14.96
+ },
+ {
+  "word": "Across",
+  "start": 15.12,
+  "end": 15.36
+ },
+ {
+  "word": "the",
+  "start": 15.44,
+  "end": 15.52
+ },
+ {
+  "word": "sea,",
+  "start": 15.6,
+  "end": 16.16
+ },
+ {
+  "word": "thirty",
+  "start": 16.24,
+  "end": 16.56
+ },
+ {
+  "word": "giant",
+  "start": 16.64,
+  "end": 17.04
+ },
+ {
+  "word": "companies",
+  "start": 17.28,
+  "end": 17.52
+ },
+ {
+  "word": "had",
+  "start": 17.56,
+  "end": 17.6
+ },
+ {
+  "word": "agreed",
+  "start": 17.68,
+  "end": 17.92
+ },
+ {
+  "word": "to",
+  "start": 18.0,
+  "end": 18.08
+ },
+ {
+  "word": "charge",
+  "start": 18.16,
+  "end": 18.48
+ },
+ {
+  "word": "forty-nine.",
+  "start": 18.6,
+  "end": 19.72
+ },
+ {
+  "word": "So",
+  "start": 19.76,
+  "end": 19.84
+ },
+ {
+  "word": "when",
+  "start": 19.92,
+  "end": 20.0
+ },
+ {
+  "word": "Vik's",
+  "start": 20.08,
+  "end": 20.32
+ },
+ {
+  "word": "jars",
+  "start": 20.4,
+  "end": 20.64
+ },
+ {
+  "word": "turned",
+  "start": 20.72,
+  "end": 20.88
+ },
+ {
+  "word": "up",
+  "start": 20.96,
+  "end": 21.04
+ },
+ {
+  "word": "in",
+  "start": 21.12,
+  "end": 21.2
+ },
+ {
+  "word": "their",
+  "start": 21.32,
+  "end": 21.44
+ },
+ {
+  "word": "shops,",
+  "start": 21.72,
+  "end": 22.053
+ },
+ {
+  "word": "a",
+  "start": 22.107,
+  "end": 22.16
+ },
+ {
+  "word": "man",
+  "start": 22.28,
+  "end": 22.4
+ },
+ {
+  "word": "in",
+  "start": 22.44,
+  "end": 22.48
+ },
+ {
+  "word": "a",
+  "start": 22.72,
+  "end": 22.747
+ },
+ {
+  "word": "tall",
+  "start": 22.773,
+  "end": 22.96
+ },
+ {
+  "word": "hat",
+  "start": 23.04,
+  "end": 23.28
+ },
+ {
+  "word": "came",
+  "start": 23.36,
+  "end": 23.52
+ },
+ {
+  "word": "knocking.",
+  "start": 23.56,
+  "end": 24.32
+ },
+ {
+  "word": "Stop,",
+  "start": 24.4,
+  "end": 24.96
+ },
+ {
+  "word": "or",
+  "start": 25.04,
+  "end": 25.12
+ },
+ {
+  "word": "we'll",
+  "start": 25.16,
+  "end": 25.44
+ },
+ {
+  "word": "ruin",
+  "start": 25.52,
+  "end": 25.76
+ },
+ {
+  "word": "you.",
+  "start": 25.84,
+  "end": 26.4
+ },
+ {
+  "word": "Vik",
+  "start": 26.48,
+  "end": 26.72
+ },
+ {
+  "word": "showed",
+  "start": 26.8,
+  "end": 26.96
+ },
+ {
+  "word": "him",
+  "start": 27.04,
+  "end": 27.12
+ },
+ {
+  "word": "out.",
+  "start": 27.2,
+  "end": 27.84
+ },
+ {
+  "word": "So",
+  "start": 27.92,
+  "end": 28.0
+ },
+ {
+  "word": "the",
+  "start": 28.08,
+  "end": 28.16
+ },
+ {
+  "word": "giants",
+  "start": 28.24,
+  "end": 28.72
+ },
+ {
+  "word": "flooded",
+  "start": 28.8,
+  "end": 29.12
+ },
+ {
+  "word": "his",
+  "start": 29.2,
+  "end": 29.28
+ },
+ {
+  "word": "town",
+  "start": 29.36,
+  "end": 29.52
+ },
+ {
+  "word": "with",
+  "start": 29.6,
+  "end": 29.68
+ },
+ {
+  "word": "their",
+  "start": 29.76,
+  "end": 29.84
+ },
+ {
+  "word": "jars,",
+  "start": 29.92,
+  "end": 30.4
+ },
+ {
+  "word": "for",
+  "start": 30.48,
+  "end": 30.64
+ },
+ {
+  "word": "fifteen",
+  "start": 30.72,
+  "end": 31.12
+ },
+ {
+  "word": "cents.",
+  "start": 31.28,
+  "end": 32.0
+ },
+ {
+  "word": "Now",
+  "start": 32.08,
+  "end": 32.32
+ },
+ {
+  "word": "everyone",
+  "start": 32.4,
+  "end": 32.8
+ },
+ {
+  "word": "walked",
+  "start": 32.88,
+  "end": 33.12
+ },
+ {
+  "word": "straight",
+  "start": 33.2,
+  "end": 33.52
+ },
+ {
+  "word": "past",
+  "start": 33.68,
+  "end": 33.84
+ },
+ {
+  "word": "Vik's",
+  "start": 33.88,
+  "end": 34.08
+ },
+ {
+  "word": "door.",
+  "start": 34.24,
+  "end": 34.96
+ },
+ {
+  "word": "That",
+  "start": 35.04,
+  "end": 35.2
+ },
+ {
+  "word": "night,",
+  "start": 35.28,
+  "end": 35.76
+ },
+ {
+  "word": "an",
+  "start": 35.88,
+  "end": 36.0
+ },
+ {
+  "word": "old",
+  "start": 36.08,
+  "end": 36.24
+ },
+ {
+  "word": "sailor",
+  "start": 36.4,
+  "end": 36.72
+ },
+ {
+  "word": "named",
+  "start": 36.84,
+  "end": 36.96
+ },
+ {
+  "word": "Gus",
+  "start": 37.04,
+  "end": 37.44
+ },
+ {
+  "word": "set",
+  "start": 37.6,
+  "end": 37.84
+ },
+ {
+  "word": "one",
+  "start": 37.88,
+  "end": 37.92
+ },
+ {
+  "word": "of",
+  "start": 38.0,
+  "end": 38.04
+ },
+ {
+  "word": "the",
+  "start": 38.08,
+  "end": 38.16
+ },
+ {
+  "word": "giants'",
+  "start": 38.24,
+  "end": 38.56
+ },
+ {
+  "word": "jars",
+  "start": 38.6,
+  "end": 38.88
+ },
+ {
+  "word": "beside",
+  "start": 39.0,
+  "end": 39.28
+ },
+ {
+  "word": "him.",
+  "start": 39.36,
+  "end": 40.0
+ },
+ {
+  "word": "Here,",
+  "start": 40.12,
+  "end": 40.48
+ },
+ {
+  "word": "it",
+  "start": 40.56,
+  "end": 40.64
+ },
+ {
+  "word": "cost",
+  "start": 40.76,
+  "end": 40.88
+ },
+ {
+  "word": "fifteen",
+  "start": 40.96,
+  "end": 41.36
+ },
+ {
+  "word": "cents.",
+  "start": 41.44,
+  "end": 42.24
+ },
+ {
+  "word": "Then",
+  "start": 42.28,
+  "end": 42.32
+ },
+ {
+  "word": "he",
+  "start": 42.4,
+  "end": 42.48
+ },
+ {
+  "word": "pointed",
+  "start": 42.56,
+  "end": 42.8
+ },
+ {
+  "word": "at",
+  "start": 42.84,
+  "end": 42.88
+ },
+ {
+  "word": "his",
+  "start": 42.96,
+  "end": 43.12
+ },
+ {
+  "word": "ship.",
+  "start": 43.24,
+  "end": 43.84
+ },
+ {
+  "word": "Back",
+  "start": 43.96,
+  "end": 44.08
+ },
+ {
+  "word": "home,",
+  "start": 44.16,
+  "end": 44.693
+ },
+ {
+  "word": "the",
+  "start": 44.747,
+  "end": 44.8
+ },
+ {
+  "word": "same",
+  "start": 44.88,
+  "end": 45.12
+ },
+ {
+  "word": "jar",
+  "start": 45.24,
+  "end": 45.36
+ },
+ {
+  "word": "cost",
+  "start": 45.44,
+  "end": 45.68
+ },
+ {
+  "word": "forty-nine.",
+  "start": 45.76,
+  "end": 46.933
+ },
+ {
+  "word": "They",
+  "start": 46.987,
+  "end": 47.04
+ },
+ {
+  "word": "lost",
+  "start": 47.12,
+  "end": 47.28
+ },
+ {
+  "word": "money",
+  "start": 47.36,
+  "end": 47.6
+ },
+ {
+  "word": "here,",
+  "start": 47.68,
+  "end": 48.213
+ },
+ {
+  "word": "and",
+  "start": 48.267,
+  "end": 48.32
+ },
+ {
+  "word": "made",
+  "start": 48.4,
+  "end": 48.48
+ },
+ {
+  "word": "it",
+  "start": 48.56,
+  "end": 48.64
+ },
+ {
+  "word": "back",
+  "start": 48.76,
+  "end": 48.88
+ },
+ {
+  "word": "there.",
+  "start": 48.96,
+  "end": 49.6
+ },
+ {
+  "word": "So",
+  "start": 49.68,
+  "end": 49.84
+ },
+ {
+  "word": "Vik",
+  "start": 50.0,
+  "end": 50.24
+ },
+ {
+  "word": "bought",
+  "start": 50.32,
+  "end": 50.64
+ },
+ {
+  "word": "every",
+  "start": 50.72,
+  "end": 51.04
+ },
+ {
+  "word": "jar",
+  "start": 51.12,
+  "end": 51.28
+ },
+ {
+  "word": "in",
+  "start": 51.36,
+  "end": 51.52
+ },
+ {
+  "word": "town.",
+  "start": 51.84,
+  "end": 52.2
+ },
+ {
+  "word": "Little",
+  "start": 52.24,
+  "end": 52.48
+ },
+ {
+  "word": "Nik,",
+  "start": 52.56,
+  "end": 52.8
+ },
+ {
+  "word": "his",
+  "start": 52.88,
+  "end": 53.04
+ },
+ {
+  "word": "errand",
+  "start": 53.12,
+  "end": 53.28
+ },
+ {
+  "word": "boy,",
+  "start": 53.36,
+  "end": 53.8
+ },
+ {
+  "word": "soaked",
+  "start": 53.84,
+  "end": 54.08
+ },
+ {
+  "word": "off",
+  "start": 54.16,
+  "end": 54.24
+ },
+ {
+  "word": "the",
+  "start": 54.28,
+  "end": 54.32
+ },
+ {
+  "word": "labels,",
+  "start": 54.4,
+  "end": 55.04
+ },
+ {
+  "word": "and",
+  "start": 55.12,
+  "end": 55.2
+ },
+ {
+  "word": "Gus",
+  "start": 55.24,
+  "end": 55.52
+ },
+ {
+  "word": "sailed",
+  "start": 55.6,
+  "end": 55.84
+ },
+ {
+  "word": "them",
+  "start": 55.92,
+  "end": 56.08
+ },
+ {
+  "word": "back",
+  "start": 56.16,
+  "end": 56.24
+ },
+ {
+  "word": "across",
+  "start": 56.32,
+  "end": 56.56
+ },
+ {
+  "word": "the",
+  "start": 56.64,
+  "end": 56.72
+ },
+ {
+  "word": "sea.",
+  "start": 56.8,
+  "end": 57.48
+ },
+ {
+  "word": "There,",
+  "start": 57.52,
+  "end": 57.96
+ },
+ {
+  "word": "Vik",
+  "start": 58.0,
+  "end": 58.24
+ },
+ {
+  "word": "sold",
+  "start": 58.36,
+  "end": 58.48
+ },
+ {
+  "word": "the",
+  "start": 58.56,
+  "end": 58.64
+ },
+ {
+  "word": "giants'",
+  "start": 58.72,
+  "end": 59.04
+ },
+ {
+  "word": "own",
+  "start": 59.12,
+  "end": 59.36
+ },
+ {
+  "word": "salt",
+  "start": 59.48,
+  "end": 59.6
+ },
+ {
+  "word": "to",
+  "start": 59.68,
+  "end": 59.76
+ },
+ {
+  "word": "their",
+  "start": 59.84,
+  "end": 59.92
+ },
+ {
+  "word": "own",
+  "start": 60.0,
+  "end": 60.24
+ },
+ {
+  "word": "customers,",
+  "start": 60.52,
+  "end": 60.88
+ },
+ {
+  "word": "for",
+  "start": 60.96,
+  "end": 61.12
+ },
+ {
+  "word": "twenty-seven",
+  "start": 61.32,
+  "end": 61.84
+ },
+ {
+  "word": "cents.",
+  "start": 61.92,
+  "end": 62.56
+ },
+ {
+  "word": "The",
+  "start": 62.64,
+  "end": 62.8
+ },
+ {
+  "word": "more",
+  "start": 62.88,
+  "end": 62.96
+ },
+ {
+  "word": "they",
+  "start": 63.04,
+  "end": 63.12
+ },
+ {
+  "word": "sent",
+  "start": 63.2,
+  "end": 63.36
+ },
+ {
+  "word": "to",
+  "start": 63.4,
+  "end": 63.44
+ },
+ {
+  "word": "crush",
+  "start": 63.52,
+  "end": 63.76
+ },
+ {
+  "word": "him,",
+  "start": 63.96,
+  "end": 64.24
+ },
+ {
+  "word": "the",
+  "start": 64.32,
+  "end": 64.4
+ },
+ {
+  "word": "more",
+  "start": 64.48,
+  "end": 64.56
+ },
+ {
+  "word": "he",
+  "start": 64.64,
+  "end": 64.8
+ },
+ {
+  "word": "had",
+  "start": 64.88,
+  "end": 64.96
+ },
+ {
+  "word": "to",
+  "start": 65.04,
+  "end": 65.12
+ },
+ {
+  "word": "sell.",
+  "start": 65.2,
+  "end": 65.84
+ },
+ {
+  "word": "And",
+  "start": 65.92,
+  "end": 66.0
+ },
+ {
+  "word": "it",
+  "start": 66.12,
+  "end": 66.24
+ },
+ {
+  "word": "really",
+  "start": 66.4,
+  "end": 66.56
+ },
+ {
+  "word": "happened.",
+  "start": 66.64,
+  "end": 67.333
+ },
+ {
+  "word": "In",
+  "start": 67.387,
+  "end": 67.44
+ },
+ {
+  "word": "1905,",
+  "start": 67.52,
+  "end": 68.613
+ },
+ {
+  "word": "Herbert",
+  "start": 68.667,
+  "end": 68.96
+ },
+ {
+  "word": "Dow",
+  "start": 69.0,
+  "end": 69.2
+ },
+ {
+  "word": "did",
+  "start": 69.28,
+  "end": 69.36
+ },
+ {
+  "word": "this",
+  "start": 69.44,
+  "end": 69.6
+ },
+ {
+  "word": "to",
+  "start": 69.64,
+  "end": 69.68
+ },
+ {
+  "word": "a",
+  "start": 69.92,
+  "end": 70.0
+ },
+ {
+  "word": "real",
+  "start": 70.08,
+  "end": 70.16
+ },
+ {
+  "word": "cartel.",
+  "start": 70.24,
+  "end": 71.173
+ },
+ {
+  "word": "Within",
+  "start": 71.307,
+  "end": 71.44
+ },
+ {
+  "word": "four",
+  "start": 71.52,
+  "end": 71.68
+ },
+ {
+  "word": "years",
+  "start": 71.76,
+  "end": 72.0
+ },
+ {
+  "word": "they'd",
+  "start": 72.08,
+  "end": 72.24
+ },
+ {
+  "word": "made",
+  "start": 72.36,
+  "end": 72.48
+ },
+ {
+  "word": "peace,",
+  "start": 72.76,
+  "end": 73.067
+ },
+ {
+  "word": "and",
+  "start": 73.093,
+  "end": 73.12
+ },
+ {
+  "word": "his",
+  "start": 73.2,
+  "end": 73.36
+ },
+ {
+  "word": "little",
+  "start": 73.48,
+  "end": 73.6
+ },
+ {
+  "word": "company",
+  "start": 73.8,
+  "end": 74.0
+ },
+ {
+  "word": "became",
+  "start": 74.12,
+  "end": 74.32
+ },
+ {
+  "word": "one",
+  "start": 74.4,
+  "end": 74.48
+ },
+ {
+  "word": "of",
+  "start": 74.52,
+  "end": 74.56
+ },
+ {
+  "word": "the",
+  "start": 74.64,
+  "end": 74.8
+ },
+ {
+  "word": "biggest",
+  "start": 74.88,
+  "end": 75.2
+ },
+ {
+  "word": "chemical",
+  "start": 75.36,
+  "end": 75.52
+ },
+ {
+  "word": "companies",
+  "start": 75.6,
+  "end": 76.0
+ },
+ {
+  "word": "on",
+  "start": 76.12,
+  "end": 76.24
+ },
+ {
+  "word": "Earth.",
+  "start": 76.32,
+  "end": 76.971
+ },
+ {
+  "word": "So",
+  "start": 77.04,
+  "end": 77.2
+ },
+ {
+  "word": "if",
+  "start": 77.28,
+  "end": 77.36
+ },
+ {
+  "word": "a",
+  "start": 77.52,
+  "end": 77.573
+ },
+ {
+  "word": "giant",
+  "start": 77.627,
+  "end": 77.92
+ },
+ {
+  "word": "ever",
+  "start": 78.0,
+  "end": 78.24
+ },
+ {
+  "word": "tries",
+  "start": 78.36,
+  "end": 78.48
+ },
+ {
+  "word": "to",
+  "start": 78.56,
+  "end": 78.64
+ },
+ {
+  "word": "ruin",
+  "start": 78.72,
+  "end": 78.96
+ },
+ {
+  "word": "you,",
+  "start": 79.2,
+  "end": 79.48
+ },
+ {
+  "word": "buy",
+  "start": 79.52,
+  "end": 79.84
+ },
+ {
+  "word": "everything",
+  "start": 79.92,
+  "end": 80.32
+ },
+ {
+  "word": "he's",
+  "start": 80.4,
+  "end": 80.56
+ },
+ {
+  "word": "selling.",
+  "start": 80.88,
+  "end": 81.24
+ },
+ {
+  "word": "Then",
+  "start": 81.28,
+  "end": 81.44
+ },
+ {
+  "word": "ask",
+  "start": 81.52,
+  "end": 81.68
+ },
+ {
+  "word": "for",
+  "start": 81.76,
+  "end": 81.84
+ },
+ {
+  "word": "more.",
+  "start": 81.92,
+  "end": 82.4
+ }
+]

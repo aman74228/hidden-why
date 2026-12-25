@@ -32,18 +32,18 @@ import {DUEL, END, FR1, FRAME, FRAMES, FX, HX, PX, POST, SC, T, VIK_SHOOT, WORDS
 
 export {FRAMES as FRAMES14S};
 const F = 1 / FPS;
-const ramp = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
-const sm = (t: number, a: number, b: number) => EASE.inOut(ramp(t, a, b));
-const rad = (d: number) => (d * Math.PI) / 180;
-const rot = (p: P, deg: number, c: P = [0, 0]): P => {
+export const ramp = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
+export const sm = (t: number, a: number, b: number) => EASE.inOut(ramp(t, a, b));
+export const rad = (d: number) => (d * Math.PI) / 180;
+export const rot = (p: P, deg: number, c: P = [0, 0]): P => {
   const a = rad(deg), x = p[0] - c[0], y = p[1] - c[1];
   return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)];
 };
-const lp = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
-const breath = (t: number, seed = 0) => 0.5 + 0.5 * Math.sin(t * 2.4 + seed); // breathing only
+export const lp = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+export const breath = (t: number, seed = 0) => 0.5 + 0.5 * Math.sin(t * 2.4 + seed); // breathing only
 // a key track: [time, value, ease?, dur] — holds between keys; each key moves from wherever the track is
-type NK = [number, number, number?];
-const track = (t: number, keys: NK[], ease = EASE.inOut) => {
+export type NK = [number, number, number?];
+export const track = (t: number, keys: NK[], ease = EASE.inOut) => {
   let v = keys[0][1];
   for (let i = 1; i < keys.length; i++) {
     const [at, to, dur = 0.3] = keys[i];
@@ -52,8 +52,8 @@ const track = (t: number, keys: NK[], ease = EASE.inOut) => {
   }
   return v;
 };
-type PKey = [number, P, number?, ((x: number) => number)?];
-const track2 = (t: number, keys: PKey[]): P => {
+export type PKey = [number, P, number?, ((x: number) => number)?];
+export const track2 = (t: number, keys: PKey[]): P => {
   let v = keys[0][1];
   for (let i = 1; i < keys.length; i++) {
     const [at, to, dur = 0.3, ease = EASE.inOut] = keys[i];
@@ -63,7 +63,7 @@ const track2 = (t: number, keys: PKey[]): P => {
   return v;
 };
 // character-local point → the Puppet's spine space (held props and arm targets live there)
-const toSpine = (who: Who, pz: Pose, p: P): P => {
+export const toSpine = (who: Who, pz: Pose, p: P): P => {
   const sq = pz.squash ?? 1;
   let q: P = [p[0], p[1] + (pz.lift ?? 0)];
   q = rot(q, -(pz.lean ?? 0));
@@ -73,19 +73,19 @@ const toSpine = (who: Who, pz: Pose, p: P): P => {
   return rot(q, -(pz.spine ?? 0), [0, SPEC[who].hipY]);
 };
 // spine space → character-local (the inverse of toSpine): where a held thing really is, with lean, bend and pelvis applied
-const fromSpine = (who: Who, pz: Pose, p: P): P => {
+export const fromSpine = (who: Who, pz: Pose, p: P): P => {
   const sq = pz.squash ?? 1, pv = pz.pelvis ?? [0, 0];
   let q = rot(p, pz.spine ?? 0, [0, SPEC[who].hipY]);
   q = [(q[0] + pv[0]) / Math.sqrt(sq), (q[1] + pv[1]) * sq];
   q = rot(q, pz.lean ?? 0);
   return [q[0], q[1] - (pz.lift ?? 0)];
 };
-const groundToBody = (pz: Pose, p: P): P => {
+export const groundToBody = (pz: Pose, p: P): P => {
   const sq = pz.squash ?? 1;
   const q = rot([p[0], p[1] + (pz.lift ?? 0)], -(pz.lean ?? 0));
   return [q[0] * Math.sqrt(sq), q[1] / sq];
 };
-const plant = (pz: Pose): Pose => ({
+export const plant = (pz: Pose): Pose => ({
   ...pz,
   legL: pz.legL?.foot ? {...pz.legL, foot: groundToBody(pz, pz.legL.foot)} : pz.legL,
   legR: pz.legR?.foot ? {...pz.legR, foot: groundToBody(pz, pz.legR.foot)} : pz.legR,
@@ -109,10 +109,10 @@ const walk = (t: number, t0: number, x0: number, x1: number, n: number, dur = 0.
 
 // ---------- acting helpers (DIRECTOR Part 2: eyes first, anticipation, action on an arc, overshoot, settle) ----------
 // a key-pose channel: holds between keys, each move anticipates and overshoots once (EASE.aos), then settles
-const act = (t: number, keys: NK[]) => track(t, keys, EASE.aos);
+export const act = (t: number, keys: NK[]) => track(t, keys, EASE.aos);
 // a hand moved from key to key ROUND its shoulder (never a straight line), soft anticipation and overshoot
-type HKey = [number, P, number?];
-const handArc = (t: number, sh: P, keys: HKey[], ease: (x: number) => number = EASE.aosSoft): P => {
+export type HKey = [number, P, number?];
+export const handArc = (t: number, sh: P, keys: HKey[], ease: (x: number) => number = EASE.aosSoft): P => {
   let v = keys[0][1];
   for (let i = 1; i < keys.length; i++) {
     const [at, to, dur = 0.3] = keys[i];
@@ -121,7 +121,7 @@ const handArc = (t: number, sh: P, keys: HKey[], ease: (x: number) => number = E
   }
   return v;
 };
-const shoulderOf = (who: Who, turn: number, side: -1 | 1): P => armGeom2(who, turn, side, {sh: 0, el: 0}, 0).sp;
+export const shoulderOf = (who: Who, turn: number, side: -1 | 1): P => armGeom2(who, turn, side, {sh: 0, el: 0}, 0).sp;
 // a laugh that BUILDS: a short inhale (anticipation), the burst, then it rolls on and dies. Every person has their own
 // style, start (2-6 frames apart) and rhythm, so no two laugh in step. k-blended arms: no pops between idle and laugh.
 type LaughStyle = 'knee' | 'belly' | 'back' | 'shake' | 'point' | 'hop' | 'chuckle';
@@ -157,8 +157,8 @@ const RingLines: React.FC<{k: number}> = ({k}) => (k <= 0 || k > 1 ? null : (
 
 // planted strides that carry on from segment to segment: each step lifts the TRAILING foot on an arc, the other stays put;
 // the last step of a segment closes the stance round the stop. g(x) = ground height (a plank), so feet land on it.
-type Stride = [number, number, number, number?]; // [t0, x1, steps, s per step]
-const stride = (t: number, x0: number, segs: Stride[], w = 30, g: (x: number) => number = () => 0) => {
+export type Stride = [number, number, number, number?]; // [t0, x1, steps, s per step]
+export const stride = (t: number, x0: number, segs: Stride[], w = 30, g: (x: number) => number = () => 0) => {
   const feet: P[] = [[x0 - w, 0], [x0 + w, 0]];
   let bx = x0, dip = 0, moving = 0;
   for (const [t0, x1, n, dur = 0.32] of segs) {
@@ -188,7 +188,7 @@ const stride = (t: number, x0: number, segs: Stride[], w = 30, g: (x: number) =>
 export const REC14S: {on: boolean; cast: {name: string; look: Look14; x: number; d: number; pose: Pose}[]; cam: Cam3 | null; close: boolean; scene: string; card: boolean} = {on: false, cast: [], cam: null, close: false, scene: '', card: false};
 // planted feet must stay reachable: if a pose (lean, laugh, a long stance) would stretch a leg past its length, the hips
 // drop just enough (the knees bend) instead of the foot sliding
-const reachFeet = (who: Who, pz: Pose): Pose => {
+export const reachFeet = (who: Who, pz: Pose): Pose => {
   const S = SPEC[who], Lg = (S.thigh + S.shin) * 0.985, pv = pz.pelvis ?? [0, 0], th = pz.turn ?? 0;
   let need = 0;
   ([pz.legL, pz.legR] as const).forEach((l, j) => {
@@ -242,7 +242,7 @@ const person = (look: string, t: number, frame: number, mood: Mood, turn: number
 // ---------- the matchlock, held like a long gun: butt in the NEAR shoulder, near hand on the grip, far hand under the barrel,
 // cheek down on the stock. g = grip point (spine space), a = barrel angle (deg, + = down) ----------
 const GUN = {vik: {s: 0.86, aim: [46, -374] as P}, gus: {s: 0.62, aim: [8, -140] as P}, nik: {s: 0.6, aim: [8, -140] as P}};
-const palmTo = (who: Who, turn: number, side: -1 | 1, p: P, pole: P): Arm => {
+export const palmTo = (who: Who, turn: number, side: -1 | 1, p: P, pole: P): Arm => {
   const reach = HAND2_R[who] * 0.95;
   let w: P = p;
   for (let k = 0; k < 20; k++) {
@@ -663,7 +663,7 @@ export const S4 = (() => {
 })();
 const ARM_REST: P = [RM.rest.x, RM.rest.y];
 // a hand swung round the shoulder: angle and radius interpolated, the short way round, no outward bulge (stays in reach)
-const flatArc = (sh: P, A: P, B: P, k: number): P => {
+export const flatArc = (sh: P, A: P, B: P, k: number): P => {
   const a0 = Math.atan2(A[1] - sh[1], A[0] - sh[0]);
   let da = Math.atan2(B[1] - sh[1], B[0] - sh[0]) - a0;
   while (da > Math.PI) da -= 2 * Math.PI;
