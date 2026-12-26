@@ -235,7 +235,7 @@ const CopCoat: React.FC<{pose: Pose}> = ({pose}) => {
   );
 };
 // the tall helmet (custodian style, grey, a silver badge) + the huge moustache (head space)
-const CopHead: React.FC<{tash?: boolean; side?: boolean}> = ({tash = true}) => {
+const CopHead: React.FC<{tash?: boolean; side?: boolean; big?: boolean}> = ({tash = true, big = false}) => {
   const R = SPEC.vik.headR;
   return (
     <g>
@@ -243,7 +243,7 @@ const CopHead: React.FC<{tash?: boolean; side?: boolean}> = ({tash = true}) => {
       <path d={rrectD(-R * 1.06, -R * 0.62, R * 2.12, R * 0.2, R * 0.08)} fill="#3A3E46" />
       <path d={circleD(0, -R * 1.16, R * 0.2)} fill={C16.silver} />
       <path d={circleD(0, -R * 2.08, R * 0.1)} fill={C16.silver} />
-      {tash ? <path d={`M 0 ${R * 0.28} Q ${-R * 0.5} ${R * 0.12} ${-R * 0.86} ${R * 0.4} Q ${-R * 0.5} ${R * 0.44} 0 ${R * 0.36} Q ${R * 0.5} ${R * 0.44} ${R * 0.86} ${R * 0.4} Q ${R * 0.5} ${R * 0.12} 0 ${R * 0.28} Z`} fill="#4A3020" /> : null}
+      {tash ? <path transform={big ? `translate(0 ${R * 0.3}) scale(1.35) translate(0 ${-R * 0.3})` : undefined} d={`M 0 ${R * 0.28} Q ${-R * 0.5} ${R * 0.12} ${-R * 0.86} ${R * 0.4} Q ${-R * 0.5} ${R * 0.44} 0 ${R * 0.36} Q ${R * 0.5} ${R * 0.44} ${R * 0.86} ${R * 0.4} Q ${R * 0.5} ${R * 0.12} 0 ${R * 0.28} Z`} fill="#4A3020" /> : null}
     </g>
   );
 };
@@ -255,9 +255,9 @@ const Skirt: React.FC<{pose: Pose; who: Who; c: string; c2?: string}> = ({pose, 
   return <g><path d={`M ${-bw * 0.5} ${bot - 10} L ${bw * 0.5} ${bot - 10} L ${bw * 0.95 + cs} ${bot + len} Q ${cs} ${bot + len + 14} ${-bw * 0.95 + cs} ${bot + len} Z`} fill={c} />{c2 ? <path d={`M ${-bw * 0.9 + cs} ${bot + len - 24} L ${bw * 0.9 + cs} ${bot + len - 24}`} stroke={c2} strokeWidth={10} /> : null}</g>;
 };
 const Bonnet: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={`M ${-R * 1.14} ${-R * 0.1} Q ${-R * 1.26} ${-R * 1.3} 0 ${-R * 1.28} Q ${R * 1.26} ${-R * 1.3} ${R * 1.14} ${-R * 0.1} Q ${R * 0.9} ${-R * 0.8} 0 ${-R * 0.82} Q ${-R * 0.9} ${-R * 0.8} ${-R * 1.14} ${-R * 0.1} Z`} fill={c} /><path d={`M ${-R * 0.9} ${R * 0.2} Q 0 ${R * 0.9} ${R * 0.9} ${R * 0.2}`} stroke={c} strokeWidth={R * 0.08} fill="none" /></g>;
-const FlatCap: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={`M ${-R * 1.1} ${-R * 0.5} Q ${-R * 1.1} ${-R * 1.16} 0 ${-R * 1.14} Q ${R * 1.2} ${-R * 1.1} ${R * 1.12} ${-R * 0.52} Z`} fill={c} /><path d={`M ${-R * 1.0} ${-R * 0.52} Q 0 ${-R * 0.62} ${R * 1.1} ${-R * 0.54} Q ${R * 1.4} ${-R * 0.42} ${R * 1.2} ${-R * 0.34} Q 0 ${-R * 0.44} ${-R * 1.0} ${-R * 0.4} Z`} fill={c} opacity={0.85} /></g>;
+export const FlatCap: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={`M ${-R * 1.1} ${-R * 0.5} Q ${-R * 1.1} ${-R * 1.16} 0 ${-R * 1.14} Q ${R * 1.2} ${-R * 1.1} ${R * 1.12} ${-R * 0.52} Z`} fill={c} /><path d={`M ${-R * 1.0} ${-R * 0.52} Q 0 ${-R * 0.62} ${R * 1.1} ${-R * 0.54} Q ${R * 1.4} ${-R * 0.42} ${R * 1.2} ${-R * 0.34} Q 0 ${-R * 0.44} ${-R * 1.0} ${-R * 0.4} Z`} fill={c} opacity={0.85} /></g>;
 const RoundCap: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={`M ${-R * 0.98} ${-R * 0.5} Q ${-R} ${-R * 1.2} 0 ${-R * 1.2} Q ${R} ${-R * 1.2} ${R * 0.98} ${-R * 0.5} Q 0 ${-R * 0.62} ${-R * 0.98} ${-R * 0.5} Z`} fill={c} /><path d={circleD(0, -R * 1.2, R * 0.12)} fill="#8E2E2A" /></g>;
-const Bowler16: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={ellipseD(0, -R * 0.66, R * 1.4, R * 0.18)} fill={c} /><path d={`M ${-R * 0.9} ${-R * 0.66} Q ${-R * 0.94} ${-R * 1.5} 0 ${-R * 1.5} Q ${R * 0.94} ${-R * 1.5} ${R * 0.9} ${-R * 0.66} Z`} fill={c} /></g>;
+export const Bowler16: React.FC<{c: string; R: number}> = ({c, R}) => <g><path d={ellipseD(0, -R * 0.66, R * 1.4, R * 0.18)} fill={c} /><path d={`M ${-R * 0.9} ${-R * 0.66} Q ${-R * 0.94} ${-R * 1.5} 0 ${-R * 1.5} Q ${R * 0.94} ${-R * 1.5} ${R * 0.9} ${-R * 0.66} Z`} fill={c} /></g>;
 const Visor: React.FC<{R: number}> = ({R}) => <g><path d={`M ${-R * 1.0} ${-R * 0.5} L ${R * 1.0} ${-R * 0.5} L ${R * 1.2} ${-R * 0.28} L ${-R * 1.2} ${-R * 0.28} Z`} fill="#3E8E5E" opacity={0.85} /><path d={rrectD(-R * 1.0, -R * 0.6, R * 2, R * 0.12, 3)} fill="#2E6E4A" /></g>;
 const PaperHat: React.FC<{R: number}> = ({R}) => <path d={`M ${-R * 1.0} ${-R * 0.6} L 0 ${-R * 1.5} L ${R * 1.0} ${-R * 0.6} Z`} fill={C16.paper} />;
 const Tunic: React.FC<{pose: Pose}> = ({pose}) => {
@@ -281,7 +281,7 @@ const RolledSleeves: React.FC<{pose: Pose; who: Who; skin: string}> = ({pose, wh
 };
 
 // ---------- the dresser ----------
-export type Extra16 = {ep?: number; fb?: number; hat?: boolean; tash?: boolean; pk?: number; pkL?: number; pkR?: number; btn?: boolean; chain?: boolean; parasol?: boolean; plume?: boolean; bag?: number};
+export type Extra16 = {ep?: number; fb?: number; hat?: boolean; tash?: boolean; pk?: number; pkL?: number; pkR?: number; btn?: boolean; chain?: boolean; parasol?: boolean; plume?: boolean; bag?: number; hel?: number};
 export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; x?: Extra16}> = ({look, pose: pose0, mid, holdR: holdR0, holdL, shadow = false, x = {}}) => {
   let pose = pose0, holdR = holdR0;
   const who = whoOf16(look);
@@ -295,7 +295,7 @@ export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNod
   if (look === 'shirt') { vest = <Braces16 pose={pose} who="vik" />; over = <RolledSleeves pose={pose} who="vik" skin="#B57A54" />; }
   if (look === 'gus') { shawl = true; vest = side ? <CookJacketSide pose={pose} /> : <CookJacket pose={pose} />; headwear = side ? <g transform={mirror}><CookCapSide /></g> : <CookCap />; }
   if (look === 'nik') { vest = <NewsBits pose={pose} bag={x.bag ?? 0} />; headwear = <NewsCap />; }
-  if (look.startsWith('cop')) { vest = <CopCoat pose={pose} />; headwear = <CopHead tash={look === 'cop' || look === 'cop3'} />; }
+  if (look.startsWith('cop')) { vest = <CopCoat pose={pose} />; headwear = <g transform={`rotate(${x.hel ?? 0} 0 ${-R * 0.6})`}><CopHead tash={look === 'cop'} big={look === 'cop'} /></g>; }
   if (look === 'lady') {
     vest = <Skirt pose={pose} who="vik" c="#B05A7A" c2="#F6EEE4" />; headwear = <Bonnet c="#F2D8C8" R={R} />;
     // the closed parasol is always in her right hand (unless the scene gives that hand another job)
