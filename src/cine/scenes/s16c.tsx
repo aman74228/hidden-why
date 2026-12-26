@@ -1,249 +1,393 @@
-// Short #16 scene 4 (SC.s4 – SC.s5): the café street at blue evening. THE EXPLANATION.
-//  "Nobody would take it"   three doors (baker, shopkeeper, banker), three head shakes, one camera move
-//  "Until an old cook…"     Gus's café is EMPTY (chairs up, one bowl, one candle); he looks at the note, at Vik's proud
-//                           face and worn cuffs, wipes a chair, serves; Vik pays with a bow
-//  "stuck it in his window" the note pinned on the glass, the card under it; the till next to them
-//  "By Friday"              the camera stays put while days pass in the window; one, then three stop and point; then
-//                           the queue runs down the hill and round the corner; every chair full; coins into the till
-//  "the next café"          two empty cafés, owners arms folded; they look at the queue, at each other, run to Vik
-//                           holding out chairs; two more notes go up
-// Nobody stands in front of the note, the card or the till: the queue is on the LEFT (door side), the pointers stand
-// right of the window, Gus works beside the till, Vik's table is on the left.
+// Short #16 scene 4 (SC.s4 – SC.s5): the café street. THE EXPLANATION. Rebuilt to the gate review (Dec 26):
+//  "Nobody would take it"   Vik stops at each door, faces the owner, offers the note; the owner looks at it, shakes his head
+//  "Until an old cook…"     Gus reads the note, sees the worn cuffs, takes a chair down off the table; Vik sits by "gave
+//                           him"; the steaming bowl lands on "dinner"; one proud spoonful; the note changes hands on "one note"
+//  "stuck it in his window" Gus stands BESIDE the glass: presses the note, pushes the pin with his thumb, stands the card
+//                           up on the window ledge and sets it straight; his face stays clear
+//  "By Friday"              wide on the window (60 % of the width): day, dusk, day in the sky and the glass; the first
+//                           passer-by points at the note; the queue runs from the door down towards us and bends round the
+//                           corner; customers drop coins from their hands into the till
+//  "the next café"          the first owner at his own door, arms folded, looks at the queue, hurries over with a chair;
+//                           Vik sits, pays with a note, it goes up in that window; pan on: the second owner presses one to his glass
 import React from 'react';
 import {Pose} from '../../flatgeo/Rig';
 import {P, ellipseD, rrectD} from '../../flatgeo/style';
-import {project} from '../camera';
-import {lag} from '../motion';
 import {path} from '../moves';
-import {hash, kick, pendulum, toss} from '../physics';
-import {CAFE, CafeBack, CafeCounter, CafeFront, CafeGlass, CafeTable, Card16, Chair, C16, Note, ShopDoor16, SlopeStreet, StreetLamp} from '../props16';
-import {Extra16, Look16, SIX} from './costume16';
+import {hash, kick, pendulum} from '../physics';
+import {CAFE, CafeBack, CafeCounter, CafeFront, CafeGlass, CafeTable, Card16, Chair, ChairAt, C16, Note, ShopDoor16, Spoon16, StreetLamp} from '../props16';
+import {Extra16, Look16} from './costume16';
 import {stride} from './Story14';
-import {Cast16, Prop16, Z, body16, breath, person16, sm} from './kit16';
-import {act, aim, blinks, handAt, palm, reproj, seqArm} from './h16';
-import {T, TE, clamp01, duo, lerp, on} from './plan16';
+import {Cast16, Light16, Prop16, Z, body16, breath, person16, sm} from './kit16';
+import {Held, SKIN16, act, aim, alive, blinks, handAt, lp, reproj, seqArm, sitLegs, skinOf, upr, walkPhase} from './h16';
+import {T, WORDS, clamp01, duo, lerp, on} from './plan16';
+// a word of this scene, by its time in the scene (the scene starts 0.22 s before "Nobody"); start (Tn) or end (TEn)
+const S4 = T('nobody') - 0.22;
+const near = (w: string, rel: number) => {
+  const nm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+  let best = WORDS[0], bd = 1e9;
+  for (const q of WORDS) if (nm(q.word) === w && Math.abs(q.start - S4 - rel) < bd) { bd = Math.abs(q.start - S4 - rel); best = q; }
+  return best;
+};
+const Tn = (w: string, rel: number) => near(w, rel).start;
+const TEn = (w: string, rel: number) => near(w, rel).end;
 import {R16} from './s16a';
 
 const GD = 320; // Gus's café front (the glass is in this plane)
 const GLASS = GD - 1;
-const INT = {back: 600, gus: 480, counter: 440, table: 400, diner: 418};
-const NOTE: P = [70, -255], CARD: P = [70, -165], TILL_X = 440;
-const COUNTER_X = 440;
-const GUS_HOME = 245;
-const TABLE_V = -120; // Vik's table (the one with the bowl and the candle)
-const TABLES = [{x: TABLE_V, d: INT.table}, {x: 80, d: INT.table + 30}, {x: -250, d: INT.table + 60}];
-const DOOR_X = (CAFE.door.x0 + CAFE.door.x1) / 2; // Gus's door (left of the window)
-const SHOPS = [{x: -1290, look: 'baker' as Look16, c: 2, at: T('nobody') + 0.05}, {x: -970, look: 'chin' as Look16, c: 1, at: T('would', 1) + 0.02}, {x: -650, look: 'banker' as Look16, c: 3, at: T('it', 1) - 0.02}];
+const INT = {back: 600, gus: 385, counter: 440, table: 400, table2: 430, vik: 392, diner: 412};
+const NOTE: P = [250, -215]; // on the glass, right of Gus's pinning spot
+const CARD: P = [250, -144]; // standing on the window ledge under the note
+const LEDGE_Y = -110;
+const TILL_X = 440, COUNTER_X = 440;
+const TABLE_V = 0, TABLE2 = -210;
+const CH_X = -100; // Vik's chair, set down behind the left of his table (he eats facing us, the bowl in front of him)
+const VIK_SEAT = CH_X - 5;
+const D_SEAT = INT.table + 12;
+const DOOR_X = (CAFE.door.x0 + CAFE.door.x1) / 2;
+const N = Tn('nobody', 0.22);
+const SHOPS = [{x: -1290, look: 'baker' as Look16, c: 2, at: N + 0.05}, {x: -970, look: 'chin' as Look16, c: 1, at: Tn('would', 0.62) + 0.02}, {x: -650, look: 'banker' as Look16, c: 3, at: Tn('it', 1.02) - 0.02}];
 const RIVALS = [{x: 1250, look: 'own1' as Look16, c: 2}, {x: 2400, look: 'own2' as Look16, c: 3}];
 const D_ST = 150; // the street, in front of the fronts
-// the street falls away to the left past the shops (downhill: the queue runs down it)
 const HILL0 = -1150, SLOPE = 0.2;
 export const g4 = (x: number) => (x < HILL0 ? (x - HILL0) * SLOPE : 0); // ground height (up +)
-const DAY0 = T('by') - 0.05, DAYF = 6 / 30; // three days: dawn, noon, dusk, 6 frames each
-const DAYS_END = DAY0 + 9 * DAYF;
-const NEXT0 = T('so', 2);
-const NOTE_R = [T('next', 0) + 0.85, T('next', 1) + 0.35]; // the two rival notes go up
+// the days (time-lapse): day, dusk, day
+const DAY0 = Tn('by', 8.04) - 0.05, PH = 0.6;
+const phaseAt = (t: number) => (t < DAY0 ? -1 : t < DAY0 + PH ? 0 : t < DAY0 + 2 * PH ? 1 : 2);
+const NEXT0 = Tn('so', 10.56);
+const lightAt = (t: number): Light16 => (t < DAY0 - 0.15 ? 'evening' : phaseAt(t) === 1 ? 'dusk' : 'clear');
 
 // ---------- Vik ----------
-const V_IN = TE('it', 1) + 0.3; // reaches Gus's door
-const vikWalk = (t: number) => stride(t, SHOPS[0].x + 210, [
-  [SHOPS[0].at + 0.16, SHOPS[1].x + 210, 2, 0.13], [SHOPS[1].at + 0.14, SHOPS[2].x + 210, 2, 0.13],
-  [SHOPS[2].at + 0.18, DOOR_X, 3, 0.15],
-], 26);
-// legs on the slope: each planted foot sits on the ground under it (the body is placed at -g4(x) by the caller)
-const onSlope = (st: ReturnType<typeof stride>) => ({
-  legL: {...st.legs.legL, foot: [st.legs.legL.foot![0], st.legs.legL.foot![1] - (g4(st.x + st.legs.legL.foot![0]) - g4(st.x))] as P},
-  legR: {...st.legs.legR, foot: [st.legs.legR.foot![0], st.legs.legR.foot![1] - (g4(st.x + st.legs.legR.foot![0]) - g4(st.x))] as P},
-});
-const IN_WALK = [V_IN + 0.15, TABLE_V - 90, 3, 0.22] as [number, number, number, number];
-const vikIn = (t: number) => stride(t, DOOR_X, [IN_WALK], 24);
+const V_IN = TEn('it', 1.02) + 0.3; // through Gus's door
+const DOOR_SEGS: [number, number, number, number][] = [[SHOPS[0].at + 0.07, SHOPS[1].x + 210, 2, 0.11], [SHOPS[1].at + 0.07, SHOPS[2].x + 210, 2, 0.11]];
+const vikWalk = (t: number) => stride(t, SHOPS[0].x + 210, DOOR_SEGS, 24);
+const IN_SEG: [number, number, number, number] = [V_IN + 0.1, -250, 3, 0.15];
+const CH0 = Tn('gus', 2.96) - 0.12; // Gus lifts the chair off the table
+const SIT_STEP: [number, number, number, number] = [CH0 + 0.56, VIK_SEAT, 1, 0.16];
+const SIT0 = CH0 + 0.62, SIT1 = CH0 + 0.86;
+const vikIn = (t: number) => stride(t, DOOR_X, [IN_SEG, SIT_STEP], 24);
+// out on the street after Friday, to the next café
+const OUT_SEG: [number, number, number, number] = [NEXT0 - 0.15, 600, 3, 0.17];
+const R0_SIT0 = Tn('took', 11.49) - 0.06, R0_SIT1 = Tn('took', 11.49) + 0.2;
+const vikOut = (t: number) => stride(t, 90, [OUT_SEG, [R0_SIT0 - 0.18, 690, 1, 0.16]], 24);
+
 export const vik4 = (t: number, frame: number) => {
-  const inside = t > V_IN + 0.12 && t < DAY0;
-  const out = t >= NEXT0 - 0.1; // after Friday: out on his rounds, on the street by the rival cafés
-  const st = out ? stride(t, 700, [[NEXT0 - 0.1, 1050, 3, 0.24]], 26) : inside ? vikIn(t) : vikWalk(t);
-  const x = st.x, d = inside ? INT.table - 8 : D_ST;
-  const showNote = sm(t, SHOPS[0].at - 0.25, SHOPS[0].at - 0.05); // holds the note out at each door
-  const doorK = Math.max(...SHOPS.map((s) => 1 - sm(Math.abs(t - s.at), 0.1, 0.3))), atDoor = doorK > 0.5;
-  const proud = sm(t, T('cook') - 0.1, T('cook') + 0.2) * (1 - sm(t, T('gave'), T('gave') + 0.2)); // Gus looks at his face: chin up
-  const bow = sm(t, T('one') - 0.2, T('one') + 0.12) * (1 - sm(t, T('note') + 0.15, T('note') + 0.45));
-  const chairs = out ? sm(t, T('took') - 0.05, T('took') + 0.2) : 0;
-  const turn = inside ? act(t, [[V_IN, 0.6], [IN_WALK[0] + 0.6, 0.35, 0.25]]) : out ? act(t, [[NEXT0, 0.5], [T('took'), 0.6, 0.3]]) : 0.55;
+  const inside = t > V_IN + 0.08 && t < NEXT0 - 0.15, out = t >= NEXT0 - 0.15;
+  const st = out ? vikOut(t) : inside ? vikIn(t) : vikWalk(t);
+  const x = st.x, d = out ? D_ST + 10 : inside ? lerp(INT.vik, D_SEAT, sm(t, SIT_STEP[0], SIT_STEP[0] + 0.16)) : D_ST;
+  const al = alive(t, 6);
+  // at each door: a small stop, he turns to the owner and leans in with the note held out
+  const stops = SHOPS.map((s) => sm(t, s.at - 0.16, s.at - 0.07) * (1 - sm(t, s.at + 0.05, s.at + 0.13)));
+  const doorK = Math.max(...stops);
+  const seat = out ? sm(t, R0_SIT0, R0_SIT1) : inside ? sm(t, SIT0, SIT1) : 0;
+  const spoon = sm(t, Tn('dinner', 3.84) + 0.08, Tn('dinner', 3.84) + 0.3) * (1 - sm(t, Tn('one', 4.32) - 0.02, Tn('one', 4.32) + 0.2));
+  const toMouth = sm(t, Tn('for', 4.16) - 0.12, Tn('for', 4.16) + 0.04) * (1 - sm(t, Tn('one', 4.32) - 0.1, Tn('one', 4.32) + 0.1));
+  const proud = sm(t, Tn('for', 4.16) + 0.02, Tn('for', 4.16) + 0.16) * (1 - sm(t, Tn('note', 4.56) + 0.2, Tn('note', 4.56) + 0.5)) + (inside && t > DAY0 ? 0.6 : 0);
+  const chin = sm(t, Tn('cook', 2.45) - 0.05, Tn('cook', 2.45) + 0.12) * (1 - sm(t, Tn('named', 2.64) + 0.1, Tn('named', 2.64) + 0.3)); // Gus looks at his face
+  const wp = walkPhase(t, out ? [OUT_SEG] : inside ? [IN_SEG, SIT_STEP] : DOOR_SEGS);
+  const turn = out
+    ? act(t, [[0, 0.55], [R0_SIT0 - 0.2, -0.2, 0.15], [R0_SIT0 + 0.05, 0.55, 0.25]])
+    : inside
+      ? act(t, [[0, 0.55], [IN_SEG[0] + 0.45, 0.45, 0.2], [SIT_STEP[0] - 0.05, 0.1, 0.12], [SIT0 + 0.05, 0.3, 0.25]])
+      : act(t, [[0, -0.35], [SHOPS[0].at + 0.06, 0.55, 0.08], [SHOPS[1].at - 0.16, -0.35, 0.09], [SHOPS[1].at + 0.06, 0.55, 0.08], [SHOPS[2].at - 0.16, -0.35, 0.09], [SHOPS[2].at + 0.07, 0.55, 0.1]]);
+  const sit = sitLegs('emp', seat, 1, 112, 6);
   const pose: Pose = {
-    turn, breathe: breath(t, 6), pelvis: [0, st.dip], ...onSlope(st),
-    lean: (st.moving ? 4 : 0) + (x < HILL0 && !inside ? 3 : 0) - 3 * proud + 8 * bow * 0,
-    spine: 28 * bow - 2 * doorK, headNod: 10 * bow - 6 * proud - 3 * doorK, shrug: 0,
-    eyes: proud > 0.3 ? 'half' : 'open', mouth: chairs > 0.4 ? 'smirk' : 'rest', look: inside ? [0.6, -0.1] : [0.8, 0], lid: blinks(frame, 6),
-    browL: {lift: 0.2, tilt: -4}, browR: {lift: 0.3, tilt: -8},
+    turn, breathe: breath(t, 6), lid: blinks(frame, 6),
+    ...(seat > 0.01 ? {pelvis: [sit.pelvis[0], sit.pelvis[1] + st.dip * (1 - seat)] as P, legL: sit.legL, legR: sit.legR} : {pelvis: [0, st.dip] as P, legL: st.legs.legL, legR: st.legs.legR}),
+    lean: (st.moving ? 4 : 0) - 7 * doorK + al.sway * 0.25 + (seat > 0.01 ? sit.spine * 0.4 : 0),
+    spine: 6 * doorK * 0 + (seat > 0.01 ? sit.spine : 0), headNod: -4 * doorK - 9 * proud - 7 * chin + 6 * spoon * (1 - toMouth) + al.nod * 0.5, headTilt: al.tilt * 0.5,
+    eyes: proud > 0.4 || chin > 0.4 ? 'half' : 'open', mouth: toMouth > 0.6 ? 'rest' : proud > 0.4 ? 'smirk' : 'rest',
+    look: inside ? (t < SIT0 ? [0.7, -0.05] : [0.5, 0.3]) : doorK > 0.4 ? [-0.7, 0] : [0.8, 0],
+    browL: {lift: 0.2 + 0.2 * proud, tilt: -4}, browR: {lift: 0.3 + 0.2 * proud, tilt: -8},
   };
   const pz = body16('emp', pose);
-  const noteOut: P = [x + 120, -400 - 20 * doorK + st.dip];
-  const give: P = [x + 130, -240];
-  pz.armR = seqArm('emp', pz, 1, t, aim('emp', pz, x, [x + 50, -226], 1, [0.4, 1], 'relaxed'), [
-    [SHOPS[0].at - 0.3, V_IN + 0.1, () => palm('emp', pz, x, noteOut, 1, [0.4, 1], 'pinch')],
-    [V_IN + 0.5, T('note') + 0.2, () => palm('emp', pz, x, give, 1, [0.4, 1], 'pinch')],
-  ], 0.12);
-  pz.armL = aim('emp', pz, x, [x - 50 + (st.moving ? 26 * Math.sin(t * 9) : 0), -230], -1, [-0.4, 1], 'relaxed');
-  const fb = Math.max(-40, Math.min(40, -0.5 * lag((q) => (q < V_IN ? vikWalk(q).x : vikIn(q).x), t, {k: 70, c: 5, settle: 1.4}))) + 3 * Math.sin(t * 2);
-  const ep = pendulum(t - SHOPS[1].at, {amp: 18, w: 8, damp: 1.4}) + pendulum(t - T('one') - 0.1, {amp: 26, w: 7, damp: 1.2}) + 4 * Math.sin(t * 5);
-  const nHand = handAt('emp', pz, x, 1).p;
-  return {x, d, pz, xtra: {fb, ep} as Extra16, hasNote: showNote > 0 && t < T('note') + 0.05, nHand, inside, out, st};
+  // the right hand keeps the note: offered at each door (near hand, he faces the owner), held out to Gus over the table,
+  // resting on his knee while he eats, handed over on "one note"
+  const offerDoor: P = [x - 118, -340 + st.dip];
+  const carry: P = [x + 46, -246 + st.dip];
+  const toGus: P = [x + 190, -276];
+  const knee: P = [x + 84, pz.pelvis![1] - 132];
+  const give: P = [-72, -210];
+  const noteAt = (): P => {
+    if (out) {
+      const k = sm(t, Tn('his', 11.65) - 0.04, Tn('money', 11.97) + 0.04);
+      return lp([x + 80, -168], [x + 140, -230], k);
+    }
+    if (!inside) return lp(carry, offerDoor, doorK);
+    const a = lp(carry, toGus, sm(t, Tn('old', 2.09) - 0.25, Tn('old', 2.09) - 0.02) * (1 - sm(t, CH0 + 0.1, CH0 + 0.36)));
+    const b = lp(a, knee, sm(t, SIT0 - 0.1, SIT1));
+    return lp(b, give, sm(t, Tn('one', 4.32) - 0.05, Tn('note', 4.56) - 0.02));
+  };
+  const nt = noteAt();
+  pz.armR = aim('emp', pz, x, nt, 1, [0.4, 1], 'pinch');
+  // the left hand: swings on the walk; with the spoon from the bowl to his mouth and back
+  const bowl: P = [TABLE_V - 30, -236];
+  const mouth: P = [x + 34, pz.pelvis![1] - 400];
+  const swingL: P = [x - 44 + 30 * wp.swing, -232 + st.dip];
+  const lap: P = [x + 50, pz.pelvis![1] - 142];
+  const lt = lp(lp(seat > 0.5 ? lap : swingL, bowl, spoon), mouth, toMouth);
+  pz.armL = aim('emp', pz, x, lt, -1, [-0.3, 1], spoon > 0.3 ? 'pinch' : 'relaxed');
+  const fb = 6 * wp.swing + 3 * Math.sin(t * 2) + 14 * pendulum(t - SIT0 - 0.15, {amp: 1, w: 9, damp: 3});
+  const ep = pendulum(t - SHOPS[1].at, {amp: 14, w: 8, damp: 1.4}) + 4 * Math.sin(t * 5);
+  const holdsNote = out ? t < Tn('money', 11.97) + 0.06 : t < Tn('note', 4.56) + 0.05;
+  return {x, d, pz, xtra: {fb, ep} as Extra16, holdsNote, up: upr('emp', pz, x, 1), spoon: spoon > 0.3, upL: upr('emp', pz, x, -1), inside, out, st, seat};
 };
 
 // ---------- Gus ----------
+const GUS_READ = 150, GUS_CHAIR = -85, GUS_BACK = 100, GUS_PIN = 80;
+const G_SEGS: [number, number, number, number][] = [
+  [Tn('until', 1.56) - 0.05, GUS_READ, 3, 0.18],
+  [CH0 + 0.06, GUS_CHAIR, 2, 0.16],
+  [CH0 + 0.46, GUS_BACK, 2, 0.15],
+  [Tn('for', 4.16) + 0.06, 128, 1, 0.16],
+  [Tn('note', 4.56) + 0.12, GUS_PIN, 2, 0.16],
+];
 export const gus4 = (t: number, frame: number, cam: ReturnType<typeof cam4>) => {
-  // walks: counter → Vik's table (with the bowl) → back to the window → beside the till
-  const x = (() => {
-    const s = stride(t, GUS_HOME, [[T('gave') - 0.35, TABLE_V + 95, 3, 0.2], [T('note') + 0.2, 150, 3, 0.16], [T('eats') + 0.5, GUS_HOME, 2, 0.22]], 22);
-    return s;
-  })();
-  const st = x;
+  const st = stride(t, 330, G_SEGS, 20);
   const gx = st.x;
-  const lookNote = sm(t, T('old', 1) - 0.2, T('old', 1) + 0.05) * (1 - sm(t, T('cook'), T('cook') + 0.12));
-  const lookFace = sm(t, T('cook'), T('cook') + 0.12) * (1 - sm(t, T('named', 1), T('named', 1) + 0.12));
-  const lookCuff = sm(t, T('named', 1), T('named', 1) + 0.12) * (1 - sm(t, T('gus'), T('gus') + 0.2));
-  const wipe = sm(t, T('gave') + 0.15, T('gave') + 0.45) * (1 - sm(t, T('dinner') - 0.15, T('dinner') + 0.25));
-  const bow = sm(t, T('note') - 0.3, T('note') + 0.15) * (1 - sm(t, T('note') + 0.35, T('note') + 0.8));
-  const pin = sm(t, T('stuck') + 0.2, T('stuck') + 0.4) * (1 - sm(t, T('the', 6) + 0.3, T('the', 6) + 0.6));
-  const coins = t > DAY0 + 0.4;
-  const turn = act(t, [[0, 0.1], [T('until') + 0.1, -0.25, 0.3], [T('gave') - 0.5, -0.9, 0.45], [T('gave') + 0.2, -0.15, 0.25], [T('note') + 0.15, 0.9, 0.5], [T('stuck') - 0.25, 0.1, 0.45], [DAY0, 0.2, 0.3]]);
+  const al = alive(t, 7);
+  const read = sm(t, Tn('old', 2.09) - 0.05, Tn('old', 2.09) + 0.1) * (1 - sm(t, Tn('cook', 2.45), Tn('cook', 2.45) + 0.1));
+  const face = sm(t, Tn('cook', 2.45), Tn('cook', 2.45) + 0.1) * (1 - sm(t, Tn('named', 2.64), Tn('named', 2.64) + 0.1));
+  const cuff = sm(t, Tn('named', 2.64), Tn('named', 2.64) + 0.1) * (1 - sm(t, CH0 - 0.04, CH0 + 0.08));
+  const pinT = Tn('stuck', 5.28), press = sm(t, pinT - 0.04, pinT + 0.16), thumb = sm(t, Tn('in', 5.6) - 0.06, Tn('in', 5.6) + 0.08) * (1 - sm(t, Tn('window', 6.0), Tn('window', 6.0) + 0.12));
+  const cardGet = sm(t, Tn('window', 6.0) + 0.08, Tn('window', 6.0) + 0.26), cardPut = sm(t, Tn('the', 6.56) - 0.12, Tn('the', 6.56) + 0.12);
+  const straighten = sm(t, Tn('eats', 7.2) - 0.12, Tn('eats', 7.2) + 0.04) * (1 - sm(t, Tn('here', 7.48) - 0.04, Tn('here', 7.48) + 0.16));
+  const proud = sm(t, Tn('here', 7.48), Tn('here', 7.48) + 0.2);
+  const turn = act(t, [[0, 0.5], [Tn('until', 1.56) - 0.15, -0.55, 0.2], [CH0 + 0.4, -0.65, 0.12], [CH0 + 0.5, -0.5, 0.2], [Tn('note', 4.56) + 0.1, 0.62, 0.28], [Tn('here', 7.48) + 0.05, 0.25, 0.3]]);
   const pose: Pose = {
     ...person16('gus', t, frame, 'smile', turn),
-    lean: 6 * wipe + 2 * bow, spine: 14 * wipe - 10 * bow, headNod: 10 * lookNote - 4 * lookFace + 16 * lookCuff + 6 * bow,
-    look: lookNote > 0.3 ? [-0.6, 0.3] : lookFace > 0.3 ? [-0.6, -0.4] : lookCuff > 0.3 ? [-0.5, 0.7] : [-0.3, 0],
-    eyes: 'open', mouth: lookCuff > 0.3 ? 'rest' : 'smirk', lid: blinks(frame, 7),
+    pelvis: [0, st.dip], legL: st.legs.legL, legR: st.legs.legR,
+    lean: -5 * read - 3 * cuff + (st.moving ? -3 : 0) + 3 * press * 0 + al.sway * 0.3, spine: -4 * sm(t, CH0 - 0.05, CH0 + 0.08) * (1 - sm(t, CH0 + 0.12, CH0 + 0.3)),
+    headNod: -10 * read - 6 * face + 14 * cuff - 4 * proud + al.nod, headTilt: 4 * cuff + al.tilt,
+    look: read > 0.3 ? [-0.6, -0.5] : face > 0.3 ? [-0.5, -0.8] : cuff > 0.3 ? [-0.6, 0.4] : t > Tn('note', 4.56) + 0.2 ? [0.7, -0.1] : [-0.4, 0],
+    browL: cuff > 0.3 ? {lift: 0.2, tilt: 12} : undefined, browR: cuff > 0.3 ? {lift: 0.2, tilt: 12} : undefined,
+    mouth: cuff > 0.3 ? 'rest' : 'smirk', eyes: proud > 0.5 ? 'half' : 'open', lid: blinks(frame, 7),
   };
   const pz = body16('gus', pose);
-  // hands
-  const bowlCarry: P = [gx - 50, -105 + st.dip];
-  const table: P = [TABLE_V + 40, -225];
-  const chair: P = [gx + 70 + 18 * Math.sin((t - T('gave')) * 12), -120];
-  const serve = sm(t, T('dinner') - 0.15, T('dinner') + 0.6);
-  const bowlP: P = t < T('dinner') - 0.15 ? bowlCarry : [lerp(bowlCarry[0], table[0], serve), lerp(bowlCarry[1], table[1], serve)];
-  const takeNote = sm(t, T('note') - 0.05, T('note') + 0.1);
-  const noteHeld: P = [gx - 60, -140 + st.dip];
-  const pinAt = reproj(cam, NOTE, GLASS, 385), cardAt = reproj(cam, CARD, GLASS, 385);
-  const coinFrom: P = [gx + 75, -190];
-  const rest: P = [gx + 40, -78 + st.dip];
-  const pc: P = ((q) => [lerp(pinAt[0], cardAt[0], q), lerp(pinAt[1], cardAt[1], q)] as P)(sm(t, T('window') + 0.1, T('the', 6) + 0.05));
-  const coin: P = [coinFrom[0], coinFrom[1] - 20 * Math.max(0, Math.sin(t * 9)) + st.dip];
-  const L2 = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
-  let rt = L2(rest, chair, sm(t, T('gave') + 0.05, T('gave') + 0.35) * (1 - sm(t, T('dinner') - 0.1, T('dinner') + 0.25)));
-  rt = L2(rt, coin, sm(t, T('eats') - 0.05, T('eats') + 0.45));
-  pz.armR = aim('gus', pz, gx, rt, 1, [0.5, 0.9], t > T('eats') ? 'pinch' : 'grip');
-  const lTarget = (): P => {
-    const bowl: P = [bowlP[0] - 10, bowlP[1] + 6], get: P = [TABLE_V + 110, -235];
-    const k1 = sm(t, T('note') - 0.3, T('note') + 0.02), k2 = sm(t, T('note') + 0.05, T('note') + 0.4);
-    const a: P = [lerp(bowl[0], get[0], k1), lerp(bowl[1], get[1], k1)];
-    const b: P = [lerp(a[0], noteHeld[0], k2), lerp(a[1], noteHeld[1], k2)];
-    const k3 = sm(t, T('stuck') + 0.1, T('stuck') + 0.55), k4 = sm(t, T('eats'), T('eats') + 0.4);
-    const c: P = [lerp(b[0], pc[0], k3) - 130 * Math.sin(Math.PI * k3), lerp(b[1], pc[1], k3)];
-    return [lerp(c[0], gx - 40, k4), lerp(c[1], -78 + st.dip, k4)];
-  };
-  pz.armL = seqArm('gus', pz, -1, t, aim('gus', pz, gx, [gx - 40, -78 + st.dip], -1, [0.2, 1], 'relaxed'), [
-    [0, 99, () => aim('gus', pz, gx, lTarget(), -1, [lerp(0.8, -0.6, sm(t, T('note') + 0.1, T('stuck') + 0.2)), 0.7], t < T('note') - 0.1 ? 'grip' : 'pinch')],
-  ], 0.22);
-  return {x: gx, pz, bowlP, holdBowl: t < T('dinner') + 0.6, takeNote, noteHeld, pinned: t > T('window') - 0.05, carded: t > T('the', 6) + 0.12, coins, pin};
+  // the chair: upside down on Vik's table (seat on the cloth, back hanging off the right edge), lifted by its back, turned
+  // over as he carries it, set down on its four legs left of the table
+  const G0: P = [TABLE_V + 136, -122], G1: P = [CH_X - 40, -200];
+  const lift = sm(t, CH0 - 0.04, CH0 + 0.12), carry = sm(t, CH0 + 0.06, CH0 + 0.4), down = sm(t, CH0 + 0.36, CH0 + 0.46);
+  const chairG: P = t < CH0 - 0.04 ? G0 : [lerp(G0[0], G1[0], carry), lerp(G0[1], G1[1], carry) - 90 * lift * (1 - down) + 30 * Math.sin(Math.PI * carry) * 0];
+  const chairA = lerp(180, 360, sm(t, CH0 + 0.1, CH0 + 0.42));
+  const onChair = t > CH0 - 0.06 && t < CH0 + 0.5;
+  // the bowl: in his left hand from the counter until it lands on the table on "dinner"
+  const bowlHand: P = [gx - 40, -150 + st.dip];
+  const bowlTable: P = [TABLE_V - 30, -230];
+  const land = sm(t, Tn('dinner', 3.84) - 0.2, Tn('dinner', 3.84) - 0.02);
+  const bowlP = lp(bowlHand, bowlTable, land);
+  const onBowl = t < Tn('dinner', 3.84) - 0.02;
+  // right hand: chair, then the note (from Vik's hand on "one note"), presses it to the glass, thumbs the pin, takes the
+  // card from his apron pocket, stands it on the ledge, sets it straight
+  const pinAt = reproj(cam, [NOTE[0] - 64, NOTE[1] + 4], GLASS, INT.gus);
+  const pinHead = reproj(cam, [NOTE[0] - 60, NOTE[1] - 4], GLASS, INT.gus);
+  const cardEdge = reproj(cam, [CARD[0] - 72, CARD[1] + 6], GLASS, INT.gus);
+  const cardTop = reproj(cam, [CARD[0] - 66, CARD[1] - 26], GLASS, INT.gus);
+  const pocket: P = [gx + 22, -96 + st.dip];
+  const rest: P = [gx + 32, -84 + st.dip];
+  const takeNote: P = [14, -196];
+  const carryNote: P = [gx + 52, -160 + st.dip];
+  let rt: P = rest;
+  rt = lp(rt, chairG, sm(t, CH0 - 0.2, CH0 - 0.04) * (1 - sm(t, CH0 + 0.46, CH0 + 0.6)));
+  rt = lp(rt, takeNote, sm(t, Tn('one', 4.32) + 0.02, Tn('note', 4.56) - 0.02));
+  rt = lp(rt, carryNote, sm(t, Tn('note', 4.56) + 0.08, Tn('note', 4.56) + 0.3));
+  rt = lp(rt, [pinAt[0] - 18, pinAt[1] + 10], sm(t, pinT - 0.2, pinT - 0.04)); // anticipation: the hand comes back a touch
+  rt = lp(rt, pinAt, press);
+  rt = lp(rt, pinHead, thumb);
+  rt = lp(rt, pocket, cardGet * (1 - cardPut));
+  rt = lp(rt, cardEdge, cardPut);
+  rt = lp(rt, cardTop, straighten);
+  rt = lp(rt, rest, sm(t, Tn('here', 7.48) - 0.02, Tn('here', 7.48) + 0.25));
+  const rHand = thumb > 0.4 ? 'fist' : t > pinT - 0.04 && t < Tn('window', 6.0) ? 'open' : 'fist';
+  pz.armR = aim('gus', pz, gx, rt, 1, [0.5, 0.9], t > Tn('one', 4.32) && t < Tn('window', 6.0) + 0.08 ? 'pinch' : 'grip');
+  pz.armR.hand = rHand as 'open' | 'fist';
+  // left hand: the bowl, then idle at his side
+  const lt = onBowl ? bowlP : lp(bowlTable, [gx - 30, -84 + st.dip], sm(t, Tn('dinner', 3.84), Tn('dinner', 3.84) + 0.25));
+  pz.armL = aim('gus', pz, gx, lt, -1, [-0.3, 1], onBowl ? 'grip' : 'relaxed');
+  const noteInHand = t >= Tn('note', 4.56) + 0.05 && t < pinT + 0.14;
+  const pinned = t >= pinT + 0.14;
+  const pinIn = t >= Tn('in', 5.6) + 0.04;
+  const cardInHand = t >= Tn('window', 6.0) + 0.22 && t < Tn('the', 6.56) + 0.1;
+  const carded = t >= Tn('the', 6.56) + 0.1;
+  // the card lands a little crooked on the ledge; his fingertip sets it straight on "eats" (overshoot, settle)
+  const cardTilt = carded ? 9 * (1 - sm(t, Tn('eats', 7.2) - 0.06, Tn('eats', 7.2) + 0.08)) - 3 * kick(t - Tn('eats', 7.2) - 0.08, {rise: 0.05, damp: 7, w: 12}) : 0;
+  return {x: gx, pz, onBowl, bowlP, onChair, chairG, chairA, chairDown: t >= CH0 + 0.5, noteInHand, pinned, pinIn, cardInHand, carded, cardTilt, up: upr('gus', pz, gx, 1)};
 };
 
 // ---------- the crowd ----------
-const QLOOKS: Look16[] = ['lady', 'dock', 'chin', 'baker', 'banker', 'gran', 'nik', 'road', 'pr1', 'pr2'];
-const QX = (i: number) => DOOR_X - 200 - i * 165; // the queue, from the door down the hill
-const POINTERS: {look: Look16; x: number; day: number}[] = [{look: 'lady', x: -720, day: 0}, {look: 'dock', x: -900, day: 1}, {look: 'gran', x: -1060, day: 1}, {look: 'banker', x: -560, day: 1}];
-const day = (t: number) => Math.floor((t - DAY0) / (3 * DAYF)); // 0, 1, 2 (and 3+ after)
-const DINERS: {look: Look16; x: number; d: number}[] = [{look: 'ed', x: 40, d: INT.diner + 30}, {look: 'pr2', x: 140, d: INT.diner + 30}, {look: 'own2', x: -300, d: INT.diner + 60}, {look: 'road', x: -190, d: INT.diner + 60}];
+// the queue: from the door, down towards us (nearer = lower and larger), weaving left and right so no face is covered,
+// then it bends left round the corner building in the foreground
+const QUEUE: {look: Look16; x: number; d: number; act: 'step' | 'lean' | 'chat' | 'watch' | 'look'; s: number}[] = [
+  {look: 'lady', x: -472, d: 205, act: 'look', s: 0},
+  {look: 'banker', x: -560, d: 130, act: 'chat', s: 1},
+  {look: 'gran', x: -370, d: 60, act: 'chat', s: 2},
+  {look: 'dock', x: -450, d: -20, act: 'lean', s: 3},
+  {look: 'chin', x: -510, d: -95, act: 'watch', s: 4},
+  {look: 'road', x: -340, d: -165, act: 'step', s: 5},
+  {look: 'pr1', x: -460, d: -235, act: 'look', s: 6},
+  {look: 'baker', x: -600, d: -275, act: 'step', s: 7},
+];
+const DINERS: {look: Look16; x: number; d: number; turn: number; ph: number}[] = [
+  {look: 'ed', x: TABLE2 - 70, d: INT.table2 + 16, turn: 0.45, ph: 0},
+  {look: 'lady', x: TABLE2 + 75, d: INT.table2 + 16, turn: -0.45, ph: 1},
+];
+const PAYERS: {look: Look16; at: number}[] = [{look: 'banker', at: DAY0 + 2 * PH + 0.02}, {look: 'dock', at: DAY0 + 2 * PH + 0.42}];
 
-// ---------- camera: one move per beat ----------
-const CDOORS = (x: number) => duo(x - 330, x + 330, {maxH: 680, d: D_ST, feet: 0.74});
-const CGUS = on(30, -420, GD, 0.43, 1.18, 35, 300); // the empty café through its window, the door at the left
-const CNOTE = on(200, -330, GD, 0.44, 1.6, 35, 300); // the glass: note, card, till, Gus beside them
-const CFRI = on(-560, -330, D_ST, 0.54, 0.74, 35, 300); // locked: the window, the queue down the hill
-const CNEXT = on(900, -330, D_ST, 0.52, 0.8, 35, 300);
-const CNEXT2 = on(1950, -330, D_ST, 0.52, 0.82, 35, 300);
-export const cam4 = (t: number) => path(CDOORS(SHOPS[0].x + 60), [
-  [T('nobody') - 0.05, CDOORS(SHOPS[2].x + 120), 1.05], [T('until') - 0.05, CGUS, 0.65], [T('stuck') - 0.5, CNOTE, 0.45], [T('by') - 0.35, CFRI, 0.35], [NEXT0 - 0.05, CNEXT, 0.6], [NOTE_R[1] - 0.35, CNEXT2, 0.4],
+// ---------- camera ----------
+const CDOORS = (x: number) => duo(x - 300, x + 300, {maxH: 600, d: D_ST, feet: 0.8});
+const CGUS = on(-40, -250, INT.vik, 0.52, 2.0, 35, 1100); // inside: Vik (standing, then seated) and Gus over the table
+const CNOTE = on(200, -175, INT.gus, 0.64, 2.4, 35, 1100); // beside the glass: Gus, the note, the card
+const CFRI = on(85, -380, GLASS, 0.4, 0.84, 20, 900, 0.6); // the window at 60 % of the width, the queue coming towards us
+const CNEXT = on(860, -300, D_ST, 0.52, 1.62, 35, 300);
+const CNEXT2 = on(2160, -300, D_ST, 0.52, 1.62, 35, 300);
+export const cam4 = (t: number) => path(CDOORS(SHOPS[0].x + 110), [
+  [SHOPS[0].at + 0.02, CDOORS(SHOPS[2].x + 150), 0.85], [Tn('until', 1.56) - 0.05, CGUS, 0.6], [Tn('note', 4.56) + 0.25, CNOTE, 0.5], [Tn('by', 8.04) - 0.35, CFRI, 0.35], [NEXT0 - 0.05, CNEXT, 0.45], [Tn('and', 12.32) + 0.1, CNEXT2, 0.42],
 ])(t);
 
-const DAYTINT = ['#FFD2C2', '#FFF8E6', '#6E86C2'];
+const seated = (look: Look16, t: number, frame: number, turn: number, ph: number, extra: Pose = {}): Pose => {
+  const sit = sitLegs(look, 1, turn > 0 ? 1 : -1, 112, 4);
+  const talk = Math.floor((frame + ph * 7) / 5) % 2;
+  return {...person16(look, t, frame, ph % 2 ? 'laugh' : 'smile', turn), pelvis: sit.pelvis, legL: sit.legL, legR: sit.legR, spine: sit.spine, headNod: 3 * Math.sin(t * 4 + ph), mouth: (t * 3 + ph) % 2 < 1 ? (talk ? 'AI' : 'E') : 'smirk', ...extra};
+};
+
 export const scene4 = (t: number, frame: number): R16 => {
   const cam = cam4(t);
   const v = vik4(t, frame), g = gus4(t, frame, cam);
-  const dk = t >= DAY0 && t < DAYS_END ? day(t) : t >= DAYS_END ? 3 : -1; // how far through the days
-  const tint = t >= DAY0 && t < DAYS_END ? DAYTINT[Math.floor((t - DAY0) / DAYF) % 3] : null;
-  const full = dk >= 2; // every chair full from the third day
-  const qn = dk < 2 ? 0 : 10; // the queue
-  const coinsIn = g.coins ? Math.floor((t - DAY0 - 0.4) * 9) : 0;
+  const ph = phaseAt(t);
+  const light = lightAt(t);
+  const dayK = light === 'clear' ? 1 : 0, warm = light === 'clear' ? 0.2 : 1;
+  const lampOn = light === 'clear' ? 0 : 1;
+  const nDiners = ph < 0 ? 0 : ph === 0 ? 1 : 2;
+  const coinsIn = PAYERS.filter((p) => t > p.at + 0.32).length + (ph >= 1 ? 4 : 0) + (ph >= 2 ? 8 : 0);
+  const drawer = Math.max(...PAYERS.map((p) => sm(t, p.at - 0.1, p.at + 0.05) * (1 - sm(t, p.at + 0.4, p.at + 0.55))));
+  const fullCafe = ph >= 0;
   const set = (
     <>
-      <Prop16 x={0} d={2200} name="hill-houses" haze={0.3}>{[-3400, -2600, -1800, -1000, -200, 600, 1400, 2200, 3000].map((x, i) => <g key={x} transform={`translate(${x} ${-(x < HILL0 ? (x - HILL0) * SLOPE * 0.4 : 0) - 200 - (i % 3) * 60})`}><path d={rrectD(-330, -500, 660, 500, 4)} fill={[C16.pink, C16.mint, C16.butter, C16.white][i % 4]} opacity={0.75} /><path d={rrectD(-200, -420, 120, 160, 4)} fill={C16.glassWarm} opacity={0.8} /><path d={rrectD(60, -420, 120, 160, 4)} fill={i % 2 ? C16.glassWarm : C16.glassNight} opacity={0.8} /></g>)}</Prop16>
-      {/* interiors seen through the windows */}
-      {[0, ...RIVALS.map((r) => r.x)].map((cx, i) => <Prop16 key={cx} x={cx} d={INT.back} name={`int-${i}`}><CafeBack lit={1} /></Prop16>)}
-      <Prop16 x={COUNTER_X} d={INT.counter} name="counter"><CafeCounter coins={coinsIn} open={g.coins ? 0.7 : 0.15} /></Prop16>
-      {/* the shop fronts: three refusing doors; Gus's café; the two rivals */}
-      {SHOPS.map((s, i) => <Prop16 key={i} x={s.x} y={-g4(s.x)} d={GD - 10} name={`shop-${i}`}><ShopDoor16 c={s.c} w={320} open={sm(t, s.at - 0.35, s.at - 0.2) * (1 - sm(t, s.at + 0.35, s.at + 0.55))} /></Prop16>)}
+      <Prop16 x={0} d={2200} name="hill-houses" haze={0.3}>{[-3400, -2600, -1800, -1000, -200, 600, 1400, 2200, 3000].map((x, i) => <g key={x} transform={`translate(${x} ${-(x < HILL0 ? (x - HILL0) * SLOPE * 0.4 : 0) - 200 - (i % 3) * 60})`}><path d={rrectD(-330, -500, 660, 500, 4)} fill={[C16.pink, C16.mint, C16.butter, C16.white][i % 4]} opacity={0.75} /><path d={rrectD(-200, -420, 120, 160, 4)} fill={lampOn ? C16.glassWarm : '#BFD8E6'} opacity={0.8} /><path d={rrectD(60, -420, 120, 160, 4)} fill={lampOn && i % 2 ? C16.glassWarm : lampOn ? C16.glassNight : '#BFD8E6'} opacity={0.8} /></g>)}</Prop16>
+      {[0, ...RIVALS.map((r) => r.x)].map((cx, i) => <Prop16 key={cx} x={cx} d={INT.back} name={`int-${i}`}><CafeBack lit={lampOn || i === 0 ? 1 : 0.6} /></Prop16>)}
+      <Prop16 x={COUNTER_X} d={INT.counter} name="counter"><CafeCounter coins={coinsIn} open={0.15 + 0.6 * drawer} /></Prop16>
+      {SHOPS.map((s, i) => <Prop16 key={i} x={s.x} y={-g4(s.x)} d={GD - 10} name={`shop-${i}`}><ShopDoor16 c={s.c} w={320} open={sm(t, s.at - 0.3, s.at - 0.18) * (1 - sm(t, s.at + 0.32, s.at + 0.5))} /></Prop16>)}
       <Prop16 x={-2000} y={-g4(-2000)} d={GD - 10} name="shop-end"><ShopDoor16 c={0} w={1100} /></Prop16>
-      <Prop16 x={0} d={GD} name="gus-front"><CafeFront c={1} door={sm(t, V_IN - 0.15, V_IN + 0.05) * (1 - sm(t, V_IN + 0.45, V_IN + 0.7))} awn="#2E6E5E" /></Prop16>
+      <Prop16 x={0} d={GD} name="gus-front"><CafeFront c={1} door={sm(t, V_IN - 0.2, V_IN) * (1 - sm(t, V_IN + 0.4, V_IN + 0.65)) + (ph === 2 ? 0.8 * sm(t, DAY0 + 2 * PH, DAY0 + 2 * PH + 0.15) : 0)} awn="#2E6E5E" /></Prop16>
       {RIVALS.map((r, i) => <Prop16 key={r.x} x={r.x} d={GD} name={`rival-${i}`}><CafeFront c={r.c} awn={i ? '#6E3A5E' : '#7E5A2E'} /></Prop16>)}
-      <Prop16 x={0} d={GD - 30} name="lamps">{[640, 1830, 2980].map((x) => <g key={x} transform={`translate(${x} 0)`}><StreetLamp t={t} /></g>)}</Prop16>
-      {/* the street: flat at the cafés, falling away down the hill on the left */}
-      <Prop16 x={0} d={D_ST - 60} name="street" lit={false}><path d={`M -4400 ${-g4(-4400) + 6} L ${HILL0} 6 L 5200 6 L 5200 1600 L -4400 1600 Z`} fill="#5A5E7A" /><path d={`M -4400 ${-g4(-4400)} L ${HILL0} 0 L 5200 0`} stroke="#7A7E9A" strokeWidth={14} fill="none" /></Prop16>
+      <Prop16 x={0} d={GD - 30} name="lamps">{[640, 1830, 2980].map((x) => <g key={x} transform={`translate(${x} 0)`}><StreetLamp t={t} on={lampOn} /></g>)}</Prop16>
+      <Prop16 x={0} d={D_ST - 60} name="street" lit={false}><path d={`M -4400 ${-g4(-4400) + 6} L ${HILL0} 6 L 5200 6 L 5200 1600 L -4400 1600 Z`} fill={light === 'clear' ? '#8A8A96' : light === 'dusk' ? '#6E5E76' : '#5A5E7A'} /><path d={`M -4400 ${-g4(-4400)} L ${HILL0} 0 L 5200 0`} stroke={light === 'clear' ? '#A6A6B0' : '#7A7E9A'} strokeWidth={14} fill="none" /></Prop16>
     </>
   );
   const body = (
     <Z>
       {set}
-      {/* inside Gus's café: tables (chairs up while it is empty), the diners once it is full */}
-      {DINERS.map((q, i) => (full ? <Cast16 key={q.look} look={q.look} x={q.x} d={q.d} y={110} name={`diner-${i}`} shadow={false} pose={{...person16(q.look, t, frame, i % 2 ? 'laugh' : 'smile', i % 2 ? -0.4 : 0.4), armL: {sh: 30, el: 80}, armR: {sh: 30, el: 80}}} /> : null))}
-      {TABLES.map((q, i) => <Prop16 key={i} x={q.x} d={q.d} name={`table-${i}`}><CafeTable up={!full && i > 0 ? 1 : 0} bowl={(i === 0 && t >= T('dinner') + 0.6) || (full && i > 0)} candle={i === 0 ? 1 : full ? 1 : 0} t={t} steam={1} /></Prop16>)}
-      {!full ? <Prop16 x={TABLE_V + 80} d={INT.table - 2} name="vik-chair"><Chair /></Prop16> : null}
-      <Cast16 look="gus" x={g.x} d={385} name="gus" pose={g.pz}
-        holdR={undefined}
-        holdL={g.holdBowl ? <g transform="translate(0 6)"><path d="M -34 0 Q 0 30 34 0 Z" fill="#E8DCC0" /><path d={ellipseD(0, 0, 34, 7)} fill="#C98E5A" /></g>  : g.takeNote > 0.5 && !g.pinned ? <g transform="translate(0 10) rotate(-10)"><Note w={110} /></g> : g.pin > 0.5 && !g.carded ? <g transform="translate(0 20) rotate(-6) scale(0.6)"><Card16 /></g> : undefined} />
-      {(v.inside || (!v.out && v.x < DOOR_X + 40) || v.out) && !(t >= T('stuck') + 0.1 && t < NEXT0 - 0.1) ? <Cast16 look="emp" x={v.x} d={v.d} y={v.inside || v.out ? 0 : -g4(v.x)} name="vik" pose={v.pz} xtra={v.xtra} ready
-        holdR={v.hasNote && g.takeNote < 0.5 ? <g transform="translate(6 -8) rotate(-20)"><Note w={110} /></g> : undefined} /> : null}
-      {/* the shopkeepers in their doorways: three head shakes */}
+      {/* inside Gus's café: the window ledge, two tables (chairs up on them while it is empty), the diners once it fills */}
+      <Prop16 x={0} d={GLASS + 4} name="ledge"><path d={rrectD(CAFE.win.x0, LEDGE_Y, CAFE.win.x1 - CAFE.win.x0, 14, 2)} fill={C16.woodDk} /><path d={rrectD(CAFE.win.x0, LEDGE_Y + 14, CAFE.win.x1 - CAFE.win.x0, -LEDGE_Y - 14, 0)} fill={C16.wood} /></Prop16>
+      <Prop16 x={TABLE_V} d={INT.table} name="table-v"><CafeTable up={t < CH0 - 0.06 ? 1 : 0} bowl={t >= Tn('dinner', 3.84) - 0.02} candle={1} t={t} steam={1} /></Prop16>
+      <Prop16 x={TABLE2} d={INT.table2} name="table-2"><CafeTable up={fullCafe ? 0 : 1} bowl={fullCafe} candle={fullCafe ? 1 : 0} t={t + 1} steam={1} /></Prop16>
+      {g.onChair ? <Prop16 x={0} d={INT.gus + 2} name="chair-carry"><ChairAt g={g.chairG} a={g.chairA} /></Prop16> : null}
+      {g.chairDown ? <Prop16 x={CH_X} d={D_SEAT + 4} name="vik-chair"><Chair /></Prop16> : null}
+      {fullCafe ? [TABLE2 - 70, TABLE2 + 75].map((cx, i) => <Prop16 key={i} x={cx} d={INT.table2 + 20} name={`chair2-${i}`}><g transform={`scale(${i ? -1 : 1} 1)`}><Chair /></g></Prop16>) : null}
+      {DINERS.slice(0, nDiners).map((q, i) => <Cast16 key={q.look + i} look={q.look} x={q.x} d={q.d} name={`diner-${i}`} shadow={false} pose={seated(q.look, t, frame, q.turn, q.ph, {armL: {sh: 30, el: 80 + 20 * Math.sin(t * 5 + i)}, armR: {sh: 26, el: 70}})} />)}
+      {/* the customers at the till: each drops a coin from his own fingers into the drawer, then steps away */}
+      {ph === 2 ? PAYERS.map((p, i) => {
+        const k0 = sm(t, p.at - 0.4, p.at - 0.15), away = sm(t, p.at + 0.45, p.at + 0.7);
+        if (k0 <= 0 || away >= 1 || (i === 0 && t < DAY0 + 2 * PH)) return null;
+        const x = lerp(lerp(150, 330, k0), 200, away);
+        const reach = sm(t, p.at - 0.15, p.at + 0.02) * (1 - sm(t, p.at + 0.3, p.at + 0.45));
+        const pz = body16(p.look, {...person16(p.look, t, frame, 'smile', away > 0.1 ? -0.5 : 0.55), lean: 4 * reach, headNod: 8 * reach, look: [0.7, 0.4]});
+        const drop: P = [TILL_X - 46, -318];
+        pz.armR = aim(p.look, pz, x, lp([x + 40, -250], drop, reach), 1, [0.4, 1], 'pinch');
+        const coinFall = clamp01((t - p.at - 0.02) / 0.12);
+        return (
+          <React.Fragment key={p.look}>
+            <Cast16 look={p.look} x={x} d={INT.counter - 18} name={`payer-${i}`} pose={pz} ready holdR={t < p.at + 0.02 ? <g transform="translate(0 14)"><path d={ellipseD(0, 0, 9, 9)} fill={C16.silver} /></g> : undefined} />
+            {t >= p.at + 0.02 && coinFall < 1 ? <Prop16 x={0} d={INT.counter - 4} name={`coin-${i}`}><path d={ellipseD(drop[0] + 4, drop[1] + 16 + 30 * coinFall * coinFall, 9, 9 * (1 - 0.6 * coinFall))} fill={C16.silver} /></Prop16> : null}
+          </React.Fragment>
+        );
+      }) : null}
+      <Cast16 look="gus" x={g.x} d={INT.gus} name="gus" pose={g.pz} ready
+        holdR={g.noteInHand ? <Held up={g.up} skin={skinOf('gus')} dx={(g.pz.turn ?? 0) < 0 ? -44 : 34} dy={4}><Note w={120} /></Held> : g.cardInHand ? <Held up={g.up} skin={skinOf('gus')} dx={52} dy={6}><g transform="scale(0.62)"><Card16 w={240} /></g></Held> : undefined}
+        holdL={g.onBowl ? <g transform="translate(0 10)"><path d="M -34 0 Q 0 30 34 0 Z" fill="#E8DCC0" /><path d={ellipseD(0, 0, 34, 7)} fill="#C98E5A" />{[0, 1, 2].map((i) => <path key={i} d={`M ${-12 + i * 12} -8 q 8 -20 0 -40`} stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.4} />)}</g> : undefined} />
+      {(v.inside && t >= V_IN + 0.08) || v.out || !v.inside ? <Cast16 look="emp" x={v.x} d={v.d} y={v.inside || v.out ? 0 : -g4(v.x)} name="vik" pose={v.pz} xtra={v.xtra} ready
+        holdR={v.holdsNote ? <Held up={v.up} skin={SKIN16.vik} dx={36} dy={2}><Note w={120} /></Held> : undefined}
+        holdL={v.spoon ? <Held up={v.upL} a={-30} skin={SKIN16.vik}><Spoon16 full={1} /></Held> : undefined} /> : null}
+      {/* the shopkeepers in their doorways: each looks at the note, then shakes his head */}
       {SHOPS.map((s, i) => {
-        const k = sm(t, s.at - 0.3, s.at - 0.15) * (1 - sm(t, s.at + 0.4, s.at + 0.6));
+        const k = sm(t, s.at - 0.3, s.at - 0.18) * (1 - sm(t, s.at + 0.32, s.at + 0.5));
         if (k <= 0 || t > DAY0) return null;
-        const shake = Math.sin((t - s.at) * 22) * (t > s.at - 0.1 && t < s.at + 0.35 ? 1 : 0);
-        return <Cast16 key={i} look={s.look} x={s.x} y={-g4(s.x)} d={GD - 14} name={`keep-${i}`} pose={{...person16(s.look, t, frame, 'idle', 0.35 * shake - 0.2), headTilt: 8 * shake, armL: {sh: 20, el: 110}, armR: {sh: 20, el: 110}, mouth: 'frown', eyes: 'half'}} />;
+        const look = sm(t, s.at - 0.18, s.at - 0.06);
+        const shake = Math.sin((t - s.at) * 24) * sm(t, s.at - 0.04, s.at + 0.02) * (1 - sm(t, s.at + 0.26, s.at + 0.34));
+        return <Cast16 key={i} look={s.look} x={s.x} y={-g4(s.x)} d={GD - 14} name={`keep-${i}`} pose={{...person16(s.look, t, frame, 'idle', 0.3 + 0.32 * shake), headNod: 10 * look, headTilt: 6 * shake, look: [0.6, 0.4 * look], armL: {sh: 20, el: 110, hand: 'fist'}, armR: {sh: 20, el: 110, hand: 'fist'}, mouth: look > 0.5 ? 'frown' : 'rest', eyes: 'half'}} />;
       })}
-      {/* on the glass: the note, the card */}
-      <Prop16 x={0} d={GLASS} name="glass" lit={false}><CafeGlass k={1} warm={1} /></Prop16>
-      {g.pinned ? <Prop16 x={0} d={GLASS - 1} name="note-pinned"><g transform={`translate(${NOTE[0]} ${NOTE[1]}) scale(${1 + 0.12 * kick(t - T('window'), {rise: 0.04, damp: 6, w: 12})})`}><Note w={150} /><path d="M -64 -30 m -4 0 a 4 4 0 1 0 8 0 a 4 4 0 1 0 -8 0" fill="#B03A2E" /></g></Prop16> : null}
-      {g.carded ? <Prop16 x={0} d={GLASS - 1} name="card"><g transform={`translate(${CARD[0]} ${CARD[1]}) scale(${0.86 + 0.1 * kick(t - T('the', 6) - 0.12, {rise: 0.04, damp: 6, w: 12})})`}><Card16 w={220} /></g></Prop16> : null}
-      {/* rival notes */}
-      {RIVALS.map((r, i) => (t > NOTE_R[i] ? <Prop16 key={i} x={r.x} d={GLASS - 1} name={`rnote-${i}`}><g transform={`translate(${NOTE[0]} ${NOTE[1]}) scale(${1 + 0.15 * kick(t - NOTE_R[i], {rise: 0.04, damp: 6, w: 12})})`}><Note w={150} /></g></Prop16> : null))}
-      {/* coins into the till */}
-      {g.coins ? <Prop16 x={0} d={INT.counter - 2} name="coins">{Array.from({length: 6}).map((_, i) => {
-        const k = ((t * 3 + i / 6) % 1) * 0.42;
-        const f = toss(k, [g.x + 80, -200], [260 + 40 * hash(i), -520], {floor: -306, spin: 600});
-        return <path key={i} d={ellipseD(f.x, f.y, 8, 8 * Math.abs(Math.cos(f.a / 57)) + 2)} fill={i % 2 ? C16.silver : C16.copper} />;
-      })}</Prop16> : null}
-      {/* the pointers (right of the window) and the queue (from the door, down the hill, round the corner) */}
-      {POINTERS.map((q, i) => (dk >= q.day && qn === 0 ? <Cast16 key={q.look + i} look={q.look} x={q.x} d={D_ST + 10 + i * 6} name={`point-${i}`} pose={{...person16(q.look, t, frame, 'gasp', -0.6), armR: {sh: 140, el: 10, hand: 'point'}, headNod: -8, look: [-0.5, -0.6]}} /> : null))}
-      {Array.from({length: qn}).map((_, i) => {
-        const x = QX(i), look = QLOOKS[i % QLOOKS.length];
-        return <Cast16 key={`q${i}`} look={look} x={x} d={D_ST + 20 + (i % 2) * 14} y={-g4(x)} name={`queue-${i}`} pose={{...person16(look, t, frame, i % 3 ? 'smile' : 'idle', 0.5), lean: x < HILL0 ? -4 : 0, legL: {hip: 0, knee: 0, foot: [-24, -(g4(x - 24) - g4(x))]}, legR: {hip: 0, knee: 0, foot: [24, -(g4(x + 24) - g4(x))]}}} />;
-      })}
-      {qn ? <Prop16 x={-1720} y={-g4(-1720)} d={D_ST - 30} name="corner"><path d={rrectD(-700, -1400, 700, 1800, 0)} fill={C16.butterDk} /><path d={rrectD(-640, -1100, 160, 260, 4)} fill={C16.glassWarm} /><path d={rrectD(-640, -700, 160, 260, 4)} fill={C16.glassWarm} /></Prop16> : null}
-      {/* the rival owners: arms folded, look at the queue, at each other, run to Vik with chairs */}
+      {/* the glass, then on it: the note (pinned), the card on the ledge */}
+      <Prop16 x={0} d={GLASS} name="glass" lit={false}><CafeGlass k={1 + dayK} warm={warm} day={dayK} /></Prop16>
+      {g.pinned ? <Prop16 x={0} d={GLASS - 1} name="note-pinned"><g transform={`translate(${NOTE[0]} ${NOTE[1]})`}><Note w={150} />{g.pinIn ? <g transform={`translate(-60 -4) scale(${1 + 0.4 * kick(t - Tn('in', 5.6) - 0.04, {rise: 0.03, damp: 8, w: 14})})`}><path d={ellipseD(0, 0, 6, 6)} fill="#B03A2E" /><path d={ellipseD(-2, -2, 2, 2)} fill="#FFFFFF" opacity={0.6} /></g> : null}</g></Prop16> : null}
+      {g.carded ? <Prop16 x={0} d={GLASS + 2} name="card"><g transform={`translate(${CARD[0]} ${LEDGE_Y}) rotate(${g.cardTilt}) translate(0 ${CARD[1] - LEDGE_Y})`}><g transform="scale(0.62)"><Card16 w={240} /></g></g></Prop16> : null}
       {RIVALS.map((r, i) => {
-        if (t < NEXT0 - 0.6) return null;
-        const run = stride(t, r.x - 360, [[T('took') - 0.1, v.x + 270 + i * 170, 5, 0.13]], 24);
-        const offer = sm(t, T('took') + 0.35, T('took') + 0.5);
-        const lookQ = t < T('next') + 0.3, other = !lookQ && t < T('took') - 0.1;
-        const pose: Pose = {
-          ...person16(r.look, t, frame, offer > 0.5 ? 'smile' : 'idle', lookQ ? -0.6 : other ? (i ? -0.5 : 0.5) : -0.6),
-          pelvis: [0, run.dip], legL: run.legs.legL, legR: run.legs.legR, lean: run.moving ? 9 : 0,
-          armL: offer > 0 || run.moving ? {sh: 50, el: 60, hand: 'fist'} : {sh: 30, el: 130, hand: 'fist'}, armR: offer > 0 || run.moving ? {sh: 50, el: 60, hand: 'fist'} : {sh: 30, el: 130, hand: 'fist'},
-          eyes: lookQ ? 'half' : 'open', mouth: lookQ ? 'frown' : offer > 0.5 ? 'smirk' : 'O',
-        };
-        return <Cast16 key={r.look} look={r.look} x={run.x} d={D_ST + 30 + i * 20} name={`owner-${i}`} pose={pose} mid={run.moving || offer > 0 ? <g transform="translate(70 -250) scale(0.7)"><Chair /></g> : undefined} />;
+        const at = i === 0 ? Tn('money', 11.97) + 0.3 : Tn('next', 12.61) + 0.12;
+        return t > at ? <Prop16 key={i} x={r.x} d={GLASS - 1} name={`rnote-${i}`}><g transform={`translate(${i ? -200 : -160} -285)`}><Note w={150} /></g></Prop16> : null;
       })}
+      {/* Friday: passers-by stop and point AT the note (right of the window), then the queue */}
+      {ph >= 0 && ph < 2 ? [{look: 'lady' as Look16, x: QUEUE[0].x + 40, d: QUEUE[0].d, ph: 0, s: 0}, {look: 'banker' as Look16, x: QUEUE[1].x + 30, d: QUEUE[1].d, ph: 1, s: 1}, {look: 'gran' as Look16, x: QUEUE[2].x, d: QUEUE[2].d, ph: 1, s: 2}].filter((q) => ph >= q.ph).map((q, i) => {
+        const t0 = DAY0 + q.ph * PH + q.s * 0.08, k = sm(t, t0, t0 + 0.2);
+        const pz = body16(q.look, {...person16(q.look, t, frame, 'gasp', 0.6), lean: 4 * k, headNod: -4, look: [0.7, -0.3]});
+        const tgt = reproj(cam, NOTE, GLASS, q.d);
+        if (i === 0 || i === 2) { pz.armL = aim(q.look, pz, q.x, lp([q.x + 20, -250], tgt, k), -1, [-0.3, -1], 'relaxed'); pz.armL.hand = 'point'; }
+        return <Cast16 key={q.look + i} look={q.look} x={q.x} d={q.d} name={`point-${i}`} pose={pz} ready xtra={{parasol: false} as Extra16} />;
+      }) : null}
+      {ph >= 2 ? QUEUE.map((q, i) => {
+        const tt = t - DAY0 - (ph === 1 ? PH : 2 * PH) + 0.1 * q.s;
+        const fwd = q.act === 'step' ? 14 * sm(tt % 0.9, 0.2, 0.45) : 0;
+        const lean = q.act === 'lean' ? 9 * sm(tt % 1.1, 0.1, 0.35) * (1 - sm(tt % 1.1, 0.7, 0.95)) : 0;
+        const chat = q.act === 'chat';
+        const watch = q.act === 'watch' ? sm(tt % 1.2, 0.15, 0.3) * (1 - sm(tt % 1.2, 0.8, 0.95)) : 0;
+        const turn = chat ? (q.s % 2 ? -0.45 : 0.45) : q.act === 'look' ? 0.55 : 0.5;
+        const pz = body16(q.look, {...person16(q.look, t, frame, chat ? 'laugh' : 'smile', turn), lean: lean + fwd * 0.2, headNod: q.act === 'look' ? -6 : 0, look: q.act === 'lean' ? [0.8, -0.2] : [0.5, 0]});
+        if (watch > 0) { pz.armL = aim(q.look, pz, q.x, [q.x + 40, -360], -1, [-0.5, 1], 'relaxed'); pz.headNod = 14 * watch; }
+        return <Cast16 key={`q${i}`} look={q.look} x={q.x + fwd} d={q.d} name={`queue-${i}`} pose={pz} ready xtra={{parasol: false} as Extra16} />;
+      }) : null}
+      {ph >= 2 ? <Prop16 x={-520} d={-300} name="corner"><path d={rrectD(-600, -1800, 600, 1900, 0)} fill={C16.butterDk} /><path d={rrectD(-40, -1800, 40, 1900, 0)} fill={C16.butter} /><path d={rrectD(-480, -1100, 200, 280, 4)} fill={dayK ? '#BFD8E6' : C16.glassWarm} /></Prop16> : null}
+      {ph >= 0 ? <Prop16 x={380} d={-120} name="barrels"><path d={rrectD(-70, -170, 140, 170, 18)} fill={C16.woodDk} /><path d={rrectD(-74, -130, 148, 14, 4)} fill={C16.iron} /><path d={rrectD(-74, -50, 148, 14, 4)} fill={C16.iron} /><path d={ellipseD(0, -176, 60, 14)} fill="#6E9E5E" />{[-30, 0, 28].map((x, i) => <path key={i} d={ellipseD(x, -196 - (i % 2) * 14, 16, 16)} fill={['#E86A5E', '#F2C14A', '#F2F2E6'][i]} />)}<path d={rrectD(150, -110, 300, 22, 4)} fill={C16.woodDk} /><path d={rrectD(170, -88, 14, 88, 3)} fill={C16.woodDk} /><path d={rrectD(416, -88, 14, 88, 3)} fill={C16.woodDk} /></Prop16> : null}
+      {/* the next cafés: the first owner at his door, arms folded; looks at the queue; hurries over with a chair; takes the note,
+          presses it to his glass. The second owner presses his own note to his glass */}
+      {t > NEXT0 - 0.3 ? <NextOwners t={t} frame={frame} vx={v.x} /> : null}
     </Z>
   );
-  // the days: the street light cycles three times (6 frames each), the camera does not move
-  const fg = tint ? <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}><rect width={1080} height={1920} fill={tint} opacity={0.3} style={{mixBlendMode: 'soft-light'}} /></svg> : null;
-  return {world: 'cafe', light: 'evening', cam, body, fg, close: t > T('stuck') + 0.2 && t < T('by') - 0.35};
+  return {world: 'cafe', light, cam, body, close: (t > Tn('until', 1.56) + 0.4 && t < DAY0 - 0.35)};
 };
-export const _s16c = {clamp01, SIX, project, on, rrectD};
+
+const NextOwners: React.FC<{t: number; frame: number; vx: number}> = ({t, frame, vx}) => {
+  const r0 = RIVALS[0], door0 = r0.x + DOOR_X; // his door
+  const seeQ = sm(t, Tn('next', 10.85) - 0.05, Tn('next', 10.85) + 0.1) * (1 - sm(t, Tn('caf', 11.09) - 0.05, Tn('caf', 11.09) + 0.05));
+  // to the chair by his door, then back over to Vik with it
+  const CHAIR0 = door0 + 130;
+  const st = stride(t, door0, [[Tn('caf', 11.09) - 0.04, CHAIR0 - 30, 1, 0.14], [Tn('caf', 11.09) + 0.16, 640 + 120 + 70, 2, 0.13], [R0_SIT0 + 0.05, 960, 1, 0.16], [Tn('money', 11.97) + 0.08, r0.x - 290, 1, 0.14]], 24);
+  const x = st.x;
+  const grab = sm(t, Tn('caf', 11.09) + 0.06, Tn('caf', 11.09) + 0.16), set = sm(t, R0_SIT0 - 0.12, R0_SIT0 - 0.02);
+  const folded = 1 - sm(t, Tn('caf', 11.09) - 0.1, Tn('caf', 11.09) + 0.04);
+  const takeN = sm(t, Tn('his', 11.65) + 0.04, Tn('money', 11.97) + 0.04), press = sm(t, Tn('money', 11.97) + 0.16, Tn('money', 11.97) + 0.3);
+  const turn = act(t, [[0, -0.5], [Tn('caf', 11.09) - 0.04, 0.6, 0.1], [Tn('caf', 11.09) + 0.14, -0.6, 0.12], [Tn('money', 11.97) + 0.06, 0.6, 0.15]]);
+  const pz = body16('own1', {...person16('own1', t, frame, seeQ > 0.3 ? 'gasp' : 'smile', turn), pelvis: [0, st.dip], legL: st.legs.legL, legR: st.legs.legR, lean: st.moving ? -7 : 0, look: seeQ > 0.3 ? [-0.9, -0.1] : [-0.6, 0.2], eyes: seeQ > 0.3 ? 'wide' : 'open'});
+  const chairGrip: P = grab < 1 ? [CHAIR0 - 40, -200] : set < 1 ? [x - 70, -210 + st.dip] : [690 - 40, -200];
+  const vikHand: P = [vx + 140, -230];
+  const glass = [r0.x - 222, -285] as P;
+  if (folded > 0.5) { pz.armL = {sh: 20, el: 110, hand: 'fist'}; pz.armR = {sh: 20, el: 110, hand: 'fist'}; }
+  else {
+    pz.armL = aim('own1', pz, x, lp([x - 40, -230], chairGrip, grab * (1 - sm(t, R0_SIT0, R0_SIT0 + 0.15))), -1, [-0.4, 1], 'grip');
+    pz.armR = aim('own1', pz, x, lp(lp([x + 40, -230], vikHand, takeN), glass, press), 1, [0.4, 1], 'pinch');
+  }
+  const carrying = grab > 0.5 && set < 1;
+  const holdsNote = t > Tn('money', 11.97) + 0.06 && t < Tn('money', 11.97) + 0.3;
+  // the second owner, at his window, presses the note to the glass
+  const r1 = RIVALS[1], x2 = r1.x - 350;
+  const p2 = sm(t, Tn('next', 12.61) - 0.25, Tn('next', 12.61) + 0.1);
+  const pz2 = body16('own2', {...person16('own2', t, frame, 'smile', 0.55), lean: 3 * p2, headNod: -4});
+  pz2.armR = aim('own2', pz2, x2, lp([x2 + 60, -260], [r1.x - 262, -285], p2), 1, [0.4, 1], 'pinch');
+  pz2.armL = aim('own2', pz2, x2, [x2 - 36, -226 + 6 * Math.sin(t * 3)], -1, [-0.3, 1], 'relaxed');
+  return (
+    <>
+      {grab < 1 ? <Prop16 x={CHAIR0} d={D_ST + 30} name="r-chair"><g transform="scale(-1 1)"><Chair /></g></Prop16> : null}
+      {carrying ? <Prop16 x={0} d={D_ST + 24} name="r-chair-c"><ChairAt g={[x - 70, -210 + st.dip]} a={0} /></Prop16> : null}
+      {set >= 1 ? <Prop16 x={690} d={D_ST + 14} name="r-chair-v"><Chair /></Prop16> : null}
+      <Cast16 look="own1" x={x} d={D_ST + 30} name="owner-0" pose={pz} ready holdR={holdsNote ? <Held up={upr('own1', pz, x, 1)} skin={skinOf('own1')} dx={36}><Note w={120} /></Held> : undefined} />
+      {t > Tn('and', 12.32) - 0.3 ? <Cast16 look="own2" x={x2} d={D_ST + 30} name="owner-1" pose={pz2} ready holdR={t < Tn('next', 12.61) + 0.12 ? <Held up={upr('own2', pz2, x2, 1)} skin={skinOf('own2')} dx={36}><Note w={120} /></Held> : undefined} /> : null}
+    </>
+  );
+};
+export const _s16c = {hash, handAt, seqArm, ShopDoor16};

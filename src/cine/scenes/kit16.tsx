@@ -77,7 +77,7 @@ export const person16 = (look: string, t: number, frame: number, mood: Mood, tur
 };
 
 // ---------- light ----------
-export type Light16 = 'office' | 'harbour' | 'rain' | 'fog' | 'clear' | 'evening' | 'cell' | 'square' | 'pearl' | 'attic' | 'pawn';
+export type Light16 = 'office' | 'harbour' | 'rain' | 'fog' | 'clear' | 'evening' | 'cell' | 'square' | 'pearl' | 'attic' | 'pawn' | 'dusk';
 const SUNS: Record<Light16, Sun> = {
   office: {sx: 0.78 * W, sy: 0.12 * H, dir: [-0.55, 0.83], color: '#FFE2A0', intensity: 1.05, fill: '#5A5A7A', sky: '#E8D8B8', shadow: {kx: -0.5, ky: 0.22, o: 0.34}},
   harbour: {sx: 0.86 * W, sy: 0.26 * H, dir: [-0.75, 0.66], color: '#FFC46A', intensity: 1.05, fill: '#3E5A86', sky: '#F4D8A8', shadow: {kx: -0.8, ky: 0.24, o: 0.36}},
@@ -89,6 +89,7 @@ const SUNS: Record<Light16, Sun> = {
   square: {sx: 0.5 * W, sy: 0.08 * H, dir: [-0.2, 1], color: '#FFF2D0', intensity: 1.1, fill: '#5A7A9E', sky: '#E6F0F6', shadow: {kx: -0.2, ky: 0.2, o: 0.3}},
   pearl: {sx: 0.72 * W, sy: 0.3 * H, dir: [-0.7, 0.7], color: '#FFE6D6', intensity: 0.85, fill: '#7E86A8', sky: '#EEE4EC', shadow: {kx: -0.7, ky: 0.22, o: 0.24}},
   attic: {sx: 0.62 * W, sy: 0.2 * H, dir: [-0.4, 0.9], color: '#FFE6B0', intensity: 0.95, fill: '#6A5A6A', sky: '#C9A87E', shadow: {kx: -0.4, ky: 0.2, o: 0.3}},
+  dusk: {sx: 0.2 * W, sy: 0.46 * H, dir: [0.8, 0.6], color: '#FF9E5E', intensity: 0.9, fill: '#4A3A6E', sky: '#E88A6A', shadow: {kx: 0.7, ky: 0.2, o: 0.3}},
   pawn: {sx: 0.7 * W, sy: 0.12 * H, dir: [-0.3, 0.95], color: '#E6E8EC', intensity: 0.55, fill: '#4A5668', sky: '#9AA4B0', shadow: {kx: -0.2, ky: 0.16, o: 0.18}},
 };
 const FLOORS: Record<Light16, GroundLook> = {
@@ -97,6 +98,7 @@ const FLOORS: Record<Light16, GroundLook> = {
   harbour: {near: '#9A8466', far: '#B09A78', band: '#FFE6B8', bandO: 0.05, tuft: [], flowers: [], patch: ['#8E7A5E', '#BCA888']},
   rain: {near: '#5E626A', far: '#787C84', band: '#C9D0D6', bandO: 0.06, tuft: [], flowers: [], patch: ['#54585E', '#6E7278']},
   pawn: {near: '#5E626A', far: '#787C84', band: '#C9D0D6', bandO: 0.06, tuft: [], flowers: []},
+  dusk: {near: '#5A4A62', far: '#6E5A72', band: '#FFC08A', bandO: 0.06, tuft: [], flowers: [], patch: ['#52445A', '#74627A']},
   fog: {near: '#A8906E', far: '#BCA88A', band: '#FFFFFF', bandO: 0.05, tuft: [], flowers: [], patch: ['#9A845E', '#C8B494']},
   clear: {near: '#A8906E', far: '#BCA88A', band: '#FFF6E0', bandO: 0.05, tuft: [], flowers: [], patch: ['#9A845E', '#C8B494']},
   evening: {near: '#4A4E6A', far: '#5A5E7E', band: '#FFD9A0', bandO: 0.05, tuft: [], flowers: [], patch: ['#424660', '#5E6280']},
@@ -110,6 +112,7 @@ export const SKY: Record<Light16, string[]> = {
   harbour: ['#5E9EC0', '#9CC4D0', '#F2D8A8', '#FFE2AE'],
   rain: ['#6E7884', '#86909A', '#A0A8B0', '#B6BCC2'],
   pawn: ['#6E7884', '#86909A', '#A0A8B0', '#B6BCC2'],
+  dusk: ['#3A3670', '#7A4E86', '#D27A72', '#F6B27A'],
   fog: ['#B8C8D4', '#D2DCE2', '#E8ECEE', '#F4F2EE'],
   clear: ['#6EA8CC', '#9EC6DC', '#D2E4EC', '#F4EEE2'],
   evening: ['#1E2E66', '#2E4682', '#4E6AA2', '#8E9EC6'],
@@ -143,12 +146,12 @@ const Sky: React.FC<{light: Light16; t: number}> = ({light, t}) => {
 // the far city: hills of the bay with rows of little pastel houses climbing them, the water, masts at the street ends
 const HILLC: Partial<Record<Light16, [string, string]>> = {
   harbour: ['#9AB0B4', '#7E9A92'], rain: ['#8E969C', '#7A848A'], pawn: ['#8E969C', '#7A848A'], fog: ['#D2D8DC', '#C2CAD0'], clear: ['#A6BCC8', '#8EA8A6'],
-  evening: ['#2E3E70', '#24325E'], square: ['#B4C8D4', '#98B2B6'], pearl: ['#C8C0D2', '#B4AEC4'],
+  evening: ['#2E3E70', '#24325E'], dusk: ['#7A5A7E', '#5E4A6E'], square: ['#B4C8D4', '#98B2B6'], pearl: ['#C8C0D2', '#B4AEC4'],
 };
 const CityFar: React.FC<{light: Light16; t: number}> = ({light, t}) => {
   const c = HILLC[light];
   if (!c) return null;
-  const lit = light === 'evening';
+  const lit = light === 'evening' || light === 'dusk';
   return (
     <>
       <Plane d={14000} name="bay-hills" haze={0.5}>
@@ -156,7 +159,7 @@ const CityFar: React.FC<{light: Light16; t: number}> = ({light, t}) => {
         {[-11000, -2500, 6500].map((x, i) => <path key={i} d={`M ${x - 7000} 0 Q ${x - 2000} ${-1700 - i * 300} ${x} ${-2000 - i * 250} Q ${x + 2500} ${-1600} ${x + 7500} 0 Z`} fill={c[0]} />)}
       </Plane>
       <Plane d={6400} name="bay-water" haze={0.3}>
-        <path d={rrectD(-60000, -60, 120000, 3000, 0)} fill={light === 'evening' ? '#24366A' : light === 'rain' || light === 'pawn' ? '#6E808E' : light === 'fog' ? '#C6D2DA' : '#5E9AB8'} />
+        <path d={rrectD(-60000, -60, 120000, 3000, 0)} fill={light === 'evening' ? '#24366A' : light === 'dusk' ? '#6A4E7A' : light === 'rain' || light === 'pawn' ? '#6E808E' : light === 'fog' ? '#C6D2DA' : '#5E9AB8'} />
         {Array.from({length: 30}).map((_, i) => <path key={i} d={`M ${-6000 + i * 420 + 60 * Math.sin(t * 0.5 + i)} ${-40 + (i % 3) * 14} l 160 0`} stroke="#E8F0F4" strokeWidth={8} opacity={0.35} strokeLinecap="round" />)}
         {[-2600, 900, 3200].map((x, i) => <g key={x} transform={`translate(${x} -40)`}><SailShip masts={2 + (i % 2)} s={0.7} /></g>)}
       </Plane>

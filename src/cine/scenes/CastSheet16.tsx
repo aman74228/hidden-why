@@ -16,7 +16,7 @@ const ROW1: {look: Look16; label: string; fb?: number; ep?: number}[] = [
   {look: 'cop', label: 'the new policeman'}, {look: 'norton', label: 'Norton (from behind)'},
 ];
 const ROW2: {look: Look16; label: string}[] = [
-  {look: 'lady', label: 'lady · parasol'}, {look: 'dock', label: 'dock worker'}, {look: 'chin', label: 'shopkeeper'}, {look: 'baker', label: 'baker'}, {look: 'banker', label: 'banker'}, {look: 'gran', label: 'grandmother'},
+  {look: 'lady', label: 'lady'}, {look: 'dock', label: 'dock worker'}, {look: 'chin', label: 'shopkeeper'}, {look: 'baker', label: 'baker'}, {look: 'banker', label: 'banker'}, {look: 'gran', label: 'grandmother'},
   {look: 'ed', label: 'editor'}, {look: 'pr1', label: 'printer'}, {look: 'pr2', label: 'printer'}, {look: 'own1', label: 'café owner'}, {look: 'own2', label: 'café owner'},
 ];
 export const CastSheet16: React.FC = () => (
@@ -35,7 +35,7 @@ export const CastSheet16: React.FC = () => (
         ))}
         {ROW2.map((c, i) => (
           <g key={c.look}>
-            <g transform={`translate(${130 + i * 212} 1010) scale(0.56)`}><Dressed16 look={c.look} pose={{turn: -0.25, eyes: 'open', mouth: i % 2 ? 'AI' : 'smirk', breathe: 0.5, armL: {sh: 12, el: 10}, armR: c.look === 'lady' ? {sh: 30, el: 70, hand: 'fist', hand2: 'grip'} : {sh: 12, el: 10}}} holdR={c.look === 'lady' ? <Parasol a={-10} /> : undefined} shadow /></g>
+            <g transform={`translate(${130 + i * 212} 1010) scale(0.56)`}><Dressed16 look={c.look} pose={{turn: -0.25, eyes: 'open', mouth: i % 2 ? 'AI' : 'smirk', breathe: 0.5, armL: {sh: 12, el: 10}, armR: {sh: 12, el: 10}}} shadow /></g>
             <Label x={130 + i * 212} y={1040} s={c.label} />
           </g>
         ))}

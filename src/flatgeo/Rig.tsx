@@ -401,7 +401,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
   );
 
   const beard =
-    who === 'gus' && !back ? (
+    who === 'gus' && !back && pal.shave !== '1' ? (
       <g>
         {[[-0.72, 0.4, 0.2], [0.72, 0.4, 0.2], [-0.55, 0.74, 0.25], [0.55, 0.74, 0.25], [-0.28, 1.0, 0.27], [0.28, 1.0, 0.27], [0, 1.12, 0.3], [-0.12, 1.36, 0.22], [0.12, 1.36, 0.22], [0, 1.52, 0.18], [-0.82, 0.12, 0.16], [0.82, 0.12, 0.16]].map(([x, y, r], i) => (
           <Shape key={i} d={circleD(x * R + hs * 0.6, y * R, r * R)} c={pal.beard} rim={i < 2 ? 2 : 0} rimO={0.3} />
@@ -446,7 +446,7 @@ export const Head: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
       {eye(1)}
       {beard}
       {mouthEl}
-      {who === 'gus' && !back ? (
+      {who === 'gus' && !back && pal.shave !== '1' ? (
         <g>
           <Shape d={ellipseD(mouthX - R * 0.15, S.mouthY * R - R * 0.2, R * 0.19, R * 0.075)} c={pal.beard} rim={0} />
           <Shape d={ellipseD(mouthX + R * 0.15, S.mouthY * R - R * 0.2, R * 0.19, R * 0.075)} c={pal.beard} rim={0} />

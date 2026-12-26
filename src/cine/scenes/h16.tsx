@@ -134,3 +134,65 @@ export const springBend = (t: number, ax: (t: number) => number, o: {k?: number;
   for (let q = t0; q < t; q += dt) { const a = -k * x - c * v - acc(q) * gain; v += a * dt; x += v * dt; }
   return Math.max(-max, Math.min(max, x));
 };
+
+// ---------- holding (gate notes, Dec 26): props sit on the hand's grip point, fingers over the edge, text upright ----------
+// the head / chest centre in world coords (for a hand on the chest, a hand holding a hat on)
+export const headAt = (look: Look16, pz: Pose, x: number): P => {
+  const who = whoOf16(look), S = SPEC[who], q = fromSpine(who, pz, [0, S.neckY - S.headUp]);
+  return [q[0] + x, q[1]];
+};
+export const chestAt = (look: Look16, pz: Pose, x: number, dx = 0): P => {
+  const who = whoOf16(look), S = SPEC[who], q = fromSpine(who, pz, [dx, S.torsoTop * 0.72 + S.torsoBot * 0.28]);
+  return [q[0] + x, q[1]];
+};
+// rotation that makes a thing held in a hand stand upright in the world (text readable)
+export const upr = (look: Look16, pz: Pose, x: number, side: -1 | 1) => -handAt(look, pz, x, side).ang;
+// a held prop: `a` = its world rotation (0 = upright); the prop is drawn so its grip edge is at the origin, then a thumb
+// and two finger pads are drawn OVER it (the fingers wrap its edge)
+export const Held: React.FC<{up: number; a?: number; skin: string; dx?: number; dy?: number; r?: number; children: React.ReactNode}> = ({up, a = 0, skin, dx = 0, dy = 0, r = 15, children}) => (
+  <g transform={`rotate(${up + a})`}>
+    <g transform={`translate(${dx} ${dy})`}>{children}</g>
+    <path d={`M ${-r * 0.75} ${-r * 0.2} q ${r * 0.1} ${-r * 0.75} ${r * 0.75} ${-r * 0.7} q ${r * 0.55} ${r * 0.1} ${r * 0.45} ${r * 0.62} q ${-r * 0.5} ${r * 0.45} ${-r * 1.2} ${r * 0.08} Z`} fill={skin} />
+    <path d={`M ${-r * 0.6} ${r * 0.1} q ${r * 0.6} ${r * 0.25} ${r * 1.1} 0`} stroke="#000" strokeOpacity={0.12} strokeWidth={2} fill="none" />
+  </g>
+);
+// walking: the step count (continuous) and how much the body is walking now (0..1), for arm swing
+export const walkPhase = (t: number, segs: [number, number, number, number?][]) => {
+  let p = 0, env = 0;
+  for (const [t0, , n, dur = 0.32] of segs) {
+    p += Math.max(0, Math.min(n, (t - t0) / dur));
+    env = Math.max(env, sstep(clamp01((t - t0 + 0.05) / 0.2)) * (1 - sstep(clamp01((t - (t0 + n * dur) + 0.05) / 0.3))));
+  }
+  return {p, env, swing: Math.cos(Math.PI * p) * env};
+};
+// a natural blink + breath + small weight shift, each on its own clock (no frozen poses)
+export const alive = (t: number, seed: number) => ({
+  sway: 3 * Math.sin(t * 0.9 + seed * 1.7) + 1.5 * Math.sin(t * 2.3 + seed),
+  nod: 2 * Math.sin(t * 1.3 + seed * 2.1),
+  tilt: 2 * Math.sin(t * 0.7 + seed * 0.9),
+});
+export const SKIN16 = {vik: '#B57A54'};
+import {PAL} from '../../flatgeo/style';
+import {PAL16} from './costume16';
+export const skinOf = (look: Look16) => PAL16[look]?.skin ?? PAL[whoOf16(look)].skin;
+// after a stride stops, the trailing foot (smaller x when walking right, dir = 1) steps in to a planted stance at ±w
+export const plantStep = <L extends {legL?: {foot?: P}; legR?: {foot?: P}}>(legs: L, t: number, t0: number, dur: number, w: number, dir: 1 | -1 = 1): L => {
+  const k = sstep(clamp01((t - t0) / dur));
+  if (k <= 0) return legs;
+  const fl = legs.legL?.foot, fr = legs.legR?.foot;
+  if (!fl || !fr) return legs;
+  const rearIsL = dir > 0 ? fl[0] <= fr[0] : fl[0] >= fr[0];
+  const rear = rearIsL ? fl : fr, front = rearIsL ? fr : fl;
+  const tgtF = dir * w, tgtR = -dir * w;
+  // the front foot pivots in place to its stance (no slide: it moves only while the rear foot is up, a weight shift)
+  const nf: P = [lerp(front[0], tgtF, k * 0.0 + (Math.abs(front[0] - tgtF) < 30 ? k : 0)), front[1]];
+  const nr: P = [lerp(rear[0], tgtR + (front[0] - tgtF) * (1 - (Math.abs(front[0] - tgtF) < 30 ? 1 : 0)), k), rear[1] - 22 * Math.sin(Math.PI * k)];
+  return rearIsL ? {...legs, legL: {...legs.legL, foot: nr}, legR: {...legs.legR, foot: nf}} : {...legs, legL: {...legs.legL, foot: nf}, legR: {...legs.legR, foot: nr}};
+};
+// sitting (rig v2): the hips drop onto a seat of height `seat`, the feet plant forward (dir = the way the body faces),
+// k = 0 standing .. 1 seated. Hips go back a little as they drop (no straight-down plop)
+export const sitLegs = (look: Look16, k: number, dir: 1 | -1, seat = 110, lean = 8) => {
+  const S = SPEC[whoOf16(look)], drop = Math.max(0, -S.hipY - seat - 14) * k;
+  const fx = dir * (S.thigh * 0.95) * k;
+  return {pelvis: [-dir * 14 * Math.sin(Math.PI * k) - dir * 6 * k, drop] as P, legL: {hip: 0, knee: 0, foot: [fx - 16, 0] as P}, legR: {hip: 0, knee: 0, foot: [fx + 16, 0] as P}, spine: dir * lean * k};
+};

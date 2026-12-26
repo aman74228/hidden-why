@@ -114,7 +114,7 @@ export const Press: React.FC<{a?: number; slam?: number; out?: number}> = ({a = 
   </g>
 );
 // the editor's desk: top at -240, an inkwell (jump = px up), a pen, a stack of paper
-export const Desk: React.FC<{w?: number; jump?: number; tilt?: number}> = ({w = 520, jump = 0, tilt = 0}) => (
+export const Desk: React.FC<{w?: number; jump?: number; tilt?: number; stackX?: number}> = ({w = 520, jump = 0, tilt = 0, stackX = -0.28}) => (
   <g>
     <path d={rrectD(-w / 2, -240, w, 30, 4)} fill={C16.woodDk} />
     <path d={rrectD(-w / 2 + 20, -212, w - 40, 212, 4)} fill={C16.wood} />
@@ -125,7 +125,7 @@ export const Desk: React.FC<{w?: number; jump?: number; tilt?: number}> = ({w = 
       <path d={rrectD(-10, -44, 20, 12, 3)} fill="#1E2A44" />
       <path d="M 6 -44 L 30 -96" stroke="#F4EEDC" strokeWidth={5} strokeLinecap="round" />
     </g>
-    <g transform={`translate(${-w * 0.28} -240)`}><PaperStack n={4} w={150} /></g>
+    <g transform={`translate(${w * stackX} ${-240 - jump * 0.3})`}><PaperStack n={4} w={150} /></g>
   </g>
 );
 // the office back wall: plaster, the dusty window (sun comes through), shelves of type cases, a clock
@@ -428,24 +428,28 @@ export const CafeFront: React.FC<{c?: number; lit?: number; door?: number; awn?:
   );
 };
 // the glass of the café window (drawn OVER the interior): a reflection streak; dark = night tint
-export const CafeGlass: React.FC<{k?: number; warm?: number}> = ({k = 1, warm = 0}) => {
+export const CafeGlass: React.FC<{k?: number; warm?: number; day?: number}> = ({k = 1, warm = 0, day = 0}) => {
   const wn = CAFE.win;
   return (
     <g>
       <path d={rrectD(wn.x0, wn.y0, wn.x1 - wn.x0, wn.y1 - wn.y0, 0)} fill={warm > 0.5 ? '#FFD890' : '#CFE0EA'} opacity={0.08 * k} />
-      <path d={`M ${wn.x0 + 40} ${wn.y0} L ${wn.x0 + 150} ${wn.y0} L ${wn.x0 + 40} ${wn.y0 + 200} Z`} fill="#FFFFFF" opacity={0.14 * k} />
-      <path d={`M ${wn.x1 - 160} ${wn.y1} L ${wn.x1 - 60} ${wn.y1} L ${wn.x1} ${wn.y1 - 120} L ${wn.x1} ${wn.y1 - 40} Z`} fill="#FFFFFF" opacity={0.1 * k} />
+      {day > 0 ? <path d={rrectD(wn.x0, wn.y0, wn.x1 - wn.x0, (wn.y1 - wn.y0) * 0.42, 0)} fill="#BFE0F4" opacity={0.32 * day} /> : null}
+      {warm > 0 ? <path d={rrectD(wn.x0, wn.y0, wn.x1 - wn.x0, wn.y1 - wn.y0, 0)} fill="#FFB24A" opacity={0.1 * warm} /> : null}
+      <path d={`M ${wn.x0 + 40} ${wn.y0} L ${wn.x0 + 150} ${wn.y0} L ${wn.x0 + 40} ${wn.y0 + 200} Z`} fill="#FFFFFF" opacity={0.14 * k + 0.2 * day} />
+      <path d={`M ${wn.x1 - 160} ${wn.y1} L ${wn.x1 - 60} ${wn.y1} L ${wn.x1} ${wn.y1 - 120} L ${wn.x1} ${wn.y1 - 40} Z`} fill="#FFFFFF" opacity={0.1 * k + 0.15 * day} />
     </g>
   );
 };
 // the café inside (seen through the window): back wall, shelf, lamps, the counter on the left with the till
 export const CafeBack: React.FC<{lit?: number; full?: number}> = ({lit = 1, full = 0}) => (
   <g>
-    <path d={rrectD(-1200, -1100, 2400, 1100, 0)} fill={lit > 0.5 ? '#E8C890' : '#8A7A6A'} />
+    <path d={rrectD(-1200, -1300, 2400, 1300, 0)} fill={lit > 0.5 ? '#E8C890' : '#8A7A6A'} />
     <path d={rrectD(-1200, -360, 2400, 360, 0)} fill={C16.wood} />
-    {[-500, 0, 500].map((x) => <path key={x} d={rrectD(x - 160, -820, 320, 30, 4)} fill={C16.woodDk} />)}
-    {[-560, -480, -400, -60, 20, 100, 440, 520].map((x, i) => <path key={x} d={rrectD(x - 18, -880, 36, 60, 6)} fill={['#7E4A3A', '#E8DCC0', '#3E6E5E'][i % 3]} />)}
-    {[-300, 300].map((x) => <g key={x} transform={`translate(${x} -1000)`}><path d={`M 0 -100 L 0 0`} stroke={C16.ink} strokeWidth={4} /><path d="M -40 0 L 40 0 L 24 40 L -24 40 Z" fill={C16.brass} /><path d={ellipseD(0, 50, 60 * lit, 20 * lit)} fill="#FFE6A8" opacity={0.6} /></g>)}
+    {/* shelves on brackets, low on the back wall, with jars on them */}
+    {[-520, 520].map((x) => <g key={x}><path d={rrectD(x - 150, -560, 300, 22, 4)} fill={C16.woodDk} /><path d={`M ${x - 120} -538 l 0 40 l 30 -40 Z M ${x + 120} -538 l 0 40 l -30 -40 Z`} fill={C16.woodDk} /></g>)}
+    {[-600, -540, -470, 450, 520, 590].map((x, i) => <path key={x} d={rrectD(x - 18, -620, 36, 60, 6)} fill={['#7E4A3A', '#E8DCC0', '#3E6E5E'][i % 3]} />)}
+    {/* pendant lamps: a cord from the ceiling, a brass shade, a lit bulb and its glow */}
+    {[-260, 240].map((x) => <g key={x} transform={`translate(${x} -760)`}><path d="M 0 -560 L 0 -40" stroke={C16.ink} strokeWidth={4} /><path d={ellipseD(0, 70, 120 * lit, 60 * lit)} fill="#FFE6A8" opacity={0.35 * lit} /><path d="M -50 0 Q -46 -40 0 -44 Q 46 -40 50 0 Z" fill={C16.brass} /><path d={rrectD(-8, -52, 16, 12, 3)} fill={C16.ironDk} /><path d={ellipseD(0, 4, 16, 12)} fill={lit > 0.5 ? '#FFF2C8' : '#B8B0A0'} /></g>)}
   </g>
 );
 // the counter + till (the till drawer opens a little each time coins go in). origin = ground centre of the counter
@@ -470,7 +474,7 @@ export const CafeTable: React.FC<{up?: number; bowl?: boolean; candle?: number; 
     <path d={rrectD(-70, -12, 140, 12, 4)} fill={C16.woodDk} />
     <path d={ellipseD(0, -206, 130, 20)} fill="#F4EEDC" />
     <path d={`M -130 -206 L -126 -150 Q 0 -140 126 -150 L 130 -206 Z`} fill="#F4EEDC" />
-    {up > 0 ? <g transform="translate(0 -226)"><Chair up /></g> : null}
+    {up > 0 ? <g transform="translate(96 -322) rotate(180)"><Chair /></g> : null}
     {bowl ? <g transform="translate(-30 -222)"><path d="M -34 0 Q 0 30 34 0 Z" fill="#E8DCC0" /><path d={ellipseD(0, 0, 34, 7)} fill="#C98E5A" />{steam > 0 ? [0, 1, 2].map((i) => <path key={i} d={`M ${-12 + i * 12} -8 q 8 -20 0 -40`} stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.4 * steam} transform={`translate(${3 * sin(t * 3 + i)} 0)`} />) : null}</g> : null}
     {candle > 0 ? <g transform="translate(50 -222)"><path d={rrectD(-8, -50, 16, 50, 3)} fill={C16.candle} /><path d={`M 0 -50 q ${-6 + 3 * sin(t * 11)} -14 0 -30 q 6 16 0 30 Z`} fill="#FFC24A" /></g> : null}
   </g>
@@ -482,6 +486,14 @@ export const Chair: React.FC<{up?: boolean}> = ({up = false}) => (
     <path d="M -36 -96 L -40 0 M 36 -96 L 40 0" stroke={C16.woodDk} strokeWidth={8} />
     <path d="M -36 -110 L -40 -230" stroke={C16.woodDk} strokeWidth={8} /><path d="M -40 -220 L -40 -180" stroke={C16.woodDk} strokeWidth={18} />
   </g>
+);
+export const CHAIR_GRIP: [number, number] = [-40, -200];
+export const ChairAt: React.FC<{g: [number, number]; a?: number}> = ({g, a = 0}) => (
+  <g transform={`translate(${g[0]} ${g[1]}) rotate(${a}) translate(${-CHAIR_GRIP[0]} ${-CHAIR_GRIP[1]})`}><Chair /></g>
+);
+// a spoon, grip at the origin, bowl along +y (down the hand)
+export const Spoon16: React.FC<{full?: number}> = ({full = 0}) => (
+  <g><path d="M -3 -14 L 3 -14 L 3 30 L -3 30 Z" fill={C16.silver} /><path d={ellipseD(0, 40, 9, 13)} fill={C16.silver} />{full > 0 ? <path d={ellipseD(0, 40, 6, 9)} fill="#C98E5A" opacity={full} /> : null}</g>
 );
 export const Lantern16: React.FC<{t?: number; s?: number}> = ({t = 0, s = 1}) => (
   <g transform={`scale(${s})`}><path d={rrectD(-24, -70, 48, 70, 6)} fill={C16.ironDk} /><path d={rrectD(-18, -62, 36, 54, 4)} fill="#FFD27A" opacity={0.85 + 0.1 * sin(t * 9)} /><path d="M -28 -70 L 0 -90 L 28 -70 Z" fill={C16.ironDk} /></g>
@@ -593,12 +605,14 @@ export const Fog: React.FC<{t: number; w?: number; o?: number; seed?: number}> =
   <g opacity={o}>{Array.from({length: 40}).map((_, i) => <path key={i} d={ellipseD(((-w / 2 + i * (w / 40) + t * 30 * (1 + hash(i, seed))) % w) - w / 2 + w / 2 * 0, -60 - hash(i, seed + 1) * 260, 180 + hash(i, seed + 2) * 160, 60 + hash(i, seed + 3) * 40)} fill="#F2F4F6" />)}</g>
 );
 export const _p16 = {T16};
-// the lady's parasol (origin = the handle, held in the hand; open = 0..1)
-export const Parasol: React.FC<{open?: number; a?: number}> = ({open = 1, a = 0}) => (
+// the lady's parasol, CLOSED and furled, carried like a cane (origin = the hand grip; it runs down the hand's +y, tip
+// at the bottom; hook handle above the hand). a = extra tilt.
+export const Parasol: React.FC<{open?: number; a?: number; len?: number}> = ({a = 0, len = 250}) => (
   <g transform={`rotate(${a})`}>
-    <path d="M 0 0 L 0 -230" stroke={C16.woodDk} strokeWidth={6} strokeLinecap="round" />
-    <path d="M 0 14 q 10 6 4 -14" stroke={C16.woodDk} strokeWidth={6} fill="none" strokeLinecap="round" />
-    <path d={`M ${-120 * open - 8} -200 Q 0 ${-300 - 20 * open} ${120 * open + 8} -200 ${Array.from({length: 6}).map((_, i) => `Q ${120 * open + 8 - (i + 0.5) * ((240 * open + 16) / 6)} -186 ${120 * open + 8 - (i + 1) * ((240 * open + 16) / 6)} -200`).join(' ')} Z`} fill="#F2C8D2" />
-    <path d="M 0 -262 L 0 -280" stroke={C16.woodDk} strokeWidth={6} />
+    <path d="M 0 -6 q 0 -30 -18 -30 q -14 0 -14 14" stroke={C16.woodDk} strokeWidth={8} fill="none" strokeLinecap="round" />
+    <path d={`M 0 -6 L 0 ${len}`} stroke={C16.woodDk} strokeWidth={6} strokeLinecap="round" />
+    <path d={`M -12 30 Q -16 ${len * 0.3} -3 ${len * 0.86} L 3 ${len * 0.86} Q 18 ${len * 0.35} 12 30 Z`} fill="#E8A8BA" />
+    <path d={`M -6 40 Q 4 ${len * 0.4} -1 ${len * 0.8}`} stroke="#C8889C" strokeWidth={3} fill="none" />
+    <path d={rrectD(-13, 22, 26, 10, 4)} fill="#C8889C" />
   </g>
 );

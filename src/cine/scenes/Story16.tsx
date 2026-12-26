@@ -82,6 +82,7 @@ const GRADE: Record<string, {warm: string; cool: string; angle: number; vignette
   rain: {warm: 'rgba(220,226,232,0.04)', cool: 'rgba(40,52,70,0.24)', angle: 160, vignette: 0.45},
   fog: {warm: 'rgba(255,244,220,0.08)', cool: 'rgba(80,100,130,0.10)', angle: 150, vignette: 0.3},
   evening: {warm: 'rgba(255,190,110,0.10)', cool: 'rgba(30,40,110,0.30)', angle: 135, vignette: 0.5},
+  dusk: {warm: 'rgba(255,150,90,0.16)', cool: 'rgba(80,40,110,0.22)', angle: 120, vignette: 0.45},
   cell: {warm: 'rgba(255,240,210,0.06)', cool: 'rgba(40,44,70,0.26)', angle: 160, vignette: 0.5},
   square: {warm: 'rgba(255,246,220,0.08)', cool: 'rgba(60,90,130,0.12)', angle: 150, vignette: 0.3},
   pearl: {warm: 'rgba(255,230,220,0.10)', cool: 'rgba(90,90,140,0.14)', angle: 120, vignette: 0.35},
