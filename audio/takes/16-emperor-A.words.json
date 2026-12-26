@@ -1,0 +1,1242 @@
+[
+ {
+  "word": "A",
+  "start": 0.149,
+  "end": 0.16
+ },
+ {
+  "word": "trader",
+  "start": 0.2,
+  "end": 0.48
+ },
+ {
+  "word": "named",
+  "start": 0.56,
+  "end": 0.8
+ },
+ {
+  "word": "Vik",
+  "start": 0.96,
+  "end": 1.36
+ },
+ {
+  "word": "lost",
+  "start": 1.44,
+  "end": 1.84
+ },
+ {
+  "word": "all",
+  "start": 1.92,
+  "end": 2.08
+ },
+ {
+  "word": "his",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "money.",
+  "start": 2.4,
+  "end": 2.88
+ },
+ {
+  "word": "So",
+  "start": 3.12,
+  "end": 3.28
+ },
+ {
+  "word": "he",
+  "start": 3.52,
+  "end": 3.68
+ },
+ {
+  "word": "put",
+  "start": 3.76,
+  "end": 3.84
+ },
+ {
+  "word": "on",
+  "start": 3.88,
+  "end": 3.92
+ },
+ {
+  "word": "an",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "word": "old",
+  "start": 4.16,
+  "end": 4.24
+ },
+ {
+  "word": "uniform,",
+  "start": 4.4,
+  "end": 5.0
+ },
+ {
+  "word": "walked",
+  "start": 5.2,
+  "end": 5.44
+ },
+ {
+  "word": "into",
+  "start": 5.52,
+  "end": 5.6
+ },
+ {
+  "word": "a",
+  "start": 5.68,
+  "end": 5.72
+ },
+ {
+  "word": "newspaper,",
+  "start": 5.76,
+  "end": 6.507
+ },
+ {
+  "word": "and",
+  "start": 6.533,
+  "end": 6.56
+ },
+ {
+  "word": "declared",
+  "start": 6.64,
+  "end": 7.04
+ },
+ {
+  "word": "himself",
+  "start": 7.12,
+  "end": 7.6
+ },
+ {
+  "word": "Emperor",
+  "start": 7.68,
+  "end": 8.08
+ },
+ {
+  "word": "of",
+  "start": 8.16,
+  "end": 8.24
+ },
+ {
+  "word": "the",
+  "start": 8.28,
+  "end": 8.32
+ },
+ {
+  "word": "United",
+  "start": 8.4,
+  "end": 8.88
+ },
+ {
+  "word": "States.",
+  "start": 8.96,
+  "end": 9.76
+ },
+ {
+  "word": "And",
+  "start": 9.84,
+  "end": 9.92
+ },
+ {
+  "word": "people",
+  "start": 10.0,
+  "end": 10.4
+ },
+ {
+  "word": "bowed.",
+  "start": 10.48,
+  "end": 11.44
+ },
+ {
+  "word": "You",
+  "start": 11.52,
+  "end": 11.6
+ },
+ {
+  "word": "see,",
+  "start": 11.68,
+  "end": 12.08
+ },
+ {
+  "word": "Vik",
+  "start": 12.16,
+  "end": 12.4
+ },
+ {
+  "word": "had",
+  "start": 12.56,
+  "end": 12.8
+ },
+ {
+  "word": "been",
+  "start": 12.88,
+  "end": 12.96
+ },
+ {
+  "word": "rich.",
+  "start": 13.04,
+  "end": 13.84
+ },
+ {
+  "word": "Then",
+  "start": 13.92,
+  "end": 14.32
+ },
+ {
+  "word": "he",
+  "start": 14.4,
+  "end": 14.48
+ },
+ {
+  "word": "bought",
+  "start": 14.533,
+  "end": 14.64
+ },
+ {
+  "word": "a",
+  "start": 14.72,
+  "end": 14.8
+ },
+ {
+  "word": "whole",
+  "start": 14.88,
+  "end": 15.12
+ },
+ {
+  "word": "shipload",
+  "start": 15.28,
+  "end": 15.68
+ },
+ {
+  "word": "of",
+  "start": 15.76,
+  "end": 15.84
+ },
+ {
+  "word": "rice,",
+  "start": 16.0,
+  "end": 16.4
+ },
+ {
+  "word": "sure",
+  "start": 16.48,
+  "end": 16.72
+ },
+ {
+  "word": "the",
+  "start": 16.76,
+  "end": 16.8
+ },
+ {
+  "word": "price",
+  "start": 16.88,
+  "end": 17.12
+ },
+ {
+  "word": "would",
+  "start": 17.2,
+  "end": 17.28
+ },
+ {
+  "word": "climb.",
+  "start": 17.32,
+  "end": 18.08
+ },
+ {
+  "word": "But",
+  "start": 18.16,
+  "end": 18.4
+ },
+ {
+  "word": "more",
+  "start": 18.48,
+  "end": 18.56
+ },
+ {
+  "word": "ships",
+  "start": 18.64,
+  "end": 18.88
+ },
+ {
+  "word": "sailed",
+  "start": 18.96,
+  "end": 19.2
+ },
+ {
+  "word": "in,",
+  "start": 19.28,
+  "end": 19.64
+ },
+ {
+  "word": "full",
+  "start": 19.68,
+  "end": 19.84
+ },
+ {
+  "word": "of",
+  "start": 19.92,
+  "end": 20.0
+ },
+ {
+  "word": "rice,",
+  "start": 20.28,
+  "end": 20.613
+ },
+ {
+  "word": "and",
+  "start": 20.667,
+  "end": 20.72
+ },
+ {
+  "word": "he",
+  "start": 20.8,
+  "end": 20.88
+ },
+ {
+  "word": "lost",
+  "start": 21.08,
+  "end": 21.28
+ },
+ {
+  "word": "everything.",
+  "start": 21.36,
+  "end": 22.32
+ },
+ {
+  "word": "So",
+  "start": 22.4,
+  "end": 22.48
+ },
+ {
+  "word": "the",
+  "start": 22.52,
+  "end": 22.56
+ },
+ {
+  "word": "newspaper",
+  "start": 22.64,
+  "end": 23.2
+ },
+ {
+  "word": "printed",
+  "start": 23.36,
+  "end": 23.52
+ },
+ {
+  "word": "his",
+  "start": 23.6,
+  "end": 23.68
+ },
+ {
+  "word": "letter",
+  "start": 23.76,
+  "end": 24.0
+ },
+ {
+  "word": "as",
+  "start": 24.04,
+  "end": 24.08
+ },
+ {
+  "word": "a",
+  "start": 24.24,
+  "end": 24.28
+ },
+ {
+  "word": "joke,",
+  "start": 24.32,
+  "end": 24.84
+ },
+ {
+  "word": "and",
+  "start": 24.88,
+  "end": 24.96
+ },
+ {
+  "word": "little",
+  "start": 25.04,
+  "end": 25.2
+ },
+ {
+  "word": "Nik,",
+  "start": 25.28,
+  "end": 25.6
+ },
+ {
+  "word": "the",
+  "start": 25.68,
+  "end": 25.72
+ },
+ {
+  "word": "newsboy,",
+  "start": 25.76,
+  "end": 26.48
+ },
+ {
+  "word": "shouted",
+  "start": 26.56,
+  "end": 26.88
+ },
+ {
+  "word": "it",
+  "start": 26.96,
+  "end": 27.04
+ },
+ {
+  "word": "down",
+  "start": 27.24,
+  "end": 27.44
+ },
+ {
+  "word": "every",
+  "start": 27.52,
+  "end": 27.76
+ },
+ {
+  "word": "street.",
+  "start": 27.84,
+  "end": 28.64
+ },
+ {
+  "word": "Everyone",
+  "start": 28.72,
+  "end": 29.12
+ },
+ {
+  "word": "laughed.",
+  "start": 29.2,
+  "end": 30.0
+ },
+ {
+  "word": "Except",
+  "start": 30.2,
+  "end": 30.4
+ },
+ {
+  "word": "Vik.",
+  "start": 30.56,
+  "end": 31.28
+ },
+ {
+  "word": "He",
+  "start": 31.36,
+  "end": 31.52
+ },
+ {
+  "word": "put",
+  "start": 31.56,
+  "end": 31.6
+ },
+ {
+  "word": "a",
+  "start": 31.68,
+  "end": 31.84
+ },
+ {
+  "word": "feather",
+  "start": 31.88,
+  "end": 32.08
+ },
+ {
+  "word": "in",
+  "start": 32.16,
+  "end": 32.24
+ },
+ {
+  "word": "his",
+  "start": 32.32,
+  "end": 32.4
+ },
+ {
+  "word": "hat,",
+  "start": 32.6,
+  "end": 32.853
+ },
+ {
+  "word": "and",
+  "start": 32.907,
+  "end": 32.96
+ },
+ {
+  "word": "went",
+  "start": 33.04,
+  "end": 33.12
+ },
+ {
+  "word": "to",
+  "start": 33.2,
+  "end": 33.28
+ },
+ {
+  "word": "work.",
+  "start": 33.36,
+  "end": 34.08
+ },
+ {
+  "word": "He",
+  "start": 34.16,
+  "end": 34.24
+ },
+ {
+  "word": "inspected",
+  "start": 34.36,
+  "end": 34.72
+ },
+ {
+  "word": "the",
+  "start": 34.8,
+  "end": 34.88
+ },
+ {
+  "word": "streets.",
+  "start": 34.96,
+  "end": 35.52
+ },
+ {
+  "word": "He",
+  "start": 35.56,
+  "end": 35.6
+ },
+ {
+  "word": "inspected",
+  "start": 35.68,
+  "end": 36.08
+ },
+ {
+  "word": "the",
+  "start": 36.16,
+  "end": 36.24
+ },
+ {
+  "word": "trams.",
+  "start": 36.32,
+  "end": 37.0
+ },
+ {
+  "word": "He",
+  "start": 37.04,
+  "end": 37.28
+ },
+ {
+  "word": "even",
+  "start": 37.36,
+  "end": 37.68
+ },
+ {
+  "word": "printed",
+  "start": 37.84,
+  "end": 38.0
+ },
+ {
+  "word": "his",
+  "start": 38.12,
+  "end": 38.24
+ },
+ {
+  "word": "own",
+  "start": 38.32,
+  "end": 38.56
+ },
+ {
+  "word": "money.",
+  "start": 38.72,
+  "end": 39.36
+ },
+ {
+  "word": "Nobody",
+  "start": 39.44,
+  "end": 39.76
+ },
+ {
+  "word": "would",
+  "start": 39.84,
+  "end": 39.92
+ },
+ {
+  "word": "take",
+  "start": 40.0,
+  "end": 40.16
+ },
+ {
+  "word": "it.",
+  "start": 40.24,
+  "end": 40.8
+ },
+ {
+  "word": "Until",
+  "start": 41.0,
+  "end": 41.2
+ },
+ {
+  "word": "an",
+  "start": 41.32,
+  "end": 41.44
+ },
+ {
+  "word": "old",
+  "start": 41.52,
+  "end": 41.76
+ },
+ {
+  "word": "cook",
+  "start": 41.88,
+  "end": 42.0
+ },
+ {
+  "word": "named",
+  "start": 42.08,
+  "end": 42.32
+ },
+ {
+  "word": "Gus",
+  "start": 42.4,
+  "end": 42.8
+ },
+ {
+  "word": "gave",
+  "start": 42.84,
+  "end": 42.96
+ },
+ {
+  "word": "him",
+  "start": 43.04,
+  "end": 43.2
+ },
+ {
+  "word": "dinner",
+  "start": 43.28,
+  "end": 43.52
+ },
+ {
+  "word": "for",
+  "start": 43.6,
+  "end": 43.68
+ },
+ {
+  "word": "one",
+  "start": 43.76,
+  "end": 43.92
+ },
+ {
+  "word": "note,",
+  "start": 44.0,
+  "end": 44.533
+ },
+ {
+  "word": "and",
+  "start": 44.587,
+  "end": 44.64
+ },
+ {
+  "word": "stuck",
+  "start": 44.72,
+  "end": 44.88
+ },
+ {
+  "word": "it",
+  "start": 44.92,
+  "end": 44.96
+ },
+ {
+  "word": "in",
+  "start": 45.04,
+  "end": 45.12
+ },
+ {
+  "word": "his",
+  "start": 45.2,
+  "end": 45.28
+ },
+ {
+  "word": "window.",
+  "start": 45.44,
+  "end": 46.16
+ },
+ {
+  "word": "The",
+  "start": 46.28,
+  "end": 46.4
+ },
+ {
+  "word": "Emperor",
+  "start": 46.48,
+  "end": 46.88
+ },
+ {
+  "word": "eats",
+  "start": 46.92,
+  "end": 47.12
+ },
+ {
+  "word": "here.",
+  "start": 47.2,
+  "end": 48.0
+ },
+ {
+  "word": "By",
+  "start": 48.08,
+  "end": 48.16
+ },
+ {
+  "word": "Friday,",
+  "start": 48.24,
+  "end": 48.827
+ },
+ {
+  "word": "there",
+  "start": 48.853,
+  "end": 48.88
+ },
+ {
+  "word": "was",
+  "start": 48.96,
+  "end": 49.04
+ },
+ {
+  "word": "a",
+  "start": 49.2,
+  "end": 49.24
+ },
+ {
+  "word": "queue",
+  "start": 49.28,
+  "end": 49.44
+ },
+ {
+  "word": "around",
+  "start": 49.52,
+  "end": 49.76
+ },
+ {
+  "word": "the",
+  "start": 49.8,
+  "end": 49.84
+ },
+ {
+  "word": "corner.",
+  "start": 49.92,
+  "end": 50.613
+ },
+ {
+  "word": "So",
+  "start": 50.667,
+  "end": 50.72
+ },
+ {
+  "word": "the",
+  "start": 50.8,
+  "end": 50.88
+ },
+ {
+  "word": "next",
+  "start": 50.96,
+  "end": 51.12
+ },
+ {
+  "word": "caf\u00e9",
+  "start": 51.2,
+  "end": 51.52
+ },
+ {
+  "word": "took",
+  "start": 51.6,
+  "end": 51.68
+ },
+ {
+  "word": "his",
+  "start": 51.76,
+  "end": 51.84
+ },
+ {
+  "word": "money,",
+  "start": 52.08,
+  "end": 52.373
+ },
+ {
+  "word": "and",
+  "start": 52.427,
+  "end": 52.48
+ },
+ {
+  "word": "the",
+  "start": 52.56,
+  "end": 52.64
+ },
+ {
+  "word": "next.",
+  "start": 52.72,
+  "end": 53.453
+ },
+ {
+  "word": "Then",
+  "start": 53.52,
+  "end": 53.84
+ },
+ {
+  "word": "a",
+  "start": 53.92,
+  "end": 54.0
+ },
+ {
+  "word": "new",
+  "start": 54.08,
+  "end": 54.24
+ },
+ {
+  "word": "policeman",
+  "start": 54.28,
+  "end": 54.8
+ },
+ {
+  "word": "locked",
+  "start": 54.88,
+  "end": 55.04
+ },
+ {
+  "word": "him",
+  "start": 55.12,
+  "end": 55.2
+ },
+ {
+  "word": "up,",
+  "start": 55.28,
+  "end": 55.653
+ },
+ {
+  "word": "for",
+  "start": 55.707,
+  "end": 55.76
+ },
+ {
+  "word": "being",
+  "start": 55.92,
+  "end": 56.08
+ },
+ {
+  "word": "mad.",
+  "start": 56.16,
+  "end": 56.827
+ },
+ {
+  "word": "And",
+  "start": 56.853,
+  "end": 56.88
+ },
+ {
+  "word": "the",
+  "start": 56.96,
+  "end": 57.12
+ },
+ {
+  "word": "whole",
+  "start": 57.28,
+  "end": 57.44
+ },
+ {
+  "word": "city",
+  "start": 57.52,
+  "end": 57.76
+ },
+ {
+  "word": "was",
+  "start": 57.84,
+  "end": 58.08
+ },
+ {
+  "word": "furious.",
+  "start": 58.16,
+  "end": 59.147
+ },
+ {
+  "word": "He'd",
+  "start": 59.173,
+  "end": 59.36
+ },
+ {
+  "word": "hurt",
+  "start": 59.4,
+  "end": 59.68
+ },
+ {
+  "word": "no",
+  "start": 59.76,
+  "end": 59.84
+ },
+ {
+  "word": "one.",
+  "start": 59.92,
+  "end": 60.347
+ },
+ {
+  "word": "He'd",
+  "start": 60.373,
+  "end": 60.56
+ },
+ {
+  "word": "robbed",
+  "start": 60.64,
+  "end": 60.88
+ },
+ {
+  "word": "no",
+  "start": 60.96,
+  "end": 61.12
+ },
+ {
+  "word": "one.",
+  "start": 61.2,
+  "end": 61.72
+ },
+ {
+  "word": "How",
+  "start": 61.76,
+  "end": 61.84
+ },
+ {
+  "word": "many",
+  "start": 61.92,
+  "end": 62.16
+ },
+ {
+  "word": "real",
+  "start": 62.24,
+  "end": 62.48
+ },
+ {
+  "word": "emperors",
+  "start": 62.56,
+  "end": 62.88
+ },
+ {
+  "word": "can",
+  "start": 62.96,
+  "end": 63.04
+ },
+ {
+  "word": "say",
+  "start": 63.12,
+  "end": 63.28
+ },
+ {
+  "word": "that?",
+  "start": 63.36,
+  "end": 63.933
+ },
+ {
+  "word": "So",
+  "start": 64.0,
+  "end": 64.32
+ },
+ {
+  "word": "they",
+  "start": 64.4,
+  "end": 64.48
+ },
+ {
+  "word": "let",
+  "start": 64.56,
+  "end": 64.64
+ },
+ {
+  "word": "him",
+  "start": 64.72,
+  "end": 64.8
+ },
+ {
+  "word": "go,",
+  "start": 65.08,
+  "end": 65.4
+ },
+ {
+  "word": "and",
+  "start": 65.44,
+  "end": 65.52
+ },
+ {
+  "word": "from",
+  "start": 65.6,
+  "end": 65.68
+ },
+ {
+  "word": "then",
+  "start": 65.76,
+  "end": 65.84
+ },
+ {
+  "word": "on,",
+  "start": 65.92,
+  "end": 66.36
+ },
+ {
+  "word": "the",
+  "start": 66.4,
+  "end": 66.48
+ },
+ {
+  "word": "police",
+  "start": 66.6,
+  "end": 66.88
+ },
+ {
+  "word": "saluted",
+  "start": 67.0,
+  "end": 67.28
+ },
+ {
+  "word": "him.",
+  "start": 67.56,
+  "end": 67.847
+ },
+ {
+  "word": "And",
+  "start": 67.92,
+  "end": 68.08
+ },
+ {
+  "word": "this",
+  "start": 68.16,
+  "end": 68.48
+ },
+ {
+  "word": "really",
+  "start": 68.56,
+  "end": 68.88
+ },
+ {
+  "word": "happened.",
+  "start": 68.96,
+  "end": 69.653
+ },
+ {
+  "word": "In",
+  "start": 69.707,
+  "end": 69.76
+ },
+ {
+  "word": "San",
+  "start": 69.84,
+  "end": 70.0
+ },
+ {
+  "word": "Francisco,",
+  "start": 70.12,
+  "end": 70.76
+ },
+ {
+  "word": "Joshua",
+  "start": 70.8,
+  "end": 71.2
+ },
+ {
+  "word": "Norton",
+  "start": 71.28,
+  "end": 71.6
+ },
+ {
+  "word": "was",
+  "start": 71.72,
+  "end": 71.84
+ },
+ {
+  "word": "Emperor",
+  "start": 71.92,
+  "end": 72.24
+ },
+ {
+  "word": "for",
+  "start": 72.32,
+  "end": 72.48
+ },
+ {
+  "word": "twenty",
+  "start": 72.56,
+  "end": 72.96
+ },
+ {
+  "word": "years.",
+  "start": 73.04,
+  "end": 73.8
+ },
+ {
+  "word": "He",
+  "start": 73.84,
+  "end": 74.0
+ },
+ {
+  "word": "died",
+  "start": 74.04,
+  "end": 74.32
+ },
+ {
+  "word": "with",
+  "start": 74.36,
+  "end": 74.4
+ },
+ {
+  "word": "a",
+  "start": 74.56,
+  "end": 74.64
+ },
+ {
+  "word": "few",
+  "start": 74.72,
+  "end": 74.8
+ },
+ {
+  "word": "dollars",
+  "start": 74.88,
+  "end": 75.12
+ },
+ {
+  "word": "to",
+  "start": 75.16,
+  "end": 75.2
+ },
+ {
+  "word": "his",
+  "start": 75.28,
+  "end": 75.36
+ },
+ {
+  "word": "name.",
+  "start": 75.44,
+  "end": 76.08
+ },
+ {
+  "word": "But",
+  "start": 76.16,
+  "end": 76.24
+ },
+ {
+  "word": "ten",
+  "start": 76.44,
+  "end": 76.64
+ },
+ {
+  "word": "thousand",
+  "start": 76.72,
+  "end": 77.12
+ },
+ {
+  "word": "people",
+  "start": 77.2,
+  "end": 77.44
+ },
+ {
+  "word": "came",
+  "start": 77.52,
+  "end": 77.68
+ },
+ {
+  "word": "to",
+  "start": 77.76,
+  "end": 77.84
+ },
+ {
+  "word": "say",
+  "start": 77.92,
+  "end": 78.0
+ },
+ {
+  "word": "goodbye.",
+  "start": 78.08,
+  "end": 78.811
+ },
+ {
+  "word": "Not",
+  "start": 78.88,
+  "end": 79.12
+ },
+ {
+  "word": "bad,",
+  "start": 79.4,
+  "end": 79.72
+ },
+ {
+  "word": "for",
+  "start": 79.76,
+  "end": 79.84
+ },
+ {
+  "word": "a",
+  "start": 79.92,
+  "end": 79.96
+ },
+ {
+  "word": "man",
+  "start": 80.0,
+  "end": 80.16
+ },
+ {
+  "word": "who",
+  "start": 80.24,
+  "end": 80.32
+ },
+ {
+  "word": "lost",
+  "start": 80.4,
+  "end": 80.64
+ },
+ {
+  "word": "all",
+  "start": 80.68,
+  "end": 80.72
+ },
+ {
+  "word": "his",
+  "start": 80.8,
+  "end": 80.96
+ },
+ {
+  "word": "money,",
+  "start": 81.04,
+  "end": 81.493
+ },
+ {
+  "word": "put",
+  "start": 81.547,
+  "end": 81.6
+ },
+ {
+  "word": "on",
+  "start": 81.64,
+  "end": 81.68
+ },
+ {
+  "word": "an",
+  "start": 81.76,
+  "end": 81.84
+ },
+ {
+  "word": "old",
+  "start": 81.92,
+  "end": 82.08
+ },
+ {
+  "word": "uniform,",
+  "start": 82.16,
+  "end": 82.747
+ },
+ {
+  "word": "and",
+  "start": 82.773,
+  "end": 82.8
+ },
+ {
+  "word": "declared",
+  "start": 82.88,
+  "end": 83.2
+ },
+ {
+  "word": "himself",
+  "start": 83.28,
+  "end": 83.76
+ },
+ {
+  "word": "Emperor.",
+  "start": 83.84,
+  "end": 84.4
+ }
+]
