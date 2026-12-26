@@ -25,16 +25,17 @@ const SKIP: [number, number, string][] = [
   [SC.s2 - 0.32, SC.s2 + 0.3, 'white crystals hand-over'],
   [SC.sea - 0.5, SC.sea + 0.1, 'shop window hand-over'],
   [SC.hall - 0.25, SC.hall + 0.1, 'push into the far window'],
-  [SC.s3 - 0.35, SC.s3 + 0.1, 'door → street dissolve'],
-  [SC.s4 - 0.45, SC.s4 + 0.1, 'ripple circle hand-over'],
-  [SC.s5 - 0.5, SC.s5 + 0.1, 'Vik jumps up and runs past the lens; night → morning dissolve'],
+  [SC.s3 - 0.5, SC.s3 + 0.1, 'through the doorway: window wipe into the street'],
+  [SC.s4 - 0.3, SC.s4 + 0.1, 'pushed into the puddle: its ripple is the harbour'],
+  [SC.s5 - 0.6, SC.s5 + 0.1, 'Vik runs at the lens as the night lifts (no dissolve)'],
   [T('gus', 1) - 0.3, T('gus', 1) + 0.3, 'scene 5: camera travel from the yard to the dock'],
   [SC.s8 - 0.6, SC.s8 + 0.1, 'workshop → town dissolve'],
 ];
 // declared wides (crowd beats, the hall of hats, the queue, the factory, the town pull-back)
 // scene 4's wide (41.2 s to the run, 47.1 s) holds both prices in frame (15¢ barrel + 49¢ slate) and Vik's catch: the explanation itself
 // scene 6 is the market square: the queue and both slates
-const WIDE = (t: number) => (t > T('pointed') && t < SC.s5 - 0.5) || (t > SC.s6 && t < SC.s7) || (t > 7.4 && t < SC.s2) || (t > SC.sea && t < SC.door) || (t > SC.s3 && t < SC.s4) || (t > SC.s5 + 2.4 && t < SC.s6 + 2.2) || (t > SC.s7 && t < END - 0.75);
+// since the #15 restage: scene 4 is wide all through (both barrels, both prices, both piles in every shot); scene 5's stall and dock are crowd/ship wides
+const WIDE = (t: number) => (t > SC.s4 + 0.1 && t < SC.s5 - 0.5) || (t > SC.s5 && t < SC.s6) || (t > SC.s6 && t < SC.s7) || (t > 7.4 && t < SC.s2) || (t > SC.sea && t < SC.door) || (t > SC.s3 && t < SC.s4) || (t > SC.s5 + 2.4 && t < SC.s6 + 2.2) || (t > SC.s7 && t < END - 0.75);
 const step = Number(process.argv[2] ?? 1);
 const lastX: Record<string, [number, number]> = {};
 const hits: Record<string, number[]> = {};

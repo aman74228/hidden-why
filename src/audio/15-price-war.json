@@ -1,0 +1,301 @@
+{
+ "music": {
+  "file": "public/sfx/war15/music.mp3",
+  "lufs": -32,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=3000:width_type=q:width=0.7:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "duckHold": 0.5,
+  "integrated": -32.0,
+  "floor": -40
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "s1 coins bounce on the cart",
+   "file": "public/sfx/war15/coins-wood_1.wav",
+   "at": 1.5,
+   "lufs": -25
+  },
+  {
+   "name": "s1 last coin",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at": 2.12,
+   "lufs": -27,
+   "dur": 0.5
+  },
+  {
+   "name": "s1 jar 1",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at": 2.98,
+   "lufs": -24
+  },
+  {
+   "name": "s1 jar 2",
+   "file": "public/sfx/war15/jar_2.wav",
+   "at": 3.36,
+   "lufs": -24
+  },
+  {
+   "name": "s1 jar 3",
+   "file": "public/sfx/war15/jar_3.wav",
+   "at": 3.78,
+   "lufs": -24
+  },
+  {
+   "name": "s1 jar 4",
+   "file": "public/sfx/war15/jar_4.wav",
+   "at": 4.22,
+   "lufs": -24
+  },
+  {
+   "name": "s1 jar 5",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at": 6.92,
+   "lufs": -24
+  },
+  {
+   "name": "s1 murmur (gone mad)",
+   "file": "public/sfx/war15/murmur.wav",
+   "at": 7.0,
+   "lufs": -30,
+   "bed": true,
+   "dur": 2.0,
+   "fadeOut": 0.4
+  },
+  {
+   "name": "s2 shop bell",
+   "file": "public/sfx/war15/doorbell.wav",
+   "at": 9.2,
+   "lufs": -27
+  },
+  {
+   "name": "s2 cup rattle (jar clink)",
+   "file": "public/sfx/war15/jar_3.wav",
+   "at": 11.95,
+   "lufs": -28
+  },
+  {
+   "name": "hall flip board 49",
+   "file": "public/sfx/war15/flip.wav",
+   "at": 18.47,
+   "lufs": -23
+  },
+  {
+   "name": "hall jar rolls",
+   "file": "public/sfx/war15/jar_2.wav",
+   "at": 20.2,
+   "lufs": -26
+  },
+  {
+   "name": "hall cane x3",
+   "file": "public/sfx/war15/cane3.wav",
+   "at": 23.3,
+   "lufs": -23
+  },
+  {
+   "name": "door bell (shown out)",
+   "file": "public/sfx/war15/doorbell.wav",
+   "at": 26.55,
+   "lufs": -25
+  },
+  {
+   "name": "s3 drizzle bed",
+   "file": "public/sfx/war15/drizzle.wav",
+   "at": 27.4,
+   "lufs": -32,
+   "bed": true,
+   "dur": 6.8,
+   "fadeIn": 0.3,
+   "fadeOut": 0.5
+  },
+  {
+   "name": "s3 cart wheels",
+   "file": "public/sfx/war15/cart.wav",
+   "at": 28.3,
+   "lufs": -27
+  },
+  {
+   "name": "s3 crate thump 1",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at": 29.0,
+   "lufs": -24
+  },
+  {
+   "name": "s3 crate thump 2",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at": 29.4,
+   "lufs": -25
+  },
+  {
+   "name": "s3 board flip 15",
+   "file": "public/sfx/war15/flip.wav",
+   "at": 30.2,
+   "lufs": -24
+  },
+  {
+   "name": "s4 night water bed",
+   "file": "public/sfx/war15/nightwater.wav",
+   "at": 34.2,
+   "lufs": -32,
+   "bed": true,
+   "dur": 13.4,
+   "fadeIn": 0.3,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s4 rope creak",
+   "file": "public/sfx/war15/rope.wav",
+   "at": 35.2,
+   "lufs": -30
+  },
+  {
+   "name": "s4 jar on barrel A",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at": 37.13,
+   "lufs": -24
+  },
+  {
+   "name": "s4 chalk tap on 15",
+   "file": "public/sfx/war15/chalk.wav",
+   "at": 39.8,
+   "lufs": -25
+  },
+  {
+   "name": "s4 small pile",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at": 40.2,
+   "lufs": -26,
+   "dur": 0.8
+  },
+  {
+   "name": "s4 tall pile",
+   "file": "public/sfx/war15/coins-wood_1.wav",
+   "at": 42.4,
+   "lufs": -25
+  },
+  {
+   "name": "s4 jar on barrel B",
+   "file": "public/sfx/war15/jar_4.wav",
+   "at": 44.1,
+   "lufs": -24
+  },
+  {
+   "name": "s4 coins into the water",
+   "file": "public/sfx/war15/coins-water.wav",
+   "at": 45.55,
+   "lufs": -25
+  },
+  {
+   "name": "s5 purse caught",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at": 48.2,
+   "lufs": -27,
+   "dur": 0.5
+  },
+  {
+   "name": "s5 stack 1 on cart",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at": 48.83,
+   "lufs": -24
+  },
+  {
+   "name": "s5 stack 2 on cart",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at": 49.93,
+   "lufs": -24
+  },
+  {
+   "name": "s5 tub splash",
+   "file": "public/sfx/war15/tub.wav",
+   "at": 50.9,
+   "lufs": -24
+  },
+  {
+   "name": "s5 label slap",
+   "file": "public/sfx/war15/slap.wav",
+   "at": 52.4,
+   "lufs": -26,
+   "dur": 0.5
+  },
+  {
+   "name": "s5 gull",
+   "file": "public/sfx/war15/gull.wav",
+   "at": 53.4,
+   "lufs": -30
+  },
+  {
+   "name": "s5 ship whistle",
+   "file": "public/sfx/war15/whistle.wav",
+   "at": 54.1,
+   "lufs": -27
+  },
+  {
+   "name": "s6 crowd murmur",
+   "file": "public/sfx/war15/murmur.wav",
+   "at": 55.3,
+   "lufs": -31,
+   "bed": true,
+   "dur": 4.5,
+   "fadeIn": 0.2,
+   "fadeOut": 0.4
+  },
+  {
+   "name": "s6 slate turn",
+   "file": "public/sfx/war15/flip.wav",
+   "at": 59.12,
+   "lufs": -25
+  },
+  {
+   "name": "s6 ships whistle",
+   "file": "public/sfx/war15/whistle.wav",
+   "at": 60.6,
+   "lufs": -29
+  },
+  {
+   "name": "s6 gull",
+   "file": "public/sfx/war15/gull.wav",
+   "at": 61.4,
+   "lufs": -31
+  },
+  {
+   "name": "s6 crate onto table",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at": 62.2,
+   "lufs": -26
+  },
+  {
+   "name": "s7 valve squeak (rope creak)",
+   "file": "public/sfx/war15/rope.wav",
+   "at": 63.75,
+   "lufs": -30,
+   "dur": 1.0
+  },
+  {
+   "name": "s7 handshake pat",
+   "file": "public/sfx/war15/handshake_1.wav",
+   "at": 69.4,
+   "lufs": -27,
+   "dur": 1.4
+  },
+  {
+   "name": "s8 murmur",
+   "file": "public/sfx/war15/murmur.wav",
+   "at": 74.4,
+   "lufs": -32,
+   "bed": true,
+   "dur": 3.0,
+   "fadeOut": 0.5
+  },
+  {
+   "name": "s8 crate",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at": 74.6,
+   "lufs": -26
+  }
+ ]
+}

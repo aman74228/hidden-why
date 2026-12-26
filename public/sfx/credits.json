@@ -986,5 +986,181 @@
   "author": "RandomMind",
   "title": "Medieval: Minstrel Dance (the sam14 40 s cut, three copies joined with 1.5 s crossfades to 76 s)",
   "license": "CC0"
+ },
+ {
+  "name": "war15-coins-wood_1",
+  "file": "war15/coins-wood_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: coins bouncing on a wooden counter (coins/floor, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "war15-coins-wood_2",
+  "file": "war15/coins-wood_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: (coins/floor, take 2)",
+  "license": "original"
+ },
+ {
+  "name": "war15-jar_1",
+  "file": "war15/jar_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: glass jar set down on wood, clink (glass/set, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "war15-jar_2",
+  "file": "war15/jar_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: glass jar set down on wood, clink (glass/set, take 2)",
+  "license": "original"
+ },
+ {
+  "name": "war15-jar_3",
+  "file": "war15/jar_3.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: glass jar set down on wood, clink (glass/set, take 3)",
+  "license": "original"
+ },
+ {
+  "name": "war15-jar_4",
+  "file": "war15/jar_4.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: glass jar set down on wood, clink (glass/set, take 4)",
+  "license": "original"
+ },
+ {
+  "name": "war15-doorbell",
+  "file": "war15/doorbell.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: small shop door bell ringing (bell/shop)",
+  "license": "original"
+ },
+ {
+  "name": "war15-cane3",
+  "file": "war15/cane3.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: three knocks of a wooden cane (door/knock, 3 events)",
+  "license": "original"
+ },
+ {
+  "name": "war15-flip",
+  "file": "war15/flip.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: flip board card clack (toggle/key_down)",
+  "license": "original"
+ },
+ {
+  "name": "war15-cart",
+  "file": "war15/cart.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: recipe cart_roll: brown noise <220 Hz + tock/wood -9 st scattered 9/s",
+  "license": "original"
+ },
+ {
+  "name": "war15-crate_1",
+  "file": "war15/crate_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: wooden crate thump (thump/door, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "war15-crate_2",
+  "file": "war15/crate_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: (thump/door, take 2)",
+  "license": "original"
+ },
+ {
+  "name": "war15-drizzle",
+  "file": "war15/drizzle.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: light drizzle (rain/leaves, 8 s)",
+  "license": "original"
+ },
+ {
+  "name": "war15-nightwater",
+  "file": "war15/nightwater.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: harbour water lapping (waves/sand, 13 s)",
+  "license": "original"
+ },
+ {
+  "name": "war15-rope",
+  "file": "war15/rope.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: rope creak (door/creak)",
+  "license": "original"
+ },
+ {
+  "name": "war15-coins-water",
+  "file": "war15/coins-water.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: coins plopping into water (splash/small, 4 events)",
+  "license": "original"
+ },
+ {
+  "name": "war15-tub",
+  "file": "war15/tub.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: hands splashing in a washtub (splash/plunge)",
+  "license": "original"
+ },
+ {
+  "name": "war15-slap",
+  "file": "war15/slap.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: label slapped on (paper/ball)",
+  "license": "original"
+ },
+ {
+  "name": "war15-whistle",
+  "file": "war15/whistle.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: recipe ship_whistle: whistle/referee -17 st, stretched 2x, lowpass 1400 + pink noise >1500 Hz, hall",
+  "license": "original"
+ },
+ {
+  "name": "war15-gull",
+  "file": "war15/gull.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: cookbook recipe seagull",
+  "license": "original"
+ },
+ {
+  "name": "war15-murmur",
+  "file": "war15/murmur.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: small crowd murmur (cafe/busy, 4 s)",
+  "license": "original"
+ },
+ {
+  "name": "war15-handshake_1",
+  "file": "war15/handshake_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: hands clasping (hands/rub, take 1)",
+  "license": "original"
+ },
+ {
+  "name": "war15-handshake_2",
+  "file": "war15/handshake_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: (hands/rub, take 2)",
+  "license": "original"
+ },
+ {
+  "name": "war15-chalk",
+  "file": "war15/chalk.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: chalk tap (tap/soft)",
+  "license": "original"
+ },
+ {
+  "name": "war15-music",
+  "file": "war15/music.mp3",
+  "source": "https://opengameart.org/node/25403",
+  "author": "skrjablin (Martin Nilsson)",
+  "title": "Confusement Rag (confusement_rag5.mp3), licence checked on the page Dec 26 2026",
+  "license": "CC0"
  }
 ]

@@ -22,7 +22,7 @@ export const TE = (w: string, nth = 0) => wAt(w, nth).end;
 export const fr = (t: number) => Math.round(t * FPS) / FPS;
 
 // ---------- town layout (x world units; d depth: + = away from the camera) ----------
-export const STALL = {x: -360, d: 40}; // the giants' black cart (scene 1, 5, 8)
+export const STALL = {x: -330, d: 40}; // the giants' black cart (scene 1, 5, 8)
 export const VIK1 = {x: -120, d: 0}; // Vik at the cart
 export const SHOP = {x: -40, d: 720}; // Vik's shop front, behind the crowd (orange jars in its window)
 export const YARD = {x: -2300}; // round the corner: the washtub

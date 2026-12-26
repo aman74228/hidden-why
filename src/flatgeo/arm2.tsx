@@ -30,7 +30,7 @@ export const limb2D = (a: P, j: P, c: P, w0: number, wj: number, w1: number) => 
 // Two-bone IK with a pole vector. The joint offset is scaled by how much the pole faces it, i.e. the elbow swings
 // toward the camera instead of flipping sides. Continuous for every smooth target path. Reach may stretch 8 %.
 export const MAX_STRETCH = 1.08;
-export const solve2 = (root: P, target: P, l1: number, l2: number, pole: P, side = 1): {j: P; end: P; over: number} => {
+export const solve2 = (root: P, target: P, l1: number, l2: number, pole: P, side = 1, soft = 0.05): {j: P; end: P; over: number} => {
   const dx = target[0] - root[0], dy = target[1] - root[1];
   const D = Math.hypot(dx, dy) || 1e-3;
   const st = clamp(D / ((l1 + l2) * 0.995), 1, MAX_STRETCH);
@@ -41,7 +41,7 @@ export const solve2 = (root: P, target: P, l1: number, l2: number, pole: P, side
   const h = Math.sqrt(Math.max(0, a * a - k * k));
   const pl = Math.hypot(pole[0], pole[1]) || 1;
   const dot = (px * pole[0] + py * pole[1]) / pl;
-  const s = side * dot / Math.sqrt(dot * dot + 0.05); // `side` < 1 = the joint points toward the camera (front-view knees)
+  const s = side * dot / Math.sqrt(dot * dot + soft); // `side` < 1 = the joint points toward the camera (front-view knees)
   return {j: [root[0] + ux * k + px * h * s, root[1] + uy * k + py * h * s], end: [root[0] + ux * d, root[1] + uy * d], over: Math.max(0, D - (l1 + l2) * MAX_STRETCH)};
 };
 

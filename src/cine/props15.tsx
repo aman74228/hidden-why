@@ -108,7 +108,9 @@ export const Crate: React.FC<{label?: Label; n?: number; w?: number; lid?: boole
     <path d={rrectD(-w / 2, -96, w, 96, 6)} fill={C15.wood} />
     {[-70, -38].map((y) => <path key={y} d={rrectD(-w / 2, y, w, 6, 2)} fill={C15.woodDk} opacity={0.55} />)}
     <path d={rrectD(-w / 2, -96, 14, 96, 4)} fill={C15.woodDk} opacity={0.7} /><path d={rrectD(w / 2 - 14, -96, 14, 96, 4)} fill={C15.woodDk} opacity={0.7} />
-    <g transform="translate(0 -52)">{label === 'orange' ? <SunMark r={9} c={C15.orange} /> : label === 'black' ? <g transform="translate(0 12)"><HatMark s={11} c={C15.black} /></g> : null}</g>
+    {/* a lidded (shipping) crate carries a big painted label panel, so black and orange read even small */}
+    {lid && label !== 'bare' ? <path d={rrectD(-w / 2 + 22, -84, w - 44, 62, 6)} fill={label === 'orange' ? C15.orange : C15.black} /> : null}
+    <g transform="translate(0 -52)">{label === 'orange' ? <SunMark r={lid ? 14 : 9} c={lid ? '#FFF4E0' : C15.orange} /> : label === 'black' ? <g transform="translate(0 12)"><HatMark s={lid ? 15 : 11} c={lid ? '#EDEDF2' : C15.black} /></g> : null}</g>
     {lid ? <path d={rrectD(-w / 2 - 4, -104, w + 8, 12, 4)} fill={C15.woodLt} /> : null}
   </g>
 );
@@ -423,7 +425,9 @@ export const StoneHouse: React.FC<{w?: number; h?: number; roof?: string; seed?:
         <path d={rrectD(-w * 0.26, 86, w * 0.52, 10, 3)} fill={C15.stoneDk} />
       </g>
     ))}
-    <path d={`M ${-w / 2 - 12} ${-h + 2} L ${-w * 0.2} ${-h - w * 0.9} L ${w * 0.2} ${-h - w * 0.9} L ${w / 2 + 12} ${-h + 2} Z`} fill={roof} />
+    {/* a plain gabled roof and a chimney: a tall narrow town house, never a tower */}
+    <path d={rrectD(w * 0.18, -h - w * 0.5, w * 0.14, w * 0.4, 3)} fill={C15.stoneDk} />
+    <path d={`M ${-w / 2 - 12} ${-h + 2} L 0 ${-h - w * 0.42} L ${w / 2 + 12} ${-h + 2} Z`} fill={roof} />
     <path d={`M ${-w / 2 - 12} ${-h + 2} L ${w / 2 + 12} ${-h + 2}`} stroke={C15.roofGreenDk} strokeWidth={8} />
   </g>
 );

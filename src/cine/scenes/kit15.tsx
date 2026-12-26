@@ -75,7 +75,7 @@ export const spineToWorld = (look: Look15, pz: Pose, p: P): P => {
 };
 
 // ---------- light ----------
-export type Light15 = 'day' | 'drizzle' | 'night' | 'abroad' | 'works' | 'shop' | 'hall' | 'dawn';
+export type Light15 = 'day' | 'drizzle' | 'night' | 'abroad' | 'works' | 'shop' | 'hall' | 'dawn' | 'haze' | 'morning';
 const SUNS: Record<Light15, Sun> = {
   day: {sx: 0.82 * W, sy: 0.16 * H, dir: [-0.6, 0.8], color: '#FFD07A', intensity: 1, fill: '#3A6A86', sky: '#CDEBE6', shadow: {kx: -0.55, ky: 0.24, o: 0.36}},
   dawn: {sx: 0.84 * W, sy: 0.3 * H, dir: [-0.75, 0.66], color: '#FFC27A', intensity: 1, fill: '#3E5A86', sky: '#F4D8B8', shadow: {kx: -0.8, ky: 0.24, o: 0.36}},
@@ -84,7 +84,9 @@ const SUNS: Record<Light15, Sun> = {
   abroad: {sx: 0.15 * W, sy: 0.22 * H, dir: [0.6, 0.8], color: '#FFF0D0', intensity: 0.9, fill: '#4A7A8A', sky: '#DCEAEA', shadow: {kx: 0.55, ky: 0.22, o: 0.3}},
   works: {sx: 0.25 * W, sy: 0.25 * H, dir: [0.6, 0.8], color: '#FFC46A', intensity: 1.05, fill: '#4A3A40', sky: '#5A4030', shadow: {kx: 0.5, ky: 0.22, o: 0.36}},
   shop: {sx: 0.2 * W, sy: 0.3 * H, dir: [0.7, 0.7], color: '#FFE0A0', intensity: 0.95, fill: '#5A4A5A', sky: '#E6D3AE', shadow: {kx: 0.5, ky: 0.2, o: 0.3}},
-  hall: {sx: 0.5 * W, sy: 0.2 * H, dir: [0, 1], color: '#E8E0D0', intensity: 0.7, fill: '#22202A', sky: '#2A2830', shadow: {kx: 0.1, ky: 0.18, o: 0.4}},
+  hall: {sx: 0.5 * W, sy: 0.18 * H, dir: [0, 1], color: '#FFC27A', intensity: 0.9, fill: '#22202A', sky: '#2A2830', shadow: {kx: 0.1, ky: 0.18, o: 0.4}},
+  haze: {sx: 0.7 * W, sy: 0.18 * H, dir: [-0.4, 0.9], color: '#F4F8FA', intensity: 0.75, fill: '#6A8EA6', sky: '#DDEAF0', shadow: {kx: -0.3, ky: 0.18, o: 0.2}},
+  morning: {sx: 0.9 * W, sy: 0.36 * H, dir: [-0.9, 0.4], color: '#FFE2B0', intensity: 0.9, fill: '#3E5E8A', sky: '#CFE0EE', shadow: {kx: -1.6, ky: 0.26, o: 0.4}},
 };
 const FLOORS: Record<Light15, GroundLook> = {
   day: {near: '#B9956A', far: '#C9AE84', band: '#FFF6DA', bandO: 0.05, tuft: ['#7E9A4E', '#6E8A44'], flowers: ['#FFF1E6'], patch: ['#A9855A', '#D6BC92']},
@@ -95,6 +97,8 @@ const FLOORS: Record<Light15, GroundLook> = {
   works: {near: '#6E5038', far: '#5A4030', band: '#FFD9A0', bandO: 0.04, tuft: [], flowers: []},
   shop: {near: '#8E6A46', far: '#A07A52', band: '#FFE8C0', bandO: 0.04, tuft: [], flowers: []},
   hall: {near: '#2E2830', far: '#24202A', band: '#E8E0D0', bandO: 0.02, tuft: [], flowers: []},
+  haze: {near: '#8EB2C6', far: '#A8C6D4', band: '#FFFFFF', bandO: 0.04, tuft: [], flowers: []},
+  morning: {near: '#A88E70', far: '#B8A486', band: '#FFF0D8', bandO: 0.05, tuft: ['#6E8A54', '#5E7A48'], flowers: ['#FFF1E6'], patch: ['#98805E', '#C6B08C']},
 };
 export const SKY: Record<Light15, string[]> = {
   day: ['#4FA9B8', '#7CC4C8', '#B4E0DA', '#E4F4EC'],
@@ -105,6 +109,8 @@ export const SKY: Record<Light15, string[]> = {
   works: ['#3A2A24', '#4A3428', '#5A4030', '#6E4A34'],
   shop: ['#E6D3AE', '#E6D3AE', '#E6D3AE', '#E6D3AE'],
   hall: ['#16141C', '#1E1C24', '#24222C', '#2A2830'],
+  haze: ['#A6C6D8', '#C2D8E4', '#DCE8EE', '#EEF4F6'],
+  morning: ['#6E9CC0', '#9EC0D8', '#D6E2EA', '#F6E6D0'],
 };
 const Sky: React.FC<{light: Light15; t: number}> = ({light, t}) => {
   const {cam, id} = useStage();
@@ -118,7 +124,7 @@ const Sky: React.FC<{light: Light15; t: number}> = ({light, t}) => {
       </defs>
       <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={`url(#${id}-sky)`} />
       {light === 'night' ? Array.from({length: 60}).map((_, i) => <circle key={i} cx={hash(i, 1) * W} cy={hy - 300 - hash(i, 2) * 2000} r={1.5 + 2 * hash(i, 3)} fill="#FFF6E0" opacity={0.35 + 0.5 * hash(i, 4) * (0.7 + 0.3 * Math.sin(t * 2 + i))} />) : null}
-      {light === 'day' || light === 'abroad' || light === 'dawn' ? [[0.12, 0.5, 420], [0.62, 0.62, 340], [0.34, 0.76, 280], [0.84, 0.82, 220]].map(([x, k, w], i) => (
+      {light === 'day' || light === 'abroad' || light === 'dawn' || light === 'haze' || light === 'morning' ? [[0.12, 0.5, 420], [0.62, 0.62, 340], [0.34, 0.76, 280], [0.84, 0.82, 220]].map(([x, k, w], i) => (
         <g key={i} transform={`translate(${((x * W + t * 8 * (i + 1)) % (W + 600)) - 300} ${hy - 2400 * (1 - k)})`}>
           <path d={`M 0 0 q ${w * 0.25} -60 ${w * 0.5} -20 q ${w * 0.2} -50 ${w * 0.45} 0 q ${w * 0.1} 30 -${w * 0.05} 30 L 0 30 q -40 -10 0 -30 Z`} fill="#FFFFFF" opacity={light === 'abroad' ? 0.6 : 0.75} />
         </g>
@@ -130,7 +136,7 @@ const Sky: React.FC<{light: Light15; t: number}> = ({light, t}) => {
 // far hills / coast, tinted for the light
 const HILL: Record<Light15, [string, string, string]> = {
   day: ['#8FBCB4', '#6E9E86', '#5E8A5E'], dawn: ['#A8B8B0', '#7E9A86', '#6A8660'], drizzle: ['#9AA2A6', '#848E8E', '#6E7A72'],
-  night: ['#2A3460', '#222C52', '#1C2446'], abroad: ['#A8C4C4', '#8EB0AE', '#7A9A92'], works: ['#5A4030', '#4A3428', '#3E2C24'], shop: ['#000', '#000', '#000'], hall: ['#000', '#000', '#000'],
+  night: ['#2A3460', '#222C52', '#1C2446'], haze: ['#B8CCD8', '#A6BECC', '#94B0C0'], morning: ['#9CB0C0', '#7E9A9A', '#6A8670'], abroad: ['#A8C4C4', '#8EB0AE', '#7A9A92'], works: ['#5A4030', '#4A3428', '#3E2C24'], shop: ['#000', '#000', '#000'], hall: ['#000', '#000', '#000'],
 };
 const Hills: React.FC<{light: Light15}> = ({light}) => {
   const [a, b, c] = HILL[light];
@@ -143,7 +149,7 @@ const Hills: React.FC<{light: Light15}> = ({light}) => {
   );
 };
 const SeaBand: React.FC<{t: number; light: Light15; x0: number; x1: number; deep?: boolean}> = ({t, light, x0, x1, deep = false}) => {
-  const c = light === 'night' ? ['#1E3058', '#3E5A8A'] : light === 'drizzle' ? ['#5E7A8A', '#9AB0BC'] : ['#3E8AA8', '#9CD0DC'];
+  const c = light === 'night' ? ['#1E3058', '#3E5A8A'] : light === 'drizzle' ? ['#5E7A8A', '#9AB0BC'] : light === 'haze' ? ['#7EAAC2', '#CDE2EC'] : ['#3E8AA8', '#9CD0DC'];
   return (
     <g>
       <path d={rrectD(x0, -90, x1 - x0, deep ? 4000 : 110, 0)} fill={c[0]} />
@@ -201,7 +207,7 @@ export const SeaSet: React.FC<{t: number}> = ({t}) => (
   <>
     <Plane d={4200} name="coast">{[-200, 120, 420, 760, 1060].map((x, i) => <g key={i} transform={`translate(${3000 + x} 0)`}><Lit rimPx={2} core={10}><StoneHouse w={220} h={560 + (i % 3) * 120} seed={i} /></Lit></g>)}</Plane>
     {/* open water to the lens: bands from far to near, each filling down over the floor, waves drifting */}
-    {[3000, 2200, 1600, 1200, 900, 650, 450, 300, 180, 80, -40, -160].map((d, i) => <Plane key={d} d={d} name={`sea-${i}`}><SeaBand t={t + i * 1.7} light="day" x0={-6000} x1={9000} deep /></Plane>)}
+    {[3000, 2200, 1600, 1200, 900, 650, 450, 300, 180, 80, -40, -160].map((d, i) => <Plane key={d} d={d} name={`sea-${i}`}><SeaBand t={t + i * 1.7} light="haze" x0={-6000} x1={9000} deep /></Plane>)}
   </>
 );
 export const ShopSet: React.FC<{jars?: number}> = ({jars = 18}) => (
@@ -237,7 +243,7 @@ export const Layers15: React.FC<{world: 'town' | 'shop' | 'hall' | 'abroad' | 's
             <Stage cam={cam} sun={SUNS[light]} t={t} id={id}>
               <LightDefs />
               <Sky light={light} t={t} />
-              {!indoor ? <><Hills light={light} />{light === 'day' || light === 'dawn' || light === 'abroad' ? <SunDisk r={70} /> : null}</> : null}
+              {!indoor ? <><Hills light={light} />{light === 'day' || light === 'dawn' || light === 'abroad' || light === 'morning' ? <SunDisk r={70} /> : null}</> : null}
               <Ground dFar={indoor ? 520 : 9000} />
               {set}
               {!indoor && world !== 'sea' && FLOORS[light].tuft.length ? <Tufts dMin={-300} dMax={1800} count={60} seed={15} size={0.7} /> : null}

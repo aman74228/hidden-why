@@ -1,0 +1,35 @@
+cut f430
+cut f599
+cut f673
+cut f674
+cut f1008
+cut f1009
+cut f1264
+cut f1265
+cut f1266
+cut f1286
+cut f1287
+cut f1365
+cut f1402
+cut f1505
+cut f1552
+cut f1594
+cut f1792
+cut f1814
+cut f1865
+cut f2063
+cut f2143
+| scene | max elbow jump / frame (≤25 %) | planted-foot drift (≤2 px) | hand reach / arm (≤1.08) | max wrist bend |
+|---|---|---|---|---|
+| s1 | 24.0 % (hatman R f106) | 0.50 px (hatman R f92) | 1.02 (nik L f236) | 0° |
+| s2 | 23.3 % (t2 R f368) | 0.00 px (-) | 1.00 (t2 L f392) | 44° |
+| sea | 0.0 % () | 0.00 px (-) | 0.00 (-) | 0° |
+| hall | 0.0 % () | 0.00 px (-) | 0.00 (-) | 0° |
+| door | 14.0 % (hat L f728) | 0.42 px (vik L f723) | 1.00 (hat L f732) | 0° |
+| s3 | 9.6 % (vik R f1006) | 0.50 px (t5 L f954) | 0.77 (vik R f849) | 0° |
+| s4 | 24.4 % (vik L f1420) | 0.44 px (vik R f1296) | 1.00 (gus L f1098) | 0° |
+| s5 | 24.6 % (vik R f1483) | 0.30 px (vik R f1445) | 1.00 (vik R f1488) | 0° |
+| s6 | 15.2 % (vik R f1783) | 0.50 px (q0 R f1746) | 1.00 (vik R f1741) | 0° |
+| s7 | 23.9 % (dow L f1993) | 0.00 px (-) | 1.00 (dow R f1986) | 0° |
+| s8 | 19.9 % (nik L f2308) | 0.45 px (vik R f2372) | 1.00 (nik L f2371) | 0° |
+fin

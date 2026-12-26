@@ -109,6 +109,7 @@ All of it is in `src/cine/physics.tsx`; working examples are scenes 1, 5, 6 and 
 **Side views**
 - Past about 40 degrees Gus uses the drawn profile (`GusSideCtx`, `GusSide.tsx`, `KnightHelmetSide`, `KnightVestSide`). Never turn the front face further than that.
 - Never hold a pose between turn 0.6 and 0.75. Pass through it during a move.
+- **Gus's turn limits (since #15):** hold Gus only at turn 0–0.3 or at 0.8 and more. Between 0.35 and 0.75 his far eye slides under his hair, so he only passes through that range during a move (a few frames).
 - New costume or hat for Gus = also draw its side version, then check `GusTurn14` (the turnaround sheet).
 - A forearm that works in front of a table or pot is drawn in front of it, elbow to fist. A hand alone looks cut off.
 
@@ -144,6 +145,8 @@ Use `duo(x0, x1)` and `FRAME` from `src/cine/scenes/plan14.ts` (move them to `sr
 - Fill the sky behind a wide shot with mid-distance set pieces (`Dressing`), not with a closer camera.
 - Zoomed-in shots: at most 3 per Short, never two in a row.
 
+- **Never stand in front of the thing being explained (since #15).** A price, a pile, the jar, a sign: the person explaining stands beside or between them, with a clear gap, and steps to them rather than reaching across their own body. Nothing held may cover a face.
+
 # PART 3C: COSTUMES AND HELD PROPS
 - A sleeve must visibly start at the shoulder. Anything worn on the arm is attached to the upper-arm bone and turns fully with it.
 - A costume keeps chest, waist and skirt as three shapes. Set `torsoC` so the old jacket never shows.
@@ -163,3 +166,6 @@ Use `duo(x0, x1)` and `FRAME` from `src/cine/scenes/plan14.ts` (move them to `sr
 - Every hold still has life (blink, breath, settle, reaction).
 - Camera table: scene, stops, reason. A move with no reason is removed.
 - Muted watch-through: the story is clear without sound.
+- **Silent-picture test, per sentence (since #15).** Framing and rig PASS are not enough. For every sentence of the script, look at a full-size still taken during it and answer: "With the sound off, does this picture show what the sentence says?" Write one line per sentence (what the picture shows) in the QA table and fix every mismatch before sending.
+- **No hold over 0.6 s in the first 6 s (since #15).** Something visibly changes (an action, a prop, an expression, the camera) at least every 0.6 s. Two people standing and smiling is a hold.
+- Faces act: the expression changes on every beat, never one fixed smile through a scene.

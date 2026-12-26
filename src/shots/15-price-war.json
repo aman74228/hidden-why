@@ -1,0 +1,22 @@
+{
+ "slug": "15-price-war",
+ "title": "Price war",
+ "audio": "audio/15-price-war.mp3",
+ "kind": "flatgeo",
+ "note": "one continuous composition (Story15); the mix only needs the length",
+ "payoffHold": 0,
+ "musicDip": [
+  {
+   "from": 34.3,
+   "to": 47.5,
+   "db": 2
+  }
+ ],
+ "shots": [
+  {
+   "id": "ALL",
+   "duration": 79.93333333333334,
+   "sfx": []
+  }
+ ]
+}

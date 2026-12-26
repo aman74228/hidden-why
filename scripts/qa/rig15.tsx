@@ -5,7 +5,7 @@
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {SPEC, armGeom2, Pose} from '../../src/flatgeo/Rig';
-import {scaleAt} from '../../src/cine/camera';
+import {scaleAt, project} from '../../src/cine/camera';
 import {SC, END, ORDER as ORD15} from '../../src/cine/scenes/plan15';
 import {StoryFrame15, HANDS} from '../../src/cine/scenes/Story15';
 import {REC15} from '../../src/cine/scenes/kit15';
@@ -34,6 +34,7 @@ for (const id of shots) {
   const i = ORDER.indexOf(id as (typeof ORDER)[number]);
   const t0 = SC[id as keyof typeof SC], t1 = i + 1 < ORDER.length ? SC[ORDER[i + 1]] : END;
   const f0 = Math.round(t0 * 30), f1 = Math.round(t1 * 30);
+  let lastCam: {x: number; y: number; s: number} | null = null, cuts = 0;
   let prev: Record<string, {el: P[]; ft: (P | null)[]; gt: (P | null)[]}> = {};
   const worst = {elbow: 0, elbowAt: '', foot: 0, footAt: '', reach: 0, reachAt: '', wrist: 0, wristAt: ''};
   for (let f = f0; f < f1; f++) {
@@ -43,6 +44,9 @@ for (const id of shots) {
     { const h = HANDS[id as keyof typeof HANDS]; if (h && f / 30 >= SC[h.into] - h.dur) { prev = {}; continue; } } // hand-over: both scenes on screen
     if (REC15.scene !== id) { prev = {}; continue; } // a frame of the next scene (rounding at the boundary)
     const cam = REC15.cam!;
+    // a hard cut (camera jumps in one frame): the new shot may start on a new pose, so the per-frame checks restart
+    { const k0 = project(cam, 0, -300, 0), c = lastCam; lastCam = {x: k0.x, y: k0.y, s: k0.s};
+      if (c && (Math.hypot(k0.x - c.x, k0.y - c.y) > 260 || Math.abs(k0.s / c.s - 1) > 0.25)) { prev = {}; cuts++; if (process.env.LIST) console.log(`cut f${f}`); } }
     const castAll = REC15.cast as {name: string; look: string; x: number; d: number; pose: Pose}[];
     const cur: typeof prev = {};
     for (const c of castAll) {

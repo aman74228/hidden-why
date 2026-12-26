@@ -1,0 +1,490 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.4
+ },
+ "music_dips": [
+  {
+   "from_s": 34.3,
+   "to_s": 47.5,
+   "applied_db": 2,
+   "lufs_before": -34.8,
+   "lufs_after": -36.8,
+   "floor_exempt": false
+  }
+ ],
+ "music": {
+  "file": "public/sfx/war15/music.mp3",
+  "lufs": -32.0,
+  "under_speech_lufs": -32.0,
+  "between_lines_lufs": -32.0,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -17.4,
+  "eq": "highpass=f=100,equalizer=f=3000:width_type=q:width=0.7:g=-4",
+  "duck_db": 2
+ },
+ "cues": [
+  {
+   "name": "s1 coins bounce on the cart",
+   "file": "public/sfx/war15/coins-wood_1.wav",
+   "at_s": 1.5,
+   "len_s": 1.95,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "s1 last coin",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at_s": 2.133,
+   "len_s": 0.5,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s1 jar 1",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at_s": 2.967,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.6
+  },
+  {
+   "name": "s1 jar 2",
+   "file": "public/sfx/war15/jar_2.wav",
+   "at_s": 3.367,
+   "len_s": 0.36,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.8
+  },
+  {
+   "name": "s1 jar 3",
+   "file": "public/sfx/war15/jar_3.wav",
+   "at_s": 3.767,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.5
+  },
+  {
+   "name": "s1 jar 4",
+   "file": "public/sfx/war15/jar_4.wav",
+   "at_s": 4.233,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.5
+  },
+  {
+   "name": "s1 jar 5",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at_s": 6.933,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.6
+  },
+  {
+   "name": "s1 murmur (gone mad)",
+   "file": "public/sfx/war15/murmur.wav",
+   "at_s": 7.0,
+   "len_s": 2.0,
+   "target_lufs": -30,
+   "kind": "bed (integrated)",
+   "measured_lufs": -30.3
+  },
+  {
+   "name": "s2 shop bell",
+   "file": "public/sfx/war15/doorbell.wav",
+   "at_s": 9.2,
+   "len_s": 2.69,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s2 cup rattle (jar clink)",
+   "file": "public/sfx/war15/jar_3.wav",
+   "at_s": 11.933,
+   "len_s": 0.34,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.5
+  },
+  {
+   "name": "hall flip board 49",
+   "file": "public/sfx/war15/flip.wav",
+   "at_s": 18.467,
+   "len_s": 0.24,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.4
+  },
+  {
+   "name": "hall jar rolls",
+   "file": "public/sfx/war15/jar_2.wav",
+   "at_s": 20.2,
+   "len_s": 0.36,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.8
+  },
+  {
+   "name": "hall cane x3",
+   "file": "public/sfx/war15/cane3.wav",
+   "at_s": 23.3,
+   "len_s": 0.86,
+   "target_lufs": -23,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.2
+  },
+  {
+   "name": "door bell (shown out)",
+   "file": "public/sfx/war15/doorbell.wav",
+   "at_s": 26.533,
+   "len_s": 2.69,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.1
+  },
+  {
+   "name": "s3 drizzle bed",
+   "file": "public/sfx/war15/drizzle.wav",
+   "at_s": 27.4,
+   "len_s": 6.8,
+   "target_lufs": -32,
+   "kind": "bed (integrated)",
+   "measured_lufs": -32.1
+  },
+  {
+   "name": "s3 cart wheels",
+   "file": "public/sfx/war15/cart.wav",
+   "at_s": 28.3,
+   "len_s": 2.38,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "s3 crate thump 1",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at_s": 29.0,
+   "len_s": 0.2,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s3 crate thump 2",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at_s": 29.4,
+   "len_s": 0.2,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.3
+  },
+  {
+   "name": "s3 board flip 15",
+   "file": "public/sfx/war15/flip.wav",
+   "at_s": 30.2,
+   "len_s": 0.24,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.6
+  },
+  {
+   "name": "s4 night water bed",
+   "file": "public/sfx/war15/nightwater.wav",
+   "at_s": 34.2,
+   "len_s": 13.4,
+   "target_lufs": -32,
+   "kind": "bed (integrated)",
+   "measured_lufs": -32.0
+  },
+  {
+   "name": "s4 rope creak",
+   "file": "public/sfx/war15/rope.wav",
+   "at_s": 35.2,
+   "len_s": 3.02,
+   "target_lufs": -30,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.0
+  },
+  {
+   "name": "s4 jar on barrel A",
+   "file": "public/sfx/war15/jar_1.wav",
+   "at_s": 37.133,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.6
+  },
+  {
+   "name": "s4 chalk tap on 15",
+   "file": "public/sfx/war15/chalk.wav",
+   "at_s": 39.8,
+   "len_s": 0.13,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.8
+  },
+  {
+   "name": "s4 small pile",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at_s": 40.2,
+   "len_s": 0.8,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.0
+  },
+  {
+   "name": "s4 tall pile",
+   "file": "public/sfx/war15/coins-wood_1.wav",
+   "at_s": 42.4,
+   "len_s": 1.95,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "s4 jar on barrel B",
+   "file": "public/sfx/war15/jar_4.wav",
+   "at_s": 44.1,
+   "len_s": 0.34,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -24.5
+  },
+  {
+   "name": "s4 coins into the water",
+   "file": "public/sfx/war15/coins-water.wav",
+   "at_s": 45.533,
+   "len_s": 1.6,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "s5 purse caught",
+   "file": "public/sfx/war15/coins-wood_2.wav",
+   "at_s": 48.2,
+   "len_s": 0.5,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s5 stack 1 on cart",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at_s": 48.833,
+   "len_s": 0.2,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s5 stack 2 on cart",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at_s": 49.933,
+   "len_s": 0.2,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.8
+  },
+  {
+   "name": "s5 tub splash",
+   "file": "public/sfx/war15/tub.wav",
+   "at_s": 50.9,
+   "len_s": 0.67,
+   "target_lufs": -24,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.3
+  },
+  {
+   "name": "s5 label slap",
+   "file": "public/sfx/war15/slap.wav",
+   "at_s": 52.4,
+   "len_s": 0.5,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.4
+  },
+  {
+   "name": "s5 gull",
+   "file": "public/sfx/war15/gull.wav",
+   "at_s": 53.4,
+   "len_s": 3.06,
+   "target_lufs": -30,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.0
+  },
+  {
+   "name": "s5 ship whistle",
+   "file": "public/sfx/war15/whistle.wav",
+   "at_s": 54.1,
+   "len_s": 2.71,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "s6 crowd murmur",
+   "file": "public/sfx/war15/murmur.wav",
+   "at_s": 55.3,
+   "len_s": 4.5,
+   "target_lufs": -31,
+   "kind": "bed (integrated)",
+   "measured_lufs": -31.2
+  },
+  {
+   "name": "s6 slate turn",
+   "file": "public/sfx/war15/flip.wav",
+   "at_s": 59.133,
+   "len_s": 0.24,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.9
+  },
+  {
+   "name": "s6 ships whistle",
+   "file": "public/sfx/war15/whistle.wav",
+   "at_s": 60.6,
+   "len_s": 2.71,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "s6 gull",
+   "file": "public/sfx/war15/gull.wav",
+   "at_s": 61.4,
+   "len_s": 3.06,
+   "target_lufs": -31,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -31.0
+  },
+  {
+   "name": "s6 crate onto table",
+   "file": "public/sfx/war15/crate_1.wav",
+   "at_s": 62.2,
+   "len_s": 0.2,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.9
+  },
+  {
+   "name": "s7 valve squeak (rope creak)",
+   "file": "public/sfx/war15/rope.wav",
+   "at_s": 63.733,
+   "len_s": 1.0,
+   "target_lufs": -30,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.0
+  },
+  {
+   "name": "s7 handshake pat",
+   "file": "public/sfx/war15/handshake_1.wav",
+   "at_s": 69.4,
+   "len_s": 1.4,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.0
+  },
+  {
+   "name": "s8 murmur",
+   "file": "public/sfx/war15/murmur.wav",
+   "at_s": 74.4,
+   "len_s": 3.0,
+   "target_lufs": -32,
+   "kind": "bed (integrated)",
+   "measured_lufs": -32.4
+  },
+  {
+   "name": "s8 crate",
+   "file": "public/sfx/war15/crate_2.wav",
+   "at_s": 74.6,
+   "len_s": 0.2,
+   "target_lufs": -26,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -26.9
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -28.2,
+  "stem_max_momentary_lufs": -21.0,
+  "true_peak_dbtp": -9.3,
+  "per_cue_max_momentary_lufs": {},
+  "files": {
+   "s1 coins bounce on the cart": "public/sfx/war15/coins-wood_1.wav",
+   "s1 last coin": "public/sfx/war15/coins-wood_2.wav",
+   "s1 jar 1": "public/sfx/war15/jar_1.wav",
+   "s1 jar 2": "public/sfx/war15/jar_2.wav",
+   "s1 jar 3": "public/sfx/war15/jar_3.wav",
+   "s1 jar 4": "public/sfx/war15/jar_4.wav",
+   "s1 jar 5": "public/sfx/war15/jar_1.wav",
+   "s1 murmur (gone mad)": "public/sfx/war15/murmur.wav",
+   "s2 shop bell": "public/sfx/war15/doorbell.wav",
+   "s2 cup rattle (jar clink)": "public/sfx/war15/jar_3.wav",
+   "hall flip board 49": "public/sfx/war15/flip.wav",
+   "hall jar rolls": "public/sfx/war15/jar_2.wav",
+   "hall cane x3": "public/sfx/war15/cane3.wav",
+   "door bell (shown out)": "public/sfx/war15/doorbell.wav",
+   "s3 drizzle bed": "public/sfx/war15/drizzle.wav",
+   "s3 cart wheels": "public/sfx/war15/cart.wav",
+   "s3 crate thump 1": "public/sfx/war15/crate_1.wav",
+   "s3 crate thump 2": "public/sfx/war15/crate_2.wav",
+   "s3 board flip 15": "public/sfx/war15/flip.wav",
+   "s4 night water bed": "public/sfx/war15/nightwater.wav",
+   "s4 rope creak": "public/sfx/war15/rope.wav",
+   "s4 jar on barrel A": "public/sfx/war15/jar_1.wav",
+   "s4 chalk tap on 15": "public/sfx/war15/chalk.wav",
+   "s4 small pile": "public/sfx/war15/coins-wood_2.wav",
+   "s4 tall pile": "public/sfx/war15/coins-wood_1.wav",
+   "s4 jar on barrel B": "public/sfx/war15/jar_4.wav",
+   "s4 coins into the water": "public/sfx/war15/coins-water.wav",
+   "s5 purse caught": "public/sfx/war15/coins-wood_2.wav",
+   "s5 stack 1 on cart": "public/sfx/war15/crate_1.wav",
+   "s5 stack 2 on cart": "public/sfx/war15/crate_2.wav",
+   "s5 tub splash": "public/sfx/war15/tub.wav",
+   "s5 label slap": "public/sfx/war15/slap.wav",
+   "s5 gull": "public/sfx/war15/gull.wav",
+   "s5 ship whistle": "public/sfx/war15/whistle.wav",
+   "s6 crowd murmur": "public/sfx/war15/murmur.wav",
+   "s6 slate turn": "public/sfx/war15/flip.wav",
+   "s6 ships whistle": "public/sfx/war15/whistle.wav",
+   "s6 gull": "public/sfx/war15/gull.wav",
+   "s6 crate onto table": "public/sfx/war15/crate_1.wav",
+   "s7 valve squeak (rope creak)": "public/sfx/war15/rope.wav",
+   "s7 handshake pat": "public/sfx/war15/handshake_1.wav",
+   "s8 murmur": "public/sfx/war15/murmur.wav",
+   "s8 crate": "public/sfx/war15/crate_2.wav"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -34.0,
+  "music_floor_lufs": -40,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -13.9,
+  "true_peak_dbtp": -0.9,
+  "seconds": 79.933,
+  "momentary_p5_lufs": -25.5
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -17.4,
+  "sfx_peak_dbfs": -9.6,
+  "rain_peak_dbfs": -180.0
+ }
+}

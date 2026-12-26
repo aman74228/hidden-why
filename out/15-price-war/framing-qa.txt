@@ -1,0 +1,2 @@
+skipped on purpose: 8.68-9.30 white crystals hand-over | 14.30-14.90 shop window hand-over | 15.92-16.27 push into the far window | 26.90-27.50 through the doorway: window wipe into the street | 33.90-34.30 pushed into the puddle: its ripple is the harbour | 47.00-47.70 Vik runs at the lens as the night lifts (no dissolve) | 52.98-53.58 scene 5: camera travel from the yard to the dock | 73.70-74.40 workshop → town dissolve
+PASS: framing clean (card 0.12, feet 0.7, caption 0.78)

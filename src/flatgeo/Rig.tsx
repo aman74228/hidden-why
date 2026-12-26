@@ -14,7 +14,7 @@ export type Eyes = 'open' | 'half' | 'wide' | 'shut' | 'squeeze';
 export type Hand = 'open' | 'point' | 'fist' | 'pinch';
 export type Brow = {lift?: number; tilt?: number}; // lift in R-fractions, tilt deg (+ = inner end up)
 // FK: sh/el in deg (0 = hanging down, + = out/up). IK: `target` (body space) solves shoulder+elbow.
-export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand; hand2?: Hand2; pole?: P};
+export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand; hand2?: Hand2; pole?: P; poleSoft?: number}; // poleSoft: opt-in, widens the elbow's side change (default 0.05)
 export type Leg = {hip: number; knee: number; foot?: P}; // foot (rig v2): planted ankle position in body space
 
 export type Pose = {
@@ -499,7 +499,7 @@ export const armGeom2 = (who: Who, th: number, side: -1 | 1, a: Arm, shrug = 0) 
   const sp = shoulder2(who, th, side, shrug);
   let el: P, wr: P;
   if (a.target) {
-    const q = solve2(sp, a.target, S.upper, S.fore, a.pole ?? [side * 0.55, 0.85]);
+    const q = solve2(sp, a.target, S.upper, S.fore, a.pole ?? [side * 0.55, 0.85], 1, a.poleSoft);
     el = q.j; wr = q.end;
   } else {
     const d1 = dirOut(a.sh ?? 8, side), dd = dirOut((a.sh ?? 8) + (a.el ?? 6), side);

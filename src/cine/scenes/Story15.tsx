@@ -13,7 +13,7 @@ import {EASE, FPS} from '../motion';
 import {AbroadSet, Layers15, REC15, ShopSet, TownSet, ramp, sm} from './kit15';
 import {FRAME, FRAMES, SC, SceneId, T, TE, WORDS, clamp01, sceneAt} from './plan15';
 import {R15, scene1, scene4} from './s15a';
-import {scene2, scene3, scene5, scene6, scene7, scene8, sceneDoor, sceneHall, sceneSea, shopWindowRect} from './s15b';
+import {doorRect, scene2, scene3, scene5, scene6, scene7, scene8, sceneDoor, sceneHall, sceneSea, shopWindowRect} from './s15b';
 
 export {FRAMES as FRAMES15};
 const END = FRAMES / FPS;
@@ -44,9 +44,9 @@ export const HANDS: Partial<Record<SceneId, Hand>> = {
   s1: {into: 's2', dur: 0.3, kind: 'white'}, // the push into the jar ends in white crystals: scene 2 opens on the pour
   s2: {into: 'sea', dur: 0.45, kind: 'window'}, // through the shop window onto the water
   sea: {into: 'hall', dur: 0.2, kind: 'fade'}, // the push into the far lit window
-  door: {into: 's3', dur: 0.3, kind: 'fade'}, // out of the door after the man: the street
-  s3: {into: 's4', dur: 0.4, kind: 'circle'}, // the raindrop's ripple becomes the harbour water at night
-  s4: {into: 's5', dur: 0.4, kind: 'fade'}, // Vik runs toward us, night turns to morning
+  door: {into: 's3', dur: 0.45, kind: 'window'}, // after the man through the doorway: it opens up into the street
+  s3: {into: 's4', dur: 0.2, kind: 'fade'}, // pushed down into the puddle: its ripple fills the frame and is the harbour water
+  // s4 → s5: no overlap: Vik runs at the lens, the dawn comes up behind him, his body fills the frame, morning
   s7: {into: 's8', dur: 0.55, kind: 'fade'}, // the pull-back dissolves into Vik's town
 };
 const StoryFrameIn: React.FC<{t: number; frame: number}> = ({t, frame}) => {
@@ -58,7 +58,7 @@ const StoryFrameIn: React.FC<{t: number; frame: number}> = ({t, frame}) => {
   if (!h || k <= 0) return <SceneView id={id} t={t} frame={frame} />;
   const nxt = <SceneView id={h.into} t={t} frame={frame} rec={false} />;
   if (h.kind === 'window') {
-    const r = shopWindowRect(next - h.dur);
+    const r = id === 'door' ? doorRect(next - h.dur) : shopWindowRect(next - h.dur);
     const e = EASE.inOut(k);
     const ins = (a: number, b: number) => a + (b - a) * e;
     return (
@@ -104,6 +104,11 @@ const GRADE: Record<string, {warm: string; cool: string; angle: number; vignette
   drizzle: {warm: 'rgba(220,226,232,0.04)', cool: 'rgba(40,52,70,0.26)', angle: 160, vignette: 0.5},
   night: {warm: 'rgba(255,170,90,0.10)', cool: 'rgba(20,30,96,0.40)', angle: 135, vignette: 0.62},
   works: {warm: 'rgba(255,186,98,0.12)', cool: 'rgba(70,40,40,0.24)', angle: 135, vignette: 0.55},
+  hall: {warm: 'rgba(255,176,90,0.12)', cool: 'rgba(30,24,40,0.30)', angle: 180, vignette: 0.6},
+  haze: {warm: 'rgba(240,246,250,0.10)', cool: 'rgba(90,130,160,0.10)', angle: 160, vignette: 0.3},
+  morning: {warm: 'rgba(255,224,170,0.10)', cool: 'rgba(40,70,120,0.20)', angle: 110, vignette: 0.4},
+  abroad: {warm: 'rgba(255,248,230,0.06)', cool: 'rgba(60,110,120,0.14)', angle: 150, vignette: 0.35},
+  dawnrun: {warm: 'rgba(255,190,120,0.16)', cool: 'rgba(40,50,110,0.28)', angle: 120, vignette: 0.5},
 };
 export const Story15: React.FC = () => {
   useFontsReady();
@@ -111,15 +116,15 @@ export const Story15: React.FC = () => {
   const t = f / FPS;
   const silent = Boolean((getInputProps() as {silent?: boolean}).silent);
   const id = sceneAt(t);
-  const g = id === 's3' ? GRADE.drizzle : id === 's4' ? GRADE.night : id === 's7' || id === 'hall' ? GRADE.works : GRADE.day;
+  const g = id === 's3' ? GRADE.drizzle : id === 's4' ? (t > SC.s5 - 0.9 ? GRADE.dawnrun : GRADE.night) : id === 's7' ? GRADE.works : id === 'hall' ? GRADE.hall : id === 'sea' ? GRADE.haze : id === 's5' ? GRADE.morning : id === 's6' ? GRADE.abroad : GRADE.day;
   return (
     <AbsoluteFill style={{background: '#3A4F7A'}}>
       <StoryFrame15 t={t} frame={f} />
       <Grade script={{...SCRIPT_GOLDEN, ...g}} frame={f} grain={0.022} edge={0.8} />
       <Card show={t < TE('him') + 0.2} k={t / 0.2 + 1} word={'HE BOUGHT FROM\nHIS ENEMY'} size={68} />
-      <Card show={t > T('in', 3) - 0.2 && t < T('within')} k={(t - T('in', 3) + 0.2) / 0.25} label="Herbert Dow" word={'MICHIGAN · 1905'} size={64} />
+      <Card show={t > T('in', 3) - 0.2 && t < T('within')} k={(t - T('in', 3) + 0.2) / 0.25} label="Michigan, 1905" word={'HERBERT DOW'} size={78} />
       <Captions words={WORDS} size={68} placeAt={() => FRAME.caption} />
-      {silent ? null : <Audio src={staticFile('vo/15-price-war.mp3')} />}
+      {silent ? null : <Audio src={staticFile('vo/15-price-war-final.wav')} />}
     </AbsoluteFill>
   );
 };
