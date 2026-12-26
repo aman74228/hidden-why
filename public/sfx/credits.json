@@ -1162,5 +1162,223 @@
   "author": "skrjablin (Martin Nilsson)",
   "title": "Confusement Rag (confusement_rag5.mp3), licence checked on the page Dec 26 2026",
   "license": "CC0"
+ },
+ {
+  "name": "emperor16-music",
+  "file": "emperor16/music.wav",
+  "source": "https://opengameart.org/content/waiting-iii",
+  "author": "Kistol",
+  "title": "Waiting III, licence checked on the page Dec 26 2026",
+  "license": "CC0"
+ },
+ {
+  "name": "emperor16-brake_2",
+  "file": "emperor16/brake_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: door/creak",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-celldoor_2",
+  "file": "emperor16/celldoor_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: door/creak",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-cloth_1",
+  "file": "emperor16/cloth_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: cloth/flag",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-cloth_2",
+  "file": "emperor16/cloth_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: cloth/flag",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-coin1_1",
+  "file": "emperor16/coin1_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: coin/drop",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-coins_2",
+  "file": "emperor16/coins_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: coins/floor",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-crank_1",
+  "file": "emperor16/crank_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: ratchet/wrench",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-crowd_1",
+  "file": "emperor16/crowd_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: cafe/busy",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-crowd_2",
+  "file": "emperor16/crowd_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: cafe/busy",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-cuffs_1",
+  "file": "emperor16/cuffs_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: close/drawer",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-door_1",
+  "file": "emperor16/door_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: door/opening",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-door_2",
+  "file": "emperor16/door_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: door/opening",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-doorbell_1",
+  "file": "emperor16/doorbell_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: bell/shop",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-doorbell_2",
+  "file": "emperor16/doorbell_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: bell/shop",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-gull_1",
+  "file": "emperor16/gull_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: recipe/seagull",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-inkwell_1",
+  "file": "emperor16/inkwell_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: shaker/tick",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-laugh_1",
+  "file": "emperor16/laugh_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: laugh/crowd",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-paper_1",
+  "file": "emperor16/paper_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: paper/ball",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-pin_1",
+  "file": "emperor16/pin_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: tap/soft",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-plate_1",
+  "file": "emperor16/plate_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: plate/set",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-rain_1",
+  "file": "emperor16/rain_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: rain/street",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-ricepour_1",
+  "file": "emperor16/ricepour_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: drink/pour",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-slap_1",
+  "file": "emperor16/slap_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: hit/slap",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-slate_1",
+  "file": "emperor16/slate_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: switch/small",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-slate_2",
+  "file": "emperor16/slate_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: switch/small",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-steps_1",
+  "file": "emperor16/steps_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: step/floorboard",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-steps_2",
+  "file": "emperor16/steps_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: step/floorboard",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-thunk_1",
+  "file": "emperor16/thunk_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: thump/door",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-tram_1",
+  "file": "emperor16/tram_1.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: horse/trot",
+  "license": "original"
+ },
+ {
+  "name": "emperor16-wind_2",
+  "file": "emperor16/wind_2.wav",
+  "source": "original (Earshot)",
+  "recipe": "earshot make: forest/morning",
+  "license": "original"
  }
 ]

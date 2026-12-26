@@ -1,0 +1,15 @@
+{
+ "slug": "16-emperor",
+ "title": "Emperor Norton",
+ "audio": "audio/16-emperor.mp3",
+ "kind": "cine",
+ "note": "one continuous film (src/cine Story16); cues live in src/audio/16-emperor.json",
+ "payoffHold": 0.5,
+ "shots": [
+  {
+   "id": "ALL",
+   "duration": 81.2,
+   "sfx": []
+  }
+ ]
+}

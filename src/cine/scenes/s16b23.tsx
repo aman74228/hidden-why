@@ -38,7 +38,7 @@ const bump = (t: number, a: number, b: number, c: number, d: number) => sm(t, a,
 
 // ======================= scene 2: the harbour (rich → ruin) =======================
 const VX = 0, SLATE_X = -270, STACK_X = 240, TOP_Y = -93;
-const C2a = on(40, -300, D, 0.5, 2.1, 35, 300); // the silver chain: match from the empty loop
+const C2a = on(-30, -300, D, 0.5, 1.8, 35, 300); // the silver chain: match from the empty loop
 const C2b = on(0, -350, D, 0.5, 1.45, 35, 300);
 const C2b2 = on(60, -380, D, 0.5, 1.55, 35, 300);
 const C2c = on(-110, -370, D, 0.5, 1.68, 35, 300);

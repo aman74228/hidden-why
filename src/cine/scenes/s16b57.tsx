@@ -290,12 +290,12 @@ export const scene6 = (t: number, frame: number): R16 => {
   }
   if (t < S6.ten) { // a few dollars to his name: the bare room, the hat hanging on its peg, the bed; then close on five coins
     const close = t >= S6.coins;
-    const cam = close ? path(on(330, -300, 390, 0.5, 4.0, 90, 300), [[S6.coins, on(330, -300, 390, 0.5, 4.4, 90, 300), 1.2]])(t) : path(on(-60, -480, 400, 0.5, 1.25, 35, 300), [[S6.room, on(-30, -480, 400, 0.5, 1.38, 35, 300), 1.0]])(t);
+    const cam = close ? path(on(330, -300, 390, 0.5, 4.0, 90, 300), [[S6.coins, on(330, -300, 390, 0.5, 4.4, 90, 300), 1.2]])(t) : path(on(-140, -420, 400, 0.5, 1.7, 35, 300), [[S6.room, on(-110, -420, 400, 0.5, 1.85, 35, 300), 1.0]])(t);
     const sway = 2 * Math.sin(t * 1.3);
     return {world: 'room', light: 'pearl', cam, body: (
       <Z>
         <Prop16 x={0} d={420} name="room-wall"><path d={rrectD(-1600, -1500, 3200, 1500, 0)} fill="#D8CCB8" /><path d={rrectD(-1600, -60, 3200, 60, 0)} fill="#A88E6E" /><g transform="translate(-520 -900)"><path d={rrectD(-160, -200, 320, 360, 4)} fill={C16.woodDk} /><path d={rrectD(-140, -180, 280, 320, 3)} fill="#F4E8D8" /><path d="M 0 -180 L 0 140 M -140 -20 L 140 -20" stroke={C16.woodDk} strokeWidth={10} /></g></Prop16>
-        <Prop16 x={-60} d={415} name="peg"><g transform="translate(0 -700)"><path d={rrectD(-14, -18, 28, 36, 6)} fill={C16.woodDk} /><g transform={`translate(-4 52) rotate(${-6 + sway}) translate(70 4)`}><BeaverHat s={1} feather={0} /></g><path d="M 0 0 L 6 56" stroke="#5A3E2A" strokeWidth={18} strokeLinecap="round" /><path d={circleD(6, 56, 11)} fill="#6E4E36" /></g></Prop16>
+        <Prop16 x={-60} d={415} name="peg"><g transform="translate(0 -700)"><path d={rrectD(-26, -30, 52, 60, 8)} fill={C16.woodDk} /><g transform={`translate(-4 52) rotate(${-6 + sway}) translate(70 4)`}><BeaverHat s={1} feather={0} /></g><path d="M 0 0 L 8 60" stroke="#5A3E2A" strokeWidth={26} strokeLinecap="round" /><path d={circleD(8, 60, 16)} fill="#6E4E36" /></g></Prop16>
         <Prop16 x={-300} d={400} name="bed"><g transform="scale(1.5)"><Bed /><path d={rrectD(-250, -178, 470, 34, 10)} fill="#8E5E5A" /><path d={rrectD(-250, -150, 470, 40, 6)} fill="#7A4E4A" /></g></Prop16>
         <Prop16 x={330} d={390} name="table"><path d={rrectD(-170, -300, 340, 24, 4)} fill={C16.woodDk} /><path d="M -150 -280 L -150 0 M 150 -280 L 150 0" stroke={C16.woodDk} strokeWidth={14} />
           {[[-70, 0], [-30, 4], [8, -3], [46, 2], [80, -1]].map(([cx, cy], i) => <g key={i}><path d={ellipseD(cx, -303 + cy, 17, 5)} fill={i % 2 ? '#9A9EA8' : '#A86A3A'} /><path d={ellipseD(cx, -306 + cy, 17, 5)} fill={i % 2 ? '#D8DCE4' : '#E0A070'} /></g>)}</Prop16>
@@ -304,7 +304,7 @@ export const scene6 = (t: number, frame: number): R16 => {
   }
   // ten thousand people came to say goodbye: from high on the hill, packed down to the harbour, hats to their chests;
   // the cushion with his hat in the foreground
-  return {world: 'dawn', light: 'pearl', cam: path(on(0, -800, 260, 0.6, 1.0, 35, 1400), [[S6.ten, on(0, -830, 260, 0.62, 1.06, 35, 1400), 2.4]])(t), body: (
+  return {world: 'dawn', light: 'pearl', cam: path(on(0, -650, 260, 0.6, 1.0, 35, 1400), [[S6.ten, on(0, -680, 260, 0.62, 1.06, 35, 1400), 2.4]])(t), body: (
     <Z>
       <Prop16 x={0} d={5200} name="harbour" lit={false}><path d={rrectD(-9000, -900, 18000, 900, 0)} fill="#9AA8C0" />{[-3000, -1200, 900, 2600].map((x, i) => <path key={i} d={`M ${x} -40 l 300 0 l -40 60 l -220 0 Z M ${x + 150} -40 l 0 -300`} stroke="#5E6478" strokeWidth={18} fill="#5E6478" />)}</Prop16>
       {Array.from({length: 18}).map((_, r) => {

@@ -1,0 +1,301 @@
+{
+ "music": {
+  "file": "public/sfx/emperor16/music.wav",
+  "lufs": -32,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "duckHold": 0.5,
+  "integrated": -32.0,
+  "floor": -40
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "s1 papers settle after the burst",
+   "file": "public/sfx/emperor16/paper_1.wav",
+   "at": 0.0,
+   "lufs": -27
+  },
+  {
+   "name": "s1 footsteps in",
+   "file": "public/sfx/emperor16/steps_1.wav",
+   "at": 0.0,
+   "lufs": -29,
+   "dur": 2.4
+  },
+  {
+   "name": "s1 button drops",
+   "file": "public/sfx/emperor16/coin1_1.wav",
+   "at": 3.0,
+   "lufs": -28,
+   "dur": 0.6
+  },
+  {
+   "name": "s1 slap on the desk",
+   "file": "public/sfx/emperor16/slap_1.wav",
+   "at": 6.48,
+   "lufs": -22
+  },
+  {
+   "name": "s1 inkwell jumps",
+   "file": "public/sfx/emperor16/inkwell_1.wav",
+   "at": 6.52,
+   "lufs": -27
+  },
+  {
+   "name": "s1 papers jump",
+   "file": "public/sfx/emperor16/paper_1.wav",
+   "at": 6.5,
+   "lufs": -28,
+   "dur": 0.8
+  },
+  {
+   "name": "s2 harbour gulls",
+   "file": "public/sfx/emperor16/gull_1.wav",
+   "at": 11.5,
+   "lufs": -31
+  },
+  {
+   "name": "s2 sack lands on the pile",
+   "file": "public/sfx/emperor16/thunk_1.wav",
+   "at": 15.2,
+   "lufs": -23
+  },
+  {
+   "name": "s2 chalk 36",
+   "file": "public/sfx/emperor16/slate_1.wav",
+   "at": 17.21,
+   "lufs": -28
+  },
+  {
+   "name": "s2 chalk 12",
+   "file": "public/sfx/emperor16/slate_2.wav",
+   "at": 19.14,
+   "lufs": -28
+  },
+  {
+   "name": "s2 rice pours from the split sack",
+   "file": "public/sfx/emperor16/ricepour_1.wav",
+   "at": 19.52,
+   "lufs": -27,
+   "dur": 1.6
+  },
+  {
+   "name": "s2 chalk 3",
+   "file": "public/sfx/emperor16/slate_1.wav",
+   "at": 20.14,
+   "lufs": -28
+  },
+  {
+   "name": "s2 hat taken",
+   "file": "public/sfx/emperor16/cloth_2.wav",
+   "at": 20.43,
+   "lufs": -28
+  },
+  {
+   "name": "s2 chain taken",
+   "file": "public/sfx/emperor16/coin1_1.wav",
+   "at": 20.85,
+   "lufs": -29,
+   "dur": 0.5
+  },
+  {
+   "name": "s2 coat taken",
+   "file": "public/sfx/emperor16/cloth_1.wav",
+   "at": 21.22,
+   "lufs": -28
+  },
+  {
+   "name": "s2 rain",
+   "file": "public/sfx/emperor16/rain_1.wav",
+   "at": 20.86,
+   "lufs": -32,
+   "bed": true,
+   "dur": 1.3,
+   "fadeOut": 0.25
+  },
+  {
+   "name": "pawn shop bell",
+   "file": "public/sfx/emperor16/doorbell_1.wav",
+   "at": 21.6,
+   "lufs": -28
+  },
+  {
+   "name": "s3 press thunk",
+   "file": "public/sfx/emperor16/thunk_1.wav",
+   "at": 22.75,
+   "lufs": -25
+  },
+  {
+   "name": "s3 street laughs",
+   "file": "public/sfx/emperor16/laugh_1.wav",
+   "at": 28.4,
+   "lufs": -27,
+   "dur": 1.0,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s3 feather flick",
+   "file": "public/sfx/emperor16/cloth_2.wav",
+   "at": 28.25,
+   "lufs": -30
+  },
+  {
+   "name": "s3 tram hooves",
+   "file": "public/sfx/emperor16/tram_1.wav",
+   "at": 34.3,
+   "lufs": -29,
+   "dur": 2.0,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s3 tram brakes",
+   "file": "public/sfx/emperor16/brake_2.wav",
+   "at": 35.25,
+   "lufs": -28
+  },
+  {
+   "name": "s3 attic crank",
+   "file": "public/sfx/emperor16/crank_1.wav",
+   "at": 36.6,
+   "lufs": -28,
+   "dur": 1.3,
+   "fadeOut": 0.2
+  },
+  {
+   "name": "s4 shop bell door 1",
+   "file": "public/sfx/emperor16/doorbell_2.wav",
+   "at": 38.15,
+   "lufs": -29
+  },
+  {
+   "name": "s4 bowl on the table",
+   "file": "public/sfx/emperor16/plate_1.wav",
+   "at": 41.8,
+   "lufs": -25
+  },
+  {
+   "name": "s4 pin into the frame",
+   "file": "public/sfx/emperor16/pin_1.wav",
+   "at": 43.9,
+   "lufs": -25
+  },
+  {
+   "name": "s4 queue murmur",
+   "file": "public/sfx/emperor16/crowd_1.wav",
+   "at": 46.0,
+   "lufs": -31,
+   "bed": true,
+   "dur": 4.0,
+   "fadeIn": 0.3,
+   "fadeOut": 0.4
+  },
+  {
+   "name": "s4 coins into the till 1",
+   "file": "public/sfx/emperor16/coin1_1.wav",
+   "at": 47.2,
+   "lufs": -27
+  },
+  {
+   "name": "s4 coins into the till 2",
+   "file": "public/sfx/emperor16/coins_2.wav",
+   "at": 48.1,
+   "lufs": -29,
+   "dur": 0.7
+  },
+  {
+   "name": "s4 coins into the till 3",
+   "file": "public/sfx/emperor16/coin1_1.wav",
+   "at": 48.9,
+   "lufs": -27
+  },
+  {
+   "name": "s5 cuffs click",
+   "file": "public/sfx/emperor16/cuffs_1.wav",
+   "at": 52.38,
+   "lufs": -23
+  },
+  {
+   "name": "s5 cell door",
+   "file": "public/sfx/emperor16/celldoor_2.wav",
+   "at": 53.3,
+   "lufs": -26
+  },
+  {
+   "name": "s5 the furious city",
+   "file": "public/sfx/emperor16/crowd_2.wav",
+   "at": 54.6,
+   "lufs": -29,
+   "bed": true,
+   "dur": 2.2,
+   "fadeIn": 0.2,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s5 coin on the table",
+   "file": "public/sfx/emperor16/coin1_1.wav",
+   "at": 58.76,
+   "lufs": -26
+  },
+  {
+   "name": "s5 station door",
+   "file": "public/sfx/emperor16/door_2.wav",
+   "at": 61.62,
+   "lufs": -28
+  },
+  {
+   "name": "s5 march past the salutes",
+   "file": "public/sfx/emperor16/steps_2.wav",
+   "at": 63.9,
+   "lufs": -29,
+   "dur": 1.4,
+   "fadeOut": 0.2
+  },
+  {
+   "name": "s6 steps down the street",
+   "file": "public/sfx/emperor16/steps_1.wav",
+   "at": 65.3,
+   "lufs": -31,
+   "dur": 2.0,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s6 ten thousand",
+   "file": "public/sfx/emperor16/crowd_1.wav",
+   "at": 73.2,
+   "lufs": -31,
+   "bed": true,
+   "dur": 2.7,
+   "fadeIn": 0.4,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "s7 the gust",
+   "file": "public/sfx/emperor16/wind_2.wav",
+   "at": 75.9,
+   "lufs": -30,
+   "dur": 2.6,
+   "fadeIn": 0.2,
+   "fadeOut": 0.4
+  },
+  {
+   "name": "s7 the door bursts (loops into frame 0)",
+   "file": "public/sfx/emperor16/door_1.wav",
+   "at": 81.15,
+   "lufs": -24,
+   "dur": 0.55
+  },
+  {
+   "name": "s7 papers fly (loops into frame 0)",
+   "file": "public/sfx/emperor16/paper_1.wav",
+   "at": 81.2,
+   "lufs": -27,
+   "dur": 0.5
+  }
+ ]
+}
