@@ -112,9 +112,9 @@ const ShortCuffs: React.FC<{pose: Pose; skin: string}> = ({pose, skin}) => {
   })}</>;
 };
 // the beaver hat + feather, in head space (origin = head centre)
-const EmpHat: React.FC<{fb: number; pose: Pose}> = ({fb, pose}) => {
+const EmpHat: React.FC<{fb: number; pose: Pose; plume?: boolean}> = ({fb, pose, plume = true}) => {
   const R = SPEC.vik.headR, flip = Math.sin(pose.turn ?? 0) < -0.1 ? -1 : 1;
-  return <g transform={`translate(0 ${-R * 0.72}) scale(${flip * 0.82} 0.82)`}><BeaverHat feather={fb * flip} /></g>;
+  return <g transform={`translate(0 ${-R * 0.72}) scale(${flip * 0.82} 0.82)`}><BeaverHat feather={fb * flip} plume={plume} /></g>;
 };
 
 // ---------- Vik, rich ----------
@@ -199,14 +199,14 @@ export const CookCapSide: React.FC = () => {
 };
 
 // ---------- Nik, the newsboy ----------
-const NewsBits: React.FC<{pose: Pose}> = ({pose}) => {
+const NewsBits: React.FC<{pose: Pose; bag?: number}> = ({pose, bag = 0}) => {
   const {tw, bw, top, bot, ox, back} = torsoFrame('nik', pose);
   return (
     <g>
       {[-1, 1].map((s) => <path key={s} d={`M ${ox * 0.5 + s * tw * 0.26} ${top + 4} L ${ox * 0.5 + s * bw * 0.24} ${bot + 2}`} stroke="#3A2A26" strokeWidth={9} strokeLinecap="round" />)}
       {/* the bag strap across the chest, the canvas bag on the far hip with papers sticking out */}
       <path d={`M ${-tw * 0.4} ${top + 4} L ${bw * 0.5} ${bot - 10}`} stroke="#8E7A5A" strokeWidth={12} strokeLinecap="round" />
-      {!back ? <g transform={`translate(${bw * 0.46} ${bot - 6})`}><path d={rrectD(-10, -6, 30, 12, 3)} fill={C16.paper} /><path d={rrectD(-14, -2, 34, 10, 3)} fill={C16.paperDk} /><path d={rrectD(-36, 0, 80, 74, 10)} fill="#B8A47E" /><path d={rrectD(-36, 0, 80, 22, 8)} fill="#A08E6A" /></g> : null}
+      {!back ? <g transform={`translate(${bw * 0.46} ${bot - 6 - 14 * bag}) rotate(${-10 * bag})`}><path d={rrectD(-10, -6, 30, 12, 3)} fill={C16.paper} /><path d={rrectD(-14, -2, 34, 10, 3)} fill={C16.paperDk} /><path d={rrectD(-36, 0, 80, 74, 10)} fill="#B8A47E" /><path d={rrectD(-36, 0, 80, 22, 8)} fill="#A08E6A" /></g> : null}
     </g>
   );
 };
@@ -281,7 +281,7 @@ const RolledSleeves: React.FC<{pose: Pose; who: Who; skin: string}> = ({pose, wh
 };
 
 // ---------- the dresser ----------
-export type Extra16 = {ep?: number; fb?: number; hat?: boolean; tash?: boolean; pk?: number; pkL?: number; pkR?: number; btn?: boolean; chain?: boolean; parasol?: boolean};
+export type Extra16 = {ep?: number; fb?: number; hat?: boolean; tash?: boolean; pk?: number; pkL?: number; pkR?: number; btn?: boolean; chain?: boolean; parasol?: boolean; plume?: boolean; bag?: number};
 export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; x?: Extra16}> = ({look, pose: pose0, mid, holdR: holdR0, holdL, shadow = false, x = {}}) => {
   let pose = pose0, holdR = holdR0;
   const who = whoOf16(look);
@@ -290,11 +290,11 @@ export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNod
   const R = SPEC[who].headR, hat = x.hat ?? true;
   const mirror = Math.sin(pose.turn ?? 0) < 0 ? 'scale(-1 1)' : undefined;
   let vest: React.ReactNode = null, over: React.ReactNode = null, headwear: React.ReactNode = null, shawl = false;
-  if (look === 'emp' || look === 'norton') { vest = <UniformVest pose={pose} pk={x.pk} pkL={x.pkL} pkR={x.pkR} btn={x.btn} />; over = <><ShortCuffs pose={pose} skin="#B57A54" /><Epaulettes pose={pose} ep={x.ep ?? 0} /></>; headwear = hat ? <EmpHat fb={x.fb ?? 0} pose={pose} /> : null; }
+  if (look === 'emp' || look === 'norton') { vest = <UniformVest pose={pose} pk={x.pk} pkL={x.pkL} pkR={x.pkR} btn={x.btn} />; over = <><ShortCuffs pose={pose} skin="#B57A54" /><Epaulettes pose={pose} ep={x.ep ?? 0} /></>; headwear = hat ? <EmpHat fb={x.fb ?? 0} pose={pose} plume={x.plume} /> : null; }
   if (look === 'rich') { vest = <TailCoat pose={pose} />; headwear = hat ? <SilkHat /> : null; }
   if (look === 'shirt') { vest = <Braces16 pose={pose} who="vik" />; over = <RolledSleeves pose={pose} who="vik" skin="#B57A54" />; }
   if (look === 'gus') { shawl = true; vest = side ? <CookJacketSide pose={pose} /> : <CookJacket pose={pose} />; headwear = side ? <g transform={mirror}><CookCapSide /></g> : <CookCap />; }
-  if (look === 'nik') { vest = <NewsBits pose={pose} />; headwear = <NewsCap />; }
+  if (look === 'nik') { vest = <NewsBits pose={pose} bag={x.bag ?? 0} />; headwear = <NewsCap />; }
   if (look.startsWith('cop')) { vest = <CopCoat pose={pose} />; headwear = <CopHead tash={look === 'cop' || look === 'cop3'} />; }
   if (look === 'lady') {
     vest = <Skirt pose={pose} who="vik" c="#B05A7A" c2="#F6EEE4" />; headwear = <Bonnet c="#F2D8C8" R={R} />;
