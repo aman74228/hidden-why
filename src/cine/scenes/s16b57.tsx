@@ -244,7 +244,7 @@ const act = (t: number, at: number, sharp: boolean) => {
 const S6 = {walk: SC.s6, room: 71.0, coins: 71.95, ten: 73.2, end: SC.s7};
 // Norton walks down the middle of the street towards us; people on both pavements lift their hats as he passes; the
 // lady curtsies (her bonnet stays on)
-const SIDES: [Look16, number, number, 'hat' | 'curtsy'][] = [['banker', -360, 560, 'hat'], ['lady', 360, 470, 'curtsy'], ['dock', -380, 330, 'hat'], ['chin', 380, 230, 'hat'], ['baker', -360, 120, 'hat'], ['banker', 370, 40, 'hat']];
+const SIDES: [Look16, number, number, 'hat' | 'curtsy'][] = [['banker', -300, 560, 'hat'], ['lady', 300, 470, 'curtsy'], ['dock', -310, 330, 'hat'], ['chin', 310, 230, 'hat'], ['baker', -300, 120, 'hat'], ['banker', 300, 40, 'hat']];
 const nortonD = (t: number) => lerp(700, 60, clamp01((t - S6.walk) / (S6.room - S6.walk)));
 export const scene6 = (t: number, frame: number): R16 => {
   if (t < S6.room) {
@@ -290,13 +290,13 @@ export const scene6 = (t: number, frame: number): R16 => {
   }
   if (t < S6.ten) { // a few dollars to his name: the bare room, the hat hanging on its peg, the bed; then close on five coins
     const close = t >= S6.coins;
-    const cam = close ? path(on(330, -300, 380, 0.5, 3.4, 35, 300), [[S6.coins, on(330, -300, 380, 0.52, 3.8, 35, 300), 1.2]])(t) : path(on(-40, -520, 400, 0.48, 1.0, 35, 300), [[S6.room, on(-10, -520, 400, 0.48, 1.12, 35, 300), 1.0]])(t);
+    const cam = close ? path(on(330, -300, 390, 0.5, 4.0, 90, 300), [[S6.coins, on(330, -300, 390, 0.5, 4.4, 90, 300), 1.2]])(t) : path(on(-60, -480, 400, 0.5, 1.25, 35, 300), [[S6.room, on(-30, -480, 400, 0.5, 1.38, 35, 300), 1.0]])(t);
     const sway = 2 * Math.sin(t * 1.3);
     return {world: 'room', light: 'pearl', cam, body: (
       <Z>
         <Prop16 x={0} d={420} name="room-wall"><path d={rrectD(-1600, -1500, 3200, 1500, 0)} fill="#D8CCB8" /><path d={rrectD(-1600, -60, 3200, 60, 0)} fill="#A88E6E" /><g transform="translate(-520 -900)"><path d={rrectD(-160, -200, 320, 360, 4)} fill={C16.woodDk} /><path d={rrectD(-140, -180, 280, 320, 3)} fill="#F4E8D8" /><path d="M 0 -180 L 0 140 M -140 -20 L 140 -20" stroke={C16.woodDk} strokeWidth={10} /></g></Prop16>
-        <Prop16 x={-40} d={415} name="peg"><g transform="translate(0 -760)"><path d={rrectD(-8, -14, 16, 28, 4)} fill={C16.woodDk} /><path d="M 0 0 L 34 -6" stroke={C16.woodDk} strokeWidth={12} strokeLinecap="round" /><g transform={`translate(30 -2) rotate(${-8 + sway}) translate(0 140)`}><BeaverHat s={1} feather={0} /></g></g></Prop16>
-        <Prop16 x={-330} d={400} name="bed"><g transform="scale(1.2)"><Bed /></g></Prop16>
+        <Prop16 x={-60} d={415} name="peg"><g transform="translate(0 -700)"><path d={rrectD(-14, -18, 28, 36, 6)} fill={C16.woodDk} /><g transform={`translate(-4 52) rotate(${-6 + sway}) translate(70 4)`}><BeaverHat s={1} feather={0} /></g><path d="M 0 0 L 6 56" stroke="#5A3E2A" strokeWidth={18} strokeLinecap="round" /><path d={circleD(6, 56, 11)} fill="#6E4E36" /></g></Prop16>
+        <Prop16 x={-300} d={400} name="bed"><g transform="scale(1.5)"><Bed /><path d={rrectD(-250, -178, 470, 34, 10)} fill="#8E5E5A" /><path d={rrectD(-250, -150, 470, 40, 6)} fill="#7A4E4A" /></g></Prop16>
         <Prop16 x={330} d={390} name="table"><path d={rrectD(-170, -300, 340, 24, 4)} fill={C16.woodDk} /><path d="M -150 -280 L -150 0 M 150 -280 L 150 0" stroke={C16.woodDk} strokeWidth={14} />
           {[[-70, 0], [-30, 4], [8, -3], [46, 2], [80, -1]].map(([cx, cy], i) => <g key={i}><path d={ellipseD(cx, -303 + cy, 17, 5)} fill={i % 2 ? '#9A9EA8' : '#A86A3A'} /><path d={ellipseD(cx, -306 + cy, 17, 5)} fill={i % 2 ? '#D8DCE4' : '#E0A070'} /></g>)}</Prop16>
       </Z>
@@ -304,7 +304,7 @@ export const scene6 = (t: number, frame: number): R16 => {
   }
   // ten thousand people came to say goodbye: from high on the hill, packed down to the harbour, hats to their chests;
   // the cushion with his hat in the foreground
-  return {world: 'dawn', light: 'pearl', cam: path(on(0, -300, 260, 0.5, 1.0, 35, 1400), [[S6.ten, on(0, -300, 260, 0.52, 1.08, 35, 1400), 2.4]])(t), body: (
+  return {world: 'dawn', light: 'pearl', cam: path(on(0, -800, 260, 0.6, 1.0, 35, 1400), [[S6.ten, on(0, -830, 260, 0.62, 1.06, 35, 1400), 2.4]])(t), body: (
     <Z>
       <Prop16 x={0} d={5200} name="harbour" lit={false}><path d={rrectD(-9000, -900, 18000, 900, 0)} fill="#9AA8C0" />{[-3000, -1200, 900, 2600].map((x, i) => <path key={i} d={`M ${x} -40 l 300 0 l -40 60 l -220 0 Z M ${x + 150} -40 l 0 -300`} stroke="#5E6478" strokeWidth={18} fill="#5E6478" />)}</Prop16>
       {Array.from({length: 18}).map((_, r) => {
@@ -354,38 +354,38 @@ export const scene7 = (t: number, frame: number): R16 => {
     const k = clamp01((t - S7.roofs) / (S7.bow - S7.roofs - 0.1)), e = k < 0.6 ? k / 0.6 : 1, f = sm(t, S7.roofs + 0.8, S7.bow - 0.1);
     const win: P = [760, -820];
     const near: P = [lerp(-700, 300, e) , -1200 + 160 * Math.sin(k * 5)];
-    const fp = lp(near, win, f), d = lerp(250, 688, f);
+    const fp = lp(near, win, f), d = lerp(250, 688, f), fs = lerp(2.4, 1, f);
     return {world: 'hill', light: 'clear', cam: on(lerp(-200, 520, sm(t, S7.roofs, S7.bow)), -1050, 700, 0.42, 0.95, 35, 300), body: (
       <Z>
         <Prop16 x={0} d={1300} name="roofs-far" haze={0.3}>{[-1500, -900, -300, 300, 900, 1500, 2100].map((x, i) => <g key={x} transform={`translate(${x} -40)`}><BayHouse c={i} seed={i} /></g>)}</Prop16>
         <Prop16 x={0} d={700} name="office-front"><g><path fillRule="evenodd" d={`${rrectD(400, -1500, 760, 1500, 0)} ${rrectD(win[0] - 130, win[1] - 150, 260, 300, 6)}`} fill="#D8C08E" /><path d={rrectD(400, -1560, 760, 70, 6)} fill="#8E5E3E" /><path d={rrectD(win[0] - 150, win[1] + 150, 300, 24, 4)} fill="#F4E8D8" /></g></Prop16>
         <Prop16 x={0} d={712} name="office-inside" lit={false}><path d={rrectD(win[0] - 140, win[1] - 160, 280, 320, 0)} fill="#6E5A44" /><g transform={`translate(${win[0] - 40} ${win[1] + 160}) scale(0.4)`}><Press a={t * 100} slam={0} /></g></Prop16>
         {[-700, -100].map((x, i) => <Prop16 key={x} x={x} d={720 + i * 40} name={`roof-${i}`}><g transform="translate(0 -40)"><BayHouse c={i + 2} seed={i + 4} /></g></Prop16>)}
-        <Prop16 x={0} d={f > 0.97 ? 706 : d} name="feather7b" lit={false}><g transform={`translate(${fp[0]} ${fp[1]}) rotate(${40 + 360 * k + 30 * Math.sin(t * 5)})`}><Feather l={190} bend={22 * Math.sin(t * 6)} w={0.9} /></g></Prop16>
+        <Prop16 x={0} d={f > 0.97 ? 706 : d} name="feather7b" lit={false}><g transform={`translate(${fp[0]} ${fp[1]}) rotate(${40 + 360 * k + 30 * Math.sin(t * 5)})`}><Feather l={190 * fs} bend={22 * Math.sin(t * 6)} w={0.9 * fs} /></g></Prop16>
       </Z>
     )};
   }
   // C — the office: editor, printers, Gus, Nik and the policeman bow to the door, one after another (the camera moves
   // down the row with the bows). Then the door bursts: scene 1's frame 0 (the loop)
   if (t < S7.loop) {
-    const row: [Look16, number][] = [['cop', -420], ['ed', -190], ['pr1', 40], ['pr2', 250], ['gus', 430], ['nik', 600]];
-    const B0 = 79.85;
-    const cam = path(on(-300, -400, D, 0.5, 1.45, 35, 300), [[78.75, on(-260, -400, D, 0.5, 1.5, 35, 300), 0.8], [B0 - 0.1, on(520, -330, D, 0.52, 1.6, 35, 300), 1.2]])(t);
+    const row: [Look16, number][] = [['cop', -520], ['ed', -250], ['pr1', 20], ['pr2', 290], ['gus', 540], ['nik', 760]];
+    const B0 = 79.1;
+    const cam = path(on(-300, -400, D, 0.5, 1.45, 35, 300), [[78.75, on(-380, -400, D, 0.5, 1.5, 35, 300), 0.4], [B0, on(640, -330, D, 0.52, 1.5, 35, 300), 1.6]])(t);
     return {world: 'office', light: 'office', cam, body: (
       <Z>
         <Prop16 x={0} d={720} name="o-wall"><OfficeWall t={t} /></Prop16>
         <Prop16 x={-820} d={330} name="o-door"><OfficeDoor open={0} /></Prop16>
         {row.map(([look, x], i) => {
-          const at = B0 + i * 0.17, k = clamp01((t - at) / 0.28), ant = t < at ? 0 : 0;
+          const at = B0 + i * 0.2, k = clamp01((t - at) / 0.28), ant = t < at ? 0 : 0;
           const bow = Math.sin(Math.min(1, k) * Math.PI * 0.5) - 0.12 * Math.max(0, kick(t - at - 0.28, {rise: 0.02, damp: 6, w: 10})) + ant;
           const pre = bump(t, at - 0.2, at - 0.08, at - 0.04, at); // anticipation: a breath in, chest up
           const al = alive(t, 30 + i);
-          const pz = body16(look, {...person16(look, t + i * 0.3, frame + i * 4, 'smile', -0.55), lid: blinks(frame, 30 + i), spine: -4 * pre + (look === 'nik' || look === 'gus' ? 30 : 38) * bow, headNod: 10 * bow + al.nod, pelvis: [al.sway + 10 * bow, 0], mouth: 'smirk', look: [-0.8, 0.2 * bow]});
+          const pz = body16(look, {...person16(look, t + i * 0.3, frame + i * 4, 'smile', -0.55), lid: blinks(frame, 30 + i), spine: 4 * pre - (look === 'nik' || look === 'gus' ? 22 : 28) * bow, headNod: 12 * bow + al.nod, pelvis: [al.sway + 8 * bow, 0], mouth: 'smirk', look: [-0.8, 0.2 * bow]});
           const ch = chestAt(look, pz, x), hd = headAt(look, pz, x);
           const near: 1 | -1 = 1, far: 1 | -1 = -1;
-          pz.armR = bow > 0.05 ? aim(look, pz, x, [ch[0] - 6, ch[1]], near, [0.6, 0.8], 'open') : aim(look, pz, x, [x + 44, -240 * (look === 'nik' ? 0.5 : look === 'gus' ? 0.65 : 1)], near, [0.4, 1], 'relaxed');
-          const hatTop: P = [hd[0] - 20, hd[1] - (look === 'gus' ? 62 : look === 'nik' ? 70 : 52) * 0.9];
-          const holdHat = look === 'pr1' || look === 'pr2' || look === 'cop' || look === 'nik';
+          pz.armR = bow > 0.05 ? aim(look, pz, x, [ch[0] - 10, ch[1] + (look === 'gus' || look === 'nik' ? 20 : -30)], near, [0.6, 0.8], 'open') : aim(look, pz, x, [x + 44, -240 * (look === 'nik' ? 0.5 : look === 'gus' ? 0.65 : 1)], near, [0.4, 1], 'relaxed');
+          const hatTop: P = [hd[0] - 4, hd[1] - 30];
+          const holdHat = false;
           pz.armL = holdHat && bow > 0.05 ? aim(look, pz, x, hatTop, far, [-0.6, 0.4], 'open') : aim(look, pz, x, [x - 44, -240 * (look === 'nik' ? 0.5 : look === 'gus' ? 0.65 : 1)], far, [-0.4, 1], 'relaxed');
           return <Cast16 key={look} look={look} x={x} d={D + (i % 2) * 6} name={`bow-${look}`} pose={pz} ready />;
         })}
