@@ -1,0 +1,4 @@
+| scene | max elbow jump / frame (≤25 %) | planted-foot drift (≤2 px) | hand reach / arm (≤1.08) | max wrist bend |
+|---|---|---|---|---|
+| s1 | 31.7 % (vik R f192) | 0.39 px (vik R f238) | 1.00 (vik R f165) | 20° |
+| s4 | 33.0 % (gus L f1284) | 0.49 px (queue-0 L f1470) | 1.00 (vik L f1169) | 0° |
