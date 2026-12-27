@@ -115,6 +115,17 @@ All of it is in `src/cine/physics.tsx`; working examples are scenes 1, 5, 6 and 
 
 **Light:** glows and light beams are gradients that fade to nothing. No flat circles, no boxes. A shadow over the whole scene is a screen tint, not a rectangle in the world.
 
+
+# PART 2C: ANIMATION RULES (since #16; what cost us the #16 gate, apply before sending)
+1. A prop is always gripped, pinned, resting or falling. Fingers over its edge.
+2. Bodies never pass through each other. Clear gap, or fully behind on another depth.
+3. No frozen poses. A stride ends with both feet planted. Anyone on screen over 0.5 s blinks, breathes, shifts weight or reacts, each at a different time.
+4. Anticipation, action, overshoot, settle. Hips lead, then chest, head, hat, scarf.
+5. The main character fills at least 45% of the frame height, except in wides. Empty sky plus empty floor never exceed 40%.
+6. Text on props is upright and readable, and captions never cover it (in #16 a caption sat on the café sign).
+7. Nothing covers a face.
+8. A character keeps the same face, skin colour and moustache in every shot.
+
 # PART 3: CAMERA
 Our last Shorts used a 3-8% push-in on nearly every shot, which reads as a still image. Use `src/cine/moves.ts`.
 
