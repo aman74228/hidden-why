@@ -88,7 +88,7 @@ const scene2A = (t: number, frame: number): R17 => {
     </Z>
   );
   const cam = path(on(0, -560, S2D, 0.52, 0.66), [[T('twenty') - 0.3, on(0, -520, S2D, 0.54, 0.6), 1.6]])(t);
-  return {world: 'champ', light: 'grey', cam, body, zoom: hand(t, S2.A, S2.B, [W2 * 0.56, H2 * 0.66])};
+  return {world: 'champ', light: 'grey', cam, body, zoom: hand(t, S2.A, S2.B, [545, 1180])};
 };
 const W2 = 1080, H2 = 1920;
 // B + C: at the foot of the leg (the scene-1 set, grey noon). A painter's brush pushes off a rust flake; pull back: three
@@ -162,7 +162,7 @@ const scene2D = (t: number, frame: number): R17 => {
     </Z>
   );
   const cam = path(on(240, -520, 290, 0.46, 1.0), [[le - 0.5, on(330, -420, 290, 0.48, 1.45), 0.5]])(t);
-  return {world: 'archive', light: 'lamps', cam, body, close: t > le - 0.4, zoom: hand(t, S2.D, S2.E, [540, 1100], [560, 1300])};
+  return {world: 'archive', light: 'lamps', cam, body, close: t > le - 0.4, zoom: hand(t, S2.D, S2.E, [540, 1100], [690, 1070])};
 };
 // E: the grand hotel. The revolving door turns; Vik comes out in the official's suit and tips his hat to the doorman
 const scene2E = (t: number, frame: number): R17 => {
@@ -306,9 +306,9 @@ const room5 = (t: number, frame: number, o: {police?: number; blow?: number}) =>
   });
   const gusTurn = t < T('gus') - 0.3 ? 0.2 : 1.0; // side view only at 0–0.3 or ≥ 0.8
   const g = fig('gus17', t, frame, {x: GUS.x, turn: -gusTurn, mood: 'idle', seed: 7,
-    R: t > gusUp && t < T('and', 6) ? [[GUS.x - 170, -300], 'open'] : write > 0 && give < 1 ? [[GUS.x - 70 - 190 * give, -40 - 14 * Math.sin(t * 20) * (1 - give) - 60 * give], 'pinch'] : undefined,
+    R: t > gusUp && t < T('and', 6) ? [[GUS.x + 20, -430], 'open'] : write > 0 && give < 1 ? [[GUS.x - 70 - 190 * give, -40 - 14 * Math.sin(t * 20) * (1 - give) - 60 * give], 'pinch'] : undefined,
     L: write > 0 && give < 0.5 ? [[GUS.x - 70, -30], 'grip'] : undefined});
-  const nik = fig('nik17', t, frame, {x: NIK.x, turn: -0.5, mood: give > 0.5 ? 'gasp' : 'idle', seed: 5, R: give > 0.6 ? [[NIK.x - 70, -180], 'pinch'] : undefined});
+  const nik = fig('nik17', t, frame, {x: NIK.x, turn: -0.5, mood: give > 0.5 ? 'gasp' : 'idle', seed: 5, R: give > 0.6 ? [[NIK.x - 70, -90], 'pinch'] : undefined});
   const pol = o.police ?? 0;
   const p1 = fig('pol1', t, frame, {x: 1250, turn: -0.6, mood: 'shout', seed: 3, segs: pol > 0 ? [[T('burst') - 0.05, 640, 3, 0.2]] : undefined});
   const p2 = fig('pol2', t, frame, {x: 1500, turn: -0.6, mood: 'gasp', seed: 4, segs: pol > 0 ? [[T('burst') + 0.25, 1000, 3, 0.2]] : undefined});
@@ -351,7 +351,7 @@ const scene5C1 = (t: number, frame: number): R17 => {
   );
   void down;
   const cam = on(x + 60, -300 + y, 320, 0.5, 1.15);
-  return {world: 'room', light: 'bright', cam, body, far: false, zoom: hand(t, S5.C1, S5.C2, [540, 1000], [640, 1100])};
+  return {world: 'room', light: 'bright', cam, body, far: false, zoom: hand(t, S5.C1, S5.C2, [300, 700], [640, 1100])};
 };
 const scene5C2 = (t: number, frame: number): R17 => {
   // the street: Nik runs flat out, cap brim up, past awnings and a car, to the ministry doors on "ministry"
@@ -380,13 +380,13 @@ const scene5D = (t: number, frame: number): R17 => {
   const c = fig('clerk', t, frame, {x: 160, turn: atTower < t && t < atNik ? -0.2 : -0.45, mood: t > atNik ? 'stare' : 'idle', seed: 8,
     R: lift > 0 ? [[240 - 80 * lift, -320 - 300 * lift], 'grip'] : [[80, -320], 'open', -40], L: t > read && t < atNik ? [[0, -330], 'pinch'] : undefined,
     extra: {headTurn: t > atTower && t < atNik ? 0.5 : 0, headNod: t > read && t < atTower ? 8 : 0}});
-  const n = fig('nik17', t, frame, {x: -250, turn: 0.4, mood: 'idle', seed: 4, R: t < slap + 0.35 ? [[-150 + 50 * sm(t, slap - 0.3, slap), -300], 'open', 60] : undefined});
+  const n = fig('nik17', t, frame, {x: -330, turn: 0.4, mood: 'idle', seed: 4, R: t < slap + 0.35 ? [[-150 + 110 * sm(t, slap - 0.3, slap), -300], 'open', 60] : undefined});
   const noteOn = t > slap;
   const body = (
     <Z>
       <Prop16 x={0} d={600} name="hall" lit={false}><path d={rrectD(-2400, -2400, 4800, 2400, 0)} fill="#D8CCB8" /><path d={rrectD(380, -1500, 520, 900, 6)} fill="#BFD8E8" /><g transform="translate(640 -620)"><Tower s={0.28} /></g><path d={rrectD(380, -1500, 520, 900, 6)} fill="none" stroke="#8E7E6A" strokeWidth={24} /><path d="M 640 -1500 L 640 -600 M 380 -1050 L 900 -1050" stroke="#8E7E6A" strokeWidth={14} /></Prop16>
       <Cast16 look="clerk" x={c.x} d={330} name="clerk" pose={c.pz} ready holdR={lift > 0.5 ? held('clerk', c.up(1), <Earpiece />) : undefined} />
-      <Prop16 x={-40} d={260} name="counter"><g transform="scale(1 0.72)"><Counter17 w={1100} /></g><g transform="translate(-160 -300)">{noteOn ? <QNote w={200} /> : null}</g><g transform="translate(300 -290)"><Telephone lift={lift} /></g><g transform="translate(-420 -290)"><CounterBell /></g></Prop16>
+      <Prop16 x={-40} d={260} name="counter"><g transform="scale(1 0.72)"><Counter17 w={1100} /></g><g transform="translate(-20 -300)">{noteOn ? <QNote w={200} /> : null}</g><g transform="translate(300 -290)"><Telephone lift={lift} /></g><g transform="translate(-420 -290)"><CounterBell /></g></Prop16>
       <Cast16 look="nik17" x={n.x} d={200} name="nik" pose={n.pz} ready holdR={!noteOn ? held('nik17', n.up(1), <QNote w={110} />) : undefined} />
     </Z>
   );

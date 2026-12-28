@@ -250,7 +250,7 @@ const LensFlake: React.FC<{t: number}> = ({t}) => {
   const k = clamp01((t - FLAKE0) / (S1_END - FLAKE0));
   if (k <= 0) return null;
   const e = k * k;
-  const x = lerp(240, 560, e) + 40 * Math.sin(k * 9), y = lerp(260, 900, e), s = lerp(1.2, 26, e * e);
+  const x = lerp(900, 560, e) + 30 * Math.sin(k * 9), y = lerp(220, 1240, e) /* down the right side, clear of Vik's face, to the lens */, s = lerp(1.2, 26, e * e);
   return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}><g transform={`translate(${x} ${y})`}><Flake a={120 * k + 20 * Math.sin(k * 7)} fl={k * 1.6} s={s} /></g></svg>;
 };
 

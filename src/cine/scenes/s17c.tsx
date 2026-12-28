@@ -112,7 +112,7 @@ export const vik3 = (t: number, frame: number) => {
   const R = SPEC.vik.headR;
   // RIGHT arm: the cloth, the two pieces; then pockets the envelope. LEFT arm: finger to lips; the palm under the table
   const clothK = sm(t, CLOTH, CLOTH + 0.35);
-  const clothTop: P = [MX + clothK * 520 * 0.85, TOP - 24 - 270 - Math.sin(Math.min(1, clothK) * Math.PI) * 160];
+  const clothTop: P = [MX + clothK * 312 * 0.85, TOP - 24 - 270 - Math.sin(Math.min(1, clothK) * Math.PI) * 160];
   const up = piece(t, 'up'), lg = piece(t, 'legs');
   const rest = (side: -1 | 1): P => [x + side * 46, -224 + st0.dip];
   const rub = Math.floor(frame / 3) % 2;
@@ -249,7 +249,7 @@ export const scene3 = (t: number, frame: number): R17 => {
         <Table3 glowId="glow3">
           <g transform={`translate(${SCX} ${TOP}) scale(${SCK})`}><Scale17 v={scaleV(t)} /></g>
           <ModelPieces t={t} />
-          {clothK < 1 ? <g transform={`translate(${MX} ${TOP - 24})`}><Cloth off={clothK} h={330} /></g> : null}
+          {clothK < 1 ? <g transform={`translate(${MX} ${TOP - 24})`}><g transform="scale(0.6 1)"><Cloth off={clothK} h={330} /></g></g> : null}
           {y.env && !y.envHeld && t < TAKE ? <g transform={`translate(${y.env[0]} ${y.env[1]})`}><CashEnvelope w={150} /></g> : null}
         </Table3>
       </Prop16>
@@ -259,7 +259,7 @@ export const scene3 = (t: number, frame: number): R17 => {
         holdR={y.envHeld ? <Held up={0} skin={skinOf('yd')} dx={20} dy={0}><CashEnvelope w={150} /></Held> : undefined} />
     </Z>
   );
-  const zin = t < S0 + 0.28 ? {k: 0.75 * (1 - sm(t, S0, S0 + 0.28)), at: [560, 1000] as P} : undefined; // opens out of the door scene 2 pushed into
+  const zin = undefined; // hard cut through the door scene 2 opens (cut list: door → room)
   return {world: 'room', light: 'room', cam, body, far: false, rays: false, zoom: zin, close: t > DOUBT0 - 0.1};
 };
 export const _s17c = {circleD, clamp01, TE, piece};
