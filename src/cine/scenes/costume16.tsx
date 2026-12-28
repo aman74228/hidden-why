@@ -16,9 +16,13 @@ import {P, Who, circleD, ellipseD, rrectD} from '../../flatgeo/style';
 import {BeaverHat, C16, Feather, Parasol} from '../props16';
 
 export type Look16 = 'emp' | 'rich' | 'shirt' | 'gus' | 'nik' | 'cop' | 'cop2' | 'cop3' | 'cop4' | 'lady' | 'dock' | 'chin' | 'baker' | 'banker' | 'gran'
-  | 'ed' | 'pr1' | 'pr2' | 'own1' | 'own2' | 'road' | 'norton';
+  | 'ed' | 'pr1' | 'pr2' | 'own1' | 'own2' | 'road' | 'norton' | (string & {});
+// opt-in (since #17): later Shorts register their own looks here (palette, build, dresser); #16's looks never read it
+export type Dress16 = {vest?: React.ReactNode; over?: React.ReactNode; headwear?: React.ReactNode; shawl?: boolean; pose?: Pose; holdR?: React.ReactNode; holdL?: React.ReactNode; torsoC?: string};
+export const EXT16: {pal: Record<string, Record<string, string>>; who: Record<string, Who>; dress: Record<string, (pose: Pose, x: Extra16, side: boolean, R: number) => Dress16>} = {pal: {}, who: {}, dress: {}};
+export const palOf16 = (l: Look16): Record<string, string> | undefined => EXT16.pal[l] ?? PAL16[l];
 export const SIX: Look16[] = ['lady', 'dock', 'chin', 'baker', 'banker', 'gran'];
-export const whoOf16 = (l: Look16): Who => (['gus', 'baker', 'gran', 'pr2', 'own2'].includes(l) ? 'gus' : l === 'nik' ? 'nik' : 'vik');
+export const whoOf16 = (l: Look16): Who => EXT16.who[l] ?? (['gus', 'baker', 'gran', 'pr2', 'own2'].includes(l) ? 'gus' : l === 'nik' ? 'nik' : 'vik');
 
 const EMP = {blazer: C16.navy, shirt: '#F4F0E6', tie: '#F4F0E6', pants: '#26304E', shoe: '#1E1A22'};
 export const PAL16: Record<Look16, Record<string, string>> = {
@@ -286,10 +290,12 @@ export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNod
   let pose = pose0, holdR = holdR0;
   const who = whoOf16(look);
   const side = useContext(GusSideCtx) && who === 'gus' && isSide(pose.turn ?? 0);
-  const pal = PAL16[look];
+  const pal = palOf16(look);
   const R = SPEC[who].headR, hat = x.hat ?? true;
   const mirror = Math.sin(pose.turn ?? 0) < 0 ? 'scale(-1 1)' : undefined;
-  let vest: React.ReactNode = null, over: React.ReactNode = null, headwear: React.ReactNode = null, shawl = false;
+  let vest: React.ReactNode = null, over: React.ReactNode = null, headwear: React.ReactNode = null, shawl = false, holdL1 = holdL, torsoC: string | undefined;
+  const ext = EXT16.dress[look];
+  if (ext) { const e = ext(pose, x, side, R); vest = e.vest ?? null; over = e.over ?? null; headwear = e.headwear ?? null; shawl = e.shawl ?? false; if (e.pose) pose = e.pose; if (holdR === undefined && e.holdR) holdR = e.holdR; if (holdL1 === undefined && e.holdL) holdL1 = e.holdL; torsoC = e.torsoC; }
   if (look === 'emp' || look === 'norton') { vest = <UniformVest pose={pose} pk={x.pk} pkL={x.pkL} pkR={x.pkR} btn={x.btn} />; over = <><ShortCuffs pose={pose} skin="#B57A54" /><Epaulettes pose={pose} ep={x.ep ?? 0} /></>; headwear = hat ? <EmpHat fb={x.fb ?? 0} pose={pose} plume={x.plume} /> : null; }
   if (look === 'rich') { vest = <TailCoat pose={pose} />; headwear = hat ? <SilkHat /> : null; }
   if (look === 'shirt') { vest = <Braces16 pose={pose} who="vik" />; over = <RolledSleeves pose={pose} who="vik" skin="#B57A54" />; }
@@ -313,8 +319,8 @@ export const Dressed16: React.FC<{look: Look16; pose: Pose; mid?: React.ReactNod
   if (look === 'own2') { shawl = true; vest = <Apron16 pose={pose} who="gus" c="#F0E6D0" />; }
   if (look === 'road') { over = <RolledSleeves pose={pose} who="vik" skin="#9A6446" />; headwear = <FlatCap c="#6E5A3A" R={R} />; }
   return (
-    <PalCtx.Provider value={pal}>
-      <Puppet who={who} pose={pose} rig="v2" shadow={shadow} shawl={shawl || look === 'baker' || look === 'pr2'} cuff={who === 'vik' ? 0.6 : 1} vest={vest} over={over} mid={mid} headwear={headwear} holdR={holdR} holdL={holdL} />
+    <PalCtx.Provider value={pal ?? {}}>
+      <Puppet who={who} pose={pose} rig="v2" shadow={shadow} shawl={shawl || look === 'baker' || look === 'pr2'} cuff={who === 'vik' ? 0.6 : 1} vest={vest} over={over} mid={mid} headwear={headwear} holdR={holdR} holdL={holdL1} torsoC={torsoC} />
     </PalCtx.Provider>
   );
 };

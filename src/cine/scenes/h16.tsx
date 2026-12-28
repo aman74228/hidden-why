@@ -173,8 +173,8 @@ export const alive = (t: number, seed: number) => ({
 });
 export const SKIN16 = {vik: '#B57A54'};
 import {PAL} from '../../flatgeo/style';
-import {PAL16} from './costume16';
-export const skinOf = (look: Look16) => PAL16[look]?.skin ?? PAL[whoOf16(look)].skin;
+import {palOf16} from './costume16';
+export const skinOf = (look: Look16) => palOf16(look)?.skin ?? PAL[whoOf16(look)].skin;
 // after a stride stops, the trailing foot (smaller x when walking right, dir = 1) steps in to a planted stance at ±w
 export const plantStep = <L extends {legL?: {foot?: P}; legR?: {foot?: P}}>(legs: L, t: number, t0: number, dur: number, w: number, dir: 1 | -1 = 1): L => {
   const k = sstep(clamp01((t - t0) / dur));

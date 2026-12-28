@@ -18,7 +18,9 @@ import {FRAMES14S, Story14} from './scenes/Story14';
 import {CastSheet15, GusTurn15} from './scenes/CastSheet15';
 import {FRAMES15, Story15} from './scenes/Story15';
 import {CastSheet16, GusTurn16} from './scenes/CastSheet16';
+import {CastSheet17, GusTurn17, TowerSheet17} from './scenes/CastSheet17';
 import {FRAMES16, Story16} from './scenes/Story16';
+import {FRAMES17, Story17} from './scenes/Story17';
 
 const resolve3 = (id: string) => {
   const s = SHOTS3.find((x) => x.id === id)!;
@@ -41,8 +43,12 @@ export const CineRoot: React.FC = () => (
     <Composition id="CastSheet15" component={CastSheet15} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="GusTurn15" component={GusTurn15} width={2400} height={1100} fps={30} durationInFrames={1} />
     <Composition id="16-emperor" component={Story16} width={1080} height={1920} fps={30} durationInFrames={FRAMES16} />
+    <Composition id="17-eiffel" component={Story17} width={1080} height={1920} fps={30} durationInFrames={FRAMES17} />
     <Composition id="CastSheet16" component={CastSheet16} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="GusTurn16" component={GusTurn16} width={2400} height={1100} fps={30} durationInFrames={1} />
+    <Composition id="CastSheet17" component={CastSheet17} width={2400} height={1500} fps={30} durationInFrames={1} />
+    <Composition id="GusTurn17" component={GusTurn17} width={2400} height={1100} fps={30} durationInFrames={1} />
+    <Composition id="TowerSheet17" component={TowerSheet17} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="GusTurn14" component={GusTurn14} width={2400} height={1100} fps={30} durationInFrames={1} />
     <Composition id="CastSheet14s" component={CastSheet14s} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="14-samurai-knight" component={Sam14} width={1080} height={1920} fps={30} durationInFrames={FRAMES14} />
