@@ -12,8 +12,9 @@ import {
   T17, Telephone, Tower, ladderPt,
 } from '../props17';
 import {Mood, Cast16, Prop16, Z, body16, person16, sm} from './kit16';
-import {Held, aim, alive, chestAt, headAt, sitLegs, skinOf, upr, walkPhase} from './h16';
-import {Stride, stride} from './Story14';
+import {Held, aim, alive, chestAt, headAt, sitLegs, skinOf, upr} from './h16';
+import {whoOf16} from './costume16';
+import {Gait, Seg as Stride, gait, gaitArm, legLen, stepsFor} from '../gait';
 import {flutter} from './s16a';
 import {R17, TD, TS, TX, edge, scene1} from './s17a';
 import {roomSet, Table3, ROOM} from './s17c';
@@ -23,23 +24,26 @@ import {path} from '../moves';
 
 // ---------- helpers ----------
 type ArmT = [P, Hand2?, number?] | null | undefined;
-type FigO = {x: number; mood?: Mood; turn?: number; segs?: Stride[]; w?: number; extra?: Pose; R?: ArmT; L?: ArmT; seed?: number; sit?: number; dir?: 1 | -1};
+type FigO = {x: number; mood?: Mood; turn?: number; segs?: Stride[]; w?: number; extra?: Pose; R?: ArmT; L?: ArmT; seed?: number; sit?: number; dir?: 1 | -1; stop?: boolean};
 // a person: idle life + an optional walk + arm targets (world points, y relative to the floor they stand on)
 const fig = (look: string, t: number, frame: number, o: FigO) => {
   let x = o.x;
   let legs: Pose = {};
+  let gt: Gait | null = null;
   if (o.segs) {
-    const s = stride(t, o.x, o.segs, o.w ?? 30);
-    x = s.x; legs = {legL: s.legs.legL, legR: s.legs.legR, pelvis: [0, s.dip]};
+    // the step count comes from the distance and his leg length (never from the plan); fast = a run
+    const who = whoOf16(look), [t0, x1, n0, d0 = 0.32] = o.segs[0], T0 = n0 * d0, run = Math.abs(x1 - o.x) / T0 > 3.4 * legLen(who);
+    const n = stepsFor(who, x1 - o.x, run);
+    gt = gait(t, o.x, [[t0, x1, n, T0 / n]], {who, run, stop: o.stop});
+    x = gt.x; legs = {...gt.legs, pelvis: [0, gt.dip]};
   }
   if (o.sit) legs = sitLegs(look, o.sit, o.dir ?? 1, 110, 8) as Pose;
   const al = alive(t, o.seed ?? 3);
-  const wp = o.segs ? walkPhase(t, o.segs) : {env: 0, swing: 0};
-  const base = person16(look, t, frame, o.mood ?? 'idle', o.turn ?? 0, {});
-  const pose: Pose = {...base, ...legs, lean: (base.lean ?? 0) + al.sway * 0.4 + 5 * wp.env * Math.sign(o.turn ?? 1), headNod: (base.headNod ?? 0) + al.nod, ...o.extra};
+  const base = person16(look, t, frame, o.mood ?? 'idle', gt ? lerp(o.turn ?? 0, gt.dir * 1.0, gt.env) : o.turn ?? 0, {});
+  const pose: Pose = {...base, ...legs, lean: (base.lean ?? 0) + al.sway * 0.4 + (gt?.lean ?? 0), spine: (base.spine ?? 0) + (gt?.spine ?? 0), headNod: (base.headNod ?? 0) + al.nod + (gt?.nod ?? 0), ...o.extra};
   const pz = body16(look, pose);
-  if (wp.env > 0.01 && !o.R) pz.armR = {sh: 10 + 22 * wp.swing, el: 18};
-  if (wp.env > 0.01 && !o.L) pz.armL = {sh: 10 - 22 * wp.swing, el: 18};
+  if (gt && gt.env > 0.01 && !o.R) pz.armR = gaitArm(gt, 1);
+  if (gt && gt.env > 0.01 && !o.L) pz.armL = gaitArm(gt, -1);
   if (o.R) pz.armR = aim(look, pz, x, o.R[0], 1, [0.5, 0.8], o.R[1] ?? 'grip', o.R[2] ?? 0);
   if (o.L) pz.armL = aim(look, pz, x, o.L[0], -1, [-0.5, 0.8], o.L[1] ?? 'grip', o.L[2] ?? 0);
   return {x, pz, head: headAt(look, pz, x), up: (s: -1 | 1) => upr(look, pz, x, s)};
@@ -76,9 +80,10 @@ const scene2A = (t: number, frame: number): R17 => {
       <Prop16 x={0} d={S2D - 1} name="t25" lit={false}><g opacity={age}><Tower s={S2S} paint="1925" t={t} detail={0.4} rust={0.6} /></g></Prop16>
       <Prop16 x={0} d={S2D - 40} name="leaves" lit={false}>{leaves(t, T('twenty') - 0.05, 14, '#C8823A', 1)}{leaves(t, T('years') - 0.1, 16, '#F4F6F8', 2)}</Prop16>
       {crowd.map(([x, look, turn], i) => {
-        const leave = sm(t, T('twenty') + 0.12 * i, T('twenty') + 0.5 + 0.12 * i);
-        if (leave > 0.98) return null;
-        const segs: Stride[] = [[T('twenty') + 0.12 * i, x + (x < 0 ? -900 : 900), 4, 0.24]];
+        const rank = [0, 1, 2, 2, 1, 0][i], t0 = T('twenty') + 0.22 * rank; // the outermost leave first, so nobody walks through anyone
+        const leave = sm(t, t0, t0 + 0.3);
+        if (t > t0 + 2.6) return null; // well off screen by then
+        const segs: Stride[] = [[t0, x + (x < 0 ? -1700 : 1700), 8, 0.3]];
         const f = fig(look, t, frame, {x, turn: leave > 0 ? (x < 0 ? -0.6 : 0.6) : turn, segs, seed: i});
         return <Cast16 key={look} look={look} x={f.x} d={330 + 15 * i} name={look} pose={f.pz} ready />;
       })}
@@ -130,7 +135,7 @@ const scene2B = (t: number, frame: number): R17 => {
   );
   const close = on(-260, -520, TD - 30, 0.42, 2.1), wide = on(250, -700, TD - 20, 0.5, 0.92);
   const cam = path(close, [[T('and', 1) - 0.2, wide, 0.7]])(t);
-  return {world: 'champ', light: 'grey', cam, body, close: t < T('and', 1), far: true, zoom: hand(t, S2.B, S2.D, [460, 980], [540, 1380])};
+  return {world: 'champ', light: 'grey', cam, body, close: t < T('and', 1), far: true, zoom: hand(t, S2.B, S2.D, [150, 700], [540, 1380])};
 };
 // D: the press (warm lamps). Vik turns the wheel, the platen comes down, the letter slides out; the seal squashes red
 const Press: React.FC<{down: number}> = ({down}) => (
@@ -224,8 +229,8 @@ const scene4A = (t: number, frame: number): R17 => {
   const r0 = SC.s4, vT = (t - r0);
   const trainX = 300 + 260 * vT * vT * 1.6;
   const jump = sm(t, T('ran') + 0.05, T('ran') + 0.35);
-  const vx = -700 + 1050 * Math.min(vT, 0.95) + (vT > 0.95 ? trainX - (300 + 260 * 0.95 * 0.95 * 1.6) : 0);
-  const v = fig('trav', t, frame, {x: 0, turn: 0.6, mood: jump > 0.5 ? 'smile' : 'idle', segs: [[r0 - 0.4, 2000, 12, 0.16]], seed: 4, extra: {lean: 12}});
+    const v = fig('trav', t, frame, {x: -1000, mood: jump > 0.5 ? 'smile' : 'idle', segs: [[r0 - 0.3, 330, 6, 0.21]], stop: false, seed: 4});
+  const vx = v.x + (vT > 0.95 ? trainX - (300 + 260 * 0.95 * 0.95 * 1.6) : 0);
   v.x = vx;
   const body = (
     <Z>
@@ -337,10 +342,9 @@ const scene5A = (t: number, frame: number): R17 => {
 const scene5C1 = (t: number, frame: number): R17 => {
   // Nik out of the door, down the corridor and the stairs three at a time, leaning into the corner
   const t0 = S5.C1;
-  const k = k01(t, t0, S5.C2);
-  const x = -800 + 2200 * k, down = Math.max(0, (x - 300) / 700);
-  const n = fig('nik17', t, frame, {x: 0, turn: 0.7, seed: 2, segs: [[t0 - 0.2, 3000, 14, 0.1]], extra: {lean: 16, spine: 10}, R: [[160, -200], 'pinch']});
-  n.x = x;
+  const xA = 1300 - 1200 * (S5.C2 - t0 + 0.2);
+  const x = gait(t, xA, [[t0 - 0.2, 1300, stepsFor('nik', 1300 - xA, true), (S5.C2 - t0 + 0.2) / stepsFor('nik', 1300 - xA, true)]], {who: 'nik', run: true, stop: false}).x, down = Math.max(0, (x - 300) / 700);
+  const n = fig('nik17', t, frame, {x: xA, seed: 2, segs: [[t0 - 0.2, 1300, 1, S5.C2 - t0 + 0.2]], stop: false});
   const y = -Math.max(0, Math.min(700, (x - 300))) * -0.6;
   const body = (
     <Z>
@@ -355,10 +359,8 @@ const scene5C1 = (t: number, frame: number): R17 => {
 };
 const scene5C2 = (t: number, frame: number): R17 => {
   // the street: Nik runs flat out, cap brim up, past awnings and a car, to the ministry doors on "ministry"
-  const t0 = S5.C2, k = k01(t, t0, T('ministry') + 0.1);
-  const x = -1800 + 3300 * k;
-  const n = fig('nik17', t, frame, {x: 0, turn: 0.7, seed: 2, segs: [[t0 - 0.2, 4000, 16, 0.1]], extra: {lean: 18, spine: 10}, R: [[150, -220], 'pinch']});
-  n.x = x;
+  const t0 = S5.C2, TT = T('ministry') + 0.1 - t0 + 0.2, xA = 1500 - 1200 * TT;
+  const n = fig('nik17', t, frame, {x: xA, seed: 2, segs: [[t0 - 0.2, 1500, 1, TT]]}), x = n.x;
   const body = (
     <Z>
       {[-2600, -1700, -800, 100].map((bx, i) => <Prop16 key={bx} x={bx} d={620} name={`sb${i}`} lit={false}><Building17 seed={i + 6} /><g transform="translate(0 -620)"><Awning c={i % 2 ? '#2E6E5E' : '#8E5E3E'} /></g></Prop16>)}

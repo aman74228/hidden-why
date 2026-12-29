@@ -16,9 +16,9 @@ import {lag} from '../motion';
 import {hash, kick, pendulum} from '../physics';
 import {Bench17, C17P, Car17, Flake, GiantKey, GreenLamp, Ladder, Pigeon, Puddle, SoldBoard, SoldSign, Tower, ladderPt, towerEdge} from '../props17';
 import {Extra16} from './costume16';
-import {stride} from './Story14';
+import {gait} from '../gait';
 import {Cast16, Prop16, Z, body16, breath, person16, sm} from './kit16';
-import {Held, act, aim, alive, blinks, chestAt, handAt, headAt, lp, plantStep, seqArm, skinOf, upr, walkPhase} from './h16';
+import {Held, act, aim, alive, blinks, chestAt, handAt, headAt, lp, seqArm, skinOf, upr} from './h16';
 import {flutter} from './s16a';
 import {Light17, World17} from './kit17';
 import {T, TE, clamp01, lerp} from './plan17';
@@ -39,8 +39,9 @@ const V0: P = [ladderPt(LF, LA, 620)[0] - 34, ladderPt(LF, LA, 620)[1]]; // Vik'
 const K: P = [-1250, -1250]; // the sign's hook on the outer column
 const ROPE = 250, SW = 260, SH = SW * 0.46;
 const DEAL: P = [-1230, 0];
+const CANE_Y = -236; // the hand's height with the cane upright: its tip just touches the ground
 const CANE: P = [-330, 0]; // the cane leans on the first lamp post
-const LAMP1 = -380, LAMP2 = 1160, COP = 960;
+const LAMP1 = -380, LAMP2 = 860, COP = 640;
 // ---------- timing ----------
 const TR = -0.1; // he lets go of the sign (the loop replays scene 1 at negative time, so frame 0 is mid-drop)
 const SNAP = TR + Math.sqrt((2 * 100) / 5200);
@@ -49,15 +50,15 @@ const UP0 = T('sold') + 0.14, UP1 = T('eiffel') + 0.58, DN0 = T('it') - 0.12, DN
 const GL1 = T('it') + 0.05, GL2 = T('wasnt') + 0.08;
 const SL0 = T('his') + 0.05, SL1 = SL0 + 0.38; // the slide
 const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.32, TIP1 = TIP0 + 0.42;
-const WALK0 = T('and') - 0.02, STOPX = 700;
-const SEGW: [number, number, number, number][] = [[WALK0, STOPX, 7, 0.22]];
-const SAL0 = T('came') + 0.05, SAL1 = T('him') - 0.1;
+const WALK0 = T('and') - 0.02, STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
+const SEGW: [number, number, number, number][] = [[WALK0, STOPX, 6, 0.29]];
+const SAL0 = T('arrest') + 0.12, SAL1 = T('him') + 0.3; // once he is fully in frame
 const BACK = T('he', 0) - 0.02, GRIN0 = T('went') + 0.05, COAT0 = T('to', 1) - 0.12, OPEN0 = T('sell') + 0.12;
 const FLAKE0 = T('again') - 0.38;
 export const S1_END = T('you') - 0.12;
 
 // ---------- Vik ----------
-const vikWalkX = (t: number) => stride(t, -560, SEGW, 34).x;
+const vikWalkX = (t: number) => gait(t, -560, SEGW, {who: 'vik'}).x;
 const vikPos = (t: number): {x: number; y: number} => {
   if (t < SL0) return {x: V0[0], y: V0[1]};
   if (t < SL1) { // slides down the rails (gravity along the ladder), stepping off its foot
@@ -65,14 +66,12 @@ const vikPos = (t: number): {x: number; y: number} => {
     const p = ladderPt(LF, LA, along);
     return {x: p[0] + 70 * sm(t, SL1 - 0.12, SL1), y: p[1]};
   }
-  return {x: t < WALK0 ? -570 : vikWalkX(t), y: 0};
+  return {x: t < WALK0 ? lerp(-570, -560, sm(t, WALK0 - 0.2, WALK0)) : vikWalkX(t), y: 0};
 };
 export const vik1 = (t: number, frame: number) => {
   const {x, y} = vikPos(t);
   const onLad = t < SL1, sliding = t >= SL0 && t < SL1;
-  const st0 = stride(t, -560, SEGW, 34);
-  const wp = walkPhase(t, SEGW);
-  const legsW = plantStep(st0.legs, t, WALK0 + 7 * 0.22 + 0.06, 0.22, 30);
+  const g = gait(t, -560, SEGW, {who: 'vik'}), st0 = g, wp = g, legsW = g.legs;
   const land = kick(t - SL1, {rise: 0.06, damp: 6, w: 9});
   const swingBack = t < 0.9 ? Math.exp(-3 * Math.max(0, t - TR)) * Math.cos(7 * Math.max(0, t - TR)) : 0; // the lean-out swings back, overshoots, settles
   const reachK = 1 - sm(t, 0.05, 0.4);
@@ -83,7 +82,7 @@ export const vik1 = (t: number, frame: number) => {
   const back = sm(t, BACK, BACK + 0.32), grin = sm(t, GRIN0, GRIN0 + 0.6);
   const coat = sm(t, COAT0 - 0.15, COAT0 + 0.08), out = sm(t, COAT0 + 0.08, COAT0 + 0.3), open = sm(t, OPEN0, OPEN0 + 0.16);
   const turn = onLad ? act(t, [[-1, 0.45], [0.5, 0.35, 0.3], [PAT - 0.3, 0.1, 0.2], [BANG + 0.3, 0.4, 0.3], [GL1 - 0.1, 0.25, 0.2]])
-    : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.1, 0.55, 0.22], [BACK, -0.45, 0.3]]);
+    : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.12, 1.0, 0.24], [BACK, -0.45, 0.3]]);
   const lean0 = onLad ? -22 * reachK * (t < 0.06 ? 1 : 0) + 18 * swingBack * (t > 0.05 ? 1 : 0) - 9 * pat + 3 * Math.sin(t * 1.3) : 0;
   const al = alive(t, 6);
   const pose: Pose = {
@@ -91,14 +90,14 @@ export const vik1 = (t: number, frame: number) => {
     ...(onLad ? (sliding ? {legL: {hip: 0, knee: 0, foot: [-10, 0] as P}, legR: {hip: 0, knee: 0, foot: [12, -6] as P}} : {legL: {hip: 0, knee: 0, foot: [-ladderOff(), -RUNG * Math.cos((LA * Math.PI) / 180)] as P}, legR: {hip: 0, knee: 0, foot: [10, 0] as P}})
       : {legL: legsW.legL, legR: legsW.legR}),
     pelvis: [0, (onLad ? 0 : st0.dip) + 70 * Math.max(0, land) * (t > SL1 ? 1 : 0)],
-    lean: onLad ? (t < 0.06 ? -24 : lean0) - 6 * (sliding ? 1 : 0) : 6 * wp.env - 3 * back + al.sway * 0.4 + 3 * salute,
-    spine: (onLad ? -6 * pat : 10 * coat * (1 - out) + 6 * tip) + 12 * Math.max(0, land),
+    lean: onLad ? (t < 0.06 ? -24 : lean0) - 6 * (sliding ? 1 : 0) : g.lean - 3 * back + al.sway * 0.4 + 3 * salute,
+    spine: (onLad ? -6 * pat : 10 * coat * (1 - out) + 6 * tip + g.spine) + 12 * Math.max(0, land),
     shrug: 3 * grin - 2 * Math.max(0, land),
     eyes: t < 0.2 ? 'open' : grin > 0.5 ? 'half' : sliding ? 'wide' : 'open',
     mouth: sliding ? 'O' : grin > 0.3 ? 'smirk' : t > 0.2 && t < 1.6 ? 'smirk' : 'rest',
     look: back > 0.5 ? [-0.6, -0.8] : onLad ? (t < 0.5 ? [-0.8, 0.2] : t < 2.4 ? [-0.7, 0.05] : t < GL1 ? [0, -0.9] : [glance * 0.9, 0]) : tip > 0.3 ? [-0.9, 0] : salute > 0.3 ? [0.9, 0] : [0.6, 0],
     browL: {lift: 0.15 + 0.2 * grin, tilt: -6}, browR: {lift: 0.25 + 0.35 * grin, tilt: -12},
-    headNod: (onLad ? 0 : 4 * wp.env * Math.sin(Math.PI * wp.p * 2)) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + al.nod,
+    headNod: (onLad ? 0 : g.nod) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + al.nod,
     headTurn: onLad && t > GL1 - 0.1 && t < SL0 ? 0.35 * glance : 0,
     headTilt: 4 * grin + al.tilt, lid: blinks(frame, 6),
   };
@@ -108,7 +107,9 @@ export const vik1 = (t: number, frame: number) => {
   const railAt = (along: number, side: -1 | 1): P => { const c = ladderPt(LF, LA, along); return [c[0] + side * 52, c[1]]; };
   const slideAlong = sliding ? 620 * (1 - ((t - SL0) / (SL1 - SL0)) ** 2) : 620;
   const holdRail = (side: -1 | 1, extra: number) => aim('off', pz, x, W2(railAt(slideAlong + extra, side)), side, [side * 0.5, 0.6], 'grip');
-  const restL: P = [x - 44 + 40 * wp.swing, -222 + st0.dip], restR: P = [x + 46 - 40 * wp.swing, -222 + st0.dip];
+  // the arms swing against the legs on an arc round the shoulder (higher at both ends of the swing)
+  const arc = (s: number): number => -14 * s * s;
+  const restL: P = [x - 44 + 44 * wp.env - 92 * wp.swing, -222 + st0.dip + arc(wp.swing)], restR: P = [x + 46 - 40 * wp.env + 60 * wp.swing, CANE_Y + arc(wp.swing)];
   const signTop = signPose(t).top;
   // LEFT (screen-left) arm: let go of the sign → grips the rail → pats the sign → rail → slide; then the hat, the coat, the board
   const head = headAt('off', pz, x);
@@ -127,19 +128,19 @@ export const vik1 = (t: number, frame: number) => {
       }],
     ], 0.12);
   // RIGHT arm: the rail; after landing it takes the cane from the lamp post and swings it as he walks
-  const caneTop: P = [CANE[0] - 46, CANE[1] - 318];
+  const caneTop: P = [CANE[0] - 36, CANE[1] - 236];
   pz.armR = onLad
     ? seqArm('off', pz, 1, t, holdRail(1, 260), [[-1, 0.12, () => holdRail(1, 330)]], 0.15)
     : seqArm('off', pz, 1, t, aim('off', pz, x, [x + 70, -250], 1, [0.6, 0.8], 'open'), [
       [CANE0 - 0.1, CANE0 + 0.12, () => aim('off', pz, x, caneTop, 1, [0.5, 0.6], 'grip')],
-      [CANE0 + 0.12, 99, () => aim('off', pz, x, [restR[0] + 10, restR[1] + 2], 1, [0.4, 1], 'grip')],
+      [CANE0 + 0.12, 99, () => aim('off', pz, x, [restR[0] + 10 - 10 * wp.env, restR[1]], 1, [0.4, 1], 'grip')],
     ], 0.1);
   const hasCane = t > CANE0 + 0.02;
   // springs: the scarf trails his motion (walk, slide, landing); the hat tips
   const vx = (q: number) => vikPos(q).x + vikPos(q).y * 0.6;
   const fb = Math.max(-40, Math.min(40, -0.35 * lag(vx, t, {k: 60, c: 5, settle: 1.6}) + 14 * Math.max(0, land) + 3 * Math.sin(t * 2.3)));
   const xtra: Extra16 = {fb, hel: 0.9 * sm(t, TIP0 + 0.12, TIP0 + 0.24) * (1 - sm(t, TIP1 - 0.1, TIP1 + 0.05))};
-  return {x, y, pz, xtra, hasCane, upR: upr('off', pz, x, 1), upL: upr('off', pz, x, -1), board: COAT0 + 0.08 < t, open: 0.2 + 0.8 * open, head};
+  return {x, y, pz, xtra, hasCane, caneA: -20 * wp.swing * sm(t, WALK0, WALK0 + 0.2), upR: upr('off', pz, x, 1), upL: upr('off', pz, x, -1), board: COAT0 + 0.08 < t, open: 0.2 + 0.8 * open, head};
 };
 const ladderOff = () => RUNG * Math.sin((LA * Math.PI) / 180) * -1; // the upper rung sits left of the lower one
 
@@ -290,7 +291,7 @@ export const scene1 = (t: number, frame: number): R17 => {
       <Cast16 look="yd" x={DEAL[0]} d={D_DEAL} name="dealer" pose={d.pz} ready mid={<g transform={`translate(${d.key[0]} ${d.key[1]}) rotate(62)`}><GiantKey l={420} /></g>} />
       <Cast16 look="pol1" x={COP} d={D_COP} name="cop" pose={c.pz} ready />
       <Cast16 look="off" x={v.x} y={v.y} d={D_V} name="vik" pose={v.pz} xtra={v.xtra} ready
-        holdR={v.hasCane ? <Held up={v.upR} skin={skinOf('off')} dx={0} dy={0}><Cane a={0} held /></Held> : undefined}
+        holdR={v.hasCane ? <Held up={v.upR} skin={skinOf('off')} dx={0} dy={0}><Cane a={v.caneA} held /></Held> : undefined}
         holdL={v.board ? <Held up={v.upL} skin={skinOf('off')} dx={-8} dy={-4}><SoldBoard w={190} open={v.open} /></Held> : undefined} />
     </Z>
   );
@@ -303,8 +304,8 @@ export const scene1 = (t: number, frame: number): R17 => {
 const Cane: React.FC<{a?: number; held?: boolean}> = ({a = 0, held = false}) => (
   <g transform={`rotate(${a})`}>
     {held
-      ? <><path d={rrectD(-4, -40, 8, 340, 4)} fill="#22222A" /><path d="M -2 -40 q 0 -34 -30 -30" stroke="#C9CED6" strokeWidth={9} fill="none" strokeLinecap="round" /><path d={rrectD(-6, 290, 12, 12, 3)} fill="#C9CED6" /></>
-      : <><path d={rrectD(-4, -330, 8, 330, 4)} fill="#22222A" /><path d="M -2 -330 q 0 -34 -30 -30" stroke="#C9CED6" strokeWidth={9} fill="none" strokeLinecap="round" /><path d={rrectD(-6, -10, 12, 10, 3)} fill="#C9CED6" /></>}
+      ? <><path d={rrectD(-4, -14, 8, 238, 4)} fill="#22222A" /><path d="M -2 -14 q 0 -28 -26 -24" stroke="#C9CED6" strokeWidth={9} fill="none" strokeLinecap="round" /><path d={rrectD(-6, 214, 12, 12, 3)} fill="#C9CED6" /></>
+      : <><path d={rrectD(-4, -240, 8, 240, 4)} fill="#22222A" /><path d="M -2 -240 q 0 -28 -26 -24" stroke="#C9CED6" strokeWidth={9} fill="none" strokeLinecap="round" /><path d={rrectD(-6, -10, 12, 10, 3)} fill="#C9CED6" /></>}
   </g>
 );
 export const _s17a = {ellipseD, TE, handAt};

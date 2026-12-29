@@ -9,9 +9,9 @@ import {Pose} from '../../flatgeo/Rig';
 import {P, circleD, ellipseD, rrectD} from '../../flatgeo/style';
 import {C17P, CashEnvelope, Cloth, GovLetter, HotelTable, LampGlow, RoomDoor, RoomWall, Scale17, TableLamp, Tower, Window17} from '../props17';
 import {Extra16} from './costume16';
-import {stride} from './Story14';
+import {gait} from '../gait';
 import {Cast16, Prop16, Z, body16, breath, person16, sm} from './kit16';
-import {Held, act, aim, alive, blinks, chestAt, headAt, lp, plantStep, seqArm, skinOf, upr, walkPhase} from './h16';
+import {Held, act, aim, alive, blinks, chestAt, headAt, lp, seqArm, skinOf, upr} from './h16';
 import {R17} from './s17a';
 import {SC, T, TE, clamp01, lerp, on} from './plan17';
 import {SPEC} from '../../flatgeo/Rig';
@@ -39,7 +39,7 @@ const LIFT1 = T('tower', 2) - 0.1, PUT1 = T('coming') - 0.02, LIFT2 = PUT1 + 0.1
 const UPS = [T('highest') - 0.02, T('highest') + 0.2, T('bidder') - 0.04, T('bidder') + 0.18, T('bidder') + 0.36]; // d4 d1 d2 d3 yd
 const LIP0 = T('not') - 0.08, LIPS = [LIP0 + 0.32, LIP0 + 0.5, LIP0 + 0.68, LIP0 + 0.86, LIP0 + 1.04];
 const DOUBT0 = T('one') - 0.05, SEAL = T('smelled') + 0.05, ATVIK = T('trick') - 0.05;
-const WALK0 = T('so', 1) - 0.1, SEGV: [number, number, number, number][] = [[WALK0, ROOM.END.x, 3, 0.22]];
+const WALK0 = T('so', 1) - 0.1, SEGV: [number, number, number, number][] = [[WALK0, ROOM.END.x, 3, 0.27]];
 const DOOR0 = T('so', 1) + 0.05, DOOR1 = T('clever') + 0.05;
 const PALM0 = T('he', 2) - 0.25, RUB0 = T('asked') + 0.05; // he asked for a bribe
 const LOOKS = [T('bribe') + 0.08, TE('bribe') + 0.3, T('and', 4) + 0.06]; // palm, letter, palm
@@ -85,26 +85,24 @@ const ModelPieces: React.FC<{t: number}> = ({t}) => {
   );
 };
 // ---------- Vik: the presentation behind the table; walks to its end; the palm ----------
-const vikX = (t: number) => stride(t, ROOM.VIK.x, SEGV, 30).x;
+const vikX = (t: number) => gait(t, ROOM.VIK.x, SEGV, {who: 'vik'}).x;
 const vikD = (_t: number) => ROOM.VIK.d;
 export const vik3 = (t: number, frame: number) => {
-  const st0 = stride(t, ROOM.VIK.x, SEGV, 30), x = st0.x;
-  const legs = plantStep(st0.legs, t, WALK0 + 3 * 0.22 + 0.05, 0.22, 30);
-  const wp = walkPhase(t, SEGV);
+  const st0 = gait(t, ROOM.VIK.x, SEGV, {who: 'vik'}), x = st0.x, legs = st0.legs, wp = st0;
   const lip = sm(t, LIP0, LIP0 + 0.18) * (1 - sm(t, T('anyone') + 0.25, T('anyone') + 0.5));
   const door = sm(t, DOOR0, DOOR0 + 0.2) * (1 - sm(t, DOOR1 - 0.1, DOOR1 + 0.15));
   const palmK = sm(t, PALM0, PALM0 + 0.25) * (1 - sm(t, POCKET, POCKET + 0.3));
   const proud = sm(t, PUT2, PUT2 + 0.3) * (1 - sm(t, T('highest') - 0.2, T('highest')));
   const al = alive(t, 6);
-  const turn = act(t, [[S0 - 1, 0.1], [LIFT1 - 0.2, -0.15, 0.2], [PUT2 + 0.1, 0.15, 0.25], [DOOR0, 0.55, 0.18], [DOOR1 - 0.05, 0.3, 0.2]]);
+  const turn = act(t, [[S0 - 1, 0.1], [LIFT1 - 0.2, -0.15, 0.2], [PUT2 + 0.1, 0.15, 0.25], [Math.min(DOOR0, WALK0 - 0.1), 0.9, 0.2], [Math.max(DOOR1 - 0.05, WALK0 + 0.72), 0.3, 0.22]]);
   const pose: Pose = {
     turn, breathe: breath(t, 6), legL: legs.legL, legR: legs.legR, pelvis: [0, st0.dip],
-    lean: 5 * wp.env + al.sway * 0.4 - 3 * proud + 4 * palmK + (t < LEAN + 0.3 ? 0 : 3) * (1 - sm(t, WALK0 - 0.2, WALK0)),
+    lean: st0.lean + al.sway * 0.4 - 3 * proud + 4 * palmK + (t < LEAN + 0.3 ? 0 : 3) * (1 - sm(t, WALK0 - 0.2, WALK0)),
     spine: 8 * sm(t, LEAN, LEAN + 0.4) * (1 - sm(t, PUT2 + 0.1, PUT2 + 0.5)) + 5 * palmK,
     eyes: lip > 0.5 || palmK > 0.5 ? 'half' : 'open', mouth: proud > 0.3 || palmK > 0.4 ? 'smirk' : 'rest',
     look: door > 0.4 ? [0.9, -0.3] : palmK > 0.3 ? [0.9, 0.1] : t < LIFT1 ? [-0.6, 0.2] : [-0.3, 0.3],
     browL: {lift: 0.1 + 0.3 * door, tilt: -6}, browR: {lift: 0.3 + 0.2 * proud, tilt: -12},
-    headNod: -6 * proud + 4 * palmK + al.nod + 3 * wp.env * Math.sin(Math.PI * wp.p * 2), headTurn: 0.3 * door, headTilt: al.tilt + 4 * palmK,
+    headNod: -6 * proud + 4 * palmK + al.nod + st0.nod, headTurn: 0.3 * door, headTilt: al.tilt + 4 * palmK,
     shrug: 3 * proud, lid: blinks(frame, 6, S0),
   };
   const pz = body16('off', pose);
@@ -114,7 +112,7 @@ export const vik3 = (t: number, frame: number) => {
   const clothK = sm(t, CLOTH, CLOTH + 0.35);
   const clothTop: P = [MX + clothK * 312 * 0.85, TOP - 24 - 270 - Math.sin(Math.min(1, clothK) * Math.PI) * 160];
   const up = piece(t, 'up'), lg = piece(t, 'legs');
-  const rest = (side: -1 | 1): P => [x + side * 46, -224 + st0.dip];
+  const rest = (side: -1 | 1): P => [x + side * 46 * (1 - 0.6 * st0.env) - side * -60 * st0.swing, -224 + st0.dip];
   const rub = Math.floor(frame / 3) % 2;
   const palmP: P = [PALMX, TOP + 25]; // just past the table's end, below its top, under the lamp: hidden from the room, clear to us
   const cashIn = t > TAKE && t < POCKET + 0.25;

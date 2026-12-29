@@ -63,7 +63,7 @@ const deg = (a: P, b: P) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.
 // ---------- Vik, the official ----------
 // three-piece: coat skirts, a waistcoat V with a watch chain, lapels, a pocket square; c / c2 = coat colours (travel coat)
 const Suit3: React.FC<{pose: Pose; c?: string; dk?: string; long?: boolean}> = ({pose, c = C17.dove, dk = C17.doveDk, long = false}) => {
-  const {tw, bw, top, bot, ox, back, cs} = torsoFrame('vik', pose), h = bot - top, len = long ? 250 : 60;
+  const {tw, bw, top, bot, ox, back, cs} = torsoFrame('vik', pose), h = bot - top, len = long ? 128 : 60; // the long coat ends at the knee: a floor-length one hides the legs and cuts into the ground
   if (back) return <g><path d={`M ${-bw / 2 - 4} ${bot - 10} L ${bw / 2 + 4} ${bot - 10} L ${bw / 2 + 10 + (long ? 20 : 0) + cs} ${bot + len} L ${-bw / 2 - 10 - (long ? 20 : 0) + cs} ${bot + len} Z`} fill={c} /><path d={`M 0 ${top + h * 0.3} L ${cs * 0.6} ${bot + len - 4}`} stroke={dk} strokeWidth={4} /></g>;
   return (
     <g>

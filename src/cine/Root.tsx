@@ -21,6 +21,7 @@ import {CastSheet16, GusTurn16} from './scenes/CastSheet16';
 import {CastSheet17, GusTurn17, TowerSheet17} from './scenes/CastSheet17';
 import {FRAMES16, Story16} from './scenes/Story16';
 import {FRAMES17, Story17} from './scenes/Story17';
+import {GaitSheet} from './scenes/GaitSheet';
 
 const resolve3 = (id: string) => {
   const s = SHOTS3.find((x) => x.id === id)!;
@@ -46,6 +47,7 @@ export const CineRoot: React.FC = () => (
     <Composition id="17-eiffel" component={Story17} width={1080} height={1920} fps={30} durationInFrames={FRAMES17} />
     <Composition id="CastSheet16" component={CastSheet16} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="GusTurn16" component={GusTurn16} width={2400} height={1100} fps={30} durationInFrames={1} />
+    <Composition id="GaitSheet" component={GaitSheet} width={1080} height={1920} fps={30} durationInFrames={100} />
     <Composition id="CastSheet17" component={CastSheet17} width={2400} height={1500} fps={30} durationInFrames={1} />
     <Composition id="GusTurn17" component={GusTurn17} width={2400} height={1100} fps={30} durationInFrames={1} />
     <Composition id="TowerSheet17" component={TowerSheet17} width={2400} height={1500} fps={30} durationInFrames={1} />

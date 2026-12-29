@@ -15,7 +15,7 @@ export type Hand = 'open' | 'point' | 'fist' | 'pinch';
 export type Brow = {lift?: number; tilt?: number}; // lift in R-fractions, tilt deg (+ = inner end up)
 // FK: sh/el in deg (0 = hanging down, + = out/up). IK: `target` (body space) solves shoulder+elbow.
 export type Arm = {sh?: number; el?: number; target?: P; elbowDown?: boolean; wr?: number; hand?: Hand; hand2?: Hand2; pole?: P; poleSoft?: number}; // poleSoft: opt-in, widens the elbow's side change (default 0.05)
-export type Leg = {hip: number; knee: number; foot?: P}; // foot (rig v2): planted ankle position in body space
+export type Leg = {hip: number; knee: number; foot?: P; pitch?: number}; // pitch: shoe rotation about the ankle, deg, + = clockwise. // foot (rig v2): planted ankle position in body space
 
 export type Pose = {
   lean?: number; // deg about the feet
@@ -645,7 +645,7 @@ export const Puppet: React.FC<{who: Who; pose: Pose; shadow?: boolean; holdR?: R
       el: (
         <g key={`leg${side}`}>
           <Shape d={v2 ? limb2D(hp, kn, an, S.legW0, (S.legW0 + S.legW1) / 2 + 1, S.legW1) : limbD(hp, kn, an, S.legW0, S.legW1)} c={pal.pants} rim={1} />
-          <Shape d={foot} c={pal.shoe} rim={1} />
+          <g transform={l.pitch ? `rotate(${l.pitch} ${an[0]} ${an[1]})` : undefined}><Shape d={foot} c={pal.shoe} rim={1} /></g>
         </g>
       ),
     };

@@ -126,6 +126,15 @@ All of it is in `src/cine/physics.tsx`; working examples are scenes 1, 5, 6 and 
 7. Nothing covers a face.
 8. A character keeps the same face, skin colour and moustache in every shot.
 
+## Walking and running (since #17: that gate passed every check with a man who limped)
+- **Only `gait()` from `src/cine/gait.ts`.** Never `stride()` / `walk()` from Story14, never legs built from "leftmost / rightmost foot": the legs then never pass each other and he drags one leg.
+- Steps come from the distance: `stepsFor(who, dist, run)`. A walk step is about 0.7 x the leg, 0.26-0.34 s. To cover more ground, move the marks closer or let him run. Never stretch the step.
+- He faces the way he walks: turn 0.9-1.1. A front view sliding sideways is a fault.
+- In every walk you can see: legs crossing, heel landing first, the back heel peeling up, hips up when the legs pass and down at contact, arms swinging against the legs, a steady body speed (it eases only at the start and the stop), feet together at the end.
+- A run leans in, both feet leave the ground between steps, elbows at 85 deg. Never move the body by hand on top of a gait (`n.x = ...`): the feet skate.
+- A coat in a run ends at the knee. A cane or suitcase swings with its hand and never goes below the ground.
+- **QA:** `npx tsx scripts/qa/gait.ts` says PASS, and you look at every walk at **12 fps** for a full stride. Stills every 0.5 s cannot show a bad walk.
+
 # PART 3: CAMERA
 Our last Shorts used a 3-8% push-in on nearly every shot, which reads as a still image. Use `src/cine/moves.ts`.
 
