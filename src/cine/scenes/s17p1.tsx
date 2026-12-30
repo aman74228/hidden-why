@@ -199,22 +199,25 @@ const painter = (t: number, frame: number) => {
   const pose: Pose = {...base, look, lean: (base.lean ?? 0) - 4 * Math.sin(Math.PI * scr), spine: (base.spine ?? 0) - 8 * Math.sin(Math.PI * scr) + 6 * sm(t, TIP - 0.1, TIP + 0.2), lid: blinks(frame, 9)};
   const pz = body16('paint', pose);
   const lx = (p: P): P => [p[0], p[1] - PY]; // world → his local (he stands on the board)
-  // the scraper: wind-up up and back, a stroke down across the iron (overshoot), settle; then lowered
+  // the scraper: wind-up up and back, a stroke down across the iron (it bites: a hit), a short follow-through, settle;
+  // then lowered as he turns to the box. One continuous hand path (each key eases from where the hand is)
   const wind: P = [PX - 110, PY - 430], hit: P = [PX - 250, PY - 250], rest: P = [PX - 215, PY - 275], low: P = [PX + 70, PY - 210];
-  const kW = sm(t, SCR0 - 0.18, SCR0), kS = sm(t, SCR0, SCR0 + 0.13), kR = sm(t, SCR0 + 0.13, SCR1 + 0.15), kL = sm(t, PURSE0 - 0.3, PURSE0);
   const start: P = [PX - 190, PY - 330];
-  let r = lp2(start, wind, kW);
-  r = lp2(r, hit, kS);
-  r = lp2(r, rest, kR);
-  r = lp2(r, low, kL);
-  r = [r[0], r[1] - 40 * Math.sin(Math.PI * kS)]; // the stroke is an arc, not a line
-  pz.armR = aim('paint', pz, PX, lx(r), 1, [0.6, 0.6], 'grip', -20);
-  // the purse: from the belt, out over the board's edge, tipped
-  const belt: P = [PX - 30, PY - 190], out: P = [PX + 150, PY - 280];
-  const kO = sm(t, PURSE0, PURSE0 + 0.3);
-  const purseP = lp2(belt, out, kO);
+  const cR = chain(t, start, [
+    {t: SCR0 - 0.26, d: 0.26, to: () => wind},
+    {t: SCR0, d: 0.14, to: () => hit, e: easeIn3, via: () => [PX - 230, PY - 400]}, // down on an arc
+    {t: SCR0 + 0.2, d: 0.34, to: () => rest},
+    {t: PURSE0 - 0.34, d: 0.36, to: () => low},
+  ]);
+  pz.armR = aim('paint', pz, PX, lx(cR.p), 1, [0.6, 0.6], 'grip', -20);
+  // the purse: the hand comes up from his side to the belt, takes the purse, out over the board's edge, tipped
+  const side0: P = [PX - 40, PY - 120], belt: P = [PX - 30, PY - 190], out: P = [PX + 150, PY - 280];
+  const cL = chain(t, side0, [
+    {t: PURSE0 - 0.4, d: 0.3, to: () => belt},
+    {t: PURSE0, d: 0.34, to: () => out, via: () => [PX + 60, PY - 300]},
+  ]);
   const tip = sm(t, TIP, TIP + 0.16);
-  pz.armL = turnK > 0.5 ? aim('paint', pz, PX, lx([purseP[0], purseP[1] - 30 * Math.sin(Math.PI * kO)]), -1, [-0.5, 0.8], 'grip', -70 * tip) : undefined;
+  pz.armL = aim('paint', pz, PX, lx(cL.p), -1, [-0.5, 0.8], t > PURSE0 - 0.12 ? 'grip' : 'relaxed', -70 * tip);
   return {pz, purse: turnK > 0.5, tip, up: (s: -1 | 1) => upr('paint', pz, PX, s)};
 };
 const lp2 = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
@@ -284,13 +287,13 @@ const vikP1 = (t: number, frame: number) => {
   const keysR: HandKey[] = [
     {t: FOLD, d: 0.22, to: () => [ch[0] + 70, ch[1] + 30]}, // folds the paper in front of his chest
     {t: FOLD + 0.2, d: 0.35, to: () => freeHand(1), free: true},
-    {t: PULL0 - 0.38, d: 0.36, to: leverP}, // takes the lever (on his last step) and pulls it
+    {t: PULL0 - 0.46, d: 0.44, to: leverP}, // takes the lever (on his last step) and pulls it
     {t: REL, d: 0.22, to: () => handle(STAMP_REST)}, // lets go; the stamp's handle
     {t: ST_ON + 0.02, d: 0.2, to: () => handle(over)}, // lifts it over the sheet
     {t: STAMP - 0.1, d: 0.1, to: () => handle(sheet), e: easeIn3}, // down hard
     {t: STAMP + 0.06, d: 0.22, to: () => handle(STAMP_REST)}, // back to its place
     {t: ST_OFF + 0.02, d: 0.3, to: () => freeHand(1), free: true},
-    {t: BEHIND - 0.36, d: 0.38, to: () => [head[0] + 10, head[1] - 50], via: () => [x + 280, -330]}, // the cap (on the last step), up in front of the shoulder
+    {t: BEHIND - 0.46, d: 0.48, to: () => [head[0] + 10, head[1] - 50], via: () => [x + 280, -330]}, // the cap (on the last step), up in front of the shoulder
     {t: CAP + 0.04, d: 0.2, to: () => [head[0] - 40, head[1] - 110]}, // tossed back over the screen (it flies on from here)
     {t: CAP + 0.2, d: 0.18, to: hatPt}, // the homburg's crown on the stand
     {t: HG + 0.02, d: HAT1 - HG - 0.02, to: () => [head[0], head[1] - 70]}, // onto his head
@@ -299,7 +302,7 @@ const vikP1 = (t: number, frame: number) => {
   const holdR = (t > PULL0 - 0.02 && t < REL) || (t > ST_ON && t < ST_OFF) || (t > CAP && t < CAP + 0.04) || (t > HG && t < HG + 0.04);
   const cR = chain(t, readR, keysR), qR = keysR[cR.last];
   // from the hat down into the walk the elbow keeps the side the walking arm bends to (no flip on the way)
-  const poleR: P = t > HAT1 ? sidePole(shoulderAt(look, pz, x, 1), cR.p, -1) : [0.6, 0.6];
+  const poleR: P = sidePole(shoulderAt(look, pz, x, 1), cR.p, -1); // the elbow keeps the side the free (walking) arm bends to: no flip at a switch
   const gripR = () => grip(look, pz, x, cR.p, 1, poleR, t > CAP + 0.06 && t < CAP + 0.18 ? 'open' : 'grip', 0, holdR, 0.45);
   pz.armR = qR?.free && cR.k >= 1 ? free(1) : gripR();
   if (process.env.DBG17 && REC16.on) console.log('DBG', (t * 30).toFixed(0), 'p', cR.p.map((v) => v.toFixed(0)).join(','), 'free', freeHand(1).map((v) => v.toFixed(0)).join(','), 'hand', handAt(look, pz, x, 1).p.map((v) => v.toFixed(0)).join(','), 'x', x.toFixed(0), 'turn', (pz.turn ?? 0).toFixed(2), 'last', cR.last, cR.k.toFixed(2));
@@ -452,4 +455,4 @@ export const scenePart1 = (t: number, frame: number): R17 => {
 };
 export const _p1 = {vikGait, SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
 // QA: the contact moments of Part 1 after scene 1, [time, duration]
-export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22]];
+export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22], [SCR0 + 0.14, 0.12]]; // + the scraper biting the iron
