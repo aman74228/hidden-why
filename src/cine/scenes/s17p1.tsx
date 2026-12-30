@@ -32,7 +32,7 @@ const S = SC.s2, E = SC.s3;
 const UP0 = T('you') + 0.02, UP1 = T('only') + 0.1; // the crane up the leg to the whole tower
 const REW0 = T('you') + 0.05, REW1 = T('tower', 1) + 0.25; // rust → 1889 paint, sweeping up the leg ahead of the camera
 const AGE0 = T('twenty') - 0.05, AGE1 = T('now') - 0.2; // 1889 → rust; the seasons
-const SWAP = T('years') + 0.22; // the cast changes to 1925 while the tower is a small figure in the snow
+const SWAP = T('now') + 0.24; // the cast changes to 1925 once the camera is on the leg (no street in frame: nothing pops)
 const DN0 = T('now') - 0.2, DN1 = T('rusty') - 0.05; // down with the flake to the painter
 const SCR0 = T('rusty') - 0.14, SCR1 = T('rusty') + 0.1; // the scrape
 const PURSE0 = T('and', 1) - 0.25, TIP = T('and', 1) + 0.06; // the purse comes out, tips
@@ -333,7 +333,9 @@ const nik = (t: number, frame: number) => {
   const turn = lerp(lerp(-0.65, 0.25, sm(t, NIKRUN0, ARRIVE)), g.dir * 1.0, envS);
   const al = alive(t, 2);
   const base = person16('nik17', t, frame, t > ARRIVE ? 'smile' : 'idle', turn, {});
-  const pose: Pose = {...base, ...g.legs, pelvis: [0, g.dip], lean: g.lean + al.sway * 0.4, spine: g.spine, headNod: (base.headNod ?? 0) + g.nod + al.nod,
+  const wait = 1 - sm(t, NIKRUN0 - 0.3, NIKRUN0); // waiting for Vik: an eager rock on his toes
+  const rock = wait * Math.sin(t * 2 * Math.PI * 1.6);
+  const pose: Pose = {...base, ...g.legs, pelvis: [0, g.dip - 5 * wait * Math.max(0, rock)], lean: g.lean + al.sway + 3 * rock, spine: g.spine, headNod: (base.headNod ?? 0) + g.nod + 1.6 * al.nod,
     look: t < NIKRUN0 ? [-0.7, -0.6] : t < ARRIVE - 0.1 ? [0.8, 0] : [0.5 * Math.sin(Math.PI * clamp01((t - ARRIVE) / 0.7)) - 0.2, -0.1], lid: blinks(frame, 2)};
   const pz = body16('nik17', pose);
   // right hand: up for the pile (meets Vik's hand on screen); as he sets off he tucks it into his LEFT hand at his chest

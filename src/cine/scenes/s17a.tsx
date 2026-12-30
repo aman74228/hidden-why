@@ -18,7 +18,7 @@ import {C17P, Flake, GiantKey, GreenLamp, Ladder, Pigeon, Puddle, SoldBoard, Sol
 import {Extra16} from './costume16';
 import {gait} from '../gait';
 import {Cast16, Prop16, Z, body16, breath, person16} from './kit16';
-import {q5, sm} from './motion17';
+import {chain, q5, sidePole, sm} from './motion17';
 import {Held, act, aim, arcTo, blendArm, grip, shoulderAt, reproj, alive, blinks, chestAt, handAt, headAt, lp, seqArm, skinOf, upr} from './h16';
 import {flutter} from './s16a';
 import {Light17, World17} from './kit17';
@@ -51,7 +51,7 @@ const PAT = T('sold') - 0.12, BANG = T('sold') + 0.02;
 const UP0 = T('sold') + 0.14, UP1 = T('eiffel') + 0.58, DN0 = T('it') - 0.12, DN1 = T('his') - 0.05;
 const GL1 = T('it') + 0.05, GL2 = T('wasnt') + 0.08;
 const SL0 = T('his') + 0.05, SL1 = SL0 + 0.38; // the slide
-const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.32, TIP1 = TIP0 + 0.42;
+const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.26, TIP1 = TIP0 + 0.32; // the tip ends before he turns into the walk
 const WALK0 = T('and') - 0.02; export const STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
 const SEGW: [number, number, number, number][] = [[WALK0, STOPX, 6, 0.29]];
 const SAL0 = T('arrest') + 0.12, SAL1 = T('him') + 0.3; // once he is fully in frame
@@ -83,7 +83,7 @@ export const vik1 = (t: number, frame: number) => {
   const coat = sm(t, COAT0 - 0.15, COAT0 + 0.08), out = sm(t, COAT0 + 0.08, COAT0 + 0.3), open = sm(t, OPEN0, OPEN0 + 0.16);
   // on the ladder the turn stays under 0.2 rad: past ~0.25 the rig hides the far arm, and both hands must read on the rails
   const turn = onLad ? 0.44 * act(t, [[-1, 0.45], [0.5, 0.35, 0.3], [PAT - 0.3, 0.1, 0.2], [BANG + 0.3, 0.4, 0.3], [GL1 - 0.1, 0.25, 0.2]])
-    : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.22, 1.0, 0.42], [BACK, -0.45, 0.3]]);
+    : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.1, 1.0, 0.46], [BACK, -0.45, 0.3]]);
   // leaning out to the sign (-24); let go at TR: he swings back upright, overshoots a little and settles (one damped swing)
   const lean0 = onLad ? (t < TR ? -24 : -24 * Math.exp(-3 * (t - TR)) * Math.cos(7 * (t - TR))) - 9 * pat + 3 * Math.sin(t * 1.3) : 0;
   const al = alive(t, 6);
@@ -92,14 +92,14 @@ export const vik1 = (t: number, frame: number) => {
     ...(onLad ? (sliding ? {legL: {hip: 0, knee: 0, foot: [-10, 0] as P}, legR: {hip: 0, knee: 0, foot: [12, -6] as P}} : {legL: {hip: 0, knee: 0, foot: [-ladderOff(), -RUNG * Math.cos((LA * Math.PI) / 180)] as P}, legR: {hip: 0, knee: 0, foot: [10, 0] as P}})
       : {legL: legsW.legL, legR: legsW.legR}),
     pelvis: [0, (onLad ? 0 : st0.dip) + 70 * Math.max(0, land) * (t > SL1 ? 1 : 0)],
-    lean: onLad ? lean0 - 6 * sm(t, SL0 - 0.04, SL0 + 0.1) : g.lean - 3 * back + al.sway * 0.4 + 3 * salute,
+    lean: onLad ? lean0 - 6 * sm(t, SL0 - 0.04, SL0 + 0.1) : g.lean - 3 * back + al.sway * 0.9 + 3 * salute,
     spine: (onLad ? -6 * pat : 10 * coat * (1 - out) + 6 * tip + g.spine) + 12 * Math.max(0, land),
     shrug: 3 * grin - 2 * Math.max(0, land),
     eyes: t < 0.2 ? 'open' : grin > 0.5 ? 'half' : sliding ? 'wide' : 'open',
     mouth: sliding ? 'O' : grin > 0.3 ? 'smirk' : t > 0.2 && t < 1.6 ? 'smirk' : 'rest',
     look: back > 0.5 ? [-0.6, -0.8] : onLad ? (t < 0.5 ? [-0.8, 0.2] : t < 2.4 ? [-0.7, 0.05] : t < GL1 ? [0, -0.9] : [glance * 0.9, 0]) : tip > 0.3 ? [-0.9, 0] : salute > 0.3 ? [0.9, 0] : [0.6, 0],
     browL: {lift: 0.15 + 0.2 * grin, tilt: -6}, browR: {lift: 0.25 + 0.35 * grin, tilt: -12},
-    headNod: (onLad ? 0 : g.nod) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + al.nod,
+    headNod: (onLad ? 0 : g.nod) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + 1.6 * al.nod,
     headTurn: onLad && t > GL1 - 0.1 && t < SL0 ? 0.35 * glance : 0,
     headTilt: 4 * grin + al.tilt, lid: blinks(frame, 6),
   };
@@ -126,13 +126,22 @@ export const vik1 = (t: number, frame: number) => {
     ], 0.12, [0, 0], true);
   // the hat tip as ONE path of the hand in the world (no angle blends while he turns into the walk): from the rest position
   // up to the brim, lift it, down in front of his chest (a passing key), then back into the walk's swing (= the rest position)
-  const TIPA = TIP0 - 0.24, TIPZ = TIP1 + 0.52;
+  const TIPA = TIP0 - 0.24, TIPZ = TIP1 + 0.62;
   const tipPath = (): Arm => {
-    const up: P = [brim[0], brim[1] - 26 * sm(t, TIP0 + 0.12, TIP0 + 0.24)], chest: P = [x - 30, -330];
-    const kUp = q5((t - TIPA) / 0.36), kCh = q5((t - TIP1 + 0.1) / 0.26), kRe = q5((t - TIP1 - 0.1) / 0.4);
-    const sh = shoulderAt('off', pz, x, -1); // up and down on arcs round the shoulder, never through it
-    const p = lp(arcTo(sh, arcTo(sh, restL, up, kUp), chest, kCh), restL, kRe);
-    return kUp >= 1 && kCh <= 0 ? grip('off', pz, x, p, -1, [-0.8, 0.3], 'grip', 0) : aim('off', pz, x, p, -1, [-0.4, 1], kUp > 0.5 && kCh < 0.5 ? 'grip' : 'relaxed');
+    // a flourish: the hand sweeps out to full reach (the arm straight, where the elbow can change side unseen), up to the
+    // brim, lifts it; then out and down at full reach again, and into the walk's swing
+    const sh = shoulderAt('off', pz, x, -1), R = 1.08 * 198; // just past reach: the arm passes fully straight
+    const out1: P = [sh[0] - R * Math.cos(0.35), sh[1] - R * Math.sin(0.35)], out2: P = [sh[0] - R * Math.cos(-0.9), sh[1] - R * Math.sin(-0.9)];
+    const up: P = [brim[0], brim[1] - 26 * sm(t, TIP0 + 0.12, TIP0 + 0.24)];
+    const c = chain(t, restL, [
+      {t: TIPA, d: 0.22, to: () => out1},
+      {t: TIPA + 0.24, d: 0.24, to: () => up},
+      {t: TIP1 - 0.1, d: 0.32, to: () => out2, via: () => [sh[0] - 1.25 * R, sh[1] - 0.35 * R]}, // out round the side, never past the shoulder
+      {t: TIP1 + 0.24, d: 0.34, to: () => restL},
+    ]);
+    const s1: 1 | -1 = t > TIPA + 0.22 && t < TIP1 + 0.23 ? 1 : -1; // changes side only at full reach
+    const pole = sidePole(sh, c.p, s1), onBrim = t > TIPA + 0.48 && t < TIP1 - 0.1;
+    return onBrim ? grip('off', pz, x, c.p, -1, pole, 'grip', 0, true, 0.45) : aim('off', pz, x, c.p, -1, pole, t > TIPA + 0.3 && t < TIP1 ? 'grip' : 'relaxed', 0, 0.45);
   };
   const groundL0 = (): Arm => seqArm('off', pz, -1, t, aim('off', pz, x, restL, -1, [-0.4, 1], 'relaxed'), [
       [COAT0 - 0.15, 99, () => {
@@ -156,7 +165,8 @@ export const vik1 = (t: number, frame: number) => {
     const rw = (railR() as Arm & {want: P}).want, from: P = [rw[0] + x, rw[1]], rest: P = [restR[0] + 10 - 10 * wp.env, restR[1]];
     const k1 = q5((t - REL0) / (CANE0 + 0.06 - REL0)), k2 = q5((t - CANE0 - 0.12) / 0.4);
     const p = lp(lp(from, caneTop, k1), rest, k2);
-    return k2 <= 0 ? grip('off', pz, x, p, 1, [0.5, 0.6], 'grip', 0) : aim('off', pz, x, p, 1, [0.4, 1], 'grip');
+    const pole = sidePole(shoulderAt('off', pz, x, 1), p, 1);
+    return k2 <= 0 ? grip('off', pz, x, p, 1, pole, 'grip', 0, true, 0.45) : aim('off', pz, x, p, 1, pole, 'grip');
   };
   pz.armR = t < REL0 ? railR() : t < CANEZ ? canePath() : groundR();
   const hasCane = t > CANE0 + 0.02;
@@ -195,7 +205,7 @@ const dealer = (t: number, frame: number) => {
   const al = alive(t, 3);
   const pose: Pose = {
     ...person16('yd', t, frame, beam > 0.5 ? 'smile' : 'gasp', act(t, [[-1, 0.4], [2.6, 0.25, 0.3], [TIP0, 0.5, 0.25]])),
-    pelvis: [0, -10 * bounce], lean: -5 * flinch + 3 * bounce + al.sway * 0.4, shrug: 9 * flinch + 4 * bounce, headNod: -8 * (1 - tipBack) + 10 * tipBack * Math.sin(Math.PI * clamp01((t - TIP0 - 0.1) / 0.4)) + al.nod,
+    pelvis: [0, -10 * bounce], lean: -5 * flinch + 3 * bounce + al.sway, shrug: 9 * flinch + 4 * bounce, headNod: -8 * (1 - tipBack) + 10 * tipBack * Math.sin(Math.PI * clamp01((t - TIP0 - 0.1) / 0.4)) + 1.6 * al.nod,
     look: tipBack > 0.3 ? [0.9, 0.1] : [0.5, -0.9], eyes: flinch > 0.3 ? 'wide' : beam > 0.5 ? 'open' : 'wide',
     mouth: flinch > 0.4 ? 'O' : beam > 0.5 ? 'smirk' : 'O', lid: blinks(frame, 3),
   };
@@ -213,7 +223,7 @@ const cop = (t: number, frame: number) => {
   const al = alive(t, 8);
   const pose: Pose = {
     ...person16('pol1', t, frame, sal > 0.4 ? 'smile' : 'idle', act(t, [[-1, 0.35], [SAL0 - 0.4, -0.35, 0.3]])),
-    lean: al.sway * 0.5 - 2 * straight, shrug: 5 * straight, headNod: -4 * straight + al.nod, look: t > WALK0 ? [-0.9, 0] : [0.2, 0], lid: blinks(frame, 8),
+    lean: al.sway - 2 * straight, shrug: 5 * straight, headNod: -4 * straight + 1.6 * al.nod, look: t > WALK0 ? [-0.9, 0] : [0.2, 0], lid: blinks(frame, 8),
   };
   const pz = body16('pol1', pose);
   const hd = headAt('pol1', pz, COP);

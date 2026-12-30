@@ -26,3 +26,16 @@ export const chain = (t: number, start: P2, keys: HandKey[]): {p: P2; last: numb
   return {p, last, k};
 };
 export const easeIn3 = (k: number) => Math.max(0, Math.min(1, k)) ** 3; // into a hit: starts gently, lands at full speed
+// an elbow pole kept perpendicular to the shoulder→hand line, always on one side (s = ±1): a fixed pole direction makes the
+// elbow jump across when the arm swings past it (motion.tsx "flip"); this one turns with the arm, so the elbow never crosses
+export const sidePole = (sh: P2, p: P2, s: 1 | -1): P2 => {
+  const dx = p[0] - sh[0], dy = p[1] - sh[1], n = Math.hypot(dx, dy) || 1;
+  return [(s * dy) / n, (-s * dx) / n];
+};
+// a pole that turns from one side (k = 0, side s) to the other (k = 1) through the arm's own direction: the elbow swings
+// out and round (the arm passes nearly straight) instead of jumping across
+export const turnPole = (sh: P2, p: P2, s: 1 | -1, k: number): P2 => {
+  const dx = p[0] - sh[0], dy = p[1] - sh[1], n = Math.hypot(dx, dy) || 1, a = Math.PI * Math.max(0, Math.min(1, k));
+  const perp: P2 = [(s * dy) / n, (-s * dx) / n], along: P2 = [dx / n, dy / n];
+  return [Math.cos(a) * perp[0] + Math.sin(a) * along[0], Math.cos(a) * perp[1] + Math.sin(a) * along[1]];
+};

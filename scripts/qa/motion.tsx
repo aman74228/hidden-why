@@ -36,6 +36,8 @@ hits.push(...HITS_S1, ...HITS_P1); // the scenes' own contact moments (landings,
 const nearHit = (f: number) => hits.some(([h, d = 0]) => f / FPS > h - 0.07 && f / FPS < h + d + 0.07);
 const f0 = Math.round(a0 * FPS), f1 = Math.round(a1 * FPS);
 const who = (look: string) => whoOf16(look as Look16) as 'vik' | 'gus' | 'nik';
+// flip: the rig's straightest arm still reads |bend| 0.18 (about 10°), so an elbow passing through straight changes sign
+// between ±0.18: that is the arm straightening, not a flip. Only a sign change with both sides above 0.22 is flagged.
 const fails: Record<string, string[]> = {hand: [], foot: [], jump: [], flip: [], thru: [], pop: [], still: [], cover: []};
 const add = (k: string, f: number, msg: string) => fails[k].push(`f${f} (${(f / FPS).toFixed(2)} s) ${msg}`);
 const onScreen = (p: {x: number; y: number}, m = 0) => p.x > -m && p.x < W + m && p.y > -m && p.y < H + m;
@@ -46,6 +48,10 @@ let lastScr: Record<string, {x: number; y: number}> = {};
 let camHist: {X: number; Y: number; cam: Cam3}[] = [];
 const camJ: {f: number; p: number; z: number}[] = []; // the camera's jerk per frame (kinks are judged after the loop)
 const stillRun: Record<string, number> = {};
+const gripsOK = new Set<number>(); // frames with a hold hand on its target
+// props handed INTO a hand (drawn there from this frame on): their disappearance is a hand-over, if a hand holds it then
+const HANDED = new Set(['cane']);
+const stillHist: Record<string, number[][]> = {};
 const JT = Number(process.env.JT ?? 40); // body units (Vik is 520 tall) per frame^3 for people; screen px/f^3 for props: the
 // acceleration changing by more than this in one frame reads as a pop (a walk's arm swing is ~4; a hand crossing 300 u in
 // 0.36 s on a quintic is ~25; the same in 0.2 s is ~140)
@@ -89,7 +95,7 @@ for (let f = f0; f < f1; f++) {
       const g = armGeom2(w, pz.turn ?? 0, side, a, pz.shrug ?? 0);
       const hp = handAt(c.look as Look16, pz, c.x, side).p, hsP = P2(hp[0], hp[1]);
       hands.push([hsP.x, hsP.y]);
-      if (process.env.TRACE === c.name + (side < 0 ? 'L' : 'R')) console.log('TRACE', f, 'hand', hsP.x.toFixed(0), hsP.y.toFixed(0), 'sh', (a.sh ?? NaN).toFixed?.(0), 'el', (a.el ?? NaN).toFixed?.(0), 'tg', a.target ? a.target.map((v) => v.toFixed(0)).join(',') : '-', 'turn', (pz.turn ?? 0).toFixed(2));
+      if (process.env.TRACE === c.name + (side < 0 ? 'L' : 'R')) console.log('TRACE', f, 'bend', ((u0: P, v0: P) => ((u0[0] * v0[1] - u0[1] * v0[0]) / (Math.hypot(...u0) * Math.hypot(...v0) || 1)).toFixed(2))([g.el[0] - g.sp[0], g.el[1] - g.sp[1]], [g.wr[0] - g.el[0], g.wr[1] - g.el[1]]), 'hand', hsP.x.toFixed(0), hsP.y.toFixed(0), 'sh', (a.sh ?? NaN).toFixed?.(0), 'el', (a.el ?? NaN).toFixed?.(0), 'tg', a.target ? a.target.map((v) => v.toFixed(0)).join(',') : '-', 'turn', (pz.turn ?? 0).toFixed(2));
       const e = fromSpine(w, pz, g.el), es = P2(e[0] + c.x, e[1]);
       els.push([es.x, es.y]);
       local.push(hp[0] - c.x, hp[1], e[0], e[1]);
@@ -99,6 +105,7 @@ for (let f = f0; f < f1; f++) {
         const ws = P2(a.want[0] + c.x, a.want[1]);
         const dist = Math.hypot(ws.x - hsP.x, ws.y - hsP.y);
         if (process.env.MARK && Number(process.env.MARK) === f) console.log('MARK', c.name, side, 'hand', hsP.x.toFixed(0), hsP.y.toFixed(0), 'want', ws.x.toFixed(0), ws.y.toFixed(0));
+        if (dist <= 4) gripsOK.add(f);
         if (dist > 4 && onScreen(ws)) add('hand', f, `${c.name} ${side < 0 ? 'L' : 'R'} ${dist.toFixed(1)} px from its target`);
       }
     });
@@ -141,7 +148,7 @@ for (let f = f0; f < f1; f++) {
       const jerk = (i: number) => Math.hypot(Cc.wj[i][0] - 3 * B.wj[i][0] + 3 * A.wj[i][0] - Z.wj[i][0], Cc.wj[i][1] - 3 * B.wj[i][1] + 3 * A.wj[i][1] - Z.wj[i][1]); // jerk: the change of acceleration in one frame, in BODY units (world px at the figure's depth: a close-up does not make a gesture rougher)
       const parts: [string, number][] = [['head', jerk(0)], ['hand L', jerk(1)], ['hand R', jerk(2)]];
       for (const [k, v] of parts) if (v > JT && Cc.s > 0.05 && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100) && !nearHit(f)) add('jump', f, `${n} ${k} jerk ${v.toFixed(1)} u/f³`);
-      [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.15 && Math.abs(Cc.bend[i]) > 0.15) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
+      [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.22 && Math.abs(Cc.bend[i]) > 0.22) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
     }
   }
   // feet slip; still
@@ -159,9 +166,11 @@ for (let f = f0; f < f1; f++) {
           if (Math.abs(drift - camMove) > 2) add('foot', f, `${n} ${j ? 'R' : 'L'} planted foot slides ${Math.abs(drift - camMove).toFixed(1)} px`);
         }
       });
-      const moved = Math.max(...B.local.map((v, i) => Math.abs(v - (A.local[i] ?? v))));
-      stillRun[n] = moved < 0.3 ? (stillRun[n] ?? 0) + 1 : 0;
-      if (stillRun[n] === 13 && onScreen({x: B.head[0], y: B.head[1]})) add('still', f, `${n} has not moved for 0.4 s`);
+      // completely still: over the last 13 frames (0.4 s) no joint value ranges by more than 0.5 (a slow breath ranges more)
+      (stillHist[n] ??= []).push(B.local); if (stillHist[n].length > 13) stillHist[n].shift();
+      const H13 = stillHist[n], range = H13.length < 13 ? Infinity : Math.max(...B.local.map((_, i) => Math.max(...H13.map((l) => l[i] ?? 0)) - Math.min(...H13.map((l) => l[i] ?? 0))));
+      stillRun[n] = range < 0.5 ? (stillRun[n] ?? 0) + 1 : 0;
+      if (stillRun[n] === 1 && onScreen({x: B.head[0], y: B.head[1]})) add('still', f, `${n} has not moved for 0.4 s`);
     }
     for (const n of Object.keys(prev)) if (!cur[n] && onScreen({x: prev[n].head[0], y: prev[n].head[1]}, -60)) add('pop', f, `${n} disappears inside the frame`);
   }
@@ -172,7 +181,8 @@ for (let f = f0; f < f1; f++) {
   if (propHist.length >= 1 && f > f0 + 1) {
     const prev = propHist[propHist.length - 1];
     for (const n of Object.keys(pcur)) if (!prev[n] && onScreen(pscr[n], -40) && !/^(t89)$/.test(n)) add('pop', f, `prop ${n} appears inside the frame`);
-    for (const n of Object.keys(prev)) if (!pcur[n] && lastScr[n] && onScreen(lastScr[n], -40)) add('pop', f, `prop ${n} disappears inside the frame`);
+    // t89 (the 1889 paint layer) is revealed by a rising paint line and removed only after it has faded to opacity 0
+    for (const n of Object.keys(prev)) if (!pcur[n] && lastScr[n] && onScreen(lastScr[n], -40) && !/^(t89)$/.test(n) && !(HANDED.has(n) && gripsOK.has(f))) add('pop', f, `prop ${n} disappears inside the frame`);
     if (propHist.length >= 3) {
       const [pz0, pp] = propHist.slice(-3);
       for (const n of Object.keys(pcur)) {
