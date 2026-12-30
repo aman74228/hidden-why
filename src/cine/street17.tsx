@@ -166,7 +166,7 @@ const HotelFront: React.FC = () => {
 };
 // the panelled wall along the stair (in front of whoever climbs it): its top edge runs SILL above the treads, so heads and
 // shoulders show while legs stay hidden. Drawn in world x (origin x = 0)
-export const D_STAIRWALL = 108;
+export const D_STAIRWALL = 113; // between the lobby floor (actors at <= 112: they pass in front) and the stair (114: its climber is behind it)
 const StairWall: React.FC = () => {
   const x0 = ST.stairFoot, x1 = ST.stairTop + 40, n = 16;
   const pts = Array.from({length: n + 1}).map((_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, stairY(x)] as P; });

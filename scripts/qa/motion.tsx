@@ -86,6 +86,7 @@ for (let f = f0; f < f1; f++) {
   }
   // ---- the cast
   for (const c of REC16.cast as {name: string; look: string; x: number; d: number; y: number; pose: Pose}[]) {
+    if (process.env.TRACE === c.name + 'P') { const p = c.pose; console.log('POSE', f, c.x.toFixed(1), c.y, JSON.stringify({pel: p.pelvis, nod: p.headNod, lean: p.lean, sp: p.spine, sh: p.shrug, turn: p.turn, tilt: p.headTilt, ht: p.headTurn, br: p.breathe})); }
     const w = who(c.look), pz = c.pose, S = SPEC[w];
     const P2 = (wx: number, wy: number) => project(cam, wx, wy + (c.y ?? 0), c.d);
     const hd = headAt(c.look as Look16, pz, c.x), hs = P2(hd[0], hd[1]);
@@ -137,7 +138,7 @@ for (let f = f0; f < f1; f++) {
     if (Math.abs(A.d - B.d) <= 8 && dx < bodyW && Math.abs(A.scr.y - B.scr.y) < 300 * Math.max(A.s, B.s) && onScreen(A.scr)) add('thru', f, `${a} and ${b} overlap at nearly the same depth`);
     const [front, back] = A.d < B.d ? [A, B] : [B, A], [fn, bn] = A.d < B.d ? [a, b] : [b, a];
     const r = 50 * back.s;
-    if (front.d < back.d - 8 && Math.abs(front.scr.x - back.scr.x) < r + 40 * front.s && back.scr.y > front.scr.y - 40 * front.s && back.scr.y < front.scr.y + 500 * front.s && onScreen(back.scr)) add('cover', f, `${fn} in front of ${bn}'s face`);
+    if (front.d < back.d - 4 && Math.abs(front.scr.x - back.scr.x) < r + 40 * front.s && back.scr.y > front.scr.y - 40 * front.s && back.scr.y < front.scr.y + 500 * front.s && onScreen(back.scr)) add('cover', f, `${fn} in front of ${bn}'s face`);
   }
   // jumps (heads, hands, elbows) and elbow flips, against the two frames before
   if (hist.length >= 3) {
@@ -147,6 +148,7 @@ for (let f = f0; f < f1; f++) {
       if (!A || !B || !Z) continue;
       const jerk = (i: number) => Math.hypot(Cc.wj[i][0] - 3 * B.wj[i][0] + 3 * A.wj[i][0] - Z.wj[i][0], Cc.wj[i][1] - 3 * B.wj[i][1] + 3 * A.wj[i][1] - Z.wj[i][1]); // jerk: the change of acceleration in one frame, in BODY units (world px at the figure's depth: a close-up does not make a gesture rougher)
       const parts: [string, number][] = [['head', jerk(0)], ['hand L', jerk(1)], ['hand R', jerk(2)]];
+      if (process.env.TRACE === n + 'H') console.log('HEAD', f, Cc.wj[0].map((v) => v.toFixed(1)).join(','), 'jerk', jerk(0).toFixed(1));
       for (const [k, v] of parts) if (v > JT && Cc.s > 0.05 && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100) && !nearHit(f)) add('jump', f, `${n} ${k} jerk ${v.toFixed(1)} u/f³`);
       [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.22 && Math.abs(Cc.bend[i]) > 0.22) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
     }

@@ -18,8 +18,8 @@ import {gait, gaitArm} from '../gait';
 import {Brush, C17P, CoinBox, Cradle, Flake, GovLetter, PaintPot, Paper17, SealStamp, Tower} from '../props17';
 import {ST, PRESS_AT, TRAY_AT, SCREEN_AT, PRESS_TRAY_Y, PRESS_LEVER_PIVOT, SCREEN_H, D_ACT, leverEnd, stairY, street, STAND_HAT, Homburg} from '../street17';
 import {Cast16, Prop16, REC16, Z, body16, person16} from './kit16';
-import {HandKey, chain, easeIn3, sm} from './motion17';
-import {Held, aim, alive, blinks, chestAt, grip, handAt, headAt, reproj, skinOf, upr} from './h16';
+import {HandKey, chain, easeIn3, sidePole, sm} from './motion17';
+import {Held, aim, alive, blinks, chestAt, grip, handAt, headAt, reproj, shoulderAt, skinOf, upr} from './h16';
 import {flutter} from './s16a';
 import {whoOf16} from './costume16';
 import {R17, TD, TS, TX, D_V, edge, ease, scene1} from './s17a';
@@ -48,9 +48,9 @@ const CAP = BEHIND + 0.02, JACK = CAP + 0.16, SWAPLOOK = JACK + 0.05, HAT0 = CAP
 const WALK4 = HAT1 + 0.02;
 const ST_ON = STAMP - 0.3, ST_OFF = STAMP + 0.28; // the stamp is in his hand (picked up at its handle, put back)
 const HG = HAT0 + 0.04; // the hand closes on the homburg's crown (it leaves the stand at HG + 0.02)
-const NIKX = 2095; // Nik waits just inside the hotel's side door
+const NIKX = 2060; // Nik waits just inside the hotel's side door
 const VSTOP = NIKX - 110; // Vik stops in front of him and hands over the pile
-const HANDOFF = WALK4 + 3 * 0.25 + 0.08; // their hands meet (Vik has just set his foot down)
+const HANDOFF = WALK4 + 4 * 0.2 + 0.06; // their hands meet (Vik has just set his foot down)
 const CLIMB = HANDOFF + 0.22; // Vik goes on, past Nik, to the stair and up
 
 // =====================================================================================================================
@@ -64,18 +64,19 @@ const PRESS = ST.press, LEV = PRESS_LEVER_PIVOT;
 const SHEET_END: P = [PRESS - 225, PRESS_TRAY_Y - 6]; // the new sheet stops here on the tray (on top of the pile)
 const STAMP_REST: P = [PRESS - 105, PRESS_TRAY_Y];
 const D_PRESS = D_ACT + 4, D_ITEMS = D_ACT - 3; // the press (lever) and the tray items are drawn on these planes
-const NIK_OUT = 2700; // where Nik's run stops: in the middle of the dealers, by the hotel's front door
+const NIK_OUT = 2620; // where Nik's run stops: in the middle of the dealers, by the hotel's front door
 // the dealers wait in a loose ring round that spot (two in front, two behind); Nik serves right, left, right, left
 // the dealers stand round the door: a front pair (d 106) and a back pair (d 124), one of each on either side of Nik
 // the tall pair behind Nik (their heads clear his), the short one (d3) and d2 in front on either side
-const DEAL = [{look: 'yd', x: NIK_OUT - 165, d: 90, side: -1}, {look: 'd1', x: NIK_OUT + 160, d: 90, side: 1}, {look: 'd3', x: NIK_OUT - 70, d: 124, side: -1}, {look: 'd2', x: NIK_OUT + 95, d: 124, side: 1}] as const;
+const DEAL = [{look: 'yd', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 135}, {look: 'd1', x: NIK_OUT + 205, d: 92, side: 1, to: NIK_OUT + 170}, {look: 'd2', x: NIK_OUT + 250, d: 114, side: 1, to: NIK_OUT + 235}] as const; // tall dealer left; on the right the short one in front, the tall one behind him (his face above): Nik lifts the pile to the back one. All left of the hotel's right pillar (x 2910).
 const TUCK = HANDOFF + 0.3; // the pile changes hands at his chest (right → left)
 const NIKRUN0 = HANDOFF + 0.1, NIK_STEPS = 6, NIK_STEP = 0.14;
 const ARRIVE = NIKRUN0 + NIK_STEPS * NIK_STEP; // on "dealers"
-const GIVE = [0, 1, 2, 3].map((i) => 0.12 + i * 0.12); // each dealer takes a letter from the held-out pile this long after Nik stops
+const GIVE = DEAL.map((_, i) => 0.12 + i * 0.16); // each dealer takes a letter from the held-out pile this long after Nik stops
 // where Nik's hand and each dealer's hand meet (Nik's plane)
 const PILE_OUT: P = [NIK_OUT + 20, -140]; // chest high: under his face // Nik holds the pile out here (his plane)
-const MEET = (i: number): P => [PILE_OUT[0] + DEAL[i].side * 10 + (i > 1 ? 0 : 0), PILE_OUT[1] - 8];
+const PILE_HI: P = [NIK_OUT + 70, -215]; // lifted up and out to his side (clear of his face) for the dealer at the back
+const MEET = (i: number): P => i === 2 ? [PILE_HI[0], PILE_HI[1] - 8] : [PILE_OUT[0] + DEAL[i].side * 10, PILE_OUT[1] - 8];
 
 // =====================================================================================================================
 // the camera: B = a crane on a fixed point, the whole tower, a descent riding the flake; C = one spline through keys
@@ -110,9 +111,9 @@ const KEYS: [number, number, number, number, number][] = [
   [WALK4 + 0.3, SCREEN_AT + 260, -520, 0.46, 1.12],
   [HANDOFF, NIKX - 60, -330, 0.58, 1.38],
   [NIKRUN0 + 0.5, 2360, -330, 0.6, 1.4],
-  [ARRIVE + 0.05, NIK_OUT, -330, 0.6, 1.5],
-  [E, NIK_OUT + 10, -335, 0.6, 1.54],
-  [E + 0.5, NIK_OUT + 20, -345, 0.6, 1.56],
+  [ARRIVE + 0.05, NIK_OUT + 30, -330, 0.6, 1.4],
+  [E, NIK_OUT + 40, -335, 0.6, 1.44],
+  [E + 0.5, NIK_OUT + 50, -345, 0.6, 1.46],
 ];
 const spline = (t: number) => {
   const K = KEYS, n = K.length;
@@ -233,7 +234,7 @@ const coinAt = (t: number, i: number) => {
 // =====================================================================================================================
 // Vik in Part 1: reads (plain suit) → the press → the screen (becomes the official) → the hotel → the stair
 // =====================================================================================================================
-const SEGS: [number, number, number, number][] = [[WALK1, PRESS_AT, 3, 0.27], [STEP2, TRAY_AT, 1, 0.3], [WALK3, SCREEN_AT, 4, 0.24], [WALK4, VSTOP, 3, 0.25], [CLIMB, ST.stairTop + 20, 9, 0.24]];
+const SEGS: [number, number, number, number][] = [[WALK1, PRESS_AT, 3, 0.27], [STEP2, TRAY_AT, 1, 0.3], [WALK3, SCREEN_AT, 4, 0.24], [WALK4, VSTOP, 4, 0.2], [CLIMB, ST.stairTop + 20, 9, 0.24]];
 const vikGait = (t: number) => gait(t, VX0, SEGS, {who: 'vik'});
 export const vikX = (t: number) => vikGait(t).x;
 const lever = (t: number) => {
@@ -264,7 +265,7 @@ const vikP1 = (t: number, frame: number) => {
     lean: g.lean + al.sway * 0.3 - 10 * pullK + 4 * stampK,
     spine: g.spine + 6 * stampK - 4 * pullK + 10 * (t < LOWER ? 1 : 1 - lowerK) * (t < WALK1 ? 1 : 0),
     headNod: (base.headNod ?? 0) + g.nod + al.nod + (t < LOWER ? 10 : 0) * (1 - lowerK),
-    look: t < LOWER ? [0.15, 0.85] : t < IDEA + 0.3 ? [-0.9, 0.2] : t < WALK1 ? [0.2, 0] : t > PULL0 - 0.3 && t < STAMP + 0.2 ? [0.7, 0.4] : t > HANDOFF - 0.35 && t < HANDOFF + 0.25 ? [0.6, 0.6] : [0.7, 0],
+    look: t < LOWER ? [0.15, 0.85] : t < IDEA + 0.3 ? [-0.9, 0.2] : t < WALK1 ? [0.2, 0] : t > PULL0 - 0.3 && t < STAMP + 0.2 ? [0.7, 0.4] : t > HANDOFF - 0.5 && t < HANDOFF + 0.5 ? ((k: number) => [0.7 - 0.1 * k, 0.6 * k] as P)(sm(t, HANDOFF - 0.5, HANDOFF - 0.28) * (1 - sm(t, HANDOFF + 0.25, HANDOFF + 0.47))) : [0.7, 0], // he looks down to Nik and back (eased)
     browR: {lift: 0.2 + 0.5 * idea * (1 - sm(t, WALK1 + 0.4, WALK1 + 0.8)), tilt: -12}, browL: {lift: 0.15, tilt: -6},
     mouth: idea > 0.5 && t < WALK1 + 0.6 ? 'smirk' : base.mouth,
     lid: blinks(frame, 4),
@@ -293,11 +294,13 @@ const vikP1 = (t: number, frame: number) => {
     {t: CAP + 0.04, d: 0.2, to: () => [head[0] - 40, head[1] - 110]}, // tossed back over the screen (it flies on from here)
     {t: CAP + 0.2, d: 0.18, to: hatPt}, // the homburg's crown on the stand
     {t: HG + 0.02, d: HAT1 - HG - 0.02, to: () => [head[0], head[1] - 70]}, // onto his head
-    {t: HAT1 + 0.02, d: 0.3, to: () => freeHand(1), free: true, via: () => [x + 190, -330]},
+    {t: HAT1 + 0.02, d: 0.5, to: () => [x + 30 + 4 * g.swing, -236 + g.dip], via: () => [x + 250, -340]}, // hand into his trouser pocket: a stroll, not a march,
   ];
   const holdR = (t > PULL0 - 0.02 && t < REL) || (t > ST_ON && t < ST_OFF) || (t > CAP && t < CAP + 0.04) || (t > HG && t < HG + 0.04);
   const cR = chain(t, readR, keysR), qR = keysR[cR.last];
-  const gripR = () => grip(look, pz, x, cR.p, 1, [0.6, 0.6], t > CAP + 0.06 && t < CAP + 0.18 ? 'open' : 'grip', 0, holdR, 0.45);
+  // from the hat down into the walk the elbow keeps the side the walking arm bends to (no flip on the way)
+  const poleR: P = t > HAT1 ? sidePole(shoulderAt(look, pz, x, 1), cR.p, -1) : [0.6, 0.6];
+  const gripR = () => grip(look, pz, x, cR.p, 1, poleR, t > CAP + 0.06 && t < CAP + 0.18 ? 'open' : 'grip', 0, holdR, 0.45);
   pz.armR = qR?.free && cR.k >= 1 ? free(1) : gripR();
   if (process.env.DBG17 && REC16.on) console.log('DBG', (t * 30).toFixed(0), 'p', cR.p.map((v) => v.toFixed(0)).join(','), 'free', freeHand(1).map((v) => v.toFixed(0)).join(','), 'hand', handAt(look, pz, x, 1).p.map((v) => v.toFixed(0)).join(','), 'x', x.toFixed(0), 'turn', (pz.turn ?? 0).toFixed(2), 'last', cR.last, cR.k.toFixed(2));
   const rh = handAt(look, pz, x, 1).p; // the paper hangs from the right hand: the left hand holds its left part
@@ -324,7 +327,7 @@ const handleRest = (t: number): P => reproj(camP1(t), [STAMP_REST[0], STAMP_REST
 // Nik and the dealers
 // =====================================================================================================================
 // the pile changes hands here: Vik's plane (his hand) and the same spot on screen in Nik's plane (Nik's hand)
-const HAND_V = (): P => [VSTOP + 84, -180]; // low enough for Nik (his chest), out in front of Vik's near hand
+const HAND_V = (): P => [VSTOP + 62, -196]; // low enough for Nik (his chest), out in front of Vik's near hand
 const nikG = (t: number) => gait(t, NIKX, [[NIKRUN0, NIK_OUT, NIK_STEPS, NIK_STEP]], {who: 'nik', run: true});
 const nik = (t: number, frame: number) => {
   const g = nikG(t), x = g.x, cam = camP1(t);
@@ -341,38 +344,42 @@ const nik = (t: number, frame: number) => {
   // right hand: up for the pile (meets Vik's hand on screen); as he sets off he tucks it into his LEFT hand at his chest
   // (the near hand once he faces right, so the pile stays in sight); the left hand holds it out to the dealers
   const take = (): P => reproj(cam, HAND_V(), D_V, 100);
-  const tuck = (): P => [x + 26, -150 + 0.5 * g.dip];
+  const tuck = (): P => [x + 36, -116 + 0.5 * g.dip]; // held against his tummy: well clear of both shoulders (no reach jitter)
   const freeH = (side: -1 | 1): P => handAt('nik17', {...pz, [side < 0 ? 'armL' : 'armR']: gaitArm(g, side)}, x, side).p;
   const cR = chain(t, [x + 30, -70], [
     {t: HANDOFF - 0.34, d: 0.3, to: take},
     {t: HANDOFF + 0.04, d: 0.26, to: tuck},
-    {t: TUCK + 0.02, d: 0.3, to: () => freeH(1), free: true},
+    {t: ARRIVE - 0.2, d: 0.36, to: () => [x + 34, -82 + 0.5 * g.dip]}, // both hands carry the pile as he runs; he stops, the right hand drops to his side
   ]);
   const cL = chain(t, freeH(-1), [
     {t: TUCK - 0.26, d: 0.26, to: tuck},
     {t: ARRIVE - 0.22, d: 0.34, to: () => PILE_OUT},
+    {t: ARRIVE + GIVE[2] - 0.34, d: 0.3, to: () => PILE_HI},
+    {t: ARRIVE + GIVE[2] + 0.12, d: 0.34, to: () => PILE_OUT},
   ]);
   const heldR = t > HANDOFF - 0.04 && t < HANDOFF + 0.04;
-  pz.armR = t > TUCK + 0.32 ? gaitArm(g, 1) : grip('nik17', pz, x, cR.p, 1, [0.5, 0.8], t < HANDOFF - 0.04 ? 'open' : 'grip', 0, heldR, 0.45);
+  pz.armR = grip('nik17', pz, x, cR.p, 1, [0.5, 0.8], t < HANDOFF - 0.04 ? 'open' : 'grip', 0, heldR, 0.45);
   pz.armL = t < TUCK - 0.26 ? gaitArm(g, -1) : grip('nik17', pz, x, cL.p, -1, [-0.5, 0.8], 'grip', 0, false, 0.45);
-  const left = 4 - DEAL.filter((_, i) => t > ARRIVE + GIVE[i]).length;
+  const left = DEAL.length + 1 - DEAL.filter((_, i) => t > ARRIVE + GIVE[i]).length;
   return {x, pz, left, hasPile: t > HANDOFF, inLeft: t > TUCK, up: (s: -1 | 1) => upr('nik17', pz, x, s)};
 };
 const dealer = (i: number, t: number, frame: number) => {
   const q = DEAL[i], got = ARRIVE + GIVE[i], cam = camP1(t);
+  const step = q.to !== q.x, g = step ? gait(t, q.x, [[got - 0.62, q.to, 2, 0.26]], {who: whoOf16(q.look)}) : null, x = g ? g.x : q.x;
   // they look round as Nik comes running, lean in, reach, take a letter from his pile, lift it to read
   const turn = lerp(-0.5 * q.side, -0.25 * q.side, sm(t, ARRIVE - 0.5, ARRIVE));
   const al = alive(t, 5 + i);
   const base = person16(q.look, t, frame, t > got ? 'smile' : 'idle', turn, {});
   const lean = -6 * q.side * sm(t, got - 0.3, got) * (1 - sm(t, got + 0.05, got + 0.45));
-  const pose: Pose = {...base, lean: (base.lean ?? 0) + lean + al.sway * 0.5, headNod: (base.headNod ?? 0) + al.nod, look: [-0.8 * q.side, t > got ? 0.4 : 0.1], lid: blinks(frame, 11 + i)};
+  const pose: Pose = {...base, ...(g ? g.legs : {}), pelvis: [0, g ? g.dip : 0], lean: (base.lean ?? 0) + lean + al.sway + (g ? g.lean : 0), headNod: (base.headNod ?? 0) + 1.6 * al.nod + (g ? g.nod : 0), look: [-0.8 * q.side, t > got ? 0.4 : 0.1], lid: blinks(frame, 11 + i)};
   const pz = body16(q.look, pose);
   const side: -1 | 1 = q.side > 0 ? -1 : 1; // the arm on Nik's side
   const meet = (): P => reproj(cam, MEET(i), 100, q.d);
-  const restP: P = [q.x + side * 40, -235], readP: P = [q.x + side * 70, -330];
-  const c = chain(t, restP, [{t: got - 0.32, d: 0.32, to: meet}, {t: got + 0.04, d: 0.36, to: () => readP}]);
-  pz[side < 0 ? 'armL' : 'armR'] = grip(q.look, pz, q.x, c.p, side, [side * 0.5, 0.8], t > got - 0.08 ? 'grip' : 'open', 0, Math.abs(t - got) < 0.03, 0.45);
-  return {x: q.x, pz, got: t > got, side, up: (s: -1 | 1) => upr(q.look, pz, q.x, s)};
+  const short = q.look === 'd1', restP: P = [x + side * 40, short ? -78 : -235], readP: P = [x - side * (short ? 35 : 15), short ? -118 : -300]; // read in front of his own chest, away from Nik (the letter shows)
+  const c = chain(t, restP, [{t: got - 0.32, d: 0.32, to: meet}, {t: got + 0.1, d: 0.42, to: () => readP}]);
+  const pole = sidePole(shoulderAt(q.look, pz, x, side), c.p, side < 0 ? 1 : -1); // the elbow keeps its side as the hand crosses in front
+  pz[side < 0 ? 'armL' : 'armR'] = grip(q.look, pz, x, c.p, side, pole, t > got - 0.08 ? 'grip' : 'open', 0, Math.abs(t - got) < 0.03, 0.45);
+  return {x, pz, got: t > got, side, up: (s: -1 | 1) => upr(q.look, pz, x, s)};
 };
 // =====================================================================================================================
 // the clothes over the screen (the cap, then the brown jacket: thrown, they arc over and drape on its top edge)
@@ -395,7 +402,7 @@ export const scenePart1 = (t: number, frame: number): R17 => {
     return {...r, cam, card: false, close: false, fg: <Seasons t={t} />};
   }
   const v = vikP1(t, frame), p = painter(t, frame), n = nik(t, frame);
-  const ds = [0, 1, 2, 3].map((i) => dealer(i, t, frame));
+  const ds = DEAL.map((_, i) => dealer(i, t, frame));
   const lev = lever(t), sx = sheetX(t);
   const sealed = t > STAMP, sq = t > STAMP ? Math.exp(-9 * (t - STAMP)) : 0;
   const flakeBig = t > SCR0 + 0.1 ? flutter(t - SCR0 - 0.1, [PX - 240, PY - 290], [-60, -40], {floor: 0, seed: 13, vt: 300}) : null;
@@ -443,6 +450,6 @@ export const scenePart1 = (t: number, frame: number): R17 => {
   );
   return {world: 'champ', light: 'morning', cam, body, fg: <Seasons t={t} />};
 };
-export const _p1 = {SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
+export const _p1 = {vikGait, SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
 // QA: the contact moments of Part 1 after scene 1, [time, duration]
 export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22]];
