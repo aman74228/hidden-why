@@ -26,6 +26,7 @@ export const LOOK17: Record<string, L17> = {
   off: {who: 'vik', pal: {blazer: C17.dove, shirt: '#F4F2EC', tie: '#6E7A8E', pants: C17.doveDk, shoe: '#EEEAE2'}},
   trav: {who: 'vik', pal: {blazer: C17.camel, shirt: '#F4F2EC', tie: '#6E7A8E', pants: C17.doveDk, shoe: '#EEEAE2'}},
   vik17: {who: 'vik', pal: {tie: '#E8B33A'}},
+  plain: {who: 'vik', pal: {blazer: '#7A5A3E', shirt: '#F0E8D8', tie: '#C9A24A', pants: '#5E4630', shoe: '#3A2A22'}}, // Vik before the con (brown suit, cap)
   gus17: {who: 'gus', pal: {apron: C17.leather, shirt: '#D8CEB8', sleeve: '#D8CEB8', border: C17.leatherDk, pants: '#4E4A52', shoe: '#2E2420'}},
   nik17: {who: 'nik', pal: {kurta: C17.plum, trim: C17.brass, pants: '#3A2E44', shoe: '#2A2028'}},
   yd: {who: 'vik', pal: {skin: '#E6B994', hair: '#B8642E', blazer: C17.newBlue, shirt: '#FFFFFF', tie: C17.bow, pants: '#34548E', shoe: '#2A2230', cheek: '#EE9A86'}},
@@ -243,6 +244,7 @@ const dress = EXT16.dress;
 dress.off = (pose, x, _s, R) => ({vest: <><Suit3 pose={pose} /><Scarf pose={pose} sc={x.fb ?? 0} /></>, headwear: homb(R, x)});
 dress.trav = (pose, x, _s, R) => ({vest: <><Suit3 pose={pose} c={C17.camel} dk={C17.camelDk} long /><Scarf pose={pose} sc={x.fb ?? 0} /></>, headwear: homb(R, x)});
 dress.vik17 = () => ({});
+dress.plain = (pose, x, _s, R) => ({vest: <PlainCoat pose={pose} c="#7A5A3E" len={40} />, headwear: (x.hat ?? true) ? <FlatCap c="#5E4630" R={R} /> : null});
 dress.gus17 = (pose, x, side, R) => {
   const mirror = Math.sin(pose.turn ?? 0) < 0 ? 'scale(-1 1)' : undefined;
   return {shawl: true, vest: side ? <LeatherApronSide pose={pose} /> : <><Waistcoat17 pose={pose} who="gus" c={C17.waist} /><LeatherApron pose={pose} /></>, over: <IronDust pose={pose} />,

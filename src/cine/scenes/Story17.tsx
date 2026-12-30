@@ -1,5 +1,6 @@
 // Short #17 "He Sold the Eiffel Tower. Then He Sold It Again." — GATE: the full story reel on the real voice; scenes 1
 // and 3 fully animated (s17a.tsx, s17c.tsx), the rest blocked (s17b.tsx). One narrator; nobody lip-syncs.
+import {frameOn} from '../camera';
 import React from 'react';
 import {AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame} from 'remotion';
 import {Captions} from '../../overlays/Captions';
@@ -23,7 +24,10 @@ const run = (id: SceneId, t: number, frame: number): R17 =>
 export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?: boolean}> = ({id, t, frame, rec = true}) => {
   const was = REC16.on;
   if (!rec) REC16.on = false;
-  const r = run(id, t, frame);
+  const r0 = run(id, t, frame);
+  // QA only: inputProps {dbg: {x, y, d, sy, scale}} reframes the camera (to look at the whole set); never in a render
+  const dbg = (getInputProps() as {dbg?: {x: number; y: number; d: number; sy: number; scale: number}}).dbg;
+  const r = dbg ? {...r0, cam: {...frameOn({x: dbg.x, y: dbg.y, d: dbg.d}, {sx: 540, sy: dbg.sy * 1920, scale: dbg.scale}, {mm: 35, h: 260, N: 3.2, focus: dbg.d}), dof: 0, haze: 0.4, bgDim: 0}} : r0;
   if (REC16.on) { REC16.scene = id; REC16.close = Boolean(r.close) || Boolean(r.zoom && r.zoom.k > 0); REC16.card = Boolean(r.card); }
   const z = r.zoom && r.zoom.k > 0 ? r.zoom : null;
   const zs = z ? Math.pow(12, z.k) : 1;

@@ -14,13 +14,14 @@ import {P, circleD, ellipseD, rrectD} from '../../flatgeo/style';
 import {Cam3, W, H, frameOn} from '../camera';
 import {lag} from '../motion';
 import {hash, kick, pendulum} from '../physics';
-import {Bench17, C17P, Car17, Flake, GiantKey, GreenLamp, Ladder, Pigeon, Puddle, SoldBoard, SoldSign, Tower, ladderPt, towerEdge} from '../props17';
+import {C17P, Flake, GiantKey, GreenLamp, Ladder, Pigeon, Puddle, SoldBoard, SoldSign, Tower, ladderPt, towerEdge} from '../props17';
 import {Extra16} from './costume16';
 import {gait} from '../gait';
 import {Cast16, Prop16, Z, body16, breath, person16, sm} from './kit16';
-import {Held, act, aim, alive, blinks, chestAt, handAt, headAt, lp, seqArm, skinOf, upr} from './h16';
+import {Held, act, aim, reproj, alive, blinks, chestAt, handAt, headAt, lp, seqArm, skinOf, upr} from './h16';
 import {flutter} from './s16a';
 import {Light17, World17} from './kit17';
+import {street} from '../street17';
 import {T, TE, clamp01, lerp} from './plan17';
 
 export type R17 = {
@@ -81,7 +82,8 @@ export const vik1 = (t: number, frame: number) => {
   const salute = sm(t, SAL0 + 0.25, SAL0 + 0.4) * (1 - sm(t, SAL1, SAL1 + 0.2)); // he nods back to the salute
   const back = sm(t, BACK, BACK + 0.32), grin = sm(t, GRIN0, GRIN0 + 0.6);
   const coat = sm(t, COAT0 - 0.15, COAT0 + 0.08), out = sm(t, COAT0 + 0.08, COAT0 + 0.3), open = sm(t, OPEN0, OPEN0 + 0.16);
-  const turn = onLad ? act(t, [[-1, 0.45], [0.5, 0.35, 0.3], [PAT - 0.3, 0.1, 0.2], [BANG + 0.3, 0.4, 0.3], [GL1 - 0.1, 0.25, 0.2]])
+  // on the ladder the turn stays under 0.2 rad: past ~0.25 the rig hides the far arm, and both hands must read on the rails
+  const turn = onLad ? 0.44 * act(t, [[-1, 0.45], [0.5, 0.35, 0.3], [PAT - 0.3, 0.1, 0.2], [BANG + 0.3, 0.4, 0.3], [GL1 - 0.1, 0.25, 0.2]])
     : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.12, 1.0, 0.24], [BACK, -0.45, 0.3]]);
   const lean0 = onLad ? -22 * reachK * (t < 0.06 ? 1 : 0) + 18 * swingBack * (t > 0.05 ? 1 : 0) - 9 * pat + 3 * Math.sin(t * 1.3) : 0;
   const al = alive(t, 6);
@@ -104,9 +106,11 @@ export const vik1 = (t: number, frame: number) => {
   const pz = body16('off', pose);
   const W2 = (p: P): P => [p[0], p[1] - y]; // world → this cast's local y
   // arms
-  const railAt = (along: number, side: -1 | 1): P => { const c = ladderPt(LF, LA, along); return [c[0] + side * 52, c[1]]; };
+  const railAt = (along: number, side: -1 | 1): P => { const c = ladderPt(LF, LA, along); return [c[0] + side * (LW / 2) * Math.cos((LA * Math.PI) / 180), c[1] + side * (LW / 2) * Math.sin((LA * Math.PI) / 180)]; };
   const slideAlong = sliding ? 620 * (1 - ((t - SL0) / (SL1 - SL0)) ** 2) : 620;
-  const holdRail = (side: -1 | 1, extra: number) => aim('off', pz, x, W2(railAt(slideAlong + extra, side)), side, [side * 0.5, 0.6], 'grip');
+  // the rails are on the ladder's plane (D_LAD): the hand goes where the rail is ON SCREEN in Vik's plane
+  const camNow = camS1(t);
+  const holdRail = (side: -1 | 1, extra: number) => aim('off', pz, x, W2(reproj(camNow, railAt(slideAlong + extra, side), D_LAD, D_V)), side, [side * 0.5, 0.6], 'grip');
   // the arms swing against the legs on an arc round the shoulder (higher at both ends of the swing)
   const arc = (s: number): number => -14 * s * s;
   const restL: P = [x - 44 + 44 * wp.env - 92 * wp.swing, -222 + st0.dip + arc(wp.swing)], restR: P = [x + 46 - 40 * wp.env + 60 * wp.swing, CANE_Y + arc(wp.swing)];
@@ -115,7 +119,7 @@ export const vik1 = (t: number, frame: number) => {
   const head = headAt('off', pz, x);
   const brim: P = [head[0] - 34, head[1] - 46];
   pz.armL = onLad
-    ? seqArm('off', pz, -1, t, holdRail(-1, 300), [
+    ? seqArm('off', pz, -1, t, holdRail(-1, 330), [
       [-1, 0.25, () => aim('off', pz, x, W2([signTop[0] - 4, signTop[1] - 6 - 30 * sm(t, TR, 0.25)]), -1, [-0.4, 0.8], t < TR ? 'grip' : 'open', -20)],
       [PAT - 0.22, BANG + 0.18, () => aim('off', pz, x, W2([signTop[0] + SW / 2 - 12, signTop[1] + 40]), -1, [-0.3, 0.9], 'open', -30)],
     ], 0.12)
@@ -130,7 +134,7 @@ export const vik1 = (t: number, frame: number) => {
   // RIGHT arm: the rail; after landing it takes the cane from the lamp post and swings it as he walks
   const caneTop: P = [CANE[0] - 36, CANE[1] - 236];
   pz.armR = onLad
-    ? seqArm('off', pz, 1, t, holdRail(1, 260), [[-1, 0.12, () => holdRail(1, 330)]], 0.15)
+    ? seqArm('off', pz, 1, t, holdRail(1, 340), [[-1, 0.12, () => holdRail(1, 420)]], 0.15)
     : seqArm('off', pz, 1, t, aim('off', pz, x, [x + 70, -250], 1, [0.6, 0.8], 'open'), [
       [CANE0 - 0.1, CANE0 + 0.12, () => aim('off', pz, x, caneTop, 1, [0.5, 0.6], 'grip')],
       [CANE0 + 0.12, 99, () => aim('off', pz, x, [restR[0] + 10 - 10 * wp.env, restR[1]], 1, [0.4, 1], 'grip')],
@@ -142,6 +146,7 @@ export const vik1 = (t: number, frame: number) => {
   const xtra: Extra16 = {fb, hel: 0.9 * sm(t, TIP0 + 0.12, TIP0 + 0.24) * (1 - sm(t, TIP1 - 0.1, TIP1 + 0.05))};
   return {x, y, pz, xtra, hasCane, caneA: -20 * wp.swing * sm(t, WALK0, WALK0 + 0.2), upR: upr('off', pz, x, 1), upL: upr('off', pz, x, -1), board: COAT0 + 0.08 < t, open: 0.2 + 0.8 * open, head};
 };
+const LW = 210; // rails outside his shoulders, so a hand on a rail reads as a grip, not a hand on the chest
 const ladderOff = () => RUNG * Math.sin((LA * Math.PI) / 180) * -1; // the upper rung sits left of the lower one
 
 // ---------- the sign: held (t < TR), falling, snapping tight, swaying; patted, it bangs the iron on "sold" ----------
@@ -266,8 +271,7 @@ export const scene1 = (t: number, frame: number): R17 => {
       {/* the stone pier under the leg, wet */}
       <Prop16 x={0} d={TD - 2} name="pier" lit={false}><path d={rrectD(-7200, -150, 7340, 150, 6)} fill={C17P.stoneDk} /><path d={rrectD(-7200, -150, 7340, 18, 6)} fill={C17P.stone} />{Array.from({length: 22}).map((_, i) => <path key={i} d={`M ${-7000 + i * 330} -132 L ${-7000 + i * 330} -4`} stroke="#B2A488" strokeWidth={4} />)}</Prop16>
       <Prop16 x={K[0]} d={TD - 3} name="hook"><path d={rrectD(-34, -30, 68, 54, 6)} fill={C17P.ironDk} />{[-20, 20].map((dx) => <path key={dx} d={circleD(dx, -12, 6)} fill={C17P.ironHi} />)}<path d="M 0 20 q 0 22 -12 24" stroke={C17P.ironDk} strokeWidth={9} fill="none" /></Prop16>
-      <Prop16 x={0} d={420} name="car"><g transform="translate(2300 0)"><Car17 c="#3E5E7E" /></g></Prop16>
-      <Prop16 x={1900} d={260} name="bench"><Bench17 /></Prop16>
+      {street({id: 's1'})}
       <Prop16 x={0} d={60} name="puddles" lit={false}>{[[-300, 360], [420, 300], [1500, 420], [-1500, 260]].map(([x, w], i) => <g key={i} transform={`translate(${x} 0)`}><Puddle w={w} t={t + i} /></g>)}</Prop16>
     </>
   );
@@ -275,7 +279,7 @@ export const scene1 = (t: number, frame: number): R17 => {
   const body = (
     <Z>
       {set}
-      <Prop16 x={0} d={D_LAD} name="ladder"><g transform={`translate(${LF[0]} ${LF[1]})`}><Ladder len={LLEN} a={LA} /></g></Prop16>
+      <Prop16 x={0} d={D_LAD} name="ladder"><g transform={`translate(${LF[0]} ${LF[1]})`}><Ladder len={LLEN} a={LA} w={LW} /></g></Prop16>
       <Prop16 x={0} d={D_SIGN} name="sign">
         {/* the rope from the hook to the bridle (slack while he holds it / it falls) */}
         {sg.slack > 0 ? <path d={`M ${K[0]} ${K[1] + 34} Q ${K[0] - 70 * sg.slack} ${(K[1] + sg.top[1] - 30) / 2 + 60 * sg.slack} ${sg.top[0]} ${sg.top[1] - 30}`} stroke="#C8AE7E" strokeWidth={6} fill="none" /> : null}
@@ -297,7 +301,7 @@ export const scene1 = (t: number, frame: number): R17 => {
   );
   return {
     world: 'champ', light: 'morning', cam, body, card: true, kick: kickT ? `translate(0 ${kickT})` : undefined,
-    fg: <LensFlake t={t} />, close: t > BACK,
+    close: t > BACK,
   };
 };
 // a thin black cane with a silver crook. Origin = the tip on the ground (leaning) or the grip (held)

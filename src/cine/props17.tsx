@@ -129,8 +129,9 @@ export const Tower: React.FC<{s?: number; paint?: '1925' | '1889'; detail?: numb
   const aS = 140, ax = innerAt(aS);
   return (
     <g transform={`scale(${s})`}>
-      <defs><clipPath id={`tw-${parts}`}><rect x={-900} y={-clip[1]} width={1800} height={clip[1] - clip[0] + (clip[0] === 0 ? 40 : 0)} /></clipPath></defs>
-      <g clipPath={parts === 'all' ? undefined : `url(#tw-${parts})`}>
+      {/* nothing below the ground: the bottom strut's flange would otherwise lie on the pavement like a beam */}
+      <defs><clipPath id={`tw-${parts}`}><rect x={-900} y={-clip[1]} width={1800} height={clip[1] - clip[0]} /></clipPath></defs>
+      <g clipPath={`url(#tw-${parts})`}>
         {/* the two legs behind, seen through the gap (narrower, paler) */}
         <g transform="scale(0.64 1)"><Leg side={-1} c={c} detail={0} rust={0} back /><Leg side={1} c={c} detail={0} rust={0} back /></g>
         {/* the arch: two curves with a lattice web, springing off the inner columns up to just under the first deck */}
