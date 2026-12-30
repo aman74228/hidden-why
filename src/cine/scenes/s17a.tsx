@@ -80,7 +80,7 @@ export const vik1 = (t: number, frame: number) => {
   const tip = sm(t, TIP0, TIP0 + 0.14) * (1 - sm(t, TIP1 - 0.1, TIP1 + 0.08));
   const salute = sm(t, SAL0 + 0.25, SAL0 + 0.4) * (1 - sm(t, SAL1, SAL1 + 0.2)); // he nods back to the salute
   const back = sm(t, BACK, BACK + 0.32), grin = sm(t, GRIN0, GRIN0 + 0.6);
-  const coat = sm(t, COAT0 - 0.15, COAT0 + 0.08), out = sm(t, COAT0 + 0.08, COAT0 + 0.3), open = sm(t, OPEN0, OPEN0 + 0.16);
+  const coat = sm(t, COAT0 - 0.15, COAT0 + 0.08), out = sm(t, COAT0 + 0.08, COAT0 + 0.3), open = sm(t, OPEN0 - 0.1, OPEN0 + 0.34) // it unfolds over 0.44 s (the word grows with it: no pop);
   // on the ladder the turn stays under 0.2 rad: past ~0.25 the rig hides the far arm, and both hands must read on the rails
   const turn = onLad ? 0.44 * act(t, [[-1, 0.45], [0.5, 0.35, 0.3], [PAT - 0.3, 0.1, 0.2], [BANG + 0.3, 0.4, 0.3], [GL1 - 0.1, 0.25, 0.2]])
     : act(t, [[SL1, 0.3], [TIP0 - 0.15, -0.35, 0.22], [WALK0 - 0.1, 1.0, 0.46], [BACK, -0.45, 0.3]]);
@@ -266,7 +266,7 @@ const pigeonAt = (t: number, i: number) => {
   return {p: [q.p[0] + 640 * k + 520 * k * k + 60 * Math.sin(k * 9 + i), q.p[1] - 420 * k - 300 * k * k] as P, fly: 1, s: q.s * (1 + 0.25 * k)};
 };
 // rust flakes: knocked off the iron by the bang; one keeps falling to the lens (the hand-over)
-const FLAKES = Array.from({length: 9}, (_, i) => ({p: [K[0] - SW / 2 + hash(i, 1) * SW, K[1] + ROPE + 40 + hash(i, 2) * SH] as P, v: [(hash(i, 3) - 0.5) * 300, -60 - hash(i, 4) * 120] as P, s: i}));
+const FLAKES = Array.from({length: 9}, (_, i) => ({p: [K[0] - SW / 2 + hash(i, 1) * SW, K[1] + ROPE + 40 + hash(i, 2) * SH - SH - 70] as P, v: [(hash(i, 3) - 0.5) * 300, -60 - hash(i, 4) * 120] as P, s: i})); // off the iron above the sign (never over its word)
 
 // ---------- camera: one take ----------
 // a crane that keeps one world point on its path across the screen while the scale changes (log), so the move reads
@@ -275,7 +275,7 @@ export const anchored = (pt: {x: number; y: number; d: number}, a: {sx: number; 
   ({...frameOn(pt, {sx: lerp(a.sx, b.sx, k) * W, sy: lerp(a.sy, b.sy, k) * H, scale: Math.exp(lerp(Math.log(a.scale), Math.log(b.scale), k))}, {mm: 35, h: 260, N: 3.2, focus: D_V}), dof: 0.5, haze: 0.4, bgDim: 0.08});
 export const HEAD: {x: number; y: number; d: number} = {x: V0[0] + 20, y: V0[1] - 470, d: D_V};
 export const WIDE_S = 0.0152;
-const wideAt = (): {sx: number; sy: number; scale: number} => ({sx: 0.5 + ((HEAD.x - TX) * WIDE_S) / W, sy: 0.5 + ((HEAD.y + 39000) * WIDE_S) / H, scale: WIDE_S});
+const wideAt = (): {sx: number; sy: number; scale: number} => ({sx: 0.5 + ((HEAD.x - TX) * WIDE_S) / W, sy: 0.5 + ((HEAD.y + 43000) * WIDE_S) / H, scale: WIDE_S}); // the ground low in frame: the tower fills it, little bare plaza
 export const ease = q5;
 export const camS1 = (t: number): Cam3 => {
   const A0 = {sx: 0.7, sy: 0.28, scale: 1.2}; // frame 0: the leg's edge corner to corner, sign, Vik, dealer, pigeons
@@ -284,8 +284,9 @@ export const camS1 = (t: number): Cam3 => {
   const A2 = {sx: 0.6, sy: 0.27, scale: 1.5}; // back down: Vik on the ladder (glances)
   if (t < UP0) return anchored(HEAD, A0, A1, ease((t - 0.3) / (UP0 - 0.3)));
   if (t < UP1) return anchored(HEAD, A1, AW, ease((t - UP0) / (UP1 - UP0)));
-  if (t < DN0) return anchored(HEAD, AW, AW, 0);
-  if (t < DN1) return anchored(HEAD, AW, A2, ease((t - DN0) / (DN1 - DN0)));
+  const AWp = {...AW, scale: AW.scale * 1.08}; // the wide keeps drifting in (never a held postcard)
+  if (t < DN0) return anchored(HEAD, AW, AWp, sm(t, UP1 - 0.3, DN0 + 0.2));
+  if (t < DN1) return anchored(HEAD, {...AW, scale: AW.scale * (1 + 0.08 * sm(t, UP1 - 0.3, DN0 + 0.2))}, A2, sm(t, DN0, DN1)); // a gentler ease down (q5 read as a jolt)
   // from here: travel with him (the slide, the landing, the walk, the stop)
   const vx = (q: number) => vikPos(q).x;
   const follow = (q: number) => { const v = vikPos(q); return v.y * 0.5 + 0; };
@@ -327,7 +328,7 @@ export const scene1 = (t: number, frame: number, o: {tower?: React.ReactNode} = 
       <Prop16 x={0} d={60} name="puddles" lit={false}>{[[-300, 360], [420, 300], [1500, 420], [-1500, 260]].map(([x, w], i) => <g key={i} transform={`translate(${x} 0)`}><Puddle w={w} t={t + i} /></g>)}</Prop16>
     </>
   );
-  const flakes = flakeT > 0 ? FLAKES.map((q, i) => { const f = flutter(flakeT, q.p, q.v, {floor: 0, seed: q.s, vt: 260}); return <g key={i} transform={`translate(${f.x} ${f.y})`}><Flake a={f.a} fl={f.fl} s={0.9 + 0.4 * hash(i, 8)} /></g>; }) : null;
+  const flakes = flakeT > 0 ? FLAKES.map((q, i) => { const f = flutter(flakeT, q.p, q.v, {floor: 0, seed: q.s, vt: 260}); return <g key={i} transform={`translate(${f.x} ${f.y})`}><Flake a={f.a} fl={f.fl} s={0.55 + 0.25 * hash(i, 8)} /></g>; }) : null;
   const body = (
     <Z>
       {set}

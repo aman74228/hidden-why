@@ -1,0 +1,117 @@
+{
+ "music": {
+  "file": "public/sfx/eiffel17/music.mp3",
+  "lufs": -32,
+  "fadeOut": false,
+  "shelfUnderSpeechDb": -4,
+  "shelfHz": 1000,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duckDb": 2,
+  "duckAttack": 0.15,
+  "duckRelease": 0.4,
+  "duckHold": 0.5,
+  "integrated": -32.0,
+  "floor": -40
+ },
+ "replaceShotSfx": true,
+ "cues": [
+  {
+   "name": "s1 pigeons burst off the iron",
+   "file": "public/sfx/eiffel17/pigeons_1.wav",
+   "at": 0.0,
+   "lufs": -30
+  },
+  {
+   "name": "s1 sign clangs the iron on 'sold'",
+   "file": "public/sfx/eiffel17/clang_1.wav",
+   "at": 2.33,
+   "lufs": -25
+  },
+  {
+   "name": "s1 lands at the ladder foot",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 4.84,
+   "lufs": -28,
+   "dur": 0.3
+  },
+  {
+   "name": "s1 jaunty walk",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 5.51,
+   "lufs": -30,
+   "dur": 1.8
+  },
+  {
+   "name": "s1 coat opens",
+   "file": "public/sfx/eiffel17/cloth_1.wav",
+   "at": 7.68,
+   "lufs": -29
+  },
+  {
+   "name": "s2 seasons pass (wind)",
+   "file": "public/sfx/eiffel17/wind_1.wav",
+   "at": 11.25,
+   "lufs": -31
+  },
+  {
+   "name": "s2 scraper on the rust",
+   "file": "public/sfx/eiffel17/scrape_1.wav",
+   "at": 12.2,
+   "lufs": -29,
+   "dur": 1.2
+  },
+  {
+   "name": "s2 coins into the paint box",
+   "file": "public/sfx/eiffel17/coins_1.wav",
+   "at": 13.98,
+   "lufs": -27,
+   "dur": 1.2
+  },
+  {
+   "name": "s3 walk to the press",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 15.15,
+   "lufs": -31,
+   "dur": 0.9
+  },
+  {
+   "name": "s3 press closes",
+   "file": "public/sfx/eiffel17/press_1.wav",
+   "at": 16.19,
+   "lufs": -25
+  },
+  {
+   "name": "s3 seal on the letter",
+   "file": "public/sfx/eiffel17/stamp_1.wav",
+   "at": 16.95,
+   "lufs": -25
+  },
+  {
+   "name": "s3 clothes over the screen",
+   "file": "public/sfx/eiffel17/cloth_2.wav",
+   "at": 18.2,
+   "lufs": -29
+  },
+  {
+   "name": "s3 walk into the hotel",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 18.9,
+   "lufs": -31,
+   "dur": 0.85
+  },
+  {
+   "name": "s3 Nik runs out",
+   "file": "public/sfx/eiffel17/run_1.wav",
+   "at": 19.86,
+   "lufs": -29,
+   "dur": 0.9
+  },
+  {
+   "name": "s3 letters handed out",
+   "file": "public/sfx/eiffel17/paper_1.wav",
+   "at": 20.75,
+   "lufs": -29,
+   "dur": 0.5
+  }
+ ]
+}

@@ -15,7 +15,7 @@ import {P, circleD, rrectD} from '../../flatgeo/style';
 import {Cam3, W, H, frameOn} from '../camera';
 import {hash} from '../physics';
 import {gait, gaitArm} from '../gait';
-import {Brush, C17P, CoinBox, Cradle, Flake, GovLetter, PaintPot, Paper17, SealStamp, Tower} from '../props17';
+import {Brush, C17P, CoinBox, Cradle, Flake, GovLetter, Leaf, PaintPot, Paper17, SealStamp, Tower} from '../props17';
 import {ST, PRESS_AT, TRAY_AT, SCREEN_AT, PRESS_TRAY_Y, PRESS_LEVER_PIVOT, SCREEN_H, D_ACT, leverEnd, stairY, street, STAND_HAT, Homburg} from '../street17';
 import {Cast16, Prop16, REC16, Z, body16, person16} from './kit16';
 import {HandKey, chain, easeIn3, sidePole, sm} from './motion17';
@@ -56,8 +56,8 @@ const CLIMB = HANDOFF + 0.22; // Vik goes on, past Nik, to the stair and up
 // =====================================================================================================================
 // places (world x; y up is negative)
 // =====================================================================================================================
-const PX = -850, PY = -880, PD = 124; // the painter on his cradle, in front of the leg
-const BOX: P = [-600, 0], BOXD = 116; // the paint box at the leg's foot
+const PX = -1150, PY = -880, PD = 124; // the painter on his cradle, in front of the leg
+const BOX: P = [PX + 150, 0], BOXD = 116; // the paint box at the leg's foot
 const VX0 = 200; // Vik reads the paper here
 const FLAND: P = [PX + 120, PY - 14]; // the falling flake lands on the cradle's board
 const PRESS = ST.press, LEV = PRESS_LEVER_PIVOT;
@@ -68,7 +68,7 @@ const NIK_OUT = 2620; // where Nik's run stops: in the middle of the dealers, by
 // the dealers wait in a loose ring round that spot (two in front, two behind); Nik serves right, left, right, left
 // the dealers stand round the door: a front pair (d 106) and a back pair (d 124), one of each on either side of Nik
 // the tall pair behind Nik (their heads clear his), the short one (d3) and d2 in front on either side
-const DEAL = [{look: 'yd', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 135}, {look: 'd1', x: NIK_OUT + 205, d: 92, side: 1, to: NIK_OUT + 170}, {look: 'd2', x: NIK_OUT + 250, d: 114, side: 1, to: NIK_OUT + 235}] as const; // tall dealer left; on the right the short one in front, the tall one behind him (his face above): Nik lifts the pile to the back one. All left of the hotel's right pillar (x 2910).
+const DEAL = [{look: 'yd', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 135}, {look: 'd1', x: NIK_OUT + 250, d: 92, side: 1, to: NIK_OUT + 215}, {look: 'd2', x: NIK_OUT + 300, d: 114, side: 1, to: NIK_OUT + 285}] as const; // tall dealer left; on the right the short one in front, the tall one behind him (his face above): Nik lifts the pile to the back one. All left of the hotel's right pillar (x 2910).
 const TUCK = HANDOFF + 0.3; // the pile changes hands at his chest (right → left)
 const NIKRUN0 = HANDOFF + 0.1, NIK_STEPS = 6, NIK_STEP = 0.14;
 const ARRIVE = NIKRUN0 + NIK_STEPS * NIK_STEP; // on "dealers"
@@ -102,7 +102,8 @@ const PAINTERF: Fr = {sx: 0.5, sy: 0.45, scale: 1.28};
 const KEYS: [number, number, number, number, number][] = [
   [DN1, FLAND[0], FLAND[1], 0.45, 1.28],
   [PURSE0 + 0.05, FLAND[0] + 30, FLAND[1] + 20, 0.45, 1.24],
-  [T('fortune') + 0.2, -220, -430, 0.53, 1.06],
+  [TIP + 0.3, PX + 170, -600, 0.5, 0.98], // purse and box in one frame while the coins fall
+  [T('fortune') + 0.35, -400, -440, 0.56, 0.8], // the box and Vik with his paper, both in frame
   [WALK1 + 0.15, -60, -440, 0.5, 1.08],
   [PULL0 - 0.05, PRESS_AT + 130, -470, 0.47, 1.22],
   [STAMP, TRAY_AT + 110, -430, 0.47, 1.4],
@@ -132,10 +133,11 @@ const spline = (t: number) => {
   }
   return at([out[0], out[1]], {sx: 0.5, sy: out[2], scale: Math.exp(out[3])});
 };
+const driftW = (t: number) => 1 + 0.12 * sm(t, UP1 - 0.4, DN0 + 0.3);
 export const camP1 = (t: number): Cam3 => {
   if (t < DN0) {
     const kp = ease((t - UP0) / (UP1 - UP0)), ks = ease((t - UP0 - 0.2) / (UP1 - UP0 - 0.2));
-    const drift = 1 + 0.04 * clamp01((t - UP1) / (DN0 - UP1)); // the wide breathes in a little
+    const drift = driftW(t); // the wide keeps pushing in (never a held postcard)
     const w = wideFor(Q);
     return glide(Q, QF, {...w, scale: w.scale * drift}, kp, ks);
   }
@@ -143,7 +145,7 @@ export const camP1 = (t: number): Cam3 => {
     // anchored on the flake, handing over to its landing spot as it nears it (the camera settles before the touch-down)
     const k = ease((t - DN0) / (DN1 - DN0)), f = flakeAt(t), w = wideFor(f);
     const an = lp2(f, FLAND, ease((t - DN0 - 0.35 * (DN1 - DN0)) / (0.65 * (DN1 - DN0))));
-    return glide(an, {...w, scale: w.scale * 1.04}, PAINTERF, k, k);
+    return glide(an, {...w, scale: w.scale * driftW(t)}, PAINTERF, k, k);
   }
   return spline(t);
 };
@@ -174,7 +176,7 @@ const Seasons: React.FC<{t: number}> = ({t}) => {
     const k = t - (AGE0 + i * 0.03);
     if (k < 0 || k > 1.4) return null;
     const x = ((i * 233) % 1180) - 50 + 120 * Math.sin(k * 3 + i), y = -80 + k * (900 + 200 * hash(i, 2)) + 40 * Math.sin(k * 5 + i);
-    return <g key={`l${i}`} transform={`translate(${x} ${y})`}><Flake a={k * 300 + i * 40} fl={k * 2} s={2.6 + hash(i, 3)} c={i % 3 ? '#C8823A' : '#B0582E'} /></g>;
+    return <g key={`l${i}`} transform={`translate(${x} ${y})`}><Leaf a={k * 300 + i * 40} fl={k * 2} s={1.5 + 0.7 * hash(i, 3)} c={['#C8823A', '#B0582E', '#D9A548'][i % 3]} /></g>;
   });
   const snow = Array.from({length: 110}).map((_, i) => {
     const t0 = (AGE0 + AGE1) / 2 - 0.05 + (i % 20) * 0.02, k = t - t0;
@@ -196,7 +198,8 @@ const painter = (t: number, frame: number) => {
   const look: [number, number] = t > DN1 - 0.3 && t < DN1 + 0.08 ? [0.2, 0.8] : turnK > 0.5 ? [0.4, 0.8] : t > SCR0 - 0.1 && t < SCR1 + 0.3 ? [-0.8, -0.2] : [-0.5, 0];
   const base = person16('paint', t, frame, t > SCR1 + 0.2 && t < PURSE0 ? 'smile' : 'idle', turn, {});
   const scr = sm(t, SCR0, SCR1);
-  const pose: Pose = {...base, look, lean: (base.lean ?? 0) - 4 * Math.sin(Math.PI * scr), spine: (base.spine ?? 0) - 8 * Math.sin(Math.PI * scr) + 6 * sm(t, TIP - 0.1, TIP + 0.2), lid: blinks(frame, 9)};
+  const alP = alive(t, 9);
+  const pose: Pose = {...base, look, headNod: (base.headNod ?? 0) + 1.6 * alP.nod, lean: (base.lean ?? 0) + alP.sway - 4 * Math.sin(Math.PI * scr), spine: (base.spine ?? 0) - 8 * Math.sin(Math.PI * scr) + 6 * sm(t, TIP - 0.1, TIP + 0.2), lid: blinks(frame, 9)};
   const pz = body16('paint', pose);
   const lx = (p: P): P => [p[0], p[1] - PY]; // world → his local (he stands on the board)
   // the scraper: wind-up up and back, a stroke down across the iron (it bites: a hit), a short follow-through, settle;
@@ -225,10 +228,10 @@ const Purse: React.FC<{tip: number}> = ({tip}) => <g transform={`rotate(${-80 * 
 // the coins: out of the tipped purse, falling into the box (each one lands, then sits in the box)
 const COINS = 12, G = 5600;
 const coinAt = (t: number, i: number) => {
-  const t0 = TIP + 0.08 + i * 0.035, k = t - t0;
+  const t0 = TIP + 0.06 + i * 0.022 + 0.07 * hash(i, 5), k = t - t0; // a handful that spills, not a string of beads
   if (k < 0) return null;
-  const p0: P = [PX + 150 + 10 * hash(i, 1), PY - 250], vx = (BOX[0] - p0[0]) / 0.62 + 30 * (hash(i, 2) - 0.5);
-  const y = p0[1] - 60 * k + 0.5 * G * k * k, x = p0[0] + vx * k;
+  const p0: P = [PX + 150 + 10 * hash(i, 1), PY - 250], vx = (BOX[0] - p0[0]) / 0.62 + 140 * (hash(i, 2) - 0.5);
+  const y = p0[1] - (20 + 160 * hash(i, 3)) * k + 0.5 * G * k * k, x = p0[0] + vx * k;
   const top = -112;
   if (y >= top) return {land: true, x: BOX[0] - 44 + (i % 6) * 18, y: top};
   return {land: false, x, y};
@@ -286,7 +289,8 @@ const vikP1 = (t: number, frame: number) => {
   const sheet: P = [SHEET_END[0] + 30, PRESS_TRAY_Y], over: P = [SHEET_END[0] + 30, PRESS_TRAY_Y - 120];
   const keysR: HandKey[] = [
     {t: FOLD, d: 0.22, to: () => [ch[0] + 70, ch[1] + 30]}, // folds the paper in front of his chest
-    {t: FOLD + 0.2, d: 0.35, to: () => freeHand(1), free: true},
+    {t: FOLD + 0.2, d: 0.3, to: () => [x + 34, -250 + 0.5 * g.dip]}, // slides it into his coat pocket
+    {t: FOLD + 0.52, d: 0.32, to: () => freeHand(1), free: true},
     {t: PULL0 - 0.46, d: 0.44, to: leverP}, // takes the lever (on his last step) and pulls it
     {t: REL, d: 0.22, to: () => handle(STAMP_REST)}, // lets go; the stamp's handle
     {t: ST_ON + 0.02, d: 0.2, to: () => handle(over)}, // lifts it over the sheet
@@ -322,7 +326,7 @@ const vikP1 = (t: number, frame: number) => {
   pz.armL = qL?.free && cL.k >= 1 ? free(-1) : gripL();
   const hasPile = t > PICK && t < HANDOFF;
   const hat = look === 'off' ? t > HAT1 : t < CAP + 0.02;
-  return {x, y, look, pz, hasPile, paper: t < FOLD + 0.18, fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
+  return {x, y, look, pz, hasPile, paper: t < FOLD + 0.52, pocket: sm(t, FOLD + 0.34, FOLD + 0.52), fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
 };
 const handleRest = (t: number): P => reproj(camP1(t), [STAMP_REST[0], STAMP_REST[1] - 96], D_ITEMS, D_V);
 
@@ -378,7 +382,7 @@ const dealer = (i: number, t: number, frame: number) => {
   const pz = body16(q.look, pose);
   const side: -1 | 1 = q.side > 0 ? -1 : 1; // the arm on Nik's side
   const meet = (): P => reproj(cam, MEET(i), 100, q.d);
-  const short = q.look === 'd1', restP: P = [x + side * 40, short ? -78 : -235], readP: P = [x - side * (short ? 35 : 15), short ? -118 : -300]; // read in front of his own chest, away from Nik (the letter shows)
+  const short = q.look === 'd1', restP: P = [x + side * 40, short ? -78 : -235], readP: P = [x - side * (short ? 35 : 62), short ? -118 : -290]; // read in front of his own chest, away from Nik (the letter shows)
   const c = chain(t, restP, [{t: got - 0.32, d: 0.32, to: meet}, {t: got + 0.1, d: 0.42, to: () => readP}]);
   const pole = sidePole(shoulderAt(q.look, pz, x, side), c.p, side < 0 ? 1 : -1); // the elbow keeps its side as the hand crosses in front
   pz[side < 0 ? 'armL' : 'armR'] = grip(q.look, pz, x, c.p, side, pole, t > got - 0.08 ? 'grip' : 'open', 0, Math.abs(t - got) < 0.03, 0.45);
@@ -445,7 +449,7 @@ export const scenePart1 = (t: number, frame: number): R17 => {
         {t > JACK ? <g transform={`translate(${jack.p[0]} ${jack.p[1]}) rotate(${jack.k < 1 ? jack.a * 0.5 : 0})`}><JacketProp drape={jack.k} /></g> : null}
       </Prop16>
       <Cast16 look={v.look} x={v.x} y={v.y} d={D_V} name="vik" pose={v.pz} ready xtra={{hat: v.hat, fb: 4 * Math.sin(t * 2.4)}}
-        holdR={v.paper ? <Held up={v.up(1)} skin={skinV} dx={-100} dy={0}><Paper17 w={240} open={1 - 0.75 * v.fold} /></Held> : t > ST_ON && t < ST_OFF ? <Held up={v.up(1)} skin={skinV} dx={0} dy={96}><SealStamp /></Held> : t > HG + 0.02 && !v.hat ? <Held up={v.up(1)} skin={skinV} dx={0} dy={26}><Homburg /></Held> : undefined}
+        holdR={v.paper ? <Held up={v.up(1)} skin={skinV} dx={-100} dy={0}><g transform={`translate(0 ${40 * v.pocket}) scale(1 ${1 - 0.8 * v.pocket})`}><Paper17 w={240} open={1 - 0.75 * v.fold} /></g></Held> : t > ST_ON && t < ST_OFF ? <Held up={v.up(1)} skin={skinV} dx={0} dy={96}><SealStamp /></Held> : t > HG + 0.02 && !v.hat ? <Held up={v.up(1)} skin={skinV} dx={0} dy={26}><Homburg /></Held> : undefined}
         holdL={v.hasPile ? <Held up={v.up(-1)} skin={skinV} dx={0} dy={20}>{pileEl()}</Held> : undefined} />
       <Cast16 look="nik17" x={n.x} d={100} name="nik" pose={n.pz} ready holdR={n.hasPile && !n.inLeft ? <Held up={n.up(1)} skin={skinOf('nik17')} dx={0} dy={16}>{pileEl(56)}</Held> : undefined} holdL={n.inLeft && n.left > 0 ? <Held up={n.up(-1)} skin={skinOf('nik17')} dx={0} dy={16}>{pileEl(56)}</Held> : undefined} />
       {ds.map((q, i) => <Cast16 key={i} look={DEAL[i].look} x={q.x} d={DEAL[i].d} name={DEAL[i].look} pose={q.pz} ready {...{[q.side < 0 ? 'holdL' : 'holdR']: q.got ? <Held up={q.up(q.side)} skin={skinOf(DEAL[i].look)} dy={20}><GovLetter w={60} /></Held> : undefined}} />)}

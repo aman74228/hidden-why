@@ -195,7 +195,7 @@ export const SoldSign: React.FC<{a?: number; L?: number; slack?: number; w?: num
 // the sign folded flat in a coat (pulled out as a flat red board)
 export const SoldBoard: React.FC<{w?: number; open?: number}> = ({w = 180, open = 1}) => {
   const h = w * 0.46;
-  return <g transform={`scale(${0.25 + 0.75 * open} 1)`}><path d={rrectD(-w / 2, -h / 2, w, h, 8)} fill={C17P.red} /><path d={rrectD(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 5)} fill="none" stroke={C17P.cream} strokeWidth={3} />{open > 0.6 ? T17('SOLD', h * 0.6, {y: h * 0.22, c: C17P.cream, ls: 3}) : null}</g>;
+  return <g transform={`scale(${0.25 + 0.75 * open} 1)`}><path d={rrectD(-w / 2, -h / 2, w, h, 8)} fill={C17P.red} /><path d={rrectD(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 5)} fill="none" stroke={C17P.cream} strokeWidth={3} />{T17('SOLD', h * 0.6, {y: h * 0.22, c: C17P.cream, ls: 3})}</g>;
 };
 // a wooden ladder: foot at the origin, `len` long, leaning at `a` deg from vertical (negative = top to the left)
 export const Ladder: React.FC<{len?: number; a?: number; w?: number}> = ({len = 900, a = -18, w = 110}) => (
@@ -234,6 +234,10 @@ export const Pigeon: React.FC<{t: number; fly?: number; s?: number; seed?: numbe
 // a rust flake (hand-sized at s = 1): fluttering (fl = 0..1 turning edge-on)
 export const Flake: React.FC<{a?: number; fl?: number; s?: number; c?: string}> = ({a = 0, fl = 0, s = 1, c = C17P.rust}) => (
   <g transform={`rotate(${a}) scale(${s * (0.3 + 0.7 * Math.abs(cos(fl * Math.PI)))} ${s})`}><path d="M -18 -8 L 4 -14 L 20 -2 L 12 12 L -10 10 Z" fill={c} /><path d="M -10 -4 L 8 -8" stroke={C17P.rustDk} strokeWidth={3} /></g>
+);
+// an autumn leaf (the seasons passing): pointed, with a midrib and a stem; flips as it tumbles
+export const Leaf: React.FC<{a?: number; fl?: number; s?: number; c?: string}> = ({a = 0, fl = 0, s = 1, c = '#C8823A'}) => (
+  <g transform={`rotate(${a}) scale(${s * (0.25 + 0.75 * Math.abs(cos(fl * Math.PI)))} ${s})`}><path d="M -20 0 Q -8 -13 10 -9 Q 18 -5 22 0 Q 18 5 10 9 Q -8 13 -20 0 Z" fill={c} /><path d="M -24 0 L 18 0" stroke="#7A4A26" strokeWidth={2.5} /></g>
 );
 export const Rivet: React.FC<{r?: number; c?: string}> = ({r = 12, c = C17P.iron}) => <g><path d={circleD(0, 0, r)} fill={c} /><path d={circleD(-r * 0.3, -r * 0.3, r * 0.4)} fill="#FFFFFF" opacity={0.25} /></g>;
 

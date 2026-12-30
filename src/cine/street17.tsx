@@ -170,13 +170,13 @@ export const D_STAIRWALL = 113; // between the lobby floor (actors at <= 112: th
 const StairWall: React.FC = () => {
   const x0 = ST.stairFoot, x1 = ST.stairTop + 40, n = 16;
   const pts = Array.from({length: n + 1}).map((_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, stairY(x)] as P; });
-  const top = pts.map(([x, y]) => [x, y - ST.sill] as P), bot = pts.map(([x, y]) => [x, y + 60] as P).reverse();
+  const top = pts.map(([x, y]) => [x, y - ST.sill] as P), bot = pts.map(([x, y]) => [x, Math.min(0, y + 60)] as P).reverse(); // never below the lobby floor
   return (
     <g>
       {/* a panelled band along the stair: SILL above the treads (hides the climbers' legs), down to the stringer */}
       <path d={`M ${x0} 0 ${top.map(([x, y]) => `L ${x} ${y}`).join(' ')} ${bot.map(([x, y]) => `L ${x} ${y}`).join(' ')} Z`} fill="#CDBB98" />
       <path d={top.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} stroke={C17P.woodDk} strokeWidth={18} fill="none" />
-      <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y + 60}`).join(' ')} stroke={C17P.woodDk} strokeWidth={12} fill="none" />
+      <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${Math.min(0, y + 60)}`).join(' ')} stroke={C17P.woodDk} strokeWidth={12} fill="none" />
       {Array.from({length: 6}).map((_, i) => { const xa = x0 + 40 + i * 95, xb = xa + 70; return <path key={i} d={`M ${xa} ${stairY(xa) - ST.sill + 50} L ${xb} ${stairY(xb) - ST.sill + 50} L ${xb} ${stairY(xb) + 10} L ${xa} ${stairY(xa) + 10} Z`} fill="none" stroke="#B8A47E" strokeWidth={8} />; })}
     </g>
   );
