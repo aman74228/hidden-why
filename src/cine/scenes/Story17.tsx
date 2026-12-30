@@ -14,11 +14,12 @@ import {Layers17} from './kit17';
 import {FRAME, FRAMES, SC, SceneId, T, WORDS, clamp01, sceneAt} from './plan17';
 import {R17, scene1} from './s17a';
 import {scene3} from './s17c';
+import {scenePart1} from './s17p1';
 import {scene2, scene4, sceneShame, scene5, scene6, scene7, sceneLoop} from './s17b';
 
 export {FRAMES as FRAMES17};
 const run = (id: SceneId, t: number, frame: number): R17 =>
-  id === 's1' ? scene1(t, frame) : id === 's2' ? scene2(t, frame) : id === 's3' ? scene3(t, frame) : id === 's4' ? scene4(t, frame)
+  id === 's1' ? scene1(t, frame) : id === 's2' ? scenePart1(t, frame) : id === 's3' ? scene3(t, frame) : id === 's4' ? scene4(t, frame)
     : id === 'shame' ? sceneShame(t, frame) : id === 's5' ? scene5(t, frame) : id === 's6' ? scene6(t, frame) : id === 's7' ? scene7(t, frame) : sceneLoop(t, frame);
 
 export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?: boolean}> = ({id, t, frame, rec = true}) => {
@@ -26,7 +27,7 @@ export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?:
   if (!rec) REC16.on = false;
   const r0 = run(id, t, frame);
   // QA only: inputProps {dbg: {x, y, d, sy, scale}} reframes the camera (to look at the whole set); never in a render
-  const dbg = (getInputProps() as {dbg?: {x: number; y: number; d: number; sy: number; scale: number}}).dbg;
+  const dbg = (typeof window === "undefined" ? {} : getInputProps() as {dbg?: {x: number; y: number; d: number; sy: number; scale: number}}).dbg;
   const r = dbg ? {...r0, cam: {...frameOn({x: dbg.x, y: dbg.y, d: dbg.d}, {sx: 540, sy: dbg.sy * 1920, scale: dbg.scale}, {mm: 35, h: 260, N: 3.2, focus: dbg.d}), dof: 0, haze: 0.4, bgDim: 0}} : r0;
   if (REC16.on) { REC16.scene = id; REC16.close = Boolean(r.close) || Boolean(r.zoom && r.zoom.k > 0); REC16.card = Boolean(r.card); }
   const z = r.zoom && r.zoom.k > 0 ? r.zoom : null;

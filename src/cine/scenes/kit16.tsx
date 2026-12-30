@@ -21,7 +21,7 @@ export const sm = (t: number, a: number, b: number) => EASE.inOut(ramp(t, a, b))
 export const breath = (t: number, seed = 0) => 0.5 + 0.5 * Math.sin(t * 2.4 + seed);
 
 // ---------- QA recorder (scripts/qa/framing16.tsx, rig16.tsx) ----------
-export const REC16: {on: boolean; cast: {name: string; look: Look16; x: number; d: number; y: number; pose: Pose}[]; cam: Cam3 | null; close: boolean; scene: string; card: boolean} = {on: false, cast: [], cam: null, close: false, scene: '', card: false};
+export const REC16: {props?: {name: string; x: number; y: number; d: number}[]; on: boolean; cast: {name: string; look: Look16; x: number; d: number; y: number; pose: Pose}[]; cam: Cam3 | null; close: boolean; scene: string; card: boolean} = {on: false, cast: [], cam: null, close: false, scene: '', card: false};
 
 export const body16 = (look: Look16, pose: Pose): Pose => reachFeet(whoOf16(look), plant(pose));
 export const Cast16: React.FC<{look: Look16; x: number; d: number; pose: Pose; name: string; y?: number; mid?: React.ReactNode; holdR?: React.ReactNode; holdL?: React.ReactNode; shadow?: boolean; haze?: number; ready?: boolean; xtra?: Extra16; s?: number}> = ({look, x, d, pose, name, y = 0, mid, holdR, holdL, shadow = true, haze = 0, ready = false, xtra, s = 1}) => {
@@ -37,7 +37,11 @@ export const Cast16: React.FC<{look: Look16; x: number; d: number; pose: Pose; n
     </Plane>
   );
 };
-export const Prop16: React.FC<{x: number; d: number; name: string; y?: number; children: React.ReactNode; lit?: boolean; haze?: number}> = ({x, d, name, y = 0, children, lit = true, haze}) => (
+export const Prop16: React.FC<{x: number; d: number; name: string; y?: number; children: React.ReactNode; lit?: boolean; haze?: number}> = ({x, d, name, y = 0, children, lit = true, haze}) => {
+  if (REC16.on) (REC16.props ??= []).push({name, x, y, d}); // QA only (motion.tsx): which props are drawn where
+  return <Prop16In x={x} d={d} name={name} y={y} lit={lit} haze={haze}>{children}</Prop16In>;
+};
+const Prop16In: React.FC<{x: number; d: number; name: string; y: number; children: React.ReactNode; lit: boolean; haze?: number}> = ({x, d, name, y, children, lit, haze}) => (
   <Plane d={d} name={name} haze={haze}><g transform={`translate(${x} ${y})`}>{lit ? <Lit rimPx={2} core={10}>{children}</Lit> : children}</g></Plane>
 );
 

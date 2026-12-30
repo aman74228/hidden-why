@@ -33,7 +33,7 @@ const F = 1575; // fpx(35)
 // ---------- geometry ----------
 export const TS = 26, TX = -625 * TS, TD = 140; // tower scale, centre (its right leg meets the ground at x = 0), depth
 export const edge = (y: number) => towerEdge(TX, TS, y);
-const D_V = 112, D_DEAL = 96, D_LAD = 126, D_SIGN = 104, D_COP = 150;
+export const D_V = 112; const D_DEAL = 96, D_LAD = 126, D_SIGN = 104, D_COP = 150;
 const LF: P = [-640, 0], LA = -12, LLEN = 1150; // ladder foot, lean (deg), length: its top rests on the leg's outer column
 const RUNG = 110;
 const V0: P = [ladderPt(LF, LA, 620)[0] - 34, ladderPt(LF, LA, 620)[1]]; // Vik's lower foot on a rung
@@ -51,7 +51,7 @@ const UP0 = T('sold') + 0.14, UP1 = T('eiffel') + 0.58, DN0 = T('it') - 0.12, DN
 const GL1 = T('it') + 0.05, GL2 = T('wasnt') + 0.08;
 const SL0 = T('his') + 0.05, SL1 = SL0 + 0.38; // the slide
 const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.32, TIP1 = TIP0 + 0.42;
-const WALK0 = T('and') - 0.02, STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
+const WALK0 = T('and') - 0.02; export const STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
 const SEGW: [number, number, number, number][] = [[WALK0, STOPX, 6, 0.29]];
 const SAL0 = T('arrest') + 0.12, SAL1 = T('him') + 0.3; // once he is fully in frame
 const BACK = T('he', 0) - 0.02, GRIN0 = T('went') + 0.05, COAT0 = T('to', 1) - 0.12, OPEN0 = T('sell') + 0.12;
@@ -219,12 +219,12 @@ const FLAKES = Array.from({length: 9}, (_, i) => ({p: [K[0] - SW / 2 + hash(i, 1
 // ---------- camera: one take ----------
 // a crane that keeps one world point on its path across the screen while the scale changes (log), so the move reads
 // as "up and out", never a sideways whip
-const anchored = (pt: {x: number; y: number; d: number}, a: {sx: number; sy: number; scale: number}, b: {sx: number; sy: number; scale: number}, k: number): Cam3 =>
+export const anchored = (pt: {x: number; y: number; d: number}, a: {sx: number; sy: number; scale: number}, b: {sx: number; sy: number; scale: number}, k: number): Cam3 =>
   ({...frameOn(pt, {sx: lerp(a.sx, b.sx, k) * W, sy: lerp(a.sy, b.sy, k) * H, scale: Math.exp(lerp(Math.log(a.scale), Math.log(b.scale), k))}, {mm: 35, h: 260, N: 3.2, focus: D_V}), dof: 0.5, haze: 0.4, bgDim: 0.08});
-const HEAD: {x: number; y: number; d: number} = {x: V0[0] + 20, y: V0[1] - 470, d: D_V};
-const WIDE_S = 0.0152;
+export const HEAD: {x: number; y: number; d: number} = {x: V0[0] + 20, y: V0[1] - 470, d: D_V};
+export const WIDE_S = 0.0152;
 const wideAt = (): {sx: number; sy: number; scale: number} => ({sx: 0.5 + ((HEAD.x - TX) * WIDE_S) / W, sy: 0.5 + ((HEAD.y + 39000) * WIDE_S) / H, scale: WIDE_S});
-const ease = (k: number) => { const x = clamp01(k); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+export const ease = (k: number) => { const x = clamp01(k); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 export const camS1 = (t: number): Cam3 => {
   const A0 = {sx: 0.7, sy: 0.28, scale: 1.2}; // frame 0: the leg's edge corner to corner, sign, Vik, dealer, pigeons
   const A1 = {sx: 0.76, sy: 0.3, scale: 1.4}; // a slow push in on Vik and his sign
@@ -260,14 +260,14 @@ const LensFlake: React.FC<{t: number}> = ({t}) => {
   return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}><g transform={`translate(${x} ${y})`}><Flake a={120 * k + 20 * Math.sin(k * 7)} fl={k * 1.6} s={s} /></g></svg>;
 };
 
-export const scene1 = (t: number, frame: number): R17 => {
+export const scene1 = (t: number, frame: number, o: {tower?: React.ReactNode} = {}): R17 => {
   const v = vik1(t, frame), d = dealer(t, frame), c = cop(t, frame), sg = signPose(t);
   const cam = camS1(t);
   const flakeT = t - BANG;
   const kickT = t > BANG ? 3 * Math.exp(-8 * (t - BANG)) * Math.sin(40 * (t - BANG)) : 0;
   const set = (
     <>
-      <Prop16 x={TX} d={TD} name="tower" lit={false}><Tower s={TS} detail={1} rust={0.7} t={t} /></Prop16>
+      {o.tower ?? <Prop16 x={TX} d={TD} name="tower" lit={false}><Tower s={TS} detail={1} rust={0.7} t={t} /></Prop16>}
       {/* the stone pier under the leg, wet */}
       <Prop16 x={0} d={TD - 2} name="pier" lit={false}><path d={rrectD(-7200, -150, 7340, 150, 6)} fill={C17P.stoneDk} /><path d={rrectD(-7200, -150, 7340, 18, 6)} fill={C17P.stone} />{Array.from({length: 22}).map((_, i) => <path key={i} d={`M ${-7000 + i * 330} -132 L ${-7000 + i * 330} -4`} stroke="#B2A488" strokeWidth={4} />)}</Prop16>
       <Prop16 x={K[0]} d={TD - 3} name="hook"><path d={rrectD(-34, -30, 68, 54, 6)} fill={C17P.ironDk} />{[-20, 20].map((dx) => <path key={dx} d={circleD(dx, -12, 6)} fill={C17P.ironHi} />)}<path d="M 0 20 q 0 22 -12 24" stroke={C17P.ironDk} strokeWidth={9} fill="none" /></Prop16>

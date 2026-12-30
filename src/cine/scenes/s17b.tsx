@@ -26,7 +26,7 @@ import {path} from '../moves';
 type ArmT = [P, Hand2?, number?] | null | undefined;
 type FigO = {x: number; mood?: Mood; turn?: number; segs?: Stride[]; w?: number; extra?: Pose; R?: ArmT; L?: ArmT; seed?: number; sit?: number; dir?: 1 | -1; stop?: boolean};
 // a person: idle life + an optional walk + arm targets (world points, y relative to the floor they stand on)
-const fig = (look: string, t: number, frame: number, o: FigO) => {
+export const fig = (look: string, t: number, frame: number, o: FigO) => {
   let x = o.x;
   let legs: Pose = {};
   let gt: Gait | null = null;
@@ -48,7 +48,7 @@ const fig = (look: string, t: number, frame: number, o: FigO) => {
   if (o.L) pz.armL = aim(look, pz, x, o.L[0], -1, [-0.5, 0.8], o.L[1] ?? 'grip', o.L[2] ?? 0);
   return {x, pz, head: headAt(look, pz, x), up: (s: -1 | 1) => upr(look, pz, x, s)};
 };
-const held = (look: string, up: number, el: React.ReactNode, dx = 0, dy = 0) => <Held up={up} skin={skinOf(look)} dx={dx} dy={dy}>{el}</Held>;
+export const held = (look: string, up: number, el: React.ReactNode, dx = 0, dy = 0) => <Held up={up} skin={skinOf(look)} dx={dx} dy={dy}>{el}</Held>;
 const k01 = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 // hand-over zoom: push into a screen point at the end of a shot, open out of one at the start of the next
 const hand = (t: number, t0: number, t1: number, inAt?: P, outAt?: P): R17['zoom'] => {

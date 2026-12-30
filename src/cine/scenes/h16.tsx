@@ -29,7 +29,9 @@ export const reproj = (cam: Cam3, p: P, d0: number, d1: number): P => {
 export const aim = (look: Look16, pz: Pose, x: number, wp: P, side: -1 | 1, pole: P, hand2: Arm['hand2'] = 'grip', wr = 0): Arm => {
   const who = whoOf16(look);
   // poleSoft (opt-in rig setting): the elbow changes side gradually as the hand crosses the pole line, never in one frame
-  return {target: pushOut(look, pz, side, toSpine(who, pz, [wp[0] - x, wp[1]]), pole), pole, poleSoft: 0.25, hand: 'fist', hand2, wr};
+  const arm: Arm = {target: pushOut(look, pz, side, toSpine(who, pz, [wp[0] - x, wp[1]]), pole), pole, poleSoft: 0.25, hand: 'fist', hand2, wr};
+  // QA only (scripts/qa/motion.tsx): the point the hand was asked to reach, relative to the cast's x; the rig ignores it
+  return Object.assign(arm, {want: [wp[0] - x, wp[1]] as P});
 };
 function pushOut(look: Look16, pz: Pose, side: -1 | 1, tg: P, pole: P): P {
   const who = whoOf16(look), S = SPEC[who];

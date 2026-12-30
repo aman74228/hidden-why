@@ -7,20 +7,20 @@
 import React from 'react';
 import {P, circleD, ellipseD, rrectD} from '../flatgeo/style';
 import {Prop16} from './scenes/kit16';
-import {Building17, C17P, GreenLamp, RoomWall, T17} from './props17';
+import {Building17, C17P, GreenLamp, HotelTable, RoomWall, T17, TableLamp} from './props17';
 import {hash} from './physics';
 
-export const D_ACT = 112, D_FRONT = 96, D_FACADE = 150, D_BACK = 330, D_STAIR = 165;
+export const D_ACT = 112, D_FRONT = 96, D_FACADE = 150, D_BACK = 330, D_STAIR = 114;
 export const ST = {
-  wsL: 700, wsR: 1450, // workshop
-  press: 1050, // the press (its foot centre); Vik works its lever from PRESS_AT
-  screen: 1260, // the folding screen
-  alley: 1515, // the lamp in the alley
-  hotL: 1580, hotR: 2800, doorL: [1600, 1740] as P, doorR: [2680, 2790] as P,
-  stairFoot: 1950, stairTop: 2500, floorY: -950, sill: 300, ceilY: -1900,
-  polL: 2900, polR: 3600, minL: 3700, minR: 4760, platL: 4900,
+  wsL: 700, wsR: 1600, // workshop
+  press: 1100, // the press (its foot centre); Vik pulls its lever from PRESS_AT, then steps to the tray (TRAY_AT)
+  screen: 1400, // the folding screen
+  alley: 1665, // the lamp in the alley
+  hotL: 1730, hotR: 2950, doorL: [1750, 1890] as P, doorR: [2800, 2930] as P,
+  stairFoot: 2000, stairTop: 2560, floorY: -950, sill: 320, ceilY: -1900,
+  polL: 3050, polR: 3750, minL: 3850, minR: 4910, platL: 5050,
 };
-export const PRESS_AT = 760, SCREEN_AT = 1260;
+export const PRESS_AT = 690, TRAY_AT = 790, SCREEN_AT = 1400;
 // the stair: tread line height at x (0 at the foot, floorY at the top)
 export const stairY = (x: number) => ST.floorY * Math.min(1, Math.max(0, (x - ST.stairFoot) / (ST.stairTop - ST.stairFoot)));
 
@@ -62,9 +62,9 @@ const WorkshopFront: React.FC = () => {
 // the screw press, sized to Vik (1 m = 285 px): iron frame, the platen, the lever on its left column pointing at Vik
 // (lever = 0 up .. 1 pulled down), the bed / tray at hip height. origin = the press's foot centre
 export const PRESS_TRAY_Y = -250;
-export const PRESS_LEVER_PIVOT: P = [-90, -500];
+export const PRESS_LEVER_PIVOT: P = [-90, -430];
 export const LEVER_L = 160;
-export const leverEnd = (lever: number): P => { const a = ((35 - 70 * lever) * Math.PI) / 180; return [PRESS_LEVER_PIVOT[0] - Math.cos(a) * LEVER_L, PRESS_LEVER_PIVOT[1] - Math.sin(a) * LEVER_L]; };
+export const leverEnd = (lever: number): P => { const a = ((35 - 65 * lever) * Math.PI) / 180; return [PRESS_LEVER_PIVOT[0] - Math.cos(a) * LEVER_L, PRESS_LEVER_PIVOT[1] - Math.sin(a) * LEVER_L]; };
 export const PressBody: React.FC<{lever: number}> = ({lever}) => {
   const down = Math.max(0, Math.min(1, lever)) * 60;
   const e = leverEnd(lever);
@@ -83,7 +83,8 @@ export const PressBody: React.FC<{lever: number}> = ({lever}) => {
   );
 };
 // the tray the sheet comes out on (in front of the press, at hip height)
-export const PressTray: React.FC = () => <g><path d={rrectD(-190, PRESS_TRAY_Y, 270, 16, 4)} fill={C17P.wood} /><path d={rrectD(-180, PRESS_TRAY_Y + 16, 14, -PRESS_TRAY_Y - 16, 3)} fill={C17P.woodDk} /></g>;
+// the tray reaches out to the left of the press, toward where Vik stands (x -280 .. -40 from the press)
+export const PressTray: React.FC = () => <g><path d={rrectD(-280, PRESS_TRAY_Y, 260, 16, 4)} fill={C17P.wood} /><path d={rrectD(-270, PRESS_TRAY_Y + 16, 14, -PRESS_TRAY_Y - 16, 3)} fill={C17P.woodDk} /></g>;
 // a three-panel folding screen (origin = its foot centre); h = 440. Clothes draped over it are drawn by the scene.
 export const SCREEN_H = 440, SCREEN_W = 300;
 export const FoldScreen: React.FC = () => (
@@ -135,23 +136,19 @@ export const HotelStair: React.FC = () => {
 // the front pieces actors pass behind: the half wall with two door gaps, the pillars, the floor slab of the room (with
 // its stairwell), and the crown with the hotel's name
 const HotelFront: React.FC = () => {
-  const L = ST.hotL, w = ST.hotR - ST.hotL, dl = ST.doorL[0] - L, dlr = ST.doorL[1] - L, dr = ST.doorR[0] - L, drr = ST.doorR[1] - L;
-  const sill = (a: number, b: number) => <path d={rrectD(a, -ST.sill, b - a, ST.sill, 0)} fill={STONE_DK} />;
+  const L = ST.hotL, w = ST.hotR - ST.hotL, dl = ST.doorL[0] - L, dlr = ST.doorL[1] - L;
   return (
     <g>
-      {sill(0, dl)}{sill(dlr, dr)}{sill(drr, w)}
-      <path d={rrectD(dlr, -ST.sill, dr - dlr, 24, 4)} fill={STONE_LT} />
-      {[[dlr + 60, dr - 60]].map(([a, b]) => Array.from({length: Math.floor((b - a) / 140)}).map((_, i) => <path key={i} d={rrectD(a + i * 140 + 10, -ST.sill + 60, 120, 180, 8)} fill="none" stroke={STONE} strokeWidth={8} />))}
-      {/* door frames (brass) at both gaps */}
-      {[[dl, dlr], [dr, drr]].map(([a, b], i) => <g key={i}><path d={rrectD(a - 14, -640, 18, 640, 4)} fill={C17P.brassDk} /><path d={rrectD(b - 4, -640, 18, 640, 4)} fill={C17P.brassDk} /><path d={rrectD(a - 20, -660, b - a + 40, 30, 4)} fill={C17P.brass} /></g>)}
-      {/* the canopy over the left door, with the name where the street can read it */}
-      <path d={`M ${dl - 30} -700 L ${dl + 430} -700 L ${dl + 450} -620 L ${dl - 50} -620 Z`} fill={C17P.greenDk} />
-      <path d={rrectD(dl - 50, -626, 500, 12, 3)} fill={C17P.brass} />
-      {T17('GRAND HOTEL', 46, {x: dl + 200, y: -644, c: C17P.brass, ls: 5})}
+      {/* the entrance: a brass frame under a green canopy with the name */}
+      <path d={rrectD(dl - 14, -640, 18, 640, 4)} fill={C17P.brassDk} /><path d={rrectD(dlr - 4, -640, 18, 640, 4)} fill={C17P.brassDk} />
+      <path d={rrectD(dl - 20, -660, dlr - dl + 40, 30, 4)} fill={C17P.brass} />
+      <path d={`M ${dl - 60} -720 L ${dlr + 60} -720 L ${dlr + 80} -640 L ${dl - 80} -640 Z`} fill={C17P.greenDk} />
+      <path d={rrectD(dl - 80, -646, dlr - dl + 160, 12, 3)} fill={C17P.brass} />
+      {T17('GRAND HOTEL', 34, {x: (dl + dlr) / 2, y: -668, c: C17P.brass, ls: 4})}
       {/* pillars */}
       {[0, w].map((x) => <path key={x} d={rrectD(x - 40, ST.ceilY, 80, -ST.ceilY, 0)} fill={STONE} />)}
       {/* the room's floor slab, with the stairwell open over the stair's top */}
-      <path d={rrectD(-40, ST.floorY - 10, ST.stairTop - 150 - L + 40, 70, 0)} fill={STONE} />
+      <path d={rrectD(-40, ST.floorY - 10, ST.stairTop - 110 - L + 40, 70, 0)} fill={STONE} />
       <path d={rrectD(ST.stairTop + 60 - L, ST.floorY - 10, w - (ST.stairTop + 60 - L) + 40, 70, 0)} fill={STONE} />
       <path d={rrectD(-40, ST.floorY - 14, w + 80, 12, 0)} fill={STONE_LT} />
       {/* the room's front balustrade, low, so heads and hands read above it */}
@@ -164,6 +161,39 @@ const HotelFront: React.FC = () => {
     </g>
   );
 };
+// the panelled wall along the stair (in front of whoever climbs it): its top edge runs SILL above the treads, so heads and
+// shoulders show while legs stay hidden. Drawn in world x (origin x = 0)
+export const D_STAIRWALL = 108;
+const StairWall: React.FC = () => {
+  const x0 = ST.stairFoot, x1 = ST.stairTop + 40, n = 16;
+  const pts = Array.from({length: n + 1}).map((_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, stairY(x)] as P; });
+  const top = pts.map(([x, y]) => [x, y - ST.sill] as P), bot = pts.map(([x, y]) => [x, y + 60] as P).reverse();
+  return (
+    <g>
+      {/* a panelled band along the stair: SILL above the treads (hides the climbers' legs), down to the stringer */}
+      <path d={`M ${x0} 0 ${top.map(([x, y]) => `L ${x} ${y}`).join(' ')} ${bot.map(([x, y]) => `L ${x} ${y}`).join(' ')} Z`} fill="#CDBB98" />
+      <path d={top.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} stroke={C17P.woodDk} strokeWidth={18} fill="none" />
+      <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y + 60}`).join(' ')} stroke={C17P.woodDk} strokeWidth={12} fill="none" />
+      {Array.from({length: 6}).map((_, i) => { const xa = x0 + 40 + i * 95, xb = xa + 70; return <path key={i} d={`M ${xa} ${stairY(xa) - ST.sill + 50} L ${xb} ${stairY(xb) - ST.sill + 50} L ${xb} ${stairY(xb) + 10} L ${xa} ${stairY(xa) + 10} Z`} fill="none" stroke="#B8A47E" strokeWidth={8} />; })}
+    </g>
+  );
+};
+// the lobby's furniture (world x, floor 0): the reception desk with its bell and key board, a palm, a luggage trolley and a
+// rug under the stair, two armchairs
+const LobbyProps: React.FC = () => (
+  <g>
+    <g transform={`translate(${ST.doorL[1] + 330} 0)`}>
+      <path d={rrectD(-160, -540, 320, 30, 4)} fill={C17P.woodDk} />{Array.from({length: 12}).map((_, i) => <path key={i} d={circleD(-130 + (i % 6) * 52, -480 + Math.floor(i / 6) * 50, 9)} fill={C17P.brass} />)}
+    </g>
+    <g transform={`translate(${ST.stairFoot + 300} 0)`}><path d={ellipseD(0, 0, 260, 26)} fill="#8E3E34" opacity={0.85} /><path d={ellipseD(0, 0, 220, 18)} fill="none" stroke={C17P.brass} strokeWidth={6} opacity={0.7} /></g>
+    {/* luggage trolley under the stair */}
+    <g transform={`translate(${ST.stairFoot + 420} 0)`}><path d={rrectD(-90, -30, 180, 14, 3)} fill={C17P.brass} /><path d="M -80 -16 L -80 -220 M 80 -16 L 80 -220 M -80 -220 L 80 -220" stroke={C17P.brass} strokeWidth={8} fill="none" />{[-60, 60].map((x) => <path key={x} d={circleD(x, -8, 14)} fill="#2E2E36" />)}<path d={rrectD(-70, -110, 120, 80, 8)} fill="#8E6A4A" /><path d={rrectD(-50, -170, 90, 60, 8)} fill="#5E6E8E" /></g>
+    {/* a potted palm */}
+    <g transform={`translate(${ST.stairFoot - 70} 0)`}><path d="M -40 0 L -50 -110 L 50 -110 L 40 0 Z" fill="#8E5E3E" />{[-60, -25, 10, 45, 80].map((a, i) => <path key={i} d={`M 0 -110 Q ${a * 2.2} ${-260 - (i % 2) * 40} ${a * 3.4} ${-200 - (i % 3) * 30}`} stroke="#3E6E4A" strokeWidth={18} fill="none" strokeLinecap="round" />)}</g>
+  </g>
+);
+// the room upstairs: the long table (its baize top), the lamp, two chairs (world x, floor at ST.floorY)
+export const ROOM_TABLE = {x: 2250, d: 104, w: 760};
 // ---------------------------------------------------------------------------------------------------------------------
 // POLICE STATION, MINISTRY, PLATFORM (solid facades behind the actors)
 // ---------------------------------------------------------------------------------------------------------------------
@@ -220,17 +250,20 @@ export const street = (o: {id: string; lever?: number; screenStand?: {hat: boole
       {/* the workshop */}
       <Prop16 x={ST.wsL} d={D_BACK} name={`wsb-${id}`} lit={false}><WorkshopBack /></Prop16>
       <Prop16 x={ST.wsL} d={D_FRONT} name={`wsf-${id}`} lit={false}><WorkshopFront /></Prop16>
-      <Prop16 x={ST.press} d={D_ACT + 30} name={`press-${id}`}><PressBody lever={lever} /></Prop16>
+      <Prop16 x={ST.press} d={D_ACT + 4} name={`press-${id}`}><PressBody lever={lever} /></Prop16>
       <Prop16 x={ST.press} d={D_ACT - 8} name={`tray-${id}`}><PressTray /></Prop16>
-      <Prop16 x={ST.screen + 90} d={D_ACT + 20} name={`stand-${id}`}><CoatStand hat={screenStand.hat} cane={screenStand.cane} /></Prop16>
+      <Prop16 x={ST.screen + 70} d={D_ACT + 6} name={`stand-${id}`}><CoatStand hat={screenStand.hat} cane={screenStand.cane} /></Prop16>
       <Prop16 x={ST.screen} d={D_ACT - 14} name={`screen-${id}`}><FoldScreen /></Prop16>
       {/* the alley */}
       <Prop16 x={ST.alley} d={D_ACT + 40} name={`alamp-${id}`}><GreenLamp /></Prop16>
       <Prop16 x={ST.alley} d={D_BACK + 200} name={`aback-${id}`} lit={false}><path d={rrectD(-120, -1800, 240, 1800, 0)} fill="#B8AC94" /></Prop16>
       {/* the hotel */}
       <Prop16 x={ST.hotL} d={D_BACK} name={`hb-${id}`} lit={false}><HotelBack /></Prop16>
-      <Prop16 x={0} d={D_STAIR + 6} name={`stair-${id}`}><HotelStair /></Prop16>
+      <Prop16 x={0} d={D_STAIR} name={`stair-${id}`}><HotelStair /></Prop16>
+      <Prop16 x={0} d={D_BACK - 20} name={`lobby-${id}`}><LobbyProps /></Prop16>
       <Prop16 x={ST.hotL} d={D_FRONT} name={`hf-${id}`} lit={false}><HotelFront /></Prop16>
+      <Prop16 x={0} d={D_STAIRWALL} name={`sw-${id}`} lit={false}><StairWall /></Prop16>
+      <Prop16 x={ROOM_TABLE.x} y={ST.floorY} d={ROOM_TABLE.d} name={`rt-${id}`}><g transform="scale(0.62)"><HotelTable w={ROOM_TABLE.w / 0.62} /></g><g transform="translate(260 -190) scale(0.6)"><TableLamp /></g></Prop16>
       {/* police, ministry, platform */}
       <Prop16 x={ST.polL} d={D_FACADE} name={`pol-${id}`} lit={false}><Police /></Prop16>
       <Prop16 x={ST.minL} d={D_FACADE} name={`min-${id}`} lit={false}><Ministry /></Prop16>
