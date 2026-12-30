@@ -14,13 +14,13 @@ export const D_ACT = 112, D_FRONT = 96, D_FACADE = 150, D_BACK = 330, D_STAIR = 
 export const ST = {
   wsL: 700, wsR: 1600, // workshop
   press: 1230, // the press (its foot centre); Vik pulls its lever from PRESS_AT, then steps to the tray (TRAY_AT)
-  screen: 1480, // the folding screen (clear of the press, inside the workshop's right pillar)
+  screen: 1390, // the folding screen (clear of the press, inside the workshop's right pillar)
   alley: 1665, // the lamp in the alley
   hotL: 1730, hotR: 2950, doorL: [1750, 1890] as P, doorR: [2800, 2930] as P,
   stairFoot: 2000, stairTop: 2560, floorY: -950, sill: 320, ceilY: -1900,
   polL: 3050, polR: 3750, minL: 3850, minR: 4910, platL: 5050,
 };
-export const PRESS_AT = 859, TRAY_AT = 875, SCREEN_AT = 1480; // Vik's marks: lever in reach (shoulder 105 px from the knob), tray
+export const PRESS_AT = 859, TRAY_AT = 875, SCREEN_AT = 1390; // Vik's marks: lever in reach (shoulder 105 px from the knob), tray
 // the stair: tread line height at x (0 at the foot, floorY at the top)
 export const stairY = (x: number) => ST.floorY * Math.min(1, Math.max(0, (x - ST.stairFoot) / (ST.stairTop - ST.stairFoot)));
 

@@ -54,16 +54,23 @@
    "lufs": -31
   },
   {
-   "name": "s2 scraper on the rust",
+   "name": "s2 scraper stroke 1",
    "file": "public/sfx/eiffel17/scrape_1.wav",
-   "at": 12.2,
+   "at": 12.92,
    "lufs": -29,
-   "dur": 1.2
+   "dur": 0.32
+  },
+  {
+   "name": "s2 scraper stroke 2",
+   "file": "public/sfx/eiffel17/scrape_1.wav",
+   "at": 13.26,
+   "lufs": -29,
+   "dur": 0.32
   },
   {
    "name": "s2 coins into the paint box",
    "file": "public/sfx/eiffel17/coins_1.wav",
-   "at": 13.98,
+   "at": 14.55,
    "lufs": -27,
    "dur": 1.2
   },

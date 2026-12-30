@@ -35,6 +35,7 @@ const AGE0 = T('twenty') - 0.05, AGE1 = T('now') - 0.2; // 1889 → rust; the se
 const SWAP = T('now') + 0.24; // the cast changes to 1925 once the camera is on the leg (no street in frame: nothing pops)
 const DN0 = T('now') - 0.2, DN1 = T('rusty') - 0.05; // down with the flake to the painter
 const SCR0 = T('rusty') - 0.14, SCR1 = T('rusty') + 0.1; // the scrape
+const STK = [SCR0 - 0.04, SCR0 + 0.3], STK_D = 0.16; // two strokes of the scraper
 const PURSE0 = T('and', 1) - 0.25, TIP = T('and', 1) + 0.06; // the purse comes out, tips
 const LOWER = T('fortune') + 0.12, IDEA = T('to', 0) + 0.05 > 14 ? T('fortune') + 0.5 : T('fortune') + 0.5, FOLD = T('fortune') + 0.62;
 const WALK1 = T('paint') - 0.05; // Vik sets off to the press
@@ -51,12 +52,14 @@ const HG = HAT0 + 0.04; // the hand closes on the homburg's crown (it leaves the
 const NIKX = 2060; // Nik waits just inside the hotel's side door
 const VSTOP = NIKX - 110; // Vik stops in front of him and hands over the pile
 const HANDOFF = WALK4 + 4 * 0.2 + 0.06; // their hands meet (Vik has just set his foot down)
-const CLIMB = HANDOFF + 0.22; // Vik goes on, past Nik, to the stair and up
+const CLIMB = 21.3; // Vik watches Nik go, then (Part 2) goes on to the stair and up: in Part 1 he would leave the frame half cut
 
 // =====================================================================================================================
 // places (world x; y up is negative)
 // =====================================================================================================================
 const PX = -1150, PY = -880, PD = 124; // the painter on his cradle, in front of the leg
+// the scraper strokes (world, on the joint plate behind him): [start 1, end 1, start 2, end 2]
+const STROKES: P[] = [[PX - 220, PY - 380], [PX - 130, PY - 262], [PX - 182, PY - 398], [PX - 92, PY - 282]];
 const BOX: P = [PX + 150, 0], BOXD = 116; // the paint box at the leg's foot
 const VX0 = 200; // Vik reads the paper here
 const FLAND: P = [PX + 120, PY - 14]; // the falling flake lands on the cradle's board
@@ -72,7 +75,7 @@ const DEAL = [{look: 'yd', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 135
 const TUCK = HANDOFF + 0.3; // the pile changes hands at his chest (right → left)
 const NIKRUN0 = HANDOFF + 0.1, NIK_STEPS = 6, NIK_STEP = 0.14;
 const ARRIVE = NIKRUN0 + NIK_STEPS * NIK_STEP; // on "dealers"
-const GIVE = DEAL.map((_, i) => 0.12 + i * 0.16); // each dealer takes a letter from the held-out pile this long after Nik stops
+const GIVE = [0.1, 0.4, 0.74]; // one hand-off at a time (0.3 s apart: each reads); the third is just after Part 1 // each dealer takes a letter from the held-out pile this long after Nik stops
 // where Nik's hand and each dealer's hand meet (Nik's plane)
 const PILE_OUT: P = [NIK_OUT + 20, -140]; // chest high: under his face // Nik holds the pile out here (his plane)
 const PILE_HI: P = [NIK_OUT + 70, -215]; // lifted up and out to his side (clear of his face) for the dealer at the back
@@ -204,13 +207,15 @@ const painter = (t: number, frame: number) => {
   const lx = (p: P): P => [p[0], p[1] - PY]; // world → his local (he stands on the board)
   // the scraper: wind-up up and back, a stroke down across the iron (it bites: a hit), a short follow-through, settle;
   // then lowered as he turns to the box. One continuous hand path (each key eases from where the hand is)
-  const wind: P = [PX - 110, PY - 430], hit: P = [PX - 250, PY - 250], rest: P = [PX - 215, PY - 275], low: P = [PX + 70, PY - 210];
+  // two strokes of the blade down across the rust patch on the joint plate behind him (each leaves a clean streak)
+  const [a1, b1, a2, b2] = STROKES, low: P = [PX + 70, PY - 210];
   const start: P = [PX - 190, PY - 330];
   const cR = chain(t, start, [
-    {t: SCR0 - 0.26, d: 0.26, to: () => wind},
-    {t: SCR0, d: 0.14, to: () => hit, e: easeIn3, via: () => [PX - 230, PY - 400]}, // down on an arc
-    {t: SCR0 + 0.2, d: 0.34, to: () => rest},
-    {t: PURSE0 - 0.34, d: 0.36, to: () => low},
+    {t: STK[0] - 0.3, d: 0.28, to: () => a1}, // the blade onto the iron
+    {t: STK[0], d: STK_D, to: () => b1, e: easeIn3}, // stroke 1 (it bites)
+    {t: STK[1] - 0.18, d: 0.16, to: () => a2}, // back up, a little to the side
+    {t: STK[1], d: STK_D, to: () => b2, e: easeIn3}, // stroke 2
+    {t: PURSE0 - 0.02, d: 0.38, to: () => low},
   ]);
   pz.armR = aim('paint', pz, PX, lx(cR.p), 1, [0.6, 0.6], 'grip', -20);
   // the purse: the hand comes up from his side to the belt, takes the purse, out over the board's edge, tipped
@@ -222,6 +227,23 @@ const painter = (t: number, frame: number) => {
   const tip = sm(t, TIP, TIP + 0.16);
   pz.armL = aim('paint', pz, PX, lx(cL.p), -1, [-0.5, 0.8], t > PURSE0 - 0.12 ? 'grip' : 'relaxed', -70 * tip);
   return {pz, purse: turnK > 0.5, tip, up: (s: -1 | 1) => upr('paint', pz, PX, s)};
+};
+// the riveted joint plate on the leg behind the painter, with the rust patch he scrapes: each stroke leaves a bright
+// streak of clean iron, and rust flakes fall from the blade
+const JointPlate: React.FC<{t: number}> = ({t}) => {
+  const x0 = PX - 330, y0 = PY - 500, w = 470, h = 330;
+  const rv = Array.from({length: 7}, (_, i) => i);
+  return (
+    <g>
+      <path d={rrectD(x0, y0, w, h, 10)} fill={C17P.iron} />
+      <path d={rrectD(x0, y0, w, 16, 8)} fill={C17P.ironLt} opacity={0.6} />
+      {rv.map((i) => [[x0 + 18 + i * (w - 36) / 6, y0 + 22], [x0 + 18 + i * (w - 36) / 6, y0 + h - 20], [x0 + 20, y0 + 22 + i * (h - 44) / 6], [x0 + w - 20, y0 + 22 + i * (h - 44) / 6]].map(([cx, cy], j) => <circle key={`${i}-${j}`} cx={cx} cy={cy} r={7} fill={C17P.ironDk} />))}
+      <path d={`M ${PX - 230} ${PY - 410} q 40 -30 90 -6 q 50 -10 70 34 q 30 40 6 82 q -10 46 -60 52 q -50 14 -84 -22 q -40 -28 -30 -70 q -8 -48 8 -70 Z`} fill={C17P.rust} />
+      {Array.from({length: 9}, (_, i) => <circle key={i} cx={PX - 210 + 110 * hash(i, 7)} cy={PY - 390 + 130 * hash(i, 8)} r={4 + 6 * hash(i, 9)} fill={C17P.rustDk} />)}
+      {[0, 1].map((i) => { const k = sm(t, STK[i], STK[i] + STK_D), a = STROKES[2 * i], b = STROKES[2 * i + 1]; return k > 0 ? <path key={i} d={`M ${a[0]} ${a[1]} L ${lerp(a[0], b[0], k)} ${lerp(a[1], b[1], k)}`} stroke={C17P.ironHi} strokeWidth={20} strokeLinecap="round" /> : null; })}
+      {[0, 1].flatMap((i) => Array.from({length: 5}, (_, j) => { const k = t - STK[i] - 0.04 * j; if (k < 0 || k > 1.2) return null; const b = STROKES[2 * i + 1]; return <g key={`${i}-${j}`} transform={`translate(${b[0] + (60 * hash(j, i) - 30) + 40 * k} ${b[1] + 260 * k * k + 30 * k})`}><Flake a={90 * k + 60 * j} fl={k * 2 + hash(j, 3)} s={0.5} /></g>; }))}
+    </g>
+  );
 };
 const lp2 = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 const Purse: React.FC<{tip: number}> = ({tip}) => <g transform={`rotate(${-80 * tip})`}><path d="M -26 0 Q -32 54 0 58 Q 32 54 26 0 Z" fill="#7A5A3A" /><path d="M -28 0 L 28 0" stroke="#4E3A26" strokeWidth={8} /><path d="M -10 -2 q 10 -16 20 0" stroke="#4E3A26" strokeWidth={5} fill="none" /></g>;
@@ -288,9 +310,8 @@ const vikP1 = (t: number, frame: number) => {
   const hatPt = (): P => W(reproj(camP1(t), [ST.screen + 70 + STAND_HAT[0], STAND_HAT[1] - 26], D_ACT + 6, D_V));
   const sheet: P = [SHEET_END[0] + 30, PRESS_TRAY_Y], over: P = [SHEET_END[0] + 30, PRESS_TRAY_Y - 120];
   const keysR: HandKey[] = [
-    {t: FOLD, d: 0.22, to: () => [ch[0] + 70, ch[1] + 30]}, // folds the paper in front of his chest
-    {t: FOLD + 0.2, d: 0.3, to: () => [x + 34, -250 + 0.5 * g.dip]}, // slides it into his coat pocket
-    {t: FOLD + 0.52, d: 0.32, to: () => freeHand(1), free: true},
+    {t: FOLD, d: 0.22, to: () => [ch[0] + 70, ch[1] + 110]}, // folds the paper in front of his waist (under his face)
+    {t: FOLD + 0.26, d: 0.32, to: () => freeHand(1), free: true}, // the left hand has it: the right lets go
     {t: PULL0 - 0.46, d: 0.44, to: leverP}, // takes the lever (on his last step) and pulls it
     {t: REL, d: 0.22, to: () => handle(STAMP_REST)}, // lets go; the stamp's handle
     {t: ST_ON + 0.02, d: 0.2, to: () => handle(over)}, // lifts it over the sheet
@@ -314,19 +335,21 @@ const vikP1 = (t: number, frame: number) => {
   const pileT = (): P => handle([SHEET_END[0] - 6, PRESS_TRAY_Y + 86]);
   const carry = (): P => [x + 64 + 6 * g.swing, -300 + g.dip];
   const keysL: HandKey[] = [
-    {t: FOLD, d: 0.3, to: () => freeHand(-1), free: true},
+    {t: FOLD + 0.02, d: 0.22, to: () => [rh[0] - 26, rh[1] + 6]}, // meets the right hand at the folded paper
+    {t: FOLD + 0.28, d: 0.34, to: () => [x + 10, -224 + 0.5 * g.dip]}, // down into the near hip pocket (fixed on the hip, not swinging)
+    {t: FOLD + 0.62, d: 0.42, to: () => freeHand(-1), free: true},
     {t: PICK - 0.3, d: 0.3, to: pileT}, // the pile of letters, from beside the press
     {t: PICK + 0.02, d: 0.26, to: carry},
     {t: HANDOFF - 0.34, d: 0.3, to: () => W(HAND_V())}, // held out to Nik
     {t: HANDOFF + 0.04, d: 0.32, to: () => freeHand(-1), free: true},
   ];
-  const holdL = (t > PICK && t < PICK + 0.02) || (t > HANDOFF - 0.04 && t < HANDOFF + 0.04);
+  const holdL = (t > FOLD + 0.22 && t < FOLD + 0.62) || (t > PICK && t < PICK + 0.02) || (t > HANDOFF - 0.04 && t < HANDOFF + 0.04);
   const cL = chain(t, [rh[0] - 200, rh[1]], keysL), qL = keysL[cL.last];
   const gripL = () => grip(look, pz, x, cL.p, -1, [-0.4, 0.9], 'grip', 0, holdL || cL.last < 0, 0.45);
   pz.armL = qL?.free && cL.k >= 1 ? free(-1) : gripL();
   const hasPile = t > PICK && t < HANDOFF;
   const hat = look === 'off' ? t > HAT1 : t < CAP + 0.02;
-  return {x, y, look, pz, hasPile, paper: t < FOLD + 0.52, pocket: sm(t, FOLD + 0.34, FOLD + 0.52), fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
+  return {x, y, look, pz, hasPile, paper: t < FOLD + 0.24, paperL: t >= FOLD + 0.24 && t < FOLD + 0.64, pocket: sm(t, FOLD + 0.44, FOLD + 0.64), fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
 };
 const handleRest = (t: number): P => reproj(camP1(t), [STAMP_REST[0], STAMP_REST[1] - 96], D_ITEMS, D_V);
 
@@ -427,6 +450,7 @@ export const scenePart1 = (t: number, frame: number): R17 => {
       {/* the painter's cradle, pots, and the flakes */}
       <Prop16 x={PX} y={PY} d={PD - 2} name="cradle"><Cradle L={1400} /></Prop16>
       <Prop16 x={PX + 110} y={PY} d={PD - 1} name="cpot"><PaintPot /></Prop16>
+      <Prop16 x={0} d={PD + 3} name="plate"><JointPlate t={t} /></Prop16>
       <Cast16 look="paint" x={PX} y={PY} d={PD} name="painter" pose={p.pz} ready holdR={<Held up={p.up(1)} skin={skinOf('paint')}><Brush /></Held>} holdL={p.purse ? <Held up={p.up(-1)} skin={skinOf('paint')} dy={6}><Purse tip={p.tip} /></Held> : undefined} />
       <Prop16 x={0} d={PD - 3} name="flakes" lit={false}>
         {t > DN0 && t < DN1 ? (() => { const f = flakeAt(t); return <g transform={`translate(${f[0]} ${f[1]})`}><Flake a={t * 400} fl={t * 3} s={2.2} /></g>; })() : null}
@@ -450,7 +474,7 @@ export const scenePart1 = (t: number, frame: number): R17 => {
       </Prop16>
       <Cast16 look={v.look} x={v.x} y={v.y} d={D_V} name="vik" pose={v.pz} ready xtra={{hat: v.hat, fb: 4 * Math.sin(t * 2.4)}}
         holdR={v.paper ? <Held up={v.up(1)} skin={skinV} dx={-100} dy={0}><g transform={`translate(0 ${40 * v.pocket}) scale(1 ${1 - 0.8 * v.pocket})`}><Paper17 w={240} open={1 - 0.75 * v.fold} /></g></Held> : t > ST_ON && t < ST_OFF ? <Held up={v.up(1)} skin={skinV} dx={0} dy={96}><SealStamp /></Held> : t > HG + 0.02 && !v.hat ? <Held up={v.up(1)} skin={skinV} dx={0} dy={26}><Homburg /></Held> : undefined}
-        holdL={v.hasPile ? <Held up={v.up(-1)} skin={skinV} dx={0} dy={20}>{pileEl()}</Held> : undefined} />
+        holdL={v.hasPile ? <Held up={v.up(-1)} skin={skinV} dx={0} dy={20}>{pileEl()}</Held> : v.paperL ? <Held up={v.up(-1)} skin={skinV} dx={-22} dy={4}><g transform={`translate(0 ${50 * v.pocket}) scale(1 ${1 - 0.9 * v.pocket})`}><Paper17 w={150} open={0.25} /></g></Held> : undefined} />
       <Cast16 look="nik17" x={n.x} d={100} name="nik" pose={n.pz} ready holdR={n.hasPile && !n.inLeft ? <Held up={n.up(1)} skin={skinOf('nik17')} dx={0} dy={16}>{pileEl(56)}</Held> : undefined} holdL={n.inLeft && n.left > 0 ? <Held up={n.up(-1)} skin={skinOf('nik17')} dx={0} dy={16}>{pileEl(56)}</Held> : undefined} />
       {ds.map((q, i) => <Cast16 key={i} look={DEAL[i].look} x={q.x} d={DEAL[i].d} name={DEAL[i].look} pose={q.pz} ready {...{[q.side < 0 ? 'holdL' : 'holdR']: q.got ? <Held up={q.up(q.side)} skin={skinOf(DEAL[i].look)} dy={20}><GovLetter w={60} /></Held> : undefined}} />)}
     </Z>
@@ -459,4 +483,4 @@ export const scenePart1 = (t: number, frame: number): R17 => {
 };
 export const _p1 = {vikGait, SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
 // QA: the contact moments of Part 1 after scene 1, [time, duration]
-export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22], [SCR0 + 0.14, 0.12]]; // + the scraper biting the iron
+export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22], [STK[0] + 0.12, 0.12], [STK[1] + 0.12, 0.12]]; // + the scraper biting the iron

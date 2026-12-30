@@ -88,7 +88,7 @@ export const Story17: React.FC = () => {
       <Card17 show={t > T('seven') - 0.1 && t < T('and', 3) - 0.05} k={(t - T('seven') + 0.1) / 0.25} word="7,000 TONS" size={84} sub="OF IRON" y={0.14} />
       <Card17 show={t > SC.s6 && t < T('but', 2) - 0.1} k={(t - SC.s6) / 0.25} label="Victor Lustig" word={'ALCATRAZ\nPRISONER 300'} size={66} />
       <Card17 show={t > T('printed', 1) - 0.1 && t < SC.s7} k={(t - T('printed', 1) + 0.1) / 0.25} label="the first book" word="1961" size={92} sub="36 YEARS LATER" y={0.14} />
-      <Captions words={WORDS} size={68} placeAt={() => FRAME.caption} />
+      <Captions words={WORDS} size={68} placeAt={(t0) => (t0 > 20 && t0 < 21.2 ? 0.855 : FRAME.caption)} /> {/* "city's scrap dealers": under the letter hand-off, which is at 78% */}
       {silent ? null : <Audio src={staticFile('vo/17-eiffel-final.wav')} />}
     </AbsoluteFill>
   );

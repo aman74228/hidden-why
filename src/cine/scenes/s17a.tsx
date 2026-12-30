@@ -113,7 +113,7 @@ export const vik1 = (t: number, frame: number) => {
   const holdRail = (side: -1 | 1, extra: number) => grip('off', pz, x, W2(reproj(camNow, railAt(slideAlong + extra, side), D_LAD, D_V)), side, [side * 0.5, 0.6], 'grip', 0);
   // the arms swing against the legs on an arc round the shoulder (higher at both ends of the swing)
   const arc = (s: number): number => -14 * s * s;
-  const restL: P = [x - 44 + 44 * wp.env - 55 * wp.swing, -222 + st0.dip + arc(wp.swing)], restR: P = [x + 46 - 40 * wp.env + 60 * wp.swing, CANE_Y + arc(wp.swing)];
+  const restL: P = [x - 44 + 44 * wp.env - 55 * wp.swing, -222 + st0.dip + arc(wp.swing)], restR: P = [x + 100 + 24 * wp.swing, CANE_Y + arc(wp.swing)];
   const signTop = signPose(t).top;
   // LEFT (screen-left) arm: let go of the sign → grips the rail → pats the sign → rail → slide; then the hat, the coat, the board
   const head = headAt('off', pz, x);
@@ -168,12 +168,12 @@ export const vik1 = (t: number, frame: number) => {
   const railR = (): Arm => seqArm('off', pz, 1, t, holdRail(1, 200), [[-1, 0.12, () => holdRail(1, 280)]], 0.15, [0, 0], true);
   const groundR = (): Arm => seqArm('off', pz, 1, t, aim('off', pz, x, [x + 70, -250], 1, [0.6, 0.8], 'open'), [
       [-1, CANE0 + 0.12, () => grip('off', pz, x, caneTop, 1, [0.5, 0.6], 'grip', 0)], // off the rail straight to the cane
-      [CANE0 + 0.12, 99, () => aim('off', pz, x, [restR[0] + 10 - 10 * wp.env, restR[1]], 1, [0.4, 1], 'grip')],
+      [CANE0 + 0.12, 99, () => aim('off', pz, x, [restR[0] + 10, restR[1]], 1, [0.4, 1], 'grip')],
     ], 0.1, [0, 0], true);
   // off the rail, down to the cane top, lift it and carry it to the walk's hand position: ONE path of the hand in the world
   const CANEZ = CANE0 + 0.12 + 0.4;
   const canePath = (): Arm => {
-    const rw = (railR() as Arm & {want: P}).want, from: P = [rw[0] + x, rw[1]], rest: P = [restR[0] + 10 - 10 * wp.env, restR[1]];
+    const rw = (railR() as Arm & {want: P}).want, from: P = [rw[0] + x, rw[1]], rest: P = [restR[0] + 10, restR[1]];
     const k1 = q5((t - REL0) / (CANE0 + 0.06 - REL0)), k2 = q5((t - CANE0 - 0.12) / 0.4);
     const p = lp(lp(from, caneTop, k1), rest, k2);
     const pole = sidePole(shoulderAt('off', pz, x, 1), p, 1);
@@ -241,16 +241,18 @@ const cop = (t: number, frame: number) => {
   const hd = headAt('pol1', pz, COP);
   // the salute as one path of the hand: up the front of the chest to the brow (a passing key, never swung round the side),
   // a held beat, then down the same way
-  const rest: P = [COP + 44, -230], brow: P = [hd[0] - 10, hd[1] - 46], ch = chestAt('pol1', pz, COP, 0), shC = shoulderAt('pol1', pz, COP, 1), pass: P = [shC[0] + 240, shC[1] - 20]; // out in front at nearly full reach: the arm passes straight (no elbow pop), never near the shoulder
+  // a touch to the cap's brim (staged simply): the hand rises in front of the chest to the visor, a beat, and back down
+  const rest: P = [COP - 40, -228], brim: P = [hd[0] - 58, hd[1] - 22], ch = chestAt('pol1', pz, COP, 0), pass: P = [ch[0] - 170, ch[1] + 10];
+  const shL = shoulderAt('pol1', pz, COP, -1), out: P = [shL[0] - 170, shL[1] + 165]; // the arm passes straight (the elbow turns over unseen)
   const c = chain(t, rest, [
-    {t: SAL0 - 0.24, d: 0.34, to: () => pass}, // a crisp salute: the arm sweeps out straight,
-    {t: SAL0 + 0.1, d: 0.4, to: () => brow}, // folds up to the brow,
-    {t: SAL1 - 0.12, d: 0.36, to: () => pass}, // out straight again,
-    {t: SAL1 + 0.24, d: 0.4, to: () => rest}, // and down
+    {t: SAL0 - 0.26, d: 0.34, to: () => out},
+    {t: SAL0 + 0.06, d: 0.3, to: () => brim},
+    {t: SAL1 - 0.06, d: 0.34, to: () => out},
+    {t: SAL1 + 0.26, d: 0.32, to: () => rest},
   ]);
-  const pk = q5((t - SAL0 + 0.2) / 0.72) * (1 - q5((t - SAL1 + 0.1) / 0.72));
-  pz.armR = aim('pol1', pz, COP, c.p, 1, [0.85, 0.45], pk > 0.6 ? 'open' : 'relaxed', -10 * pk, 0.45);
-  pz.armL = aim('pol1', pz, COP, [COP - 40, -228], -1, [-0.4, 1], 'relaxed');
+  const pk = sm(t, SAL0 - 0.16, SAL0 + 0.26) * (1 - sm(t, SAL1 - 0.06, SAL1 + 0.36));
+  pz.armL = aim('pol1', pz, COP, c.p, -1, [-0.9, 0.6], pk > 0.6 ? 'open' : 'relaxed', 20 * pk, 0.3); // the near hand (face side): no crossing
+  pz.armR = aim('pol1', pz, COP, [COP + 44, -230], 1, [0.4, 1], 'relaxed');
   return {pz};
 };
 // ---------- pigeons: on the iron at the hook and up the flange; they burst off as the sign drops ----------
