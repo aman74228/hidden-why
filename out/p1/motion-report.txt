@@ -1,0 +1,18 @@
+
+## hand: PASS
+
+## foot: PASS
+
+## jump: PASS
+
+## flip: PASS
+
+## thru: PASS
+
+## pop: PASS
+
+## still: PASS
+
+## cover: PASS
+
+TOTAL PASS  frames 0-636

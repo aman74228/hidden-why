@@ -19,3 +19,6 @@ public/flow/**/hd/
 # secrets (never commit)
 .env
 .env.*
+out/p1/*.mp4
+out/p1/*.wav
+out/p1/*.log

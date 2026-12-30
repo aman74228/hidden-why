@@ -1,0 +1,210 @@
+{
+ "voice": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.4
+ },
+ "music": {
+  "file": "public/sfx/eiffel17/music.mp3",
+  "lufs": -32.0,
+  "under_speech_lufs": -32.0,
+  "between_lines_lufs": -32.3,
+  "between_lines_max_momentary_lufs": null,
+  "true_peak_dbtp": -19.8,
+  "eq": "highpass=f=100,equalizer=f=2500:width_type=q:width=0.8:g=-4",
+  "duck_db": 2
+ },
+ "cues": [
+  {
+   "name": "s1 pigeons burst off the iron",
+   "file": "public/sfx/eiffel17/pigeons_1.wav",
+   "at_s": 0.0,
+   "len_s": 1.97,
+   "target_lufs": -30,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.0
+  },
+  {
+   "name": "s1 sign clangs the iron on 'sold'",
+   "file": "public/sfx/eiffel17/clang_1.wav",
+   "at_s": 2.333,
+   "len_s": 0.82,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.3
+  },
+  {
+   "name": "s1 lands at the ladder foot",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at_s": 4.833,
+   "len_s": 0.3,
+   "target_lufs": -28,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -28.4
+  },
+  {
+   "name": "s1 jaunty walk",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at_s": 5.5,
+   "len_s": 1.8,
+   "target_lufs": -30,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -30.3
+  },
+  {
+   "name": "s1 coat opens",
+   "file": "public/sfx/eiffel17/cloth_1.wav",
+   "at_s": 7.667,
+   "len_s": 0.8,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "s2 seasons pass (wind)",
+   "file": "public/sfx/eiffel17/wind_1.wav",
+   "at_s": 11.267,
+   "len_s": 1.6,
+   "target_lufs": -31,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -31.0
+  },
+  {
+   "name": "s2 scraper stroke 1",
+   "file": "public/sfx/eiffel17/scrape_1.wav",
+   "at_s": 12.933,
+   "len_s": 0.32,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "s2 scraper stroke 2",
+   "file": "public/sfx/eiffel17/scrape_1.wav",
+   "at_s": 13.267,
+   "len_s": 0.32,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "s2 coins into the paint box",
+   "file": "public/sfx/eiffel17/coins_1.wav",
+   "at_s": 14.533,
+   "len_s": 1.2,
+   "target_lufs": -27,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.1
+  },
+  {
+   "name": "s3 walk to the press",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at_s": 15.133,
+   "len_s": 0.9,
+   "target_lufs": -31,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -31.3
+  },
+  {
+   "name": "s3 press closes",
+   "file": "public/sfx/eiffel17/press_1.wav",
+   "at_s": 16.2,
+   "len_s": 0.53,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -25.0
+  },
+  {
+   "name": "s3 seal on the letter",
+   "file": "public/sfx/eiffel17/stamp_1.wav",
+   "at_s": 16.933,
+   "len_s": 0.36,
+   "target_lufs": -25,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -27.4
+  },
+  {
+   "name": "s3 clothes over the screen",
+   "file": "public/sfx/eiffel17/cloth_2.wav",
+   "at_s": 18.2,
+   "len_s": 0.7,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.0
+  },
+  {
+   "name": "s3 walk into the hotel",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at_s": 18.9,
+   "len_s": 0.85,
+   "target_lufs": -31,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -31.3
+  },
+  {
+   "name": "s3 Nik runs out",
+   "file": "public/sfx/eiffel17/run_1.wav",
+   "at_s": 19.867,
+   "len_s": 0.9,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.2
+  },
+  {
+   "name": "s3 letters handed out",
+   "file": "public/sfx/eiffel17/paper_1.wav",
+   "at_s": 20.733,
+   "len_s": 0.5,
+   "target_lufs": -29,
+   "kind": "one-shot (max momentary)",
+   "measured_lufs": -29.4
+  }
+ ],
+ "sfx": {
+  "stem_lufs": -30.3,
+  "stem_max_momentary_lufs": -25.0,
+  "true_peak_dbtp": -10.0,
+  "per_cue_max_momentary_lufs": {},
+  "files": {
+   "s1 pigeons burst off the iron": "public/sfx/eiffel17/pigeons_1.wav",
+   "s1 sign clangs the iron on 'sold'": "public/sfx/eiffel17/clang_1.wav",
+   "s1 lands at the ladder foot": "public/sfx/eiffel17/steps_1.wav",
+   "s1 jaunty walk": "public/sfx/eiffel17/steps_2.wav",
+   "s1 coat opens": "public/sfx/eiffel17/cloth_1.wav",
+   "s2 seasons pass (wind)": "public/sfx/eiffel17/wind_1.wav",
+   "s2 scraper stroke 1": "public/sfx/eiffel17/scrape_1.wav",
+   "s2 scraper stroke 2": "public/sfx/eiffel17/scrape_1.wav",
+   "s2 coins into the paint box": "public/sfx/eiffel17/coins_1.wav",
+   "s3 walk to the press": "public/sfx/eiffel17/steps_1.wav",
+   "s3 press closes": "public/sfx/eiffel17/press_1.wav",
+   "s3 seal on the letter": "public/sfx/eiffel17/stamp_1.wav",
+   "s3 clothes over the screen": "public/sfx/eiffel17/cloth_2.wav",
+   "s3 walk into the hotel": "public/sfx/eiffel17/steps_2.wav",
+   "s3 Nik runs out": "public/sfx/eiffel17/run_1.wav",
+   "s3 letters handed out": "public/sfx/eiffel17/paper_1.wav"
+  },
+  "missing_skipped": []
+ },
+ "rain": {
+  "lufs_while_playing": -70.0,
+  "fades_at": null
+ },
+ "checks_offending_seconds": [],
+ "checks": {
+  "sfx_windows_within_6dB_of_voice": 0,
+  "music_min_short_term_lufs": -32.3,
+  "music_floor_lufs": -40,
+  "music_floor_ok": true
+ },
+ "mix": {
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.0,
+  "seconds": 76.233,
+  "momentary_p5_lufs": -23.0
+ },
+ "peak_check": {
+  "voice_peak_dbfs": -1.5,
+  "music_peak_dbfs": -19.8,
+  "sfx_peak_dbfs": -10.5,
+  "rain_peak_dbfs": -180.0
+ }
+}
