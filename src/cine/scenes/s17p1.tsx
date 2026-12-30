@@ -90,7 +90,7 @@ const at = (pt: P, f: Fr): Cam3 => C(frameOn({x: pt[0], y: pt[1], d: D_V}, {sx: 
 const WS1 = 0.031;
 const wideFor = (pt: P, s = WS1): Fr => ({sx: 0.5 + ((pt[0] - TX) * s) / W, sy: 0.86 + (pt[1] * s) / H, scale: s});
 const glide = (pt: P, a: Fr, b: Fr, kp: number, ks: number): Cam3 => at(pt, {sx: lerp(a.sx, b.sx, kp), sy: lerp(a.sy, b.sy, kp), scale: Math.exp(lerp(Math.log(a.scale), Math.log(b.scale), ks))});
-const Q: P = [340, -470], QF: Fr = {sx: 0.5, sy: 0.32, scale: 1.5}; // scene 1's last framing
+const Q: P = [410, -470], QF: Fr = {sx: 0.5, sy: 0.32, scale: 1.5}; // scene 1's last framing
 // the flake that brings the camera down (world path, accelerating)
 const FTOP: P = [edge(-9000) - 260, -9000];
 const flakeAt = (t: number): P => {
@@ -143,7 +143,7 @@ export const camP1 = (t: number): Cam3 => {
   }
   if (t < DN1) {
     // anchored on the flake, handing over to its landing spot as it nears it (the camera settles before the touch-down)
-    const k = ease((t - DN0) / (DN1 - DN0)), f = flakeAt(t), w = wideFor(f);
+    const k = sm(t, DN0, DN1), f = flakeAt(t), w = wideFor(f);
     const an = lp2(f, FLAND, ease((t - DN0 - 0.35 * (DN1 - DN0)) / (0.65 * (DN1 - DN0))));
     return glide(an, {...w, scale: w.scale * driftW(t)}, PAINTERF, k, k);
   }

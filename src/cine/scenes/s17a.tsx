@@ -43,14 +43,14 @@ const ROPE = 250, SW = 260, SH = SW * 0.46;
 const DEAL: P = [-1230, 0];
 const CANE_Y = -236; // the hand's height with the cane upright: its tip just touches the ground
 const CANE: P = [-330, 0]; // the cane leans on the first lamp post
-const LAMP1 = -380, LAMP2 = 860, COP = 640;
+const LAMP1 = -380, LAMP2 = 860, COP = 585;
 // ---------- timing ----------
 const TR = -0.1; // he lets go of the sign (the loop replays scene 1 at negative time, so frame 0 is mid-drop)
 const SNAP = TR + Math.sqrt((2 * 100) / 5200);
 const PAT = T('sold') - 0.12, BANG = T('sold') + 0.02;
 const UP0 = T('sold') + 0.14, UP1 = T('eiffel') + 0.58, DN0 = T('it') - 0.12, DN1 = T('his') - 0.05;
 const GL1 = T('it') + 0.05, GL2 = T('wasnt') + 0.08;
-const SL0 = T('his') + 0.05, SL1 = SL0 + 0.38; // the slide
+const SL0 = T('his') - 0.12, SL1 = SL0 + 0.55; // the slide (0.55 s: it reads as a slide, not a jump)
 const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.26, TIP1 = TIP0 + 0.32; // the tip ends before he turns into the walk
 const WALK0 = T('and') - 0.02; export const STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
 const SEGW: [number, number, number, number][] = [[WALK0, STOPX, 6, 0.29]];
@@ -294,7 +294,7 @@ export const camS1 = (t: number): Cam3 => {
   const camLad = anchored(HEAD, A2, A2, 0);
   const camLand = frameOn({x: -560 + 120, y: -470, d: D_V}, {sx: W / 2, sy: 0.3 * H, scale: 1.72}, {mm: 35, h: 260, N: 3.2, focus: D_V});
   const camWalk = (q: number) => frameOn({x: lerp(-440, vx(q) + 120, ease((q - WALK0 + 0.1) / 0.6)), y: -470, d: D_V}, {sx: W / 2, sy: 0.3 * H, scale: 1.72}, {mm: 35, h: 260, N: 3.2, focus: D_V});
-  const camEnd = frameOn({x: STOPX - 40, y: -470, d: D_V}, {sx: W / 2, sy: 0.32 * H, scale: 1.5}, {mm: 35, h: 260, N: 3.2, focus: D_V});
+  const camEnd = frameOn({x: STOPX + 30, y: -470, d: D_V}, {sx: W / 2, sy: 0.32 * H, scale: 1.5}, {mm: 35, h: 260, N: 3.2, focus: D_V});
   const L = (c: Cam3): Cam3 => ({...c, dof: 0.5, haze: 0.4, bgDim: 0.08});
   void follow;
   if (t < SL1 + 0.25) return mixL(camLad, L(camLand), sl);
@@ -349,7 +349,7 @@ export const scene1 = (t: number, frame: number, o: {tower?: React.ReactNode} = 
       <Cast16 look="pol1" x={COP} d={D_COP} name="cop" pose={c.pz} ready />
       <Cast16 look="off" x={v.x} y={v.y} d={D_V} name="vik" pose={v.pz} xtra={v.xtra} ready
         holdR={v.hasCane ? <Held up={v.upR} skin={skinOf('off')} dx={0} dy={0}><Cane a={v.caneA} held /></Held> : undefined}
-        holdL={v.board ? <Held up={v.upL} skin={skinOf('off')} dx={-8} dy={-4}><SoldBoard w={190} open={v.open} /></Held> : undefined} />
+        holdL={v.board ? <Held up={v.upL} skin={skinOf('off')} dx={40 - 95 * (0.25 + 0.75 * v.open)} dy={-4}><SoldBoard w={190} open={v.open} /></Held> : undefined} />
     </Z>
   );
   return {
