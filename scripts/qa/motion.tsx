@@ -150,7 +150,7 @@ for (let f = f0; f < f1; f++) {
       const parts: [string, number][] = [['head', jerk(0)], ['hand L', jerk(1)], ['hand R', jerk(2)]];
       if (process.env.TRACE === n + 'H') console.log('HEAD', f, Cc.wj[0].map((v) => v.toFixed(1)).join(','), 'jerk', jerk(0).toFixed(1));
       for (const [k, v] of parts) if (v > JT && Cc.s > 0.05 && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100) && !nearHit(f)) add('jump', f, `${n} ${k} jerk ${v.toFixed(1)} u/f³`);
-      [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.22 && Math.abs(Cc.bend[i]) > 0.22) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
+      [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.22 && Math.abs(Cc.bend[i]) > 0.22 && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100)) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
     }
   }
   // feet slip; still

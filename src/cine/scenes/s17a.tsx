@@ -65,8 +65,8 @@ const vikPos = (t: number): {x: number; y: number} => {
   if (t < SL0) return {x: V0[0], y: V0[1]};
   if (t < SL1) { // slides down the rails (gravity along the ladder), stepping off its foot
     const k = (t - SL0) / (SL1 - SL0), along = 620 * (1 - k * k);
-    const p = ladderPt(LF, LA, along);
-    return {x: p[0] + 70 * sm(t, SL1 - 0.12, SL1), y: p[1]};
+    const p = ladderPt(LF, LA, along), p0 = ladderPt(LF, LA, 620), off = 1 - sm(t, SL0, SL0 + 0.16); // eases off his standing spot onto the rails (no jump)
+    return {x: p[0] + (V0[0] - p0[0]) * off + 70 * sm(t, SL1 - 0.12, SL1), y: p[1] + (V0[1] - p0[1]) * off};
   }
   return {x: t < WALK0 ? lerp(-570, -560, sm(t, WALK0 - 0.2, WALK0)) : vikWalkX(t), y: 0};
 };
@@ -100,7 +100,7 @@ export const vik1 = (t: number, frame: number) => {
     look: back > 0.5 ? [-0.6, -0.8] : onLad ? (t < 0.5 ? [-0.8, 0.2] : t < 2.4 ? [-0.7, 0.05] : t < GL1 ? [0, -0.9] : [glance * 0.9, 0]) : tip > 0.3 ? [-0.9, 0] : salute > 0.3 ? [0.9, 0] : [0.6, 0],
     browL: {lift: 0.15 + 0.2 * grin, tilt: -6}, browR: {lift: 0.25 + 0.35 * grin, tilt: -12},
     headNod: (onLad ? 0 : g.nod) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + 1.6 * al.nod,
-    headTurn: onLad && t > GL1 - 0.1 && t < SL0 ? 0.35 * glance : 0,
+    headTurn: onLad && t > GL1 - 0.1 ? 0.35 * glance * (1 - sm(t, SL0 - 0.14, SL0 + 0.06)) : 0,
     headTilt: 4 * grin + al.tilt, lid: blinks(frame, 6),
   };
   const pz = body16('off', pose);
@@ -120,10 +120,19 @@ export const vik1 = (t: number, frame: number) => {
   const brim: P = [head[0] - 34, head[1] - 46];
   // the hands keep the rails for a moment as he steps off, then let go (a 0.2 s eased release, never a switch)
   const REL0 = SL1 - 0.02, RELK = q5((t - REL0) / 0.2);
-  const railL = (): Arm => seqArm('off', pz, -1, t, holdRail(-1, 250), [
-      [-1, 0.25, () => grip('off', pz, x, W2([signTop[0] - 4, signTop[1] - 6 - 30 * sm(t, TR, 0.25)]), -1, [-0.4, 0.8], t < TR ? 'grip' : 'open', -20, t < TR)],
-      [PAT - 0.22, BANG + 0.18, () => aim('off', pz, x, W2([signTop[0] + SW / 2 - 12, signTop[1] + 40]), -1, [-0.3, 0.9], 'open', -30)],
-    ], 0.12, [0, 0], true);
+  const railPt = (): P => W2(reproj(camNow, railAt(slideAlong + 250, -1), D_LAD, D_V));
+  const signHold = (): P => W2([signTop[0] - 4, signTop[1] - 6 - 30 * sm(t, TR, 0.25)]);
+  const signPat = (): P => W2([signTop[0] + SW / 2 - 12, signTop[1] + 40]);
+  const railL = (): Arm => {
+    // one hand path: lets go of the sign → the rail → up to pat the sign (it rides the swinging sign) → back to the rail
+    const c = chain(t, signHold(), [
+      {t: TR + 0.02, d: 0.34, to: railPt},
+      {t: PAT - 0.34, d: 0.34, to: signPat},
+      {t: BANG + 0.2, d: 0.38, to: railPt},
+    ]);
+    const onRail = (t > TR + 0.36 && t < PAT - 0.34) || t > BANG + 0.58;
+    return grip('off', pz, x, c.p, -1, [-0.4, 0.8], t < TR || onRail ? 'grip' : 'open', t > PAT - 0.1 && t < BANG + 0.2 ? -30 : 0, t < TR || onRail, 0.45);
+  };
   // the hat tip as ONE path of the hand in the world (no angle blends while he turns into the walk): from the rest position
   // up to the brim, lift it, down in front of his chest (a passing key), then back into the walk's swing (= the rest position)
   const TIPA = TIP0 - 0.24, TIPZ = TIP1 + 0.62;
@@ -143,13 +152,15 @@ export const vik1 = (t: number, frame: number) => {
     const pole = sidePole(sh, c.p, s1), onBrim = t > TIPA + 0.48 && t < TIP1 - 0.1;
     return onBrim ? grip('off', pz, x, c.p, -1, pole, 'grip', 0, true, 0.45) : aim('off', pz, x, c.p, -1, pole, t > TIPA + 0.3 && t < TIP1 ? 'grip' : 'relaxed', 0, 0.45);
   };
-  const groundL0 = (): Arm => seqArm('off', pz, -1, t, aim('off', pz, x, restL, -1, [-0.4, 1], 'relaxed'), [
-      [COAT0 - 0.15, 99, () => {
-        const ch = chestAt('off', pz, x, -10);
-        const hold: P = [head[0] - 110, head[1] + 170];
-        return aim('off', pz, x, lp([ch[0] + 6, ch[1] + 10], hold, out), -1, [-0.6, 0.6], 'grip');
-      }],
-    ], 0.12, [0, 0], true);
+  // the coat: one hand path from the walk's swing to the lapel, then out, holding the coat open (the papers show)
+  const groundL0 = (): Arm => {
+    const ch = chestAt('off', pz, x, -10), lapel: P = [ch[0] + 6, ch[1] + 10], hold: P = [head[0] - 110, head[1] + 170];
+    const c = chain(t, restL, [
+      {t: COAT0 - 0.2, d: 0.3, to: () => lapel},
+      {t: COAT0 + 0.08, d: 0.32, to: () => hold},
+    ]);
+    return aim('off', pz, x, c.p, -1, [-0.5, 0.8], t > COAT0 - 0.05 ? 'grip' : 'relaxed', 0, 0.45);
+  };
   const groundL = (): Arm => (t > TIPA && t < TIPZ ? tipPath() : groundL0());
   pz.armL = t < REL0 ? railL() : RELK >= 1 ? groundL() : blendArm('off', pz, -1, railL(), groundL(), RELK);
   // RIGHT arm: the rail; after landing it takes the cane from the lamp post and swings it as he walks
@@ -217,6 +228,7 @@ const dealer = (t: number, frame: number) => {
   return {pz, key: [ch[0] + 10, ch[1] + 84] as P};
 };
 // ---------- the policeman by the second lamp: sees Vik, straightens, salutes ----------
+const SAL_SIDE: 1 | -1 = 1;
 const cop = (t: number, frame: number) => {
   const sal = sm(t, SAL0, SAL0 + 0.18) * (1 - sm(t, SAL1, SAL1 + 0.22));
   const straight = sm(t, SAL0 - 0.3, SAL0);
@@ -229,12 +241,15 @@ const cop = (t: number, frame: number) => {
   const hd = headAt('pol1', pz, COP);
   // the salute as one path of the hand: up the front of the chest to the brow (a passing key, never swung round the side),
   // a held beat, then down the same way
-  const rest: P = [COP + 44, -230], brow: P = [hd[0] - 10, hd[1] - 46], ch = chestAt('pol1', pz, COP, 0), pass: P = [ch[0] + 80, ch[1] + 20];
-  const up = q5((t - SAL0 + 0.12) / 0.58), dn = q5((t - SAL1 + 0.05) / 0.58); // an unhurried salute
-  const bez = (a: P, c: P, b: P, u: number): P => [(1 - u) ** 2 * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]];
-  const p = dn <= 0 ? bez(rest, pass, brow, up) : bez(brow, pass, rest, dn);
-  const pk = up * (1 - dn); // the elbow lifts out to the side as the hand rises, and settles as it comes down
-  pz.armR = aim('pol1', pz, COP, p, 1, lp([0.4, 1], [0.9, 0.1], pk), up > 0.6 && dn < 0.4 ? 'open' : 'relaxed', -10 * pk);
+  const rest: P = [COP + 44, -230], brow: P = [hd[0] - 10, hd[1] - 46], ch = chestAt('pol1', pz, COP, 0), shC = shoulderAt('pol1', pz, COP, 1), pass: P = [shC[0] + 240, shC[1] - 20]; // out in front at nearly full reach: the arm passes straight (no elbow pop), never near the shoulder
+  const c = chain(t, rest, [
+    {t: SAL0 - 0.24, d: 0.34, to: () => pass}, // a crisp salute: the arm sweeps out straight,
+    {t: SAL0 + 0.1, d: 0.4, to: () => brow}, // folds up to the brow,
+    {t: SAL1 - 0.12, d: 0.36, to: () => pass}, // out straight again,
+    {t: SAL1 + 0.24, d: 0.4, to: () => rest}, // and down
+  ]);
+  const pk = q5((t - SAL0 + 0.2) / 0.72) * (1 - q5((t - SAL1 + 0.1) / 0.72));
+  pz.armR = aim('pol1', pz, COP, c.p, 1, [0.85, 0.45], pk > 0.6 ? 'open' : 'relaxed', -10 * pk, 0.45);
   pz.armL = aim('pol1', pz, COP, [COP - 40, -228], -1, [-0.4, 1], 'relaxed');
   return {pz};
 };
@@ -351,4 +366,4 @@ const Cane: React.FC<{a?: number; held?: boolean}> = ({a = 0, held = false}) => 
 );
 export const _s17a = {ellipseD, TE, handAt};
 // QA: the contact moments of scene 1, [time, duration] (a jerk inside one is caused by the hit)
-export const HITS_S1: [number, number][] = [[BANG, 0.25], [SL1, 0.22]];
+export const HITS_S1: [number, number][] = [[SNAP, 0.2], [BANG, 0.25], [SL1, 0.22]];
