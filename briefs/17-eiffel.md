@@ -41,45 +41,28 @@ Own light for each scene: 1 = crisp morning after rain, wet reflections · 2 = f
 ## New props
 The Eiffel Tower (a real drawing: four curved lattice legs, three decks, arch, rivets; a full version for wides and one huge leg for close-ups), SOLD sign on a rope, printing press for the letter, letter with red seal, hotel table and lamp, small model tower, wrench, envelope of cash, suitcase, newspapers, train window, ministry counter and telephone, paint pots and painters on ropes, hardback book with a red cover.
 
-## Scenes (7 scenes, at most 6 hard cuts; times are estimates, take real ones from the VO)
-Every noun is on screen 3-5 frames before its word. **Silent-picture test on every sentence.**
+## Staging (restaged Dec 30 2026 after the gate; this section wins over anything older)
+**One street, left to right, built as one continuous set:**
+TOWER LEG (ladder, paint box, later the book stall) > WORKSHOP (press) > GRAND HOTEL > POLICE STATION > MINISTRY > RAILWAY PLATFORM.
+The workshop, the hotel room (upstairs) and the ministry counter have open fronts, like a doll's house, so the camera moves in from the street without a cut. Neighbouring buildings are always partly visible.
+Only three other places: the TRAIN carriage, the FERRY, the ARCHIVE. No corridor, stairs, Alps terrace, library or separate hotel front. No digital zoom joins.
+Screen direction: away from the tower is right, back to it is left.
 
-**1. The mad act (0-9 s). At the foot of the tower. One take. Nothing holds longer than 0.6 s.**
-- *Frame 0:* a giant iron leg fills the frame diagonally. Vik, mid-swing on a ladder, has just let go of a big red **SOLD** sign; it drops on its rope and jerks tight. The dealer below hugs a key as big as his arm. Pigeons burst away.
-- Card, frame 0 to the second "tower": "HE SOLD THE EIFFEL TOWER".
-- "sold": sign swings, bangs the iron, rust flakes fall. Camera cranes up the leg to show the whole tower above. "It wasn't his": back down; Vik glances left and right, slides down the ladder, tips his hat, walks off quickly.
-- "nobody came to arrest him": a policeman strolls past and salutes him. "to sell it again": Vik stops, turns, looks back up at the tower, slow grin; he pulls a second SOLD sign out of his coat.
-- Hand-over: a rust flake falls towards the lens and fills it; it becomes a rusty rivet in scene 2.
+Times are from the voice take.
+- **0-8.7 Tower leg.** Scene 1 as built: frame 0 = the leg, the SOLD sign snapping tight, Vik on the ladder, the dealer hugging the giant key, pigeons. Hands grip the ladder rails. No iron beam on the pavement.
+- **8.7-15.4 Same spot.** The camera tilts up the leg as 1889 paint fades to rust and the seasons pass. It comes down with a falling flake to the painter on the same leg. Coins drop into the paint box at its foot.
+- **15.4-21.2 Workshop, hotel.** The camera follows Vik right into the workshop: press, red seal. He walks out of its other door dressed as the official and into the hotel next door. Nik the bellboy runs out and hands letters to dealers in the street. They follow him in. The camera rises with them to the room.
+- **21.2-38 The room** (deep green, one low lamp). Closer framing. Secret, model tower, 7,000 TONS on the scale, hands up, finger to lips. The young dealer doubts the letter at the lamp. Bribe shot: both faces, Vik's open palm large between them, the lamp behind them. He relaxes and slides the cash.
+- **38-43.3 Run.** Vik runs out of the hotel, past the police station and the ministry, and jumps on the moving train. The camera stays with him: open carriage, he sits, opens the paper. Behind the window the city becomes mountains over three mornings, each with new light and a new pose. "Nothing": he relaxes.
+- **43.3-45.4 HARD CUT to the street.** The young dealer at the police door, hand up to knock, lowers it, hides the key. Quiet and kind.
+- **45.4-52.2** Vik walks past behind him, back into the hotel. Same room by bright day, four new dealers. Gus raises his hand and writes the note.
+- **52.2-56.6 One shot.** Nik runs out with the note, past the police station, to the ministry counter. The clerk reads IS OUR TOWER FOR SALE?, looks at the tower, grabs the phone.
+- **56.6-59.6** The two policemen run out next door and into the hotel. Vik is already coming down the knotted sheets on the outside wall, large in frame. Gus holds up the model and shrugs.
+- **59.6-63.8 HARD CUT to the ferry.** Card "VICTOR LUSTIG · ALCATRAZ, PRISONER 300". Prisoner seen only from behind.
+- **63.8-72.4 HARD CUT to the archive.** The drawer PARIS 1925 opens, lit and empty, except for one red book, 1961. It opens and the paper tower rises; the camera goes past it and it is the real tower.
+- **72.4-76.4 The street again.** Book stall at the tower's foot. Vik sells the book, takes a SOLD sign, climbs the ladder. **Last frame = frame 0.**
 
-**2. The setup (9-22 s). One take, then into the hotel.**
-- "twenty years": the tower in bright 1889 colours, fairground flags of plain cloth, crowds; the seasons roll over it in one move and the paint dulls. "rusty": a painter on a rope presses a brush, a flake as big as his hand comes off. "cost a fortune": his paint pot is refilled again and again by hands, coins dropping into the pot-seller's box.
-- "printed a government letter": Vik pulls a sheet off a small press and presses the red seal; it squashes. "grand hotel": he pushes through the revolving door as himself and comes out the other side in the official's suit, taller. "invited the dealers": five envelopes slide under five different doors.
-- Hand-over: the last envelope opens to the hotel room.
-
-**3. The trick (22-40 s). Hotel room. THE EXPLANATION: clear with the sound off.**
-- "a secret": Vik shuts the curtains, one lamp left on. Five dealers lean in. He lifts a cloth: the model tower. "coming down": he takes the top off, then the legs, and lays them on a scale; the pointer swings to **7,000 TONS**. "highest bidder": five hands go up at different times. "not a word": finger to lips; all five copy him one by one.
-- "One dealer smelled a trick": the young dealer lags behind, holds the letter to the lamp, frowns at the seal, frowns at Vik.
-- "something clever": Vik sees it. He checks the door, turns his palm up under the table and rubs finger and thumb. **0.30 s hold.** The dealer looks at the palm, at the letter, at the palm. His shoulders drop, he smiles: *of course, a real official.* He slides the envelope of cash across. Nothing blocks the palm, the letter or his face.
-
-**4. Shame (40-48 s).**
-- "Vik ran": suitcase, platform, he jumps onto the moving train, scarf streaming. "every morning": one breakfast table at a mountain hotel; the camera stays, three mornings pass (light, snow, coffee cup), he snatches the paper open each time. "Nothing": he turns it over, shakes it, relaxes.
-- "too ashamed": in Paris the young dealer stands at the police station door, hand raised to knock, looks at the giant key, lowers his hand and hides the key in his coat. Quiet and kind, no joke.
-- Hand-over: the closed newspaper in Vik's hands becomes the hotel door opening.
-
-**5. The simple question (48-64 s). Same room, same staging as scene 3, now bright.**
-- Same lamp, same cloth, same finger to lips; four new dealers copy him. Gus does not. He raises one hand. Vik's smile freezes for 6 frames.
-- "wasn't too proud to ask": Gus writes one line and hands it to Nik. "running": one continuous run, camera beside him: corridor, stairs three at a time, street, ministry counter. He holds up the note: **IS OUR TOWER FOR SALE?** The clerk reads it, looks out of his window at the tower, looks at Nik. **0.45 s hold.** He grabs the telephone.
-- "police burst in": two policemen thunder up; the door flies open; curtains blowing, chair still rocking, the second SOLD sign swinging from the window latch, and Vik already sliding down a rope of knotted sheets with his suitcase. Gus holds up the model tower and shrugs.
-
-**6. The real one (64-75 s). Hard cut.**
-- Card: "VICTOR LUSTIG · ALCATRAZ, PRISONER 300" (the name is the big line; no birth date, because it was never confirmed). A man in prison grey, **seen only from behind**, sits on a ferry bench; the island prison grows ahead through mist. No face.
-- "no police report": an archive room; hands pull open a long drawer marked **PARIS 1925**; it is empty and runs on and on. "Just a book": a red-covered hardback lands on the table; plain cover, "1961" on the spine, no title.
-
-**7. The echo (75-83 s).** The book opens and the tower stands up from the page as a paper pop-up; the camera pushes in until it is the real one.
-- "never sold it at all": the SOLD sign fades off the tower like wet ink. "only sold the story": Vik at a street stall under the tower, handing the red book to a customer. "sold it again": the next customer, and the next, a queue. He winks and swings up onto the ladder with a sign.
-- **Last frame = frame 0.**
-
-Allowed hard cuts: into 4, into the police-station beat, into 6, at most three more only if a hand-over fails. List each with its reason.
+Hard cuts: exactly three (into the police door, into the ferry, into the archive) plus the loop.
 
 ## Animation rules (what cost us the #16 gate; apply them before sending)
 1. A prop is always gripped, pinned, resting or falling. Fingers over its edge.
@@ -92,7 +75,7 @@ Allowed hard cuts: into 4, into the police-station beat, into 6, at most three m
 8. A character keeps the same face, skin colour and moustache in every shot.
 
 ## Physics that decides if this looks good
-The sign has weight: rope snaps tight, sign swings and slows, bangs iron · rust flakes flutter, rivets drop hard · Vik slides down the ladder and lands with a knee bend · the revolving door drags after he leaves · the train pulls away and he has to match its speed before he jumps · Nik leans into corners · curtains and knotted sheets swing with his weight.
+The sign has weight: rope snaps tight, sign swings and slows, bangs iron · rust flakes flutter, rivets drop hard · Vik slides down the ladder and lands with a knee bend · the workshop door swings after he leaves · the train pulls away and he has to match its speed before he jumps · Nik leans into corners · curtains and knotted sheets swing with his weight.
 
 ## Audio (manage all of it)
 - **Music:** "Sunny side up" by Pro Sensory (Alex McCulloch), gypsy jazz, CC0, checked on the page: https://opengameart.org/content/sunny-side-up . If it has a voice, is under 85 s and does not join cleanly, or is too busy under the narrator, use "The Accordion Sample" by Spring Spring, CC0: https://opengameart.org/content/the-accordion-sample . Save the licence in `credits.json`. Cut 2-4 kHz by 4 dB, −32 LUFS. Thin it out in scene 6 and bring it back on "Maybe".
@@ -123,7 +106,9 @@ Characters talking or lip-syncing · the real Lustig's face · Al Capone · nami
 - **Settings:** Not made for kids · Education · Altered content: No · Comments on
 - **Cover frame:** frame 0, no caption on it
 
-## Build order: one gate, then the finished film
-**GATE:** voice take · cast sheet and Gus turnaround · tower drawing (wide and leg) · story reel of the whole film with the real voice · **scenes 1 and 3 fully animated at 1080×1920.** STOP.
-**BUILD:** after my OK, everything else fully animated, all sound, one 1080×1920 render.
-**Before each send:** do not trust PASS tables. Open full-size frames every 0.5 s and answer: is every prop held, does anyone overlap, is any face or sign covered, is anything frozen, does the picture say the sentence? Fix, re-render, check again.
+## Build order: finished parts, no blocked reel
+**PART 1 = 0-21.2 s**, complete at 1080x1920: final animation, camera, effects, voice and music. Watch it at 12 fps, compare its flow with out/14-samurai-armour.mp4, fix, send, STOP.
+After the OK: the rest to the same level, part by part without stopping, then one final render.
+**Quality standard (every part):** one action at a time (4-6 key poses as full-size stills, then in-betweens on arcs, hips first; look at every frame of the action before the next) · `scripts/qa/motion.ts` passes on every frame (hand to prop ≤4 px, planted foot slip ≤2 px, no unmotivated jumps, no elbow or knee flips, no bodies through each other, no pop in or out, nobody still over 0.4 s, nothing covering a face, sign or letter, no mostly-empty frame) · fresh reviewer agents (frames, script, #14 as the minimum) until one finds nothing important, at most 4 rounds · an action still wrong after 3 tries is restaged more simply.
+**Export:** 1080x1920, 30 fps, H.264, CRF 12, slow preset. Files over 50 MB are sent, not committed.
+**Send each part with:** the video, a contact sheet of every action, the motion.ts result, and an honest "weakest moments" list with times.

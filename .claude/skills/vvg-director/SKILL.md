@@ -135,6 +135,14 @@ All of it is in `src/cine/physics.tsx`; working examples are scenes 1, 5, 6 and 
 - A coat in a run ends at the knee. A cane or suitcase swings with its hand and never goes below the ground.
 - **QA:** `npx tsx scripts/qa/gait.ts` says PASS, and you look at every walk at **12 fps** for a full stride. Stills every 0.5 s cannot show a bad walk.
 
+## Connection rules (since #17: that gate had 15 places joined by zooms into flat pictures, so nothing connected)
+- **At most 5 places in a Short.** Build the main places as one continuous set (one street, left to right) with open-front interiors (doll's house) so the camera moves in from outside without a cut. Neighbouring buildings stay partly visible.
+- **Between places, a person or object really travels there and the camera goes with it.** No digital zoom as a join (no `zoom`/`hand()` hand-overs), no blank or single-colour frame. Hard cuts: name each in the brief, three or so per Short, plus the loop.
+- **Every action starts from the last pose of the one before.** Nobody appears, disappears or changes pose off screen.
+- **The camera has one path per part:** it eases, never resets or jumps.
+- **One screen direction:** away from the home place is right, back to it is left.
+- **Build in finished parts, no blocked reel.** Per part: key poses as full-size stills first (start, wind-up, action, overshoot, settle), then in-betweens on arcs (hips, chest, arm, hand, prop), then every frame of the action in a contact sheet; `scripts/qa/motion.ts` must pass on every frame; then fresh reviewer agents (frames + script + #14 as the floor) until one finds nothing important, at most 4 rounds. An action still wrong after 3 tries is restaged more simply.
+
 # PART 3: CAMERA
 Our last Shorts used a 3-8% push-in on nearly every shot, which reads as a still image. Use `src/cine/moves.ts`.
 
