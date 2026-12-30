@@ -13,14 +13,14 @@ import {hash} from './physics';
 export const D_ACT = 112, D_FRONT = 96, D_FACADE = 150, D_BACK = 330, D_STAIR = 114;
 export const ST = {
   wsL: 700, wsR: 1600, // workshop
-  press: 1100, // the press (its foot centre); Vik pulls its lever from PRESS_AT, then steps to the tray (TRAY_AT)
-  screen: 1400, // the folding screen
+  press: 1230, // the press (its foot centre); Vik pulls its lever from PRESS_AT, then steps to the tray (TRAY_AT)
+  screen: 1480, // the folding screen (clear of the press, inside the workshop's right pillar)
   alley: 1665, // the lamp in the alley
   hotL: 1730, hotR: 2950, doorL: [1750, 1890] as P, doorR: [2800, 2930] as P,
   stairFoot: 2000, stairTop: 2560, floorY: -950, sill: 320, ceilY: -1900,
   polL: 3050, polR: 3750, minL: 3850, minR: 4910, platL: 5050,
 };
-export const PRESS_AT = 690, TRAY_AT = 790, SCREEN_AT = 1400;
+export const PRESS_AT = 859, TRAY_AT = 875, SCREEN_AT = 1480; // Vik's marks: lever in reach (shoulder 105 px from the knob), tray
 // the stair: tread line height at x (0 at the foot, floorY at the top)
 export const stairY = (x: number) => ST.floorY * Math.min(1, Math.max(0, (x - ST.stairFoot) / (ST.stairTop - ST.stairFoot)));
 
@@ -86,19 +86,22 @@ export const PressBody: React.FC<{lever: number}> = ({lever}) => {
 // the tray reaches out to the left of the press, toward where Vik stands (x -280 .. -40 from the press)
 export const PressTray: React.FC = () => <g><path d={rrectD(-280, PRESS_TRAY_Y, 260, 16, 4)} fill={C17P.wood} /><path d={rrectD(-270, PRESS_TRAY_Y + 16, 14, -PRESS_TRAY_Y - 16, 3)} fill={C17P.woodDk} /></g>;
 // a three-panel folding screen (origin = its foot centre); h = 440. Clothes draped over it are drawn by the scene.
-export const SCREEN_H = 440, SCREEN_W = 300;
+export const SCREEN_H = 440, SCREEN_W = 240;
 export const FoldScreen: React.FC = () => (
   <g>
-    {[-1, 0, 1].map((i) => <g key={i}><path d={rrectD(i * 100 - 50, -SCREEN_H, 100, SCREEN_H - 20, 10)} fill={i ? '#7E6A86' : '#8E7A96'} /><path d={rrectD(i * 100 - 40, -SCREEN_H + 14, 80, SCREEN_H - 48, 8)} fill="none" stroke={C17P.brassDk} strokeWidth={4} /><path d={`M ${i * 100 - 20} -300 q 20 -60 40 0 q -20 40 -40 0`} fill="#B6A2BE" opacity={0.6} /></g>)}
-    {[-150, -50, 50, 150].map((x) => <path key={x} d={rrectD(x - 5, -SCREEN_H, 10, SCREEN_H, 4)} fill={C17P.woodDk} />)}
+    {[-1, 0, 1].map((i) => <g key={i}><path d={rrectD(i * 80 - 40, -SCREEN_H, 80, SCREEN_H - 20, 10)} fill={i ? '#7E6A86' : '#8E7A96'} /><path d={rrectD(i * 80 - 31, -SCREEN_H + 14, 62, SCREEN_H - 48, 8)} fill="none" stroke={C17P.brassDk} strokeWidth={4} /><path d={`M ${i * 80 - 16} -300 q 16 -50 32 0 q -16 34 -32 0`} fill="#B6A2BE" opacity={0.6} /></g>)}
+    {[-120, -40, 40, 120].map((x) => <path key={x} d={rrectD(x - 5, -SCREEN_H, 10, SCREEN_H, 4)} fill={C17P.woodDk} />)}
   </g>
 );
 // a coat stand behind the screen: the official's homburg and cane wait on it (drawn while they are there)
+// the stand's hat (a homburg) hangs at (STAND_HAT) from the stand's foot; Vik can reach it from behind the screen
+export const STAND_HAT: [number, number] = [-42, -528];
+export const Homburg: React.FC = () => <g><path d="M -40 10 Q 0 -6 40 10 L 30 -32 Q 0 -44 -30 -32 Z" fill="#D8D2C4" /><path d="M -44 10 L 44 10" stroke="#B8B0A0" strokeWidth={8} /></g>;
 export const CoatStand: React.FC<{hat?: boolean; cane?: boolean}> = ({hat = true, cane = true}) => (
   <g>
-    <path d={rrectD(-8, -640, 16, 640, 6)} fill={C17P.woodDk} /><path d={ellipseD(0, -4, 70, 12)} fill={C17P.woodDk} />
-    <path d="M -50 -620 Q 0 -600 50 -620" stroke={C17P.woodDk} strokeWidth={8} fill="none" />
-    {hat ? <g transform="translate(-42 -628)"><path d="M -40 10 Q 0 -6 40 10 L 30 -32 Q 0 -44 -30 -32 Z" fill="#D8D2C4" /><path d="M -44 10 L 44 10" stroke="#B8B0A0" strokeWidth={8} /></g> : null}
+    <path d={rrectD(-8, -540, 16, 540, 6)} fill={C17P.woodDk} /><path d={ellipseD(0, -4, 70, 12)} fill={C17P.woodDk} />
+    <path d="M -50 -520 Q 0 -500 50 -520" stroke={C17P.woodDk} strokeWidth={8} fill="none" />
+    {hat ? <g transform="translate(-42 -528)"><path d="M -40 10 Q 0 -6 40 10 L 30 -32 Q 0 -44 -30 -32 Z" fill="#D8D2C4" /><path d="M -44 10 L 44 10" stroke="#B8B0A0" strokeWidth={8} /></g> : null}
     {cane ? <g transform="translate(46 -380) rotate(6)"><path d={rrectD(-4, 0, 8, 380, 4)} fill="#22222A" /><path d="M -2 0 q 0 -28 -26 -24" stroke="#C9CED6" strokeWidth={9} fill="none" strokeLinecap="round" /></g> : null}
   </g>
 );

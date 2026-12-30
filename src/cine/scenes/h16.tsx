@@ -26,18 +26,38 @@ export const reproj = (cam: Cam3, p: P, d0: number, d1: number): P => {
 // an arm aimed at a WORLD point (x, y on the ground plane of the character's depth)
 // a target closer to the shoulder than 0.55 arm is pushed out on the elbow (pole) side: a hand passing by the shoulder
 // goes round it, and the elbow never whips across (the push is continuous in the target, so nothing pops)
-export const aim = (look: Look16, pz: Pose, x: number, wp: P, side: -1 | 1, pole: P, hand2: Arm['hand2'] = 'grip', wr = 0): Arm => {
+// rk (opt-in, default 0.72): how close to the shoulder a target may come before it is pushed out (0.45 for close work)
+export const aim = (look: Look16, pz: Pose, x: number, wp: P, side: -1 | 1, pole: P, hand2: Arm['hand2'] = 'grip', wr = 0, rk = 0.72): Arm => {
   const who = whoOf16(look);
   // poleSoft (opt-in rig setting): the elbow changes side gradually as the hand crosses the pole line, never in one frame
-  const arm: Arm = {target: pushOut(look, pz, side, toSpine(who, pz, [wp[0] - x, wp[1]]), pole), pole, poleSoft: 0.25, hand: 'fist', hand2, wr};
+  const arm: Arm = {target: pushOut(look, pz, side, toSpine(who, pz, [wp[0] - x, wp[1]]), pole, rk), pole, poleSoft: 0.25, hand: 'fist', hand2, wr};
   // QA only (scripts/qa/motion.tsx): the point the hand was asked to reach, relative to the cast's x; the rig ignores it
   return Object.assign(arm, {want: [wp[0] - x, wp[1]] as P});
 };
-function pushOut(look: Look16, pz: Pose, side: -1 | 1, tg: P, pole: P): P {
+// QA only: marks an arm whose hand holds something fixed in the world (a rail, a lever, a hand-over); motion.tsx checks that
+// its hand is within 4 px of the asked point. Things drawn IN the hand (Held) follow the hand and need no mark.
+export const hold = (a: Arm, on = true): Arm => (on ? Object.assign(a, {hold: true}) : a);
+// aim() for a hand that HOLDS something at wp: the rig steers the wrist, so the target is corrected until the
+// fist itself is on wp (three passes). Marked hold() while `on`.
+export const grip = (look: Look16, pz: Pose, x: number, wp: P, side: -1 | 1, pole: P, hand2: Arm['hand2'] = 'grip', wr = 0, on = true, rk = 0.72): Arm => {
+  let tg: P = wp, a = aim(look, pz, x, tg, side, pole, hand2, wr, rk);
+  const err = (q: Arm) => { const h = handAt(look, {...pz, [side < 0 ? 'armL' : 'armR']: q}, x, side).p; return {h, e: Math.hypot(wp[0] - h[0], wp[1] - h[1])}; };
+  let best = a, bestE = err(a).e;
+  for (let i = 0; i < 4; i++) {
+    const {h} = err(a);
+    tg = [tg[0] + wp[0] - h[0], tg[1] + wp[1] - h[1]];
+    a = aim(look, pz, x, tg, side, pole, hand2, wr, rk);
+    const e = err(a).e;
+    if (e < bestE) { best = a; bestE = e; } // near the shoulder a pass can overshoot: keep the closest one
+  }
+  a = best;
+  return hold(Object.assign(a, {want: [wp[0] - x, wp[1]] as P}), on);
+};
+function pushOut(look: Look16, pz: Pose, side: -1 | 1, tg: P, pole: P, rk = 0.72): P {
   const who = whoOf16(look), S = SPEC[who];
   const sp = armGeom2(who, pz.turn ?? 0, side, {target: tg, pole}, pz.shrug ?? 0).sp;
   const L = S.upper + S.fore, dist = Math.hypot(tg[0] - sp[0], tg[1] - sp[1]), pn = Math.hypot(pole[0], pole[1]) || 1;
-  const r = 0.72 * L, push = Math.max(0, r - dist);
+  const r = rk * L, push = Math.max(0, r - dist);
   const v: P = [tg[0] - sp[0] + (pole[0] / pn) * push, tg[1] - sp[1] + (pole[1] / pn) * push], vl = Math.hypot(v[0], v[1]) || 1;
   // never closer than r; never further than ~1.05 arm: a target out of reach is eased onto the arm's length (smooth, so the
   // hand still follows it, but it never stretches or snaps straight)
@@ -100,8 +120,11 @@ export const blendArm = (look: Look16, pz: Pose, side: -1 | 1, a: Arm, b: Arm, k
 };
 export const sstep = (k: number) => k * k * (3 - 2 * k); // smoothstep: half the peak speed of the camera ease
 // a base arm and timed jobs [t0, t1, arm]: each job eases in over t0 ± f and out over t1 ± f; later jobs win
-export const seqArm = (look: Look16, pz: Pose, side: -1 | 1, t: number, base: Arm, jobs: [number, number, () => Arm, P?][], f = 0.15, arc0: P = [0, 0]): Arm =>
-  jobs.reduce((arm, [t0, t1, fn, arc]) => { const w = sstep(clamp01((t - t0 + f) / (2 * f))) * (1 - sstep(clamp01((t - t1 + f) / (2 * f)))); return w > 0 ? blendArm(look, pz, side, arm, fn(), w, arc ?? arc0) : arm; }, base);
+// q5 (opt-in, #17 on): blend with the quintic ease (no jolt where a blend starts or ends) in place of smoothstep
+export const seqArm = (look: Look16, pz: Pose, side: -1 | 1, t: number, base: Arm, jobs: [number, number, () => Arm, P?][], f = 0.15, arc0: P = [0, 0], q5 = false): Arm => {
+  const e = q5 ? (k: number) => k * k * k * (k * (6 * k - 15) + 10) : sstep;
+  return jobs.reduce((arm, [t0, t1, fn, arc]) => { const w = e(clamp01((t - t0 + f) / (2 * f))) * (1 - e(clamp01((t - t1 + f) / (2 * f)))); return w > 0 ? blendArm(look, pz, side, arm, fn(), w, arc ?? arc0) : arm; }, base);
+};
 // the shoulder in world coords
 export const shoulderAt = (look: Look16, pz: Pose, x: number, side: -1 | 1): P => {
   const who = whoOf16(look), g = armGeom2(who, pz.turn ?? 0, side, {sh: 0, el: 0}, pz.shrug ?? 0), q = fromSpine(who, pz, g.sp);

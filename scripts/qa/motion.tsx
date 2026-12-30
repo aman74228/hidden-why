@@ -1,9 +1,11 @@
 // #17 every-frame motion QA (the user's list, Dec 30 2026). Renders each frame's React tree with recording on (no pixels),
 // projects every joint, hand, foot, head and prop to the screen, and FAILS on:
-//   hand   a hand more than 4 px from the point it was told to hold (aim()'s `want`, grip / pinch hands only)
+//   hand   a hand more than 4 px from the thing it holds (arms marked hold(): rails, lever, hand-overs; things drawn in
+//          the hand follow it by construction)
 //   foot   a planted foot sliding more than 2 px
-//   jump   a head, hand or prop changing speed by > 14 px/frame in one frame (world motion, on screen px), or the camera
-//          starting / stopping abruptly (jerk > 6 px/frame^3); hits listed on the command line are allowed
+//   jump   a head or hand whose acceleration changes by > 40 body units/frame^3 in one frame (its own motion), a prop by
+//          > 40 screen px/frame^3,
+//          or a camera KINK (an acceleration spike > 8 px/frame^2 and 2.5x the frames 2-4 away); hits on the command line are allowed
 //   flip   an elbow flipping its bend direction in one frame
 //   thru   two people at (almost) the same depth overlapping on screen (passing through each other)
 //   pop    a person or prop appearing / disappearing while inside the frame
@@ -12,6 +14,9 @@
 // "Mostly empty frame" needs pixels: scripts/qa/empty.py on the rendered frames.
 // Usage: npx tsx scripts/qa/motion.tsx <from s> <to s> [hits: "t1,t2,..."]   (hits = contact times where a jump is allowed)
 import React from 'react';
+import {FRAME as FRAME17} from '../../src/cine/scenes/plan17';
+import {HITS_S1} from '../../src/cine/scenes/s17a';
+import {HITS_P1} from '../../src/cine/scenes/s17p1';
 import {renderToString} from 'react-dom/server';
 import {SPEC, armGeom2, Pose, Arm} from '../../src/flatgeo/Rig';
 import {Cam3, project} from '../../src/cine/camera';
@@ -25,8 +30,10 @@ import {T} from '../../src/cine/scenes/plan17';
 type P = [number, number];
 const W = 1080, H = 1920, FPS = 30;
 const [a0, a1] = [Number(process.argv[2] ?? 0), Number(process.argv[3] ?? 21.233)];
-const hits = (process.argv[4] ?? '').split(',').filter(Boolean).map(Number);
-const nearHit = (f: number) => hits.some((h) => Math.abs(f / FPS - h) < 0.07);
+// hits: "t" or "t+dur" (a landing and its recoil); a jerk from 0.07 s before a hit to 0.07 s after its end is caused
+const hits: number[][] = (process.argv[4] ?? '').split(',').filter(Boolean).map((h) => h.split('+').map(Number));
+hits.push(...HITS_S1, ...HITS_P1); // the scenes' own contact moments (landings, stamps)
+const nearHit = (f: number) => hits.some(([h, d = 0]) => f / FPS > h - 0.07 && f / FPS < h + d + 0.07);
 const f0 = Math.round(a0 * FPS), f1 = Math.round(a1 * FPS);
 const who = (look: string) => whoOf16(look as Look16) as 'vik' | 'gus' | 'nik';
 const fails: Record<string, string[]> = {hand: [], foot: [], jump: [], flip: [], thru: [], pop: [], still: [], cover: []};
@@ -37,16 +44,19 @@ let hist: Record<string, Rec>[] = []; // the last frames, newest last
 let propHist: Record<string, {x: number; y: number}>[] = [];
 let lastScr: Record<string, {x: number; y: number}> = {};
 let camHist: {X: number; Y: number; cam: Cam3}[] = [];
+const camJ: {f: number; p: number; z: number}[] = []; // the camera's jerk per frame (kinks are judged after the loop)
 const stillRun: Record<string, number> = {};
-const ACC = Number(process.env.ACC ?? 14); // px/frame^2: a change of speed of more than this in one frame reads as a pop
-const JERK = Number(process.env.JERK ?? 6); // px/frame^3 on screen: above this a change of speed reads as a pop
+const JT = Number(process.env.JT ?? 40); // body units (Vik is 520 tall) per frame^3 for people; screen px/f^3 for props: the
+// acceleration changing by more than this in one frame reads as a pop (a walk's arm swing is ~4; a hand crossing 300 u in
+// 0.36 s on a quintic is ~25; the same in 0.2 s is ~140)
 const cardBoxes = (t: number) => {
   const b: [number, number, number, number][] = [];
   if (t < T('tower', 1)) b.push([260, 120, 820, 330]); // the hook card (top)
   if (t > T('twenty') - 0.1 && t < T('now') - 0.1) b.push([300, 170, 780, 370]); // 20 YEARS
   return b;
 };
-const CAPTION: [number, number, number, number] = [330, 1290, 750, 1400];
+// the caption band: centred at FRAME.caption (fraction of the height), ~110 px tall, the middle 420 px
+const CAPTION: [number, number, number, number] = [330, FRAME17.caption * 1920 - 55, 750, FRAME17.caption * 1920 + 55];
 const inBox = (p: P, r: number, b: [number, number, number, number]) => p[0] + r > b[0] && p[0] - r < b[2] && p[1] + r > b[1] && p[1] - r < b[3];
 
 for (let f = f0; f < f1; f++) {
@@ -64,7 +74,9 @@ for (let f = f0; f < f1; f++) {
     const q = cs.map((c) => project(c.cam, X, Y, 112));
     const jx = q[3].x - 3 * q[2].x + 3 * q[1].x - q[0].x, jy = q[3].y - 3 * q[2].y + 3 * q[1].y - q[0].y;
     const js = Math.abs(Math.log(q[3].s) - 3 * Math.log(q[2].s) + 3 * Math.log(q[1].s) - Math.log(q[0].s));
-    if ((Math.hypot(jx, jy) > JERK || js > 0.006) && !nearHit(f)) add('jump', f, `camera jerk ${Math.hypot(jx, jy).toFixed(1)} px/f³, zoom ${js.toFixed(4)}`);
+    const ax = q[3].x - 2 * q[2].x + q[1].x, ay = q[3].y - 2 * q[2].y + q[1].y;
+    const az = Math.abs(Math.log(q[3].s) - 2 * Math.log(q[2].s) + Math.log(q[1].s));
+    camJ.push({f, p: Math.hypot(ax, ay), z: az}); void jx; void jy; void js;
   }
   // ---- the cast
   for (const c of REC16.cast as {name: string; look: string; x: number; d: number; y: number; pose: Pose}[]) {
@@ -73,18 +85,20 @@ for (let f = f0; f < f1; f++) {
     const hd = headAt(c.look as Look16, pz, c.x), hs = P2(hd[0], hd[1]);
     const hands: (P | null)[] = [], els: P[] = [], bend: number[] = [], local: number[] = [hd[0] - c.x, hd[1]];
     ([-1, 1] as const).forEach((side) => {
-      const a = ((side === -1 ? pz.armL : pz.armR) ?? {sh: 8, el: 6}) as Arm & {want?: P};
+      const a = ((side === -1 ? pz.armL : pz.armR) ?? {sh: 8, el: 6}) as Arm & {want?: P; hold?: boolean};
       const g = armGeom2(w, pz.turn ?? 0, side, a, pz.shrug ?? 0);
       const hp = handAt(c.look as Look16, pz, c.x, side).p, hsP = P2(hp[0], hp[1]);
       hands.push([hsP.x, hsP.y]);
+      if (process.env.TRACE === c.name + (side < 0 ? 'L' : 'R')) console.log('TRACE', f, 'hand', hsP.x.toFixed(0), hsP.y.toFixed(0), 'sh', (a.sh ?? NaN).toFixed?.(0), 'el', (a.el ?? NaN).toFixed?.(0), 'tg', a.target ? a.target.map((v) => v.toFixed(0)).join(',') : '-', 'turn', (pz.turn ?? 0).toFixed(2));
       const e = fromSpine(w, pz, g.el), es = P2(e[0] + c.x, e[1]);
       els.push([es.x, es.y]);
       local.push(hp[0] - c.x, hp[1], e[0], e[1]);
       const u: P = [g.el[0] - g.sp[0], g.el[1] - g.sp[1]], v: P = [g.wr[0] - g.el[0], g.wr[1] - g.el[1]];
       bend.push((u[0] * v[1] - u[1] * v[0]) / (Math.hypot(...u) * Math.hypot(...v) || 1));
-      if (a.want && (a.hand2 === 'grip' || a.hand2 === 'pinch')) {
+      if (a.want && a.hold) {
         const ws = P2(a.want[0] + c.x, a.want[1]);
         const dist = Math.hypot(ws.x - hsP.x, ws.y - hsP.y);
+        if (process.env.MARK && Number(process.env.MARK) === f) console.log('MARK', c.name, side, 'hand', hsP.x.toFixed(0), hsP.y.toFixed(0), 'want', ws.x.toFixed(0), ws.y.toFixed(0));
         if (dist > 4 && onScreen(ws)) add('hand', f, `${c.name} ${side < 0 ? 'L' : 'R'} ${dist.toFixed(1)} px from its target`);
       }
     });
@@ -93,7 +107,7 @@ for (let f = f0; f < f1; f++) {
     ([pz.legL, pz.legR] as const).forEach((l, j) => {
       if (!l?.foot) { feet.push(null); ground.push(null); return; }
       const fp = l.foot, sp = P2(c.x + fp[0], fp[1]);
-      feet.push([sp.x, sp.y]); ground.push([c.x + fp[0], fp[1]]);
+      feet.push([sp.x, sp.y]); ground.push([c.x + fp[0], fp[1] + (c.y ?? 0)]);
       local.push(fp[0], fp[1]);
       void j;
     });
@@ -124,9 +138,9 @@ for (let f = f0; f < f1; f++) {
     for (const n of names) {
       const Z = pm[n], A = p0[n], B = p1[n], Cc = cur[n];
       if (!A || !B || !Z) continue;
-      const jerk = (i: number) => Cc.s * Math.hypot(Cc.wj[i][0] - 2 * B.wj[i][0] + A.wj[i][0], Cc.wj[i][1] - 2 * B.wj[i][1] + A.wj[i][1]); // acceleration (change of speed per frame), on screen px
+      const jerk = (i: number) => Math.hypot(Cc.wj[i][0] - 3 * B.wj[i][0] + 3 * A.wj[i][0] - Z.wj[i][0], Cc.wj[i][1] - 3 * B.wj[i][1] + 3 * A.wj[i][1] - Z.wj[i][1]); // jerk: the change of acceleration in one frame, in BODY units (world px at the figure's depth: a close-up does not make a gesture rougher)
       const parts: [string, number][] = [['head', jerk(0)], ['hand L', jerk(1)], ['hand R', jerk(2)]];
-      for (const [k, v] of parts) if (v > ACC && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100) && !nearHit(f)) add('jump', f, `${n} ${k} accel ${v.toFixed(1)} px/f²`);
+      for (const [k, v] of parts) if (v > JT && Cc.s > 0.05 && onScreen({x: Cc.head[0], y: Cc.head[1]}, 100) && !nearHit(f)) add('jump', f, `${n} ${k} jerk ${v.toFixed(1)} u/f³`);
       [0, 1].forEach((i) => { if (Math.sign(B.bend[i]) !== Math.sign(Cc.bend[i]) && Math.abs(B.bend[i]) > 0.15 && Math.abs(Cc.bend[i]) > 0.15) add('flip', f, `${n} elbow ${i ? 'R' : 'L'} flips`); });
     }
   }
@@ -163,8 +177,8 @@ for (let f = f0; f < f1; f++) {
       const [pz0, pp] = propHist.slice(-3);
       for (const n of Object.keys(pcur)) {
         if (!prev[n] || !pp[n] || !pz0[n]) continue;
-        const j = pscale[n] * Math.hypot(pcur[n].x - 2 * prev[n].x + pp[n].x, pcur[n].y - 2 * prev[n].y + pp[n].y);
-        if (j > ACC && onScreen(pscr[n]) && !nearHit(f)) add('jump', f, `prop ${n} accel ${j.toFixed(1)} px/f²`);
+        const j = pscale[n] * Math.hypot(pcur[n].x - 3 * prev[n].x + 3 * pp[n].x - pz0[n].x, pcur[n].y - 3 * prev[n].y + 3 * pp[n].y - pz0[n].y);
+        if (j > JT && onScreen(pscr[n]) && !nearHit(f)) add('jump', f, `prop ${n} jerk ${j.toFixed(1)} px/f³`);
       }
     }
   }
@@ -172,6 +186,16 @@ for (let f = f0; f < f1; f++) {
   hist = [...hist.slice(-3), cur];
   camHist = camHist.slice(-4);
 }
+// ---- the camera: a KINK is an acceleration spike in one frame, well above the frames 2-4 away on both sides (a speed step:
+// an abrupt start, stop or switch). A smooth move, however fast, has broad, even acceleration and passes.
+camJ.forEach((c, i) => {
+  const near = camJ.filter((o) => Math.abs(o.f - c.f) >= 2 && Math.abs(o.f - c.f) <= 4);
+  if (near.length < 4 || nearHit(c.f)) return;
+  const mp = Math.max(...near.map((o) => o.p)), mz = Math.max(...near.map((o) => o.z));
+  const kp = c.p > 8 && c.p > 2.5 * mp, kz = c.z > 0.01 && c.z > 2.5 * mz;
+  if (kp || kz) add('jump', c.f, `camera kink ${c.p.toFixed(1)} px/f² (around ${mp.toFixed(1)}), zoom ${c.z.toFixed(4)} (around ${mz.toFixed(4)})`);
+  void i;
+});
 // ---- report: each kind, frames grouped (DUMP=kind prints every raw line of that kind)
 if (process.env.DUMP) for (const l of fails[process.env.DUMP] ?? []) console.log(l);
 let total = 0;
@@ -179,7 +203,7 @@ for (const [k, list] of Object.entries(fails)) {
   total += list.length;
   console.log(`\n## ${k}: ${list.length ? `FAIL ${list.length} frame-items` : 'PASS'}`);
   const byMsg: Record<string, number[]> = {}, worst: Record<string, number> = {}, worstF: Record<string, number> = {};
-  for (const l of list) { const m = l.match(/^f(\d+) \([^)]*\) (.*)$/)!; const v = Number((m[2].match(/([\d.]+) px/) ?? [0, 0])[1]); const key = m[2].replace(/[\d.]+ px(\/f[²³])?/g, '#').replace(/, zoom [\d.]+/, ''); (byMsg[key] ??= []).push(Number(m[1])); if (v >= (worst[key] ?? 0)) { worst[key] = v; worstF[key] = Number(m[1]); } }
+  for (const l of list) { const m = l.match(/^f(\d+) \([^)]*\) (.*)$/)!; const v = Number((m[2].match(/([\d.]+) (?:px|u)/) ?? [0, 0])[1]); const key = m[2].replace(/[\d.]+ (?:px|u)(\/f[²³])?/g, '#').replace(/, zoom [\d.]+/, ''); (byMsg[key] ??= []).push(Number(m[1])); if (v >= (worst[key] ?? 0)) { worst[key] = v; worstF[key] = Number(m[1]); } }
   for (const [m, fs] of Object.entries(byMsg)) {
     const runs: string[] = []; let s = fs[0], p = fs[0];
     for (const x of [...fs.slice(1), -9]) { if (x === p + 1) { p = x; continue; } runs.push(s === p ? `${s}` : `${s}-${p}`); s = x; p = x; }
