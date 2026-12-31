@@ -135,15 +135,16 @@ const KEYS: Key6[] = [
   [24.35, 2290, -900, 0.48, 0.92, 640], // Vik at the top, turning; the dealers on the stair
   [R2.LIFT1 + 0.35, 2250, -1000, 0.5, 0.92, 760], // the doll's house: the model onto the scale above, the last of them climbing below
   [R2.GASP + 0.35, 2385, -1250, 0.62, 0.98, 900], // all of them: the gasp
-  [R2.LIPEND - 0.3, 2395, -1250, 0.62, 1.0, 900], // the bids, the fingers to the lips
-  [R2.DOUBT0 + 0.55, 2540, -1300, 0.56, 1.45, 900], // d2 holds his letter to the lamp
-  [R2.WALK_END + 0.45, 2470, -1290, 0.56, 1.35, 900], // Vik at the table's end; he glances down the stairwell
-  [R2.PALM0 + 0.45, 2525, -1300, 0.52, 1.85, 900], // the bribe: both faces, the open palm between them
-  [R2.SMILE + 0.3, 2530, -1295, 0.53, 1.78, 900],
-  [R2.SLIDE0 - 0.1, 2510, -1240, 0.59, 1.5, 900], // the envelope across the corner, into the palm
-  [R2.TIPHAT + 0.3, 2450, -1260, 0.59, 1.3, 900],
-  [SC.s4, 2430, -1260, 0.59, 1.25, 900],
-  [SC.s4 + 0.5, 2425, -1260, 0.59, 1.24, 900],
+  [R2.UPS[1] + 0.15, 2610, -1300, 0.5, 1.4, 1080], // in on the bidders: hands up, one after another
+  [R2.LIPEND - 0.2, 2600, -1300, 0.5, 1.42, 1080], // the nods: not a word to anyone
+  [R2.DOUBT0 + 0.55, 2540, -1310, 0.46, 1.5, 900], // d2 holds his letter to the lamp
+  [R2.WALK_END + 0.45, 2470, -1300, 0.46, 1.4, 900], // Vik at the table's end; he glances down the stairwell
+  [R2.PALM0 + 0.45, 2480, -1300, 0.44, 1.9, 900], // the bribe: both faces, the open palm large between them
+  [R2.SMILE + 0.3, 2490, -1300, 0.44, 1.85, 900],
+  [R2.SLIDE0 - 0.1, 2490, -1270, 0.47, 1.6, 900], // the envelope across the corner, into the palm
+  [R2.TIPHAT + 0.3, 2440, -1290, 0.47, 1.35, 900],
+  [SC.s4, 2420, -1290, 0.47, 1.3, 900],
+  [SC.s4 + 0.5, 2415, -1290, 0.47, 1.29, 900],
 ];
 const spline = (t: number) => {
   const K = KEYS, n = K.length;
@@ -292,7 +293,7 @@ const SEGS: [number, number, number, number][] = [[WALK1, PRESS_AT, 3, 0.27], [S
 const vikGait = (t: number) => gait(t, VX0, SEGS, {who: 'vik'});
 // his plane: the street's (112); behind the stair wall for the climb; the landing behind the stairwell, the table
 const vikD = (t: number) => t < TOPV ? lerp(D_V, D_UP.vikClimb, sm(t, SC.s3 + 0.02, CLIMB + 0.2)) : lerp(D_UP.vikClimb, D_UP.vik, sm(t, TOPV, WALKL + 0.12));
-const PALM_P: P = [RM.PALM, RM.TOP - 30]; // just past the table's end, at its top (the front rail is lower)
+const PALM_P: P = [RM.PALM, RM.TOP - 30], PALM_UP: P = [RM.PALM + 24, RM.TOP - 125]; // the palm: held up between the two faces (asking), then lowered past the table's end (taking) // just past the table's end, at its top (the front rail is lower)
 // Part 2: his face and head (what he looks at, when he smirks), layered on his Part 1 pose
 const vikFace2 = (t: number, frame: number, p: Pose): Pose => {
   const shh = sm(t, R2.SH0 - 0.1, R2.SH0 + 0.2) * (1 - sm(t, R2.SH1 - 0.1, R2.SH1 + 0.2));
@@ -388,8 +389,9 @@ const vikP1 = (t: number, frame: number) => {
     {t: R2.LIFT1, d: 0.01, to: () => tabl(topG())}, // lifts it onto the scale (the hand rides with it)
     {t: R2.PUT1 + 0.06, d: 0.34, to: () => [x + 120, -330], via: () => [x + 150, -420]}, // lets go, up and back: an open hand over the scale ("seven thousand tons")
     {t: R2.UPS[0] - 0.3, d: 0.42, to: () => freeHand(1), free: true},
-    {t: R2.PALM0, d: 0.3, to: () => tabl(PALM_P)}, // the open palm, low, past the table's end (under the lamp)
-    {t: R2.PALM0 + 0.3, d: 0.01, to: () => tabl(PALM_P)},
+    {t: R2.PALM0, d: 0.36, to: () => tabl(PALM_UP)}, // the open palm, up between their faces
+    {t: R2.CASH0 - 0.2, d: 0.42, to: () => tabl(PALM_P)}, // lowered past the table's end, to take what is slid off it
+    {t: R2.CASH0 + 0.24, d: 0.01, to: () => tabl(PALM_P)},
     {t: R2.POCKET - 0.1, d: 0.36, to: () => [ch[0] + 6, ch[1] + 10]}, // the envelope into his coat
     {t: R2.POCKET + 0.32, d: 0.4, to: () => freeHand(1), free: true},
   ];
@@ -415,12 +417,12 @@ const vikP1 = (t: number, frame: number) => {
     {t: HANDOFF - 0.34, d: 0.3, to: () => W(HAND_V())}, // held out to Nik
     {t: HANDOFF + 0.04, d: 0.32, to: () => freeHand(-1), free: true},
     // ---- Part 2
-    {t: R2.SH0 - 0.1, d: 0.4, to: () => { const q = shoulderAt(look, pz, x, -1); return [q[0] - 120, head[1] + RV * 0.6]; }, via: outL}, // a finger up beside his face: a secret (on the lips the arm snapped: rule 4)
+    {t: R2.SH0 - 0.1, d: 0.4, to: () => { const q = shoulderAt(look, pz, x, -1); return [q[0] - 105, head[1] + RV * 0.6]; }, via: outL}, // a finger up by his mouth: a secret (on the lips the arm snaps: rule 4)
     {t: R2.SH1 - 0.1, d: 0.46, to: () => freeHand(-1), via: outL, free: true},
     {t: R2.LIFT1 - 0.4, d: 0.36, to: () => tabl(legG())}, // the model's legs (the left hand, across in front of him)
     {t: R2.LIFT1 - 0.04, d: 0.01, to: () => tabl(legG())},
     {t: R2.PUT2 + 0.06, d: 0.4, to: () => freeHand(-1), free: true},
-    {t: R2.LIP0 - 0.1, d: 0.36, to: () => { const q = shoulderAt(look, pz, x, -1); return [q[0] - 120, head[1] + RV * 0.6]; }, via: outL}, // the finger up again: not a word to anyone
+    {t: R2.LIP0 - 0.1, d: 0.36, to: () => { const q = shoulderAt(look, pz, x, -1); return [q[0] - 105, head[1] + RV * 0.6]; }, via: outL}, // the finger up again: not a word to anyone
     {t: R2.LIPEND + 0.12, d: 0.44, to: () => freeHand(-1), via: outL, free: true},
     {t: R2.TIPHAT - 0.16, d: 0.6, to: () => outFrom(look, pz, x, -1, [head[0] - 8, head[1] - RV * 0.8]), via: outL}, // he paid: Vik touches his hat's brim
     {t: R2.TIPHAT + 0.42, d: 0.46, to: () => freeHand(-1), via: outL, free: true},
@@ -537,8 +539,8 @@ const roomAct = (look: string, idx: number, t: number, frame: number) => {
   ]; };
   const keysLetter = (pz: Pose, x: number): HandKey[] => doubter ? [
     {t: R2.DOUBT0 - 0.1, d: 0.5, to: () => [RM.LX + 120, RM.TOP - 250], via: () => [x - 190, -330]}, // held up to the lamp (round the outside)
-    {t: R2.ATVIK + 0.35, d: 0.5, to: () => [x - 72, -300]},
-    {t: R2.SMILE + 0.05, d: 0.55, to: () => [x - 46, -200]}, // relieved: down to his side
+    {t: R2.ATVIK + 0.35, d: 0.5, to: () => [x - 34, -215]}, // lowered to his side (out of the way of Vik's palm)
+    {t: R2.SMILE + 0.05, d: 0.55, to: () => [x - 26, -170]}, // relieved: down to his side (low, the other hand passes over it)
   ] : [];
   const holding = doubter && t > R2.CASH0 + 0.1 && t < R2.SLIDE1 + 0.02;
   const shapeFree = (tt: number): Hand2 => (tt > R2.UPS[idx] - 0.1 && tt < R2.DOWN + 0.1 ? 'open' : holding ? 'grip' : 'relaxed');

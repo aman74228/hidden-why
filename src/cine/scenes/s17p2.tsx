@@ -25,7 +25,7 @@ export const RM = {
   MX: 2105, SCX: 2190, LX: 2315, // the model tower, the scale, the lamp (lighting the faces at the table's end)
   PALM: 2488, // Vik's open palm: just past the table's end, below its top
   D3X: 1860, // the dealer who was already waiting
-  SPOT: {yd: 2930, d1: 2790, d2: 2625} as Record<string, number>, // the landing, right of the stairwell
+  SPOT: {yd: 2875, d1: 2770, d2: 2625} as Record<string, number>, // the landing, right of the stairwell
 };
 export const D_TABLE = 104, D_DARK = 100, D_GLOW = 99, D_STRIP = 124;
 export const D_UP = {vik: 124, d3: 127, climb: 114.5, vikClimb: 119} as const; // the climbers are behind the stair wall (113)
@@ -97,12 +97,12 @@ export const roomProps = (t: number, o: {env?: P | null}) => {
       <Prop16 x={0} y={F} d={D_DARK} name="dark" lit={false}>
         <defs>
           <radialGradient id="roomDark17" cx={RM.LX} cy={RM.TOP - 60} r={900} gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#0E2A26" stopOpacity={0} /><stop offset="0.3" stopColor="#0E2A26" stopOpacity={0.12} /><stop offset="0.75" stopColor="#0E2A26" stopOpacity={0.42} /><stop offset="1" stopColor="#0E2A26" stopOpacity={0.5} />
+            <stop offset="0" stopColor="#0E2A26" stopOpacity={0} /><stop offset="0.22" stopColor="#0E2A26" stopOpacity={0.1} /><stop offset="0.5" stopColor="#0E2A26" stopOpacity={0.42} /><stop offset="0.8" stopColor="#0B2320" stopOpacity={0.62} /><stop offset="1" stopColor="#0B2320" stopOpacity={0.7} />
           </radialGradient>
         </defs>
         <path d={rrectD(ST.hotL + 40, ST.ceilY - F, ST.hotR - ST.hotL - 80, -(ST.ceilY - F) - 14, 0)} fill="url(#roomDark17)" />
       </Prop16>
-      <Prop16 x={RM.LX} y={F + RM.TOP - 100} d={D_GLOW} name="glow" lit={false}><LampGlow id="glow17r" r={560} o={0.34} /></Prop16>
+      <Prop16 x={RM.LX} y={F + RM.TOP - 100} d={D_GLOW} name="glow" lit={false}><LampGlow id="glow17r" r={620} o={0.46} /></Prop16>
     </>
   );
 };
