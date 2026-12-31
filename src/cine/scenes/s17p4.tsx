@@ -225,3 +225,5 @@ export const scenePart4 = (t: number, frame: number): R17 => {
 };
 // QA: contact moments in Part 4 [time, duration]
 export const HITS_P4: [number, number][] = [];
+// QA / audio only: the contact moments the SFX spot sheet is cued to
+export const SFX_P4 = {OUT0, OUT1, STEP0, OPEN0, POP0, POP1, M0, M1};

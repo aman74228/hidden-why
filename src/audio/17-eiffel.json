@@ -119,6 +119,265 @@
    "at": 20.75,
    "lufs": -29,
    "dur": 0.5
+  },
+  {
+   "name": "p2 Vik up the stair",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 22.7,
+   "lufs": -31,
+   "dur": 1.4
+  },
+  {
+   "name": "p2 model onto the scale (tons)",
+   "file": "public/sfx/eiffel17/clang_2.wav",
+   "at": 25.67,
+   "lufs": -28
+  },
+  {
+   "name": "p2 hands go up",
+   "file": "public/sfx/eiffel17/cloth_1.wav",
+   "at": 26.66,
+   "lufs": -32,
+   "dur": 0.6
+  },
+  {
+   "name": "p2 cash comes out",
+   "file": "public/sfx/eiffel17/coins_1.wav",
+   "at": 34.96,
+   "lufs": -30,
+   "dur": 0.6
+  },
+  {
+   "name": "p2 envelope slides across",
+   "file": "public/sfx/eiffel17/paper_2.wav",
+   "at": 35.47,
+   "lufs": -29,
+   "dur": 0.5
+  },
+  {
+   "name": "p2 dealer takes it",
+   "file": "public/sfx/eiffel17/paper_1.wav",
+   "at": 35.97,
+   "lufs": -31,
+   "dur": 0.4
+  },
+  {
+   "name": "p2 hat tip",
+   "file": "public/sfx/eiffel17/cloth_2.wav",
+   "at": 37.41,
+   "lufs": -32,
+   "dur": 0.5
+  },
+  {
+   "name": "p2 down the stair",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 38.4,
+   "lufs": -30,
+   "dur": 0.75
+  },
+  {
+   "name": "p2 run to the train",
+   "file": "public/sfx/eiffel17/run_1.wav",
+   "at": 39.27,
+   "lufs": -29,
+   "dur": 1.4
+  },
+  {
+   "name": "p2 train pulls away",
+   "file": "public/sfx/eiffel17/train_1.wav",
+   "at": 39.9,
+   "lufs": -31,
+   "dur": 3.4,
+   "bed": true,
+   "fadeIn": 0.05,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "p2 lands in the car",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 40.93,
+   "lufs": -27,
+   "dur": 0.25
+  },
+  {
+   "name": "p2 newspaper opens",
+   "file": "public/sfx/eiffel17/paper_1.wav",
+   "at": 41.33,
+   "lufs": -29,
+   "dur": 0.5
+  },
+  {
+   "name": "p2 morning 2 page",
+   "file": "public/sfx/eiffel17/paper_2.wav",
+   "at": 42.02,
+   "lufs": -31,
+   "dur": 0.4
+  },
+  {
+   "name": "p2 morning 3 page",
+   "file": "public/sfx/eiffel17/paper_1.wav",
+   "at": 42.36,
+   "lufs": -31,
+   "dur": 0.4
+  },
+  {
+   "name": "p3 knock at the police door",
+   "file": "public/sfx/eiffel17/knock_1.wav",
+   "at": 43.4,
+   "lufs": -27
+  },
+  {
+   "name": "p3 dealer walks off",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 45.04,
+   "lufs": -32,
+   "dur": 1.2
+  },
+  {
+   "name": "p3 Vik walks back",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 45.3,
+   "lufs": -31,
+   "dur": 2.6
+  },
+  {
+   "name": "p3 Vik up the stair",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 48.0,
+   "lufs": -31,
+   "dur": 1.35
+  },
+  {
+   "name": "p3 Gus writes the note",
+   "file": "public/sfx/eiffel17/pencil_1.wav",
+   "at": 51.4,
+   "lufs": -31,
+   "dur": 0.6
+  },
+  {
+   "name": "p3 note drops",
+   "file": "public/sfx/eiffel17/paper_2.wav",
+   "at": 52.4,
+   "lufs": -32,
+   "dur": 0.5
+  },
+  {
+   "name": "p3 Nik runs",
+   "file": "public/sfx/eiffel17/run_2.wav",
+   "at": 53.38,
+   "lufs": -29,
+   "dur": 1.3
+  },
+  {
+   "name": "p3 note slapped on the counter",
+   "file": "public/sfx/eiffel17/stamp_2.wav",
+   "at": 54.78,
+   "lufs": -27
+  },
+  {
+   "name": "p3 ministry phone",
+   "file": "public/sfx/eiffel17/phone_1.wav",
+   "at": 56.56,
+   "lufs": -30,
+   "dur": 0.9
+  },
+  {
+   "name": "p3 police burst in",
+   "file": "public/sfx/eiffel17/doorbang_1.wav",
+   "at": 56.57,
+   "lufs": -25,
+   "dur": 1.2
+  },
+  {
+   "name": "p3 police running up",
+   "file": "public/sfx/eiffel17/run_1.wav",
+   "at": 56.75,
+   "lufs": -30,
+   "dur": 1.0
+  },
+  {
+   "name": "p3 Vik down the sheets",
+   "file": "public/sfx/eiffel17/cloth_1.wav",
+   "at": 57.05,
+   "lufs": -30,
+   "dur": 1.0
+  },
+  {
+   "name": "p3 lands below",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 59.25,
+   "lufs": -27,
+   "dur": 0.25
+  },
+  {
+   "name": "p4 sea under the ferry",
+   "file": "public/sfx/eiffel17/sea_1.wav",
+   "at": 59.57,
+   "lufs": -31,
+   "dur": 4.24,
+   "bed": true,
+   "fadeIn": 0.05,
+   "fadeOut": 0.3
+  },
+  {
+   "name": "p4 a gull",
+   "file": "public/sfx/eiffel17/gull_1.wav",
+   "at": 60.4,
+   "lufs": -33,
+   "dur": 1.6
+  },
+  {
+   "name": "p4 the drawer slides out",
+   "file": "public/sfx/eiffel17/drawer_1.wav",
+   "at": 64.06,
+   "lufs": -27
+  },
+  {
+   "name": "p4 clerk steps in",
+   "file": "public/sfx/eiffel17/steps_2.wav",
+   "at": 67.02,
+   "lufs": -32,
+   "dur": 0.55
+  },
+  {
+   "name": "p4 the book opens",
+   "file": "public/sfx/eiffel17/book_1.wav",
+   "at": 69.7,
+   "lufs": -28
+  },
+  {
+   "name": "p4 the paper tower rises",
+   "file": "public/sfx/eiffel17/chime_1.wav",
+   "at": 70.35,
+   "lufs": -31
+  },
+  {
+   "name": "p4 the sale: coins",
+   "file": "public/sfx/eiffel17/coins_2.wav",
+   "at": 73.55,
+   "lufs": -30,
+   "dur": 0.6
+  },
+  {
+   "name": "p4 to the ladder",
+   "file": "public/sfx/eiffel17/steps_1.wav",
+   "at": 73.77,
+   "lufs": -31,
+   "dur": 0.95
+  },
+  {
+   "name": "p4 the sign picked up",
+   "file": "public/sfx/eiffel17/cloth_2.wav",
+   "at": 74.01,
+   "lufs": -31,
+   "dur": 0.5
+  },
+  {
+   "name": "p4 up the ladder",
+   "file": "public/sfx/eiffel17/ladder_1.wav",
+   "at": 74.7,
+   "lufs": -30,
+   "dur": 1.1
   }
  ]
 }

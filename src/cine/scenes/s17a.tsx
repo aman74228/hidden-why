@@ -226,6 +226,8 @@ const climbAt = (t: number) => {
   const l = foot(0), r = foot(U);
   return {base, L: base + l.rel, R: base + r.rel, liftL: l.lift, liftR: r.lift};
 };
+// QA / audio only (scene time, t < 0)
+export const SFX_PRE = () => ({GIVE, REL, WALK_A, GRAB, WALK_B, CLIMB_A, CLIMB_Z});
 export const vikPrePos = (t: number): {x: number; y: number} => {
   if (t < WALK_A) return {x: VS, y: 0};
   if (t < CLIMB_A) return {x: gait(t, VS, WALKS, {who: 'vik'}).x, y: 0};

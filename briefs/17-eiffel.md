@@ -64,6 +64,8 @@ Times are from the voice take.
 
 Hard cuts: exactly three (into the police door, into the ferry, into the archive) plus the loop.
 
+**Part 4 as built (Dec 31):** ferry: prisoner 300 from behind at the rail, island and gulls, card above · hard cut 63.8 to the archive: a clerk pulls the drawer (card holder PARIS 1925 at its left, clear of the captions), one red book; the 1961 card; he opens it, a paper tower rises, the camera pushes in until it sits where the real tower sits, dissolve 71.8–72.3 · the street (scene 1 run at negative time): down to a book stall at the tower's foot, Vik sells the red book on "sold", takes the SOLD sign, walks to the ladder and climbs into frame 0's pose. Captions end at hard cuts.
+
 ## Animation rules (what cost us the #16 gate; apply them before sending)
 1. A prop is always gripped, pinned, resting or falling. Fingers over its edge.
 2. Bodies never pass through each other. Clear gap, or fully behind on another depth.
@@ -80,7 +82,8 @@ The sign has weight: rope snaps tight, sign swings and slows, bangs iron · rust
 ## Audio (manage all of it)
 - **Music:** "Sunny side up" by Pro Sensory (Alex McCulloch), gypsy jazz, CC0, checked on the page: https://opengameart.org/content/sunny-side-up . If it has a voice, is under 85 s and does not join cleanly, or is too busy under the narrator, use "The Accordion Sample" by Spring Spring, CC0: https://opengameart.org/content/the-accordion-sample . Save the licence in `credits.json`. Cut 2-4 kHz by 4 dB, −32 LUFS. Thin it out in scene 6 and bring it back on "Maybe".
 - **Voice** −14 LUFS. Final mix about −14 LUFS, peak under −1 dBFS.
-- **SFX** (original, Earshot, `public/sfx/eiffel17/`, no whooshes, at least 6 dB under the voice): rope snap, sign on iron, pigeons, rust crackle, brush, coins in a box, small press, wax seal, revolving door, curtain, scale, envelope slide, train and platform, newspaper, coffee cup, bellboy running on carpet then stone, counter bell, telephone, boots on stairs, door burst, ferry water, long drawer, book thump, page.
+- **SFX** (original, Earshot, `public/sfx/eiffel17/`, no whooshes, at least 6 dB under the voice). **As built (Dec 31):** 53 cues in `src/audio/17-eiffel.json` at the scenes' own contact moments (`SFX_P1` / `SFX_P3` / `SFX_P4` / `SFX_PRE` exports): pigeons, sign clang, steps, coat, wind, scraper, coins, press, seal, clothes, run, letters (Part 1); stair steps, model onto the scale, hands up, cash, envelope, hat, stair down, run, train, landing, newspaper pages (Part 2); knock, steps, pencil, note, Nik's run, counter slap, ministry phone, door burst, police on the stair, sheets, landing (Part 3); sea bed, gull, drawer, book, paper-tower shimmer, coins at the stall, sign, steps, ladder (Part 4). Each is logged in `credits.json` as "original (Earshot)" with its recipe.
+- **As built, music:** a steady −32 LUFS the whole way (no dip in scene 6: retention rule). The mix is voice −14 LUFS, peak −1 dBTP, every SFX window ≥6 dB under the voice. The quietest 5% of momentary loudness is −22.7 LUFS: the narration runs nearly gap-free (250 words in 76 s), so music level doesn't move it (tested at −35: still −23).
 
 ## Must not
 Characters talking or lip-syncing · the real Lustig's face · Al Capone · naming the first dealer · the tower's modern night lights · national flags · French stereotypes (berets on everyone, onions, baguettes as jokes) · mocking the victim · a sunset · empty frames · a hold over 0.6 s in the first 6 s.

@@ -419,7 +419,6 @@ const vikP1 = (t: number, frame: number) => {
   if (t > SC.s3) Object.assign(pose, vikFace2(t, frame, pose));
   if (t > EXIT0 - 0.3) Object.assign(pose, vikPart3a(t, frame, pose, g));
   const pz = body16(look, pose);
-  if (process.env.DBGV && REC16.on) console.log('DBGV', (t * 30).toFixed(0), 'x', x.toFixed(1), 'u', g.u.toFixed(3), 'dip', g.dip.toFixed(1), 'lean', (pose.lean ?? 0).toFixed(1), 'spine', (pose.spine ?? 0).toFixed(1), 'pel', JSON.stringify(pz.pelvis), 'lift', pz.lift, 'head', headAt(look, pz, x).map((q) => q.toFixed(0)).join(','), 'feet', JSON.stringify([pose.legL?.foot, pose.legR?.foot].map((f) => f?.map((q) => Math.round(q)))));
   // ---- the hands: ONE continuous path each (motion17 chain): every key eases from where the hand is to a live target
   const free = (side: -1 | 1): Arm => { const a = gaitArm(g, side, (1 - 0.72 * sm(t, CLIMB2 - 0.3, CLIMB2) * (1 - sm(t, ATTABLE + 0.1, ATTABLE + 0.4))) * (1 - 0.65 * sm(t, EXIT0 - 0.1, EXIT0 + 0.3) * (1 - sm(t, RUN0 - 0.05, RUN0 + 0.4))) * (1 - 0.5 * sm(t, RUN0 + 0.1, RUN0 + 0.5)) * (t > RUN0 - 0.1 ? lerp(0.25, 1, sm(t, RUN0, RUN0 + 0.85)) : 1)); if (t > RUN0 - 0.1 && t < RUN0 + 0.7) a.el = lerp(10, a.el, sm(t, RUN0 - 0.05, RUN0 + 0.5)); return t > SC.s3 ? {...a, sh: a.sh + 2.5 * Math.sin(t * 1.7 + side), el: a.el + 3 * Math.sin(t * 1.3 + side)} : a; }; // walking swing (small on the stair), or hanging still (continuous in g.env)
   const freeHand = (side: -1 | 1): P => handAt(look, {...pz, [side < 0 ? 'armL' : 'armR']: free(side)}, x, side).p;
@@ -481,7 +480,6 @@ const vikP1 = (t: number, frame: number) => {
     : t > R2.PALM0 - 0.1 && t < R2.TAKE ? (t > R2.RUB0 && t < R2.TAKE - 0.2 && Math.floor(frame / 4) % 2 ? 'pinch' : 'open') : 'grip';
   const gripR = () => grip(look, pz, x, cR.p, 1, poleR, shapeR, t > R2.PALM0 && t < R2.POCKET ? 70 : 0, holdR, 0.45);
   pz.armR = qR?.free && cR.k >= 1 ? free(1) : gripR();
-  if (process.env.DBG17 && REC16.on) console.log('DBG', (t * 30).toFixed(0), 'p', cR.p.map((v) => v.toFixed(0)).join(','), 'free', freeHand(1).map((v) => v.toFixed(0)).join(','), 'hand', handAt(look, pz, x, 1).p.map((v) => v.toFixed(0)).join(','), 'x', x.toFixed(0), 'turn', (pz.turn ?? 0).toFixed(2), 'last', cR.last, cR.k.toFixed(2));
   const rh = handAt(look, pz, x, 1).p; // the paper hangs from the right hand: the left hand holds its left part
   const pileT = (): P => handle([SHEET_END[0] - 6, PRESS_TRAY_Y + 40]); // the hand at the pile's edge: the pile rises clear of the tray
   const carry = (): P => [x + 64 + 6 * g.swing, -300 + g.dip];
@@ -709,7 +707,6 @@ const dealer = (i: number, t: number, frame: number) => {
   const fs = -side as -1 | 1, freeA0 = gaitArm(g, fs, (q.look === 'd1' ? 0.4 : 1) * (1 - 0.6 * sm(t, UP[i].climb[0] - 0.3, UP[i].climb[0]) * (1 - sm(t, UP[i].land[0] + UP[i].land[1] * UP[i].land[2] - 0.1, UP[i].land[0] + UP[i].land[1] * UP[i].land[2] + 0.2)))), freeA: Arm = t > SC.s3 ? {...freeA0, sh: freeA0.sh + 2.5 * Math.sin(t * 1.6 + i), el: freeA0.el + 3 * Math.sin(t * 1.2 + i)} : freeA0, freeH = (): P => handAt(q.look, {...pz, [fs < 0 ? 'armL' : 'armR']: freeA}, x, fs).p;
   if (t > SC.s3 && r2) {
     const kf = r2.keysFree(freeH, pz, x, y, d), cf = chain(t, freeH(), kf), qf = kf[cf.last];
-    if (process.env.DBGF === q.look) console.log('DBGF', (t * 30).toFixed(0), cf.last, cf.k.toFixed(3), cf.p.map((v) => v.toFixed(0)).join(','), freeH().map((v) => v.toFixed(0)).join(','));
     const prev = pz[fs < 0 ? 'armL' : 'armR'], wIn = sm(t, SC.s3, SC.s3 + 0.5);
     const freeIn: Arm = prev && prev.sh !== undefined && wIn < 1 ? {...freeA, sh: lerp(prev.sh, freeA.sh ?? 0, wIn), el: lerp(prev.el ?? 0, freeA.el ?? 0, wIn)} : freeA;
     pz[fs < 0 ? 'armL' : 'armR'] = cf.last < 0 || (qf?.free && cf.k >= 1) ? freeIn : grip(q.look, pz, x, cf.p, fs, sidePole(shoulderAt(q.look, pz, x, fs), cf.p, fs < 0 ? 1 : -1), r2.shapeFree(t), 0, r2.holdFree(t), 0.45);
@@ -802,3 +799,5 @@ export const scenePart1 = (t: number, frame: number): R17 => {
 export const _p1 = {vikGait, SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
 // QA: the contact moments of Part 1 after scene 1, [time, duration]
 export const HITS_P1: [number, number][] = [[RUN_END, 0.12], [ONBOARD, 0.26], [PULL1, 0.2], [STAMP, 0.22], [STK[0] + 0.12, 0.12], [STK[1] + 0.12, 0.12]]; // + the scraper biting the iron
+// QA / audio only: the contact moments the SFX spot sheet is cued to
+export const SFX_P1 = {CLIMB2, TOPV, EXIT0, DOWN0, DOWN_N, DOWN_S, RUN0, RUN_END, ONBOARD, TR0, SIT0, OPEN0, MORN};

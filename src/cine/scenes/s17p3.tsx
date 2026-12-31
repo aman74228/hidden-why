@@ -462,3 +462,5 @@ export const scenePart3 = (t: number, frame: number): R17 => {
   void C17P;
   return {world: 'champ', light: 'morning', cam, body, fg: card};
 };
+// QA / audio only: the contact moments the SFX spot sheet is cued to
+export const SFX_P3 = {KNOCK0, YD_GO, V_WALK, V_CL0, V_TOP, WRITE0, WRITE1, DROP, CATCH, NIK_GO, NIK_AT, SLAP, PHONE, POL0, V_DOWN0, V_DOWN1};

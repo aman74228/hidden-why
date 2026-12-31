@@ -1389,5 +1389,357 @@
     "source": "https://opengameart.org/content/sunny-side-up",
     "license": "CC0",
     "note": "instrumental gypsy jazz, 114 s, no voice (Earshot describe); attribution appreciated: Alex McCulloch"
+  },
+  {
+    "name": "eiffel17-book_1",
+    "file": "eiffel17/book_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: book/open",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-book_2",
+    "file": "eiffel17/book_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: book/open",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-chime_1",
+    "file": "eiffel17/chime_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: magic/cast",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-chime_2",
+    "file": "eiffel17/chime_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: magic/cast",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-clang_1",
+    "file": "eiffel17/clang_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: clang (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-clang_2",
+    "file": "eiffel17/clang_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: clang (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-cloth_1",
+    "file": "eiffel17/cloth_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: cloth (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-cloth_2",
+    "file": "eiffel17/cloth_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: cloth (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-coins_1",
+    "file": "eiffel17/coins_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: coins (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-coins_2",
+    "file": "eiffel17/coins_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: coins (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-doorbang_1",
+    "file": "eiffel17/doorbang_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: door/opening",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-doorbang_2",
+    "file": "eiffel17/doorbang_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: door/opening",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-drawer_1",
+    "file": "eiffel17/drawer_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: drawer/wood",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-drawer_2",
+    "file": "eiffel17/drawer_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: drawer/wood",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-gull_1",
+    "file": "eiffel17/gull_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: cookbook recipe seagull (cat/meow +5 st, crow/caw +4 st, waves/sand, under 3 kHz, far)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-gull_2",
+    "file": "eiffel17/gull_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: cookbook recipe seagull (cat/meow +5 st, crow/caw +4 st, waves/sand, under 3 kHz, far)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-knock_1",
+    "file": "eiffel17/knock_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: door/knock (3 events)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-knock_2",
+    "file": "eiffel17/knock_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: door/knock (3 events)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-ladder_1",
+    "file": "eiffel17/ladder_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: step/floorboard, 5 events",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-ladder_2",
+    "file": "eiffel17/ladder_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: step/floorboard, 5 events",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-paper_1",
+    "file": "eiffel17/paper_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: paper (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-paper_2",
+    "file": "eiffel17/paper_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: paper (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-pencil_1",
+    "file": "eiffel17/pencil_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: pencil/write",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-pencil_2",
+    "file": "eiffel17/pencil_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: pencil/write",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-phone_1",
+    "file": "eiffel17/phone_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: phone/ring",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-phone_2",
+    "file": "eiffel17/phone_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: phone/ring",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-pigeons_1",
+    "file": "eiffel17/pigeons_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: pigeons (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-pigeons_2",
+    "file": "eiffel17/pigeons_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: pigeons (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-press_1",
+    "file": "eiffel17/press_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: press (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-press_2",
+    "file": "eiffel17/press_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: press (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-run_1",
+    "file": "eiffel17/run_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: run (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-run_2",
+    "file": "eiffel17/run_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: run (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-scrape_1",
+    "file": "eiffel17/scrape_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: scrape (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-scrape_2",
+    "file": "eiffel17/scrape_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: scrape (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-sea_1",
+    "file": "eiffel17/sea_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: waves/sand, 4.5 s, no loop",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-sea_2",
+    "file": "eiffel17/sea_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: waves/sand, 4.5 s, no loop",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-stamp_1",
+    "file": "eiffel17/stamp_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: stamp (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-stamp_2",
+    "file": "eiffel17/stamp_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: stamp (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-steps_1",
+    "file": "eiffel17/steps_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: steps (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-steps_2",
+    "file": "eiffel17/steps_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: steps (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-train_1",
+    "file": "eiffel17/train_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: steam_engine/chuff, 4 s, no loop",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-train_2",
+    "file": "eiffel17/train_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: steam_engine/chuff, 4 s, no loop",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-wind_1",
+    "file": "eiffel17/wind_1.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: wind (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
+  },
+  {
+    "name": "eiffel17-wind_2",
+    "file": "eiffel17/wind_2.wav",
+    "source": "original (Earshot)",
+    "recipe": "earshot make: wind (see src/audio/17-eiffel.json cue)",
+    "license": "original (Earshot)",
+    "author": "made for Vik vs Gus with Earshot (github.com/Leonxlnx/earshot)"
   }
 ]
