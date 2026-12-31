@@ -363,7 +363,8 @@ const polG = (i: number, t: number) => { const q = POL[i]; return t < polCl(i) ?
 const polP = (i: number, t: number, frame: number) => {
   const q = POL[i], g = polG(i, t), x = g.x, look = q.look as Look16, t0 = polT0(i), cl = polCl(i);
   const y = t > cl - 0.05 && x > ST.stairFoot ? stairY(x) : 0;
-  const d = t < cl - 0.1 ? lerp(146, 107 + q.dd * 0.5, sm(t, t0, t0 + 0.2)) : 107 + q.dd * 0.5 // on the near side of the stair, in view;
+  const dSt = 107 + q.dd * 0.5, dRun = lerp(88 + q.dd * 0.3, dSt, clamp01((SHEET_X - 250 - x) / 350)); // they run past in front of the hanging sheets, then in to the stair
+  const d = t < cl - 0.1 ? lerp(146, dRun, sm(t, t0, t0 + 0.25)) : dSt // on the near side of the stair, in view;
   const turnAt = (tt: number) => { let wS = 0; for (let k = -5; k <= 5; k++) { const qg = polG(i, tt + k * 0.05); wS += (qg.dir * qg.env) / 11; } return 0.2 * (1 - Math.abs(wS)) + wS; };
   const turn = turnAt(t);
   const rf = runFix(look, (qq) => polG(i, qq), t, t > cl - 0.4 ? cl : t0, turnAt), rfA = runFix(look, (qq) => polG(i, qq), t, t0, turnAt);

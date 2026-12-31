@@ -48,7 +48,7 @@ const prisoner = (t: number, frame: number) => {
   const look = sm(t, ALC - 0.3, ALC + 0.2); // he lifts his head to the island
   const pose: Pose = {
     ...person16('pris', t, frame, 'idle', Math.PI),
-    lean: 4 + al.sway + 2 * Math.sin(t * 1.4), shrug: -4 * sink, headNod: 10 * sink - 12 * look + 1.4 * al.nod,
+    lean: 4 + al.sway + 2 * Math.sin(t * 1.4), pelvis: [10 * Math.sin(t * 0.9), 0], shrug: -4 * sink, headNod: 10 * sink - 12 * look + 1.4 * al.nod,
     headTurn: Math.PI - 0.22 * look + 0.12, lid: blinks(frame, 31),
   };
   const pz = body16('pris', pose);
@@ -60,19 +60,21 @@ const prisoner = (t: number, frame: number) => {
 };
 const Gull: React.FC<{t: number; s?: number}> = ({t, s = 1}) => { const f = 14 * Math.sin(t * 9); return <path d={`M ${-40 * s} ${f * s} Q ${-20 * s} ${-12 * s} 0 0 Q ${20 * s} ${-12 * s} ${40 * s} ${f * s}`} stroke="#E8EEF4" strokeWidth={7 * s} fill="none" strokeLinecap="round" />; };
 const camFerry = spline([
-  [SC.s6, 60, -420, D_P, 0.5, 2.05],
-  [SC.s6 + 2.1, 40, -430, D_P, 0.5, 2.15],
-  [ARCH0, 10, -440, D_P, 0.5, 2.28],
+  [SC.s6, 110, -420, D_P, 0.5, 2.0],
+  [SC.s6 + 2.1, 40, -440, D_P, 0.5, 2.12],
+  [ARCH0, -40, -460, D_P, 0.5, 2.3],
 ]);
 const ferry = (t: number, frame: number): R17 => {
   const p = prisoner(t, frame);
   const rock = 0.8 * Math.sin(t * 1.4);
   const body = (
     <Z>
-      <Prop16 x={-3300} d={2200} y={-40} name="island" lit={false}><g opacity={0.92} transform="scale(1.8)"><Island /></g></Prop16>
+      <Prop16 x={-700 + 60 * (t - SC.s6)} d={2200} y={-40} name="island" lit={false}><g opacity={0.95} transform={`scale(${1.9 + 0.08 * (t - SC.s6)})`}><Island /></g></Prop16>
       {[0, 1, 2].map((i) => <Prop16 key={i} x={0} d={1400 + i * 900} name={`mist${i}`} lit={false}><path d={rrectD(-9000, -900 - i * 160 + 40 * Math.sin(t * 0.6 + i), 18000, 300, 150)} fill="#C8D4E0" opacity={0.26} /></Prop16>)}
       <Prop16 x={0} d={700} name="sea" lit={false}><path d={rrectD(-12000, -40, 24000, 6000, 0)} fill="#4E6A86" />{Array.from({length: 26}).map((_, i) => <path key={i} d={`M ${-4000 + i * 320 + ((t * 90) % 320)} ${20 + (i % 4) * 60} q 60 -18 120 0`} stroke="#8EA6BE" strokeWidth={9} fill="none" />)}</Prop16>
-      {[[-900, -1500, 0.9, 0], [-300, -1700, 0.7, 1.7]].map(([x, y, s, ph], i) => <Prop16 key={i} x={x + 120 * (t - SC.s6)} y={y + 30 * Math.sin(t * 1.1 + ph)} d={1500} name={`gull${i}`} lit={false}><Gull t={t + ph} s={s} /></Prop16>)}
+      {[[-700, -900, 1.6, 0], [-250, -1050, 1.2, 1.7], [350, -820, 1.0, 3.1]].map(([x, y, s, ph], i) => <Prop16 key={i} x={x + 140 * (t - SC.s6)} y={y + 40 * Math.sin(t * 1.1 + ph)} d={600 + 200 * i} name={`gull${i}`} lit={false}><Gull t={t + ph} s={s} /></Prop16>)}
+      {/* the wake behind the stern: foam streaks running back toward the island */}
+      <Prop16 x={0} d={300} name="wake" lit={false}>{Array.from({length: 14}).map((_, i) => { const u = ((t * 0.55 + i / 14) % 1); return <path key={i} d={`M ${-260 - 420 * u + (i % 3) * 70} ${-10 - 30 * u + (i % 2) * 40} q ${90 - 40 * u} -14 ${180 - 80 * u} 0`} stroke="#DCE6EE" strokeWidth={14 - 8 * u} fill="none" strokeLinecap="round" opacity={0.85 * (1 - u)} />; })}{Array.from({length: 14}).map((_, i) => { const u = ((t * 0.55 + i / 14 + 0.5) % 1); return <path key={'r' + i} d={`M ${260 + 420 * u - (i % 3) * 70} ${-10 - 30 * u + (i % 2) * 40} q ${-90 + 40 * u} -14 ${-180 + 80 * u} 0`} stroke="#DCE6EE" strokeWidth={14 - 8 * u} fill="none" strokeLinecap="round" opacity={0.85 * (1 - u)} />; })}</Prop16>
       {/* the ferry's stern rail and deck */}
       <Prop16 x={0} d={D_RAIL} name="rail" lit={false}>
         <path d={rrectD(-2400, -80, 4800, 400, 0)} fill="#9EA6B0" />
