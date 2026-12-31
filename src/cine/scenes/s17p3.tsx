@@ -68,7 +68,7 @@ const runFix = (look: Look16, gf: (q: number) => G, t: number, t0: number, tf?: 
 // ---------------------------------------------------------------------------------------------------------------------
 const DOOR_X = ST.polL + 350, YD_X = DOOR_X + 80;
 const KNOCK0 = A0 + 0.12, NEAR = TT('man', 43.8) + 0.05, KEYLOOK = TT('was', 44) - 0.05, LOWER = TT('ashamed', 44.4) - 0.1, HIDE = LOWER + 0.32, YD_GO = TT('tell', 44.9) + 0.1;
-const VX0 = 4330, V_WALK = SC.s5 - 0.13, V_STEPS = 13, V_STEP = 0.2, V_FOOT = ST.stairFoot - 40, V_CL0 = V_WALK + V_STEPS * V_STEP + 0.1;
+const VX0 = 4000, V_WALK = SC.s5 - 0.13, V_STEPS = 13, V_STEP = 0.2, V_FOOT = ST.stairFoot - 40, V_CL0 = V_WALK + V_STEPS * V_STEP + 0.1;
 const V_TOP = V_CL0 + 9 * 0.15, V_LAND = V_TOP + 0.1, V_AT = V_LAND + 2 * 0.24; // at the table's end (RM.END)
 const ASK0 = TT('wasnt', 50.66) - 0.2, ASK1 = ASK0 + 0.58, PAD0 = ASK1 - 0.05, WRITE0 = ASK1 + 0.36, WRITE1 = WRITE0 + 0.55;
 const DROP = Math.max(TT('sent', 52.4) - 0.12, WRITE1 + 0.45), CATCH = DROP + 0.86, NIK_GO = CATCH + 0.12, NIK_N = 10, NIK_S = 0.13, NIK_AT = NIK_GO + NIK_N * NIK_S;
@@ -82,11 +82,12 @@ export const HITS_P3: [number, number][] = [[CATCH - 0.02, 0.12], [SLAP, 0.16], 
 // places
 // ---------------------------------------------------------------------------------------------------------------------
 const D_YD = 112, D_VBACK = 140, D_NIK = 100, D_GUS = 100, D_SHEET = 95, D_VSHEET = 93;
-const SHEET_X = 2700, SHEET_TOP: P = [SHEET_X, F - 90];
+const SHEET_X = 2890, // the room's right-hand window
+  SHEET_TOP: P = [SHEET_X, F - 90];
 const GUS_X = 1890, GUS_X2 = 2070, NIK_X = 1925; // Gus clear of the hotel's left pillar
 const CTR_X = 4380, CTR_D = 118, CTR_K = 0.72, CLERK_X = 4440, CLERK_D = 124, NIK_STOP = CTR_X - 300, CTR_TOP = -400 * CTR_K;
-const DL = [{look: 'd5', x: 2710, d: 124}, {look: 'd7', x: 2850, d: 118}, {look: 'd8', x: 2985, d: 128}] as const; // spaced so no face hides another
-const POL = [{look: 'pol1', t0: POL0, top: ST.stairTop - 40, dd: 0}, {look: 'pol2', t0: POL0 + 0.16, top: ST.stairTop - 190, dd: 10}] as const; // they stop at the stair's top
+const DL = [{look: 'd5', x: 2705, d: 118}] as const; // the new dealer, on the landing (left of the window)
+const POL = [{look: 'pol1', t0: POL0, top: ST.stairTop - 40, dd: 10}, {look: 'pol2', t0: POL0 + 0.3, top: ST.stairTop - 190, dd: -8}] as const; // they stop at the stair's top
 
 // ---------------------------------------------------------------------------------------------------------------------
 // the camera: one Catmull-Rom path through keys [t, x, y, sy, scale, h]
@@ -185,7 +186,7 @@ const vikP = (t: number, frame: number) => {
 // yd at the police door (he faces left, to the door): the hand up to knock, held; the key; the hand down; the key into
 // his coat; he turns and walks away, right
 // ---------------------------------------------------------------------------------------------------------------------
-const ydG = (t: number) => gait(t, YD_X, [[YD_GO, 5900, 16, 0.27]], {who: 'vik'});
+const ydG = (t: number) => gait(t, YD_X, [[YD_GO, 5900, 16, 0.2]], {who: 'vik'});
 const ydP = (t: number, frame: number) => {
   const g = ydG(t), x = g.x;
   let wS = 0; for (let i = -5; i <= 5; i++) { const q = ydG(t + i * 0.05); wS += (q.dir * q.env) / 11; }
@@ -356,13 +357,13 @@ const clerkP = (t: number, frame: number) => {
 // ---------------------------------------------------------------------------------------------------------------------
 // the police: out of the door (from behind it), left at a run, through the hotel's door, up the stair, into the room
 // ---------------------------------------------------------------------------------------------------------------------
-const polT0 = (i: number) => POL0 + 0.34 * i, polCl = (i: number) => POL_CL + 0.34 * i;
+const polT0 = (i: number) => POL0 + 0.5 * i, polCl = (i: number) => POL_CL + 0.5 * i;
 // a run along the street to the stair's foot; then a brisk walk up (a separate gait: both are standing at the switch)
 const polG = (i: number, t: number) => { const q = POL[i]; return t < polCl(i) ? gait(t, DOOR_X + 20 + 40 * i, [[polT0(i), ST.stairFoot - 40, POL_N, POL_S]], {who: 'vik', run: true}) : gait(t, ST.stairFoot - 40, [[polCl(i), q.top, 8 - i, 0.15]], {who: 'vik'}); };
 const polP = (i: number, t: number, frame: number) => {
   const q = POL[i], g = polG(i, t), x = g.x, look = q.look as Look16, t0 = polT0(i), cl = polCl(i);
   const y = t > cl - 0.05 && x > ST.stairFoot ? stairY(x) : 0;
-  const d = t < cl - 0.1 ? lerp(156, 110 + q.dd, sm(t, t0, t0 + 0.28)) : lerp(110 + q.dd, D_UP.climb + q.dd * 0.2, sm(t, cl - 0.1, cl + 0.1));
+  const d = t < cl - 0.1 ? lerp(146, 107 + q.dd * 0.5, sm(t, t0, t0 + 0.2)) : 107 + q.dd * 0.5 // on the near side of the stair, in view;
   const turnAt = (tt: number) => { let wS = 0; for (let k = -5; k <= 5; k++) { const qg = polG(i, tt + k * 0.05); wS += (qg.dir * qg.env) / 11; } return 0.2 * (1 - Math.abs(wS)) + wS; };
   const turn = turnAt(t);
   const rf = runFix(look, (qq) => polG(i, qq), t, t > cl - 0.4 ? cl : t0, turnAt), rfA = runFix(look, (qq) => polG(i, qq), t, t0, turnAt);
@@ -403,10 +404,10 @@ const KEYS: Key6[] = [
   [LOOKT + 0.15, CTR_X - 10, -430, 0.48, 1.4],
   [PHONE + 0.22, CTR_X - 30, -440, 0.48, 1.36], // he grabs the phone (held on him)
   [POL0 + 0.55, DOOR_X - 140, -520, 0.5, 1.1, 340], // back left: the police burst out of their door
-  [POL0 + 1.0, DOOR_X - 520, -580, 0.5, 0.98, 400], // and run left to the hotel
+  [POL0 + 0.8, DOOR_X - 420, -560, 0.5, 1.02, 380], [POL0 + 1.2, 2350, -640, 0.5, 0.95, 420], // and run left to the hotel
   [POL_CL + 0.2, 2560, -800, 0.5, 0.88, 560], // Vik on the sheets (near), the police on the stair, Gus above
-  [G_SHRUG + 0.3, 2460, -800, 0.5, 0.86, 560],
-  [END, 2560, -600, 0.54, 0.98, 420], // down with Vik as he lands
+  [G_SHRUG + 0.3, 2480, -760, 0.5, 0.78, 560], // wide: Gus and the model (left), the police and dealers, Vik at the window's sheets (right)
+  [END, 2520, -660, 0.52, 0.8, 480], // holding wide as Vik lands
 ];
 export const camP3 = splineCam(KEYS);
 
@@ -432,12 +433,19 @@ export const scenePart3 = (t: number, frame: number): R17 => {
       <Prop16 x={DOOR_X} d={149} name="poldoor" lit={false}><OpenDoor k={doorK} /></Prop16>
       <Prop16 x={CLERK_X - 20} y={-560} d={132} name="minsign" lit={false}><path d={rrectD(-190, -42, 380, 84, 8)} fill="#2E3A5C" /><path d={rrectD(-182, -34, 364, 68, 6)} fill="none" stroke="#F2A33A" strokeWidth={5} />{T17('MINISTRY', 40, {x: 0, y: 14, c: C17P.cream, ls: 4})}</Prop16>
       <Prop16 x={CTR_X} d={CTR_D} name="counter" lit={false}><g transform={`scale(${CTR_K})`}><Counter17 w={620} /></g><g transform={`translate(170 ${CTR_TOP})`}><Telephone lift={ck.lift} /></g></Prop16>
+      {/* the room's tall window, thrown open (the sheets are knotted to its sill) */}
+      <Prop16 x={SHEET_X} y={F - 80} d={97} name="window" lit={false}>
+        <path d={`M -62 0 L -62 -420 L 62 -420 L 62 0`} fill="none" stroke={C17P.woodDk} strokeWidth={16} strokeLinejoin="round" />
+        <path d={rrectD(-80, -440, 160, 26, 4)} fill={C17P.wood} />
+        <path d={rrectD(-80, -8, 160, 22, 4)} fill={C17P.wood} />
+        {[-1, 1].map((sd) => <g key={sd}><path d={`M ${sd * 70} -410 L ${sd * 112} -396 L ${sd * 112} -20 L ${sd * 70} -8 Z`} fill={C17P.woodLt} /><path d={`M ${sd * 78} -384 L ${sd * 104} -376 L ${sd * 104} -226 L ${sd * 78} -232 Z M ${sd * 78} -206 L ${sd * 104} -202 L ${sd * 104} -38 L ${sd * 78} -32 Z`} fill={C17P.glass} opacity={0.85} /></g>)}
+      </Prop16>
       {t > V_HOP ? <Prop16 x={SHEET_TOP[0]} y={SHEET_TOP[1]} d={D_SHEET} name="sheets" lit={false}><Sheets L={-SHEET_TOP[1] - 20} sway={sway} /></Prop16> : null}
-      {t < CLERK_TAKE + 2.4 ? <Prop16 x={note[0]} y={note[1]} d={noteD} name="note" lit={false}><g transform={`rotate(${t > DROP && t < CATCH ? flutter(t - DROP, NOTE_FALL0, [40, -40], {floor: -60, seed: 31, vt: 1600}).a * 0.5 : 0}) scale(0.32)`}><QNote w={300} /></g></Prop16> : null}
+      {t < CLERK_TAKE + 2.4 ? <Prop16 x={note[0]} y={note[1]} d={noteD} name="note" lit={false}><g transform={`rotate(${t > DROP && t < CATCH ? flutter(t - DROP, NOTE_FALL0, [40, -40], {floor: -60, seed: 31, vt: 1600}).a * 0.5 : 0}) scale(0.32)`}><QNote w={300}  written={sm(t, WRITE0, WRITE1)} /></g></Prop16> : null}
       {ds.map((q, i) => <Cast16 key={i} look={DL[i].look} x={q.x} y={F} d={DL[i].d} name={DL[i].look} pose={q.pz} ready />)}
       <Cast16 look="gus17" x={gu.x} y={F} d={D_GUS} name="gus" pose={gu.pz} ready
-        holdR={gu.pencil ? <Held up={gu.up(1)} skin={skinOf('gus17')}><Pencil /></Held> : gu.hasTop ? <Held up={gu.up(1)} skin={skinOf('gus17')} dy={30}><g transform={`translate(0 ${LEGH})`}><ModelTop /></g></Held> : undefined} />
-      <Cast16 look="yd" x={yd.x} d={D_YD} name="yd" pose={yd.pz} ready holdR={yd.keyK > 0.01 ? <Held up={yd.up(1)} skin={skinOf('yd')} dy={10}><g transform={`rotate(-70) scale(${0.4 + 0.6 * yd.keyK} ${yd.keyK})`}><GiantKey l={240} /></g></Held> : undefined} />
+        holdR={gu.pencil ? <Held up={gu.up(1)} skin={skinOf('gus17')}><Pencil /></Held> : gu.hasTop ? <Held up={gu.up(1)} skin={skinOf('gus17')} dy={30}><g transform={`scale(${lerp(1, 1.7, sm(t, G_LIFT + 0.45, G_LIFT + 1.0))}) translate(0 ${LEGH})`}><ModelTop /></g></Held> : undefined} />
+      <Cast16 look="yd" x={yd.x} d={lerp(D_YD, 98, sm(t, YD_GO, YD_GO + 0.7))} name="yd" pose={yd.pz} ready holdR={yd.keyK > 0.01 ? <Held up={yd.up(1)} skin={skinOf('yd')} dy={10}><g transform={`rotate(-70) scale(${0.4 + 0.6 * yd.keyK} ${yd.keyK})`}><GiantKey l={240} /></g></Held> : undefined} />
       <Cast16 look="off" x={v.x} y={v.y} d={v.d} name="vik" pose={v.pz} ready xtra={{hat: true, fb: 4 * Math.sin(t * 2.4)}} />
       <Cast16 look="nik17" x={n.x} d={D_NIK} name="nik" pose={n.pz} ready />
       <Cast16 look="clerk" x={ck.x} d={CLERK_D} name="clerk" pose={ck.pz} ready />
@@ -446,9 +454,9 @@ export const scenePart3 = (t: number, frame: number): R17 => {
   );
   // the note as a card over the action while the clerk reads it (the question, large)
   const CARD0 = Math.min(READ0, TT('is', 55.3) - 0.15);
-  const card = t > CARD0 && t < LOOKT + 0.25 ? (
+  const card = t > CARD0 && t < LOOKT + 0.6 ? (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-      <g opacity={sm(t, CARD0, CARD0 + 0.12) * (1 - sm(t, LOOKT, LOOKT + 0.25))} transform={`translate(${W / 2} ${H * 0.26}) scale(${1.9 + 0.05 * sm(t, CARD0, LOOKT)})`}><QNote w={300} /></g>
+      <g opacity={sm(t, CARD0, CARD0 + 0.12) * (1 - sm(t, LOOKT + 0.35, LOOKT + 0.6))} transform={`translate(${W / 2} ${H * 0.26}) scale(${1.9 + 0.05 * sm(t, CARD0, LOOKT)})`}><QNote w={300} /></g>
     </svg>
   ) : null;
   void C17P;

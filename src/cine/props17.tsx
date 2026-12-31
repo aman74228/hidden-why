@@ -524,9 +524,10 @@ export const Telephone: React.FC<{lift?: number}> = ({lift = 0}) => (
 export const Earpiece: React.FC = () => <g><path d={rrectD(-6, -50, 12, 100, 6)} fill="#24262E" /><path d={ellipseD(0, -50, 16, 10)} fill="#24262E" /></g>;
 export const CounterBell: React.FC = () => <g><path d={ellipseD(0, -4, 36, 8)} fill={C17P.woodDk} /><path d="M -28 -6 Q -28 -46 0 -48 Q 28 -46 28 -6 Z" fill={C17P.brass} /><path d={rrectD(-4, -60, 8, 14, 3)} fill={C17P.brassDk} /></g>;
 // Gus's note (origin centre): one line, printed letters, upright
-export const QNote: React.FC<{w?: number}> = ({w = 300}) => {
+// written: 0 = a blank slip, 1 = the question written (default); the words come in as he writes
+export const QNote: React.FC<{w?: number; written?: number}> = ({w = 300, written = 1}) => {
   const h = w * 0.5;
-  return <g><path d={rrectD(-w / 2, -h / 2, w, h, 4)} fill={C17P.paper} /><path d={rrectD(-w / 2, -h / 2, w, h, 4)} fill="none" stroke={C17P.paperDk} strokeWidth={3} />{T17('IS OUR TOWER', w * 0.1, {y: -h * 0.06, c: C17P.ink, w: 800})}{T17('FOR SALE?', w * 0.1, {y: h * 0.22, c: C17P.ink, w: 800})}</g>;
+  return <g><path d={rrectD(-w / 2, -h / 2, w, h, 4)} fill={C17P.paper} /><path d={rrectD(-w / 2, -h / 2, w, h, 4)} fill="none" stroke={C17P.paperDk} strokeWidth={3} /><g opacity={written}>{T17('IS OUR TOWER', w * 0.1, {y: -h * 0.06, c: C17P.ink, w: 800})}{T17('FOR SALE?', w * 0.1, {y: h * 0.22, c: C17P.ink, w: 800})}</g></g>;
 };
 // knotted bed sheets hanging from a window (top at origin, down to L); sway = deg
 export const Sheets: React.FC<{L?: number; sway?: number}> = ({L = 900, sway = 0}) => (

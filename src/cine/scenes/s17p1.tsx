@@ -25,7 +25,7 @@ import {Look16, whoOf16} from './costume16';
 import {R17, TD, TS, TX, D_V, edge, ease, scene1} from './s17a';
 import {SC, T, clamp01, lerp} from './plan17';
 import * as R2 from './s17p2';
-import {CAR_FLOOR, BENCH_SEAT, CAR_W, Mornings, countryEls, railsEl, trainEls} from '../train17';
+import {CAR_FLOOR, CAR_WALL, BENCH_SEAT, CAR_W, Mornings, countryEls, railsEl, trainEls} from '../train17';
 import {F, RM, D_UP, roomProps} from './s17p2';
 
 // =====================================================================================================================
@@ -427,7 +427,7 @@ const vikP1 = (t: number, frame: number) => {
   const ch = chestAt(look, pz, x, 20), head = headAt(look, pz, x), RV = SPEC.vik.headR;
   const outL = (): P => { const q = shoulderAt(look, pz, x, -1), L = SPEC.vik.upper + SPEC.vik.fore; return [q[0] - 0.93 * L, q[1] + 0.25 * L]; }; // round the outside, not past the shoulder
   // Part 3a: the folded paper on the bench (it rides with the car); the open paper's edges for each morning
-  const benchP = (): P => [carRear(t) + SEAT + SKID + 150, -BENCH_SEAT - 26];
+  const benchP = (): P => [carRear(t) + SEAT + SKID + 150, -CAR_WALL - 28]; // the paper propped on the carriage's front rail
   const paperH = (i: number, side: -1 | 1): P => {
     const c: P = i === 0 ? [x + 6, ch[1] + 70] : i === 1 ? [x + 6, head[1] + 128] : i === 2 ? [x + 34, ch[1] + 96] : [x + 14, ch[1] + 150];
     return outFrom(look, pz, x, side, [c[0] + side * PAPER_HW, c[1] + (i === 2 ? side * 14 : 0)]);
@@ -757,9 +757,12 @@ export const scenePart1 = (t: number, frame: number): R17 => {
       {t > RUN0 - 0.5 ? <>{railsEl(4980, 22000)}{countryEls(t, sm(t, MORN[0] - 0.1, MORN[1]), vikPathX(42.3) + 400, 1 - sm(t, MORN[0] - 0.1, MORN[1] - 0.1))}{trainEls(carRear(t), carRear(t) - carRear(TR0), t, carV(t), 'p1')}</> : null}
       {t > RUN0 - 0.5 ? (() => { const [hl, hr] = v.hands, open = sm(t, OPEN0, OPEN1), held = sm(t, PICKP - 0.02, PICKP + 0.02);
         const a = hr[0] - hl[0], b = hr[1] - hl[1], dist = Math.hypot(a, b);
-        const bench: P = [carRear(t) + SEAT + SKID + 150, CAR_FLOOR - BENCH_SEAT - 18], inHand: P = [lerp(hr[0], (hl[0] + hr[0]) / 2, open), lerp(hr[1], (hl[1] + hr[1]) / 2, open) + v.y];
-        const p: P = [lerp(bench[0], inHand[0], held), lerp(bench[1], inHand[1], held)], w = (lerp(150 * 0.475, dist + 40, open)) / (0.3 + 0.7 * open);
-        return <Prop16 x={p[0]} y={p[1]} d={lerp(113, v.d - 0.6, held)} name="paperV" lit={false}><g transform={`rotate(${(Math.atan2(b, a) * 180) / Math.PI * open}) scale(1 ${lerp(0.35, 1, sm(t, PICKP, PICKP + 0.2))})`}><Paper17 w={w} open={open} /></g></Prop16>; })() : null}
+        // the paper waits half open, propped on the carriage's front rail, LE JOURNAL to camera (in view on "newspaper");
+        // he takes it and opens it wide
+        const bench: P = [carRear(t) + SEAT + SKID + 150, CAR_FLOOR - CAR_WALL - 20], inHand: P = [lerp(hr[0], (hl[0] + hr[0]) / 2, open), lerp(hr[1], (hl[1] + hr[1]) / 2, open) + v.y];
+        const p: P = [lerp(bench[0], inHand[0], held), lerp(bench[1], inHand[1], held)], oD = lerp(0.55, 1, open);
+        const w = lerp(230, (dist + 40) / (0.3 + 0.7 * oD), open);
+        return <Prop16 x={p[0]} y={p[1]} d={lerp(106, v.d - 0.6, held)} name="paperV" lit={false}><g transform={`rotate(${(Math.atan2(b, a) * 180) / Math.PI * open - 6 * (1 - held)})`}><Paper17 w={w} open={oD} /></g></Prop16>; })() : null}
       <Cast16 look="d3" x={d3.x} y={F} d={D_UP.d3} name="d3" pose={d3.pz} ready holdL={<Held up={d3.up(-1)} skin={skinOf('d3')} dy={20}><GovLetter w={60} /></Held>} />
       {/* the painter's cradle, pots, and the flakes */}
       <Prop16 x={PX} y={PY} d={PD - 2} name="cradle"><Cradle L={1400} /></Prop16>
