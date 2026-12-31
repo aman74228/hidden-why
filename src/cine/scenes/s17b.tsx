@@ -536,6 +536,6 @@ function TinyVik({t}: {t: number}) {
   );
 }
 // THE LOOP: the last 0.6 s are scene 1's own first moments, run up to frame 0, so the last frame is frame 0
-export const sceneLoop = (t: number, frame: number): R17 => scene1(t - END, frame);
+export const sceneLoop = (t: number, frame: number): R17 => ({...scene1(t - END, frame), lt: t - END});
 
 export const _s17b = {Awning, Car17, CashEnvelope, ellipseD, GovLetter, chestAt, Cam3: null as unknown as Cam3};

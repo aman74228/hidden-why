@@ -14,7 +14,7 @@ import {gait} from '../gait';
 import {Book61, C17P, Island, LampGlow, T17, Tower} from '../props17';
 import {Cast16, Prop16, Z, body16, person16} from './kit16';
 import {chain, q5, sm} from './motion17';
-import {Held, alive, blinks, grip, handAt, skinOf, upr} from './h16';
+import {Held, alive, blinks, chestAt, grip, handAt, skinOf, upr} from './h16';
 import {R17, TD, TS, TX, camS1, scene1} from './s17a';
 import {END, SC, WORDS, clamp01, lerp} from './plan17';
 
@@ -53,22 +53,23 @@ const prisoner = (t: number, frame: number) => {
   };
   const pz = body16('pris', pose);
   const rock = 6 * Math.sin(t * 1.4);
-  pz.armL = grip('pris', pz, 0, [-74, RAIL_Y + 6 + rock * 0.3], -1, [-0.6, 0.6], 'grip', 0, true, 0.45);
-  pz.armR = grip('pris', pz, 0, [74, RAIL_Y + 6 - rock * 0.3], 1, [0.6, 0.6], 'grip', 0, true, 0.45);
-  return {pz};
+  pz.armL = grip('pris', pz, 0, [58, RAIL_Y + 18 + rock * 0.3], -1, [0.6, 0.6], 'grip', 0, true, 0.45);
+  pz.armR = grip('pris', pz, 0, [-58, RAIL_Y + 18 - rock * 0.3], 1, [-0.6, 0.6], 'grip', 0, true, 0.45);
+  const ch = chestAt('pris', pz, 0);
+  return {pz, ch};
 };
 const Gull: React.FC<{t: number; s?: number}> = ({t, s = 1}) => { const f = 14 * Math.sin(t * 9); return <path d={`M ${-40 * s} ${f * s} Q ${-20 * s} ${-12 * s} 0 0 Q ${20 * s} ${-12 * s} ${40 * s} ${f * s}`} stroke="#E8EEF4" strokeWidth={7 * s} fill="none" strokeLinecap="round" />; };
 const camFerry = spline([
-  [SC.s6, 30, -470, D_P, 0.42, 1.85],
-  [SC.s6 + 2.1, 10, -480, D_P, 0.42, 1.95],
-  [ARCH0, -20, -500, D_P, 0.41, 2.08],
+  [SC.s6, 60, -420, D_P, 0.5, 2.05],
+  [SC.s6 + 2.1, 40, -430, D_P, 0.5, 2.15],
+  [ARCH0, 10, -440, D_P, 0.5, 2.28],
 ]);
 const ferry = (t: number, frame: number): R17 => {
   const p = prisoner(t, frame);
   const rock = 0.8 * Math.sin(t * 1.4);
   const body = (
     <Z>
-      <Prop16 x={1500} d={2600} y={-60} name="island" lit={false}><g opacity={0.9} transform="scale(1.5)"><Island /></g></Prop16>
+      <Prop16 x={-3300} d={2200} y={-40} name="island" lit={false}><g opacity={0.92} transform="scale(1.8)"><Island /></g></Prop16>
       {[0, 1, 2].map((i) => <Prop16 key={i} x={0} d={1400 + i * 900} name={`mist${i}`} lit={false}><path d={rrectD(-9000, -900 - i * 160 + 40 * Math.sin(t * 0.6 + i), 18000, 300, 150)} fill="#C8D4E0" opacity={0.26} /></Prop16>)}
       <Prop16 x={0} d={700} name="sea" lit={false}><path d={rrectD(-12000, -40, 24000, 6000, 0)} fill="#4E6A86" />{Array.from({length: 26}).map((_, i) => <path key={i} d={`M ${-4000 + i * 320 + ((t * 90) % 320)} ${20 + (i % 4) * 60} q 60 -18 120 0`} stroke="#8EA6BE" strokeWidth={9} fill="none" />)}</Prop16>
       {[[-900, -1500, 0.9, 0], [-300, -1700, 0.7, 1.7]].map(([x, y, s, ph], i) => <Prop16 key={i} x={x + 120 * (t - SC.s6)} y={y + 30 * Math.sin(t * 1.1 + ph)} d={1500} name={`gull${i}`} lit={false}><Gull t={t + ph} s={s} /></Prop16>)}
@@ -80,7 +81,12 @@ const ferry = (t: number, frame: number): R17 => {
         {Array.from({length: 17}).map((_, i) => <path key={i} d={rrectD(-2400 + i * 300 - 9, RAIL_Y, 18, -RAIL_Y - 80, 6)} fill="#6E7682" />)}
       </Prop16>
       <Prop16 x={0} d={D_P - 30} name="deck" lit={false}><path d={rrectD(-3000, -10, 6000, 900, 0)} fill="#B8BEC6" />{Array.from({length: 18}).map((_, i) => <path key={i} d={rrectD(-3000 + i * 340, -10, 8, 900, 2)} fill="#A4AAB4" />)}</Prop16>
-      <Cast16 look="pris" x={0} d={D_P} name="pris" pose={p.pz} ready />
+      <Cast16 look="pris" x={0} d={D_P} name="pris" pose={p.pz} ready mid={
+        <g transform={`translate(0 ${p.ch[1] - 30})`}>
+          {/* his prison number on the back of the jacket */}
+          <path d={rrectD(-40, -22, 80, 44, 5)} fill="#E8E4DA" />
+          {T17('300', 30, {y: 10, c: '#2E2A2E'})}
+        </g>} />
     </Z>
   );
   return {world: 'sea', light: 'prison', cam: camFerry(t), body, kick: `rotate(${rock} 540 960)`};
@@ -115,12 +121,15 @@ const DrawerP4: React.FC<{out: number; open: number}> = ({out, open}) => {
       <path d={`M 240 -280 L ${fr} ${frontTop} L ${fr} ${frontTop + 26} L 240 -256 Z`} fill={C17P.woodDk} />
       {/* the lamp's pool on the drawer's floor */}
       {out > 40 ? <path d={`M -150 ${frontTop - 20} Q 0 ${-280 + 30} 150 ${frontTop - 20} Z`} fill="#FFD496" opacity={0.12 * (out / OUTMAX)} /> : null}
-      {out > 140 ? <g transform={`translate(${b[0]} ${b[1]}) scale(${0.62 * sc} ${0.3 * sc})`}><Book61 w={260} open={open} /></g> : null}
+      {out > 60 ? <g transform={`translate(${b[0]} ${b[1]}) scale(${0.5 * sc} ${0.26 * sc})`}><Book61 w={260} open={open} /></g> : null}
       <g transform={`translate(0 ${dy}) scale(${sc})`}>
         <path d={rrectD(-240, -60, 480, 220, 6)} fill={C17P.woodLt} />
         <path d={rrectD(-240, -60, 480, 14, 6)} fill={C17P.wood} />
-        <path d={rrectD(-110, 6, 220, 74, 6)} fill={C17P.paper} />
-        {T17('PARIS 1925', 36, {y: 56, c: C17P.ink})}
+        {/* the card holder at the front's left (clear of the centred captions) */}
+        <path d={rrectD(-226, -16, 124, 104, 6)} fill={C17P.brass} />
+        <path d={rrectD(-218, -8, 108, 88, 5)} fill={C17P.paper} />
+        {T17('PARIS', 30, {x: -164, y: 28, c: C17P.ink})}
+        {T17('1925', 30, {x: -164, y: 66, c: C17P.ink})}
         <path d={rrectD(-56, 104, 112, 22, 9)} fill={C17P.brass} />
         <path d={rrectD(216, -50, 22, 40, 6)} fill={C17P.brass} />
       </g>
@@ -152,7 +161,7 @@ export const clerk = (t: number, frame: number) => {
   const o = outAt(t), gg = geo(o), W2 = (p: P): P => [p[0], p[1] + DR_Y]; // drawer local → world
   const handle = (): P => { const h = geo(outAt(t)).handle; return W2([h[0] + 14, h[1]]); };
   // the cover's free edge (it swings about the spine): his fingers lift it to upright, then he lets it fall open
-  const bw = 260 * 0.62 * geo(o).sc, book = BOOK_LOCAL(o), coverEdge = (): P => W2([book[0] - bw / 2 + bw * Math.cos(0.25 * Math.PI * sm(t, OPEN0, OPEN0 + LIFT)), book[1] - 10 - 40 * Math.sin(0.25 * Math.PI * sm(t, OPEN0, OPEN0 + LIFT))]);
+  const bw = 260 * 0.5 * geo(o).sc, book = BOOK_LOCAL(o), coverEdge = (): P => W2([book[0] - bw / 2 + bw * Math.cos(0.25 * Math.PI * sm(t, OPEN0, OPEN0 + LIFT)), book[1] - 10 - 40 * Math.sin(0.25 * Math.PI * sm(t, OPEN0, OPEN0 + LIFT))]);
   void gg;
   const rest: P = [x - 85, -215];
   const cL = chain(t, handle(), [
@@ -169,10 +178,10 @@ const LampHeld: React.FC = () => <g><path d={rrectD(-16, -8, 32, 44, 6)} fill={C
 const BOOK_W = (t: number): P => { const b = BOOK_LOCAL(outAt(t)); return [b[0], b[1] + DR_Y]; };
 const BOOK_Y = BOOK_LOCAL(OUTMAX)[1] + DR_Y;
 const camArchSpline = spline([
-  [ARCH0, 40, DR_Y - 60, D_DR, 0.42, 1.55],
-  [POL, 30, DR_Y - 40, D_DR, 0.42, 1.5],
-  [OUT1, 10, DR_Y + 40, D_DR, 0.4, 1.4],
-  [BOOKW - 0.1, 0, DR_Y + 20, D_DR, 0.47, 1.55],
+  [ARCH0, 150, DR_Y - 60, D_DR, 0.42, 1.4],
+  [POL, 150, DR_Y - 40, D_DR, 0.42, 1.36],
+  [OUT1, 120, DR_Y + 40, D_DR, 0.4, 1.3],
+  [BOOKW - 0.1, 70, DR_Y + 20, D_DR, 0.47, 1.5],
   [BOOKW + 0.6, -10, BOOK_Y, D_DR, 0.47, 2.0],
   [SO - 0.1, -10, BOOK_Y, D_DR, 0.45, 2.05],
   [POP1, -10, BOOK_Y - 60, D_DR, 0.45, 2.1],
@@ -210,7 +219,7 @@ const archive = (t: number, frame: number): R17 => {
 export const scenePart4 = (t: number, frame: number): R17 => {
   if (t < ARCH0) return ferry(t, frame);
   if (t < M0) return archive(t, frame);
-  const street = scene1(t - END, frame);
+  const street = {...scene1(t - END, frame), lt: t - END};
   if (t >= M1) return street;
   return {...archive(t, frame), blend: {r: street, k: q5((t - M0) / (M1 - M0))}};
 };

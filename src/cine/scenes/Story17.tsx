@@ -16,7 +16,7 @@ import {R17, scene1} from './s17a';
 import {scenePart1} from './s17p1';
 import {scenePart3} from './s17p3';
 import {sceneLoop} from './s17b';
-import {scenePart4} from './s17p4';
+import {ARCH0, scenePart4} from './s17p4';
 
 export {FRAMES as FRAMES17};
 const run = (id: SceneId, t: number, frame: number): R17 =>
@@ -35,10 +35,10 @@ export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?:
   const zs = z ? Math.pow(12, z.k) : 1;
   const out = (
     <div style={{position: 'absolute', inset: 0, transformOrigin: z ? `${z.at[0]}px ${z.at[1]}px` : undefined, transform: z ? `scale(${zs})` : undefined}}>
-      <Layers17 world={r.world} light={r.light} t={t} cam={r.cam} id={`${id}x`} kick={r.kick} set={r.set} fg={null} tower={r.tower} far={r.far} rays={r.rays}>{r.body}</Layers17>
+      <Layers17 world={r.world} light={r.light} t={r.lt ?? t} cam={r.cam} id={`${id}x`} kick={r.kick} set={r.set} fg={null} tower={r.tower} far={r.far} rays={r.rays}>{r.body}</Layers17>
       {r.fg}
       {r.blend ? <div style={{position: 'absolute', inset: 0, opacity: r.blend.k}}>
-        <Layers17 world={r.blend.r.world} light={r.blend.r.light} t={t} cam={r.blend.r.cam} id={`${id}b`} kick={r.blend.r.kick} set={r.blend.r.set} fg={null} tower={r.blend.r.tower} far={r.blend.r.far} rays={r.blend.r.rays}>{r.blend.r.body}</Layers17>
+        <Layers17 world={r.blend.r.world} light={r.blend.r.light} t={r.blend.r.lt ?? t} cam={r.blend.r.cam} id={`${id}b`} kick={r.blend.r.kick} set={r.blend.r.set} fg={null} tower={r.blend.r.tower} far={r.blend.r.far} rays={r.blend.r.rays}>{r.blend.r.body}</Layers17>
       </div> : null}
     </div>
   );
@@ -95,7 +95,7 @@ export const Story17: React.FC = () => {
       <Card17 show={t > T('seven') - 0.1 && t < T('and', 3) - 0.05} k={(t - T('seven') + 0.1) / 0.25} word="7,000 TONS" size={84} sub="OF IRON" y={0.14} />
       <Card17 show={t > SC.s6 && t < T('but', 2) - 0.1} k={(t - SC.s6) / 0.25} label="Victor Lustig" word={'ALCATRAZ\nPRISONER 300'} size={66} />
       <Card17 show={t > T('printed', 1) - 0.1 && t < SC.s7} k={(t - T('printed', 1) + 0.1) / 0.25} label="the first book" word="1961" size={92} sub="36 YEARS LATER" y={0.14} />
-      <Captions words={WORDS} size={68} placeAt={CAP_AT} />
+      <Captions words={WORDS} size={68} placeAt={CAP_AT} cuts={[SC.s6, ARCH0]} />
       {silent ? null : <Audio src={staticFile('vo/17-eiffel-final.wav')} />}
     </AbsoluteFill>
   );

@@ -29,6 +29,7 @@ export type R17 = {
   world: World17; light: Light17; cam: Cam3; body: React.ReactNode;
   set?: React.ReactNode; fg?: React.ReactNode; kick?: string; card?: boolean; close?: boolean; zoom?: {at: P; k: number};
   tower?: {x: number; d: number; s: number; paint?: '1925' | '1889'}; far?: boolean; rays?: boolean; grade?: string;
+  lt?: number; // opt-in: the time the set layers (clouds, birds) run on; scene 1 run at negative time uses its own, so the loop is seamless
   blend?: {r: R17; k: number}; // opt-in (Part 4): a second shot dissolved over this one (k = its opacity)
 };
 const F = 1575; // fpx(35)
@@ -332,8 +333,8 @@ const camPre = (t: number): Cam3 => {
   const S = {x: (VS + CUST_X) / 2 - 10, y: -470, d: D_V};
   const cW = L(anchored(HEAD, AW, AWd, sm(t, M_WIDE - 0.5, M_WIDE)));
   const pW = project(L(anchored(HEAD, AWd, AWd, 0)), S.x, S.y, S.d);
-  const SA = {sx: pW.x / W, sy: pW.y / H, scale: AWd.scale}, SB = {sx: 0.5, sy: 0.36, scale: 1.12}, SC2 = {sx: 0.5, sy: 0.36, scale: 1.2};
-  const D0 = M_WIDE, D1 = GIVE0 - 0.15, P0 = GRAB - 0.05;
+  const SA = {sx: pW.x / W, sy: pW.y / H, scale: AWd.scale}, SB = {sx: 0.5, sy: 0.4, scale: 1.3}, SC2 = {sx: 0.5, sy: 0.4, scale: 1.36};
+  const D0 = M_WIDE, D1 = GIVE0 - 0.15, P0 = REL + 0.12;
   if (t < D0) return cW;
   if (t < D1) return L(anchored(S, SA, SB, ease((t - D0) / (D1 - D0))));
   const camS = (q: number) => L(anchored(S, SB, SC2, sm(q, D1, P0 + 0.3)));

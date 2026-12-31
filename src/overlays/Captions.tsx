@@ -48,12 +48,13 @@ export const Captions: React.FC<{
   offset?: number;
   placeAt?: (t0: number, t1: number, w: number, h: number) => number;
   size?: number; // opt-in fixed type size in px (default: 68, or 60 for chunks over 9 characters)
-}> = ({words, offset = 0, placeAt, size}) => {
+  cuts?: number[]; // opt-in: hard cuts (s); a caption never stays up past a cut that comes after its start
+}> = ({words, offset = 0, placeAt, size, cuts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps + offset;
   const chunks = React.useMemo(() => chunkWords(words), [words]);
-  const cur = chunks.find((c) => t >= c.start && t < c.end);
+  const cur = chunks.find((c) => t >= c.start && t < Math.min(c.end, ...(cuts ?? []).filter((q) => q > c.start)));
   if (!cur) return null;
   const local = (t - cur.start) * fps;
   const pop = spring({frame: local, fps, config: {damping: 12, stiffness: 220, mass: 0.6}});
