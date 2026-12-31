@@ -22,3 +22,6 @@ public/flow/**/hd/
 out/p1/*.mp4
 out/p1/*.wav
 out/p1/*.log
+out/p2/*.mp4
+out/p2/*.log
+out/p2/fr/
