@@ -2,6 +2,7 @@
 // (one take, eleven_v4 Charlie, five holds, 76.2 s), nobody speaks. Every time below comes from the final VO captions.
 import {FPS} from '../motion';
 import CAPS from '../../captions/17-eiffel.json';
+import {FRAME} from '../framing';
 export {FRAME, duo, on, L} from '../framing';
 
 export type Wd = {word: string; start: number; end: number};
@@ -31,6 +32,9 @@ export const SC = {
 };
 export const END = fr(WORDS[WORDS.length - 1].end + 0.25);
 export const FRAMES = Math.round(END * FPS);
+// the caption's height (fraction of the frame) for a caption starting at t0: lower while a face would sit under it
+// ("city's scrap dealers" under the letter hand-off; the crane up the stair, faces passing down the frame)
+export const CAP_AT = (t0: number) => ((t0 > 20 && t0 < 21.2) || (t0 > 22.15 && t0 < 26.0) ? 0.855 : FRAME.caption);
 SC.loop = fr(END - 0.6);
 export const ORDER = ['s1', 's2', 's3', 's4', 'shame', 's5', 's6', 's7', 'loop'] as const;
 export type SceneId = (typeof ORDER)[number];

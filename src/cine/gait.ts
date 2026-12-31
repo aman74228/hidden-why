@@ -69,7 +69,8 @@ export const gait = (t: number, x0: number, segs: Seg[], o: GaitO = {}) => {
 };
 export type Gait = ReturnType<typeof gait>;
 // free arms: opposite to the legs, elbows bent the way the body goes (a run: 85 deg)
-export const gaitArm = (g: Gait, side: -1 | 1) => {
-  const f = (side < 0 ? -1 : 1) * g.swing, out = side * g.dir; // f > 0: this arm is forward
+// k (opt-in, default 1): scales the swing, e.g. a smaller swing on a stair
+export const gaitArm = (g: Gait, side: -1 | 1, k = 1) => {
+  const f = (side < 0 ? -1 : 1) * g.swing * k, out = side * g.dir; // f > 0: this arm is forward
   return {sh: out * f * (g.run ? 46 : 26) + 6 * (1 - g.env), el: out * (g.run ? 82 : 16 + 12 * Math.max(0, f)) * g.env + 10 * (1 - g.env), hand: (g.run ? 'fist' : undefined) as 'fist' | undefined};
 };

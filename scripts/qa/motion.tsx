@@ -25,7 +25,7 @@ import {REC16} from '../../src/cine/scenes/kit16';
 import {whoOf16, Look16} from '../../src/cine/scenes/costume16';
 import {handAt, headAt} from '../../src/cine/scenes/h16';
 import {fromSpine} from '../../src/cine/scenes/Story14';
-import {T} from '../../src/cine/scenes/plan17';
+import {T, CAP_AT, WORDS as WORDS17} from '../../src/cine/scenes/plan17';
 
 type P = [number, number];
 const W = 1080, H = 1920, FPS = 30;
@@ -62,7 +62,9 @@ const cardBoxes = (t: number) => {
   return b;
 };
 // the caption band: centred at FRAME.caption (fraction of the height), ~110 px tall, the middle 420 px
-const CAPTION: [number, number, number, number] = [330, FRAME17.caption * 1920 - 55, 750, FRAME17.caption * 1920 + 55];
+// the caption shown at t starts at the last word begun by t; its height follows the film's own CAP_AT
+const capY = (t: number) => { let t0 = 0; for (const w of WORDS17) if (w.start <= t) t0 = w.start; return CAP_AT(t0) * 1920; };
+const CAPTION = (t: number): [number, number, number, number] => [330, capY(t) - 55, 750, capY(t) + 55];
 const inBox = (p: P, r: number, b: [number, number, number, number]) => p[0] + r > b[0] && p[0] - r < b[2] && p[1] + r > b[1] && p[1] - r < b[3];
 
 for (let f = f0; f < f1; f++) {
@@ -122,10 +124,11 @@ for (let f = f0; f < f1; f++) {
     // world-space joints (in screen px at this depth's scale; the camera's own motion is not in them)
     const wj: P[] = [[hd[0], hd[1] + (c.y ?? 0)], ...([-1, 1] as const).map((sd) => { const q = handAt(c.look as Look16, pz, c.x, sd).p; return [q[0], q[1] + (c.y ?? 0)] as P; })];
     cur[c.name] = {wj, head: [hs.x, hs.y], hands, els, local, feet, ground, bend, d: c.d, x: c.x, scr: hs, s: hs.s};
+    if (process.env.PROBE && process.env.PROBE.split(',').includes(c.name)) console.log('PROBE', f, c.name, 'head', hs.x.toFixed(0), hs.y.toFixed(0), 's', hs.s.toFixed(2), 'd', c.d.toFixed(1), 'cap', capY(t).toFixed(0));
     // cover: the face under the caption band or a card
     const r = S.headR * hs.s;
     if (onScreen(hs, -r) && r > 12) {
-      if (inBox([hs.x, hs.y], r * 0.8, CAPTION)) add('cover', f, `${c.name}'s face under the caption`);
+      if (inBox([hs.x, hs.y], r * 0.8, CAPTION(t))) add('cover', f, `${c.name}'s face under the caption`);
       for (const b of cardBoxes(t)) if (inBox([hs.x, hs.y], r * 0.8, b)) add('cover', f, `${c.name}'s face under a title card`);
     }
   }

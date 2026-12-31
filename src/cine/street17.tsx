@@ -131,8 +131,8 @@ export const HotelStair: React.FC = () => {
       <path d={`M ${x0 - 30} 0 ${pts.map(([x, y]) => `L ${x} ${y}`).join(' ')} L ${x1 + 40} ${ST.floorY} L ${x1 + 40} ${ST.floorY + 80} L ${x0 + 80} 0 Z`} fill={C17P.wood} />
       <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} stroke={C17P.woodLt} strokeWidth={10} fill="none" />
       {pts.slice(0, -1).map(([x, y], i) => <path key={i} d={rrectD(x - 4, y - 6, (x1 - x0) / n + 8, 10, 3)} fill={C17P.woodDk} />)}
-      <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y - 330}`).join(' ')} stroke={C17P.brass} strokeWidth={12} fill="none" />
-      {pts.filter((_, i) => i % 2 === 0).map(([x, y], i) => <path key={i} d={`M ${x} ${y} L ${x} ${y - 330}`} stroke={C17P.brassDk} strokeWidth={6} />)}
+      <path d={pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${Math.max(y - 330, ST.floorY - 150)}`).join(' ')} stroke={C17P.brass} strokeWidth={12} fill="none" />
+      {pts.filter((_, i) => i % 2 === 0).map(([x, y], i) => <path key={i} d={`M ${x} ${y} L ${x} ${Math.max(y - 330, ST.floorY - 150)}`} stroke={C17P.brassDk} strokeWidth={6} />)}
     </g>
   );
 };
@@ -170,7 +170,7 @@ export const D_STAIRWALL = 113; // between the lobby floor (actors at <= 112: th
 const StairWall: React.FC = () => {
   const x0 = ST.stairFoot, x1 = ST.stairTop + 40, n = 16;
   const pts = Array.from({length: n + 1}).map((_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, stairY(x)] as P; });
-  const top = pts.map(([x, y]) => [x, y - ST.sill] as P), bot = pts.map(([x, y]) => [x, Math.min(0, y + 60)] as P).reverse(); // never below the lobby floor
+  const top = pts.map(([x, y]) => [x, Math.max(y - ST.sill, ST.floorY - 150)] as P), bot = pts.map(([x, y]) => [x, Math.min(0, y + 60)] as P).reverse(); // never below the lobby floor
   return (
     <g>
       {/* a panelled band along the stair: SILL above the treads (hides the climbers' legs), down to the stringer */}
@@ -244,8 +244,8 @@ const Platform: React.FC = () => (
 // the whole street as Z children (a plain function so Z sees each depth). `room` = what stands in the hotel room
 // (drawn on the back wall plane), `ws` = what the workshop holds that the scene animates (press lever, screen state)
 // ---------------------------------------------------------------------------------------------------------------------
-export const street = (o: {id: string; lever?: number; screenStand?: {hat: boolean; cane: boolean}; lit?: number}) => {
-  const {id, lever = 0, screenStand = {hat: true, cane: true}} = o;
+export const street = (o: {id: string; lever?: number; screenStand?: {hat: boolean; cane: boolean}; lit?: number; table?: boolean}) => {
+  const {id, lever = 0, screenStand = {hat: true, cane: true}, table = true} = o;
   return (
     <>
       {/* far side: apartment blocks across the river of roofs behind */}
@@ -266,7 +266,7 @@ export const street = (o: {id: string; lever?: number; screenStand?: {hat: boole
       <Prop16 x={0} d={D_BACK - 20} name={`lobby-${id}`}><LobbyProps /></Prop16>
       <Prop16 x={ST.hotL} d={D_FRONT} name={`hf-${id}`} lit={false}><HotelFront /></Prop16>
       <Prop16 x={0} d={D_STAIRWALL} name={`sw-${id}`} lit={false}><StairWall /></Prop16>
-      <Prop16 x={ROOM_TABLE.x} y={ST.floorY} d={ROOM_TABLE.d} name={`rt-${id}`}><g transform="scale(0.62)"><HotelTable w={ROOM_TABLE.w / 0.62} /></g><g transform="translate(260 -190) scale(0.6)"><TableLamp /></g></Prop16>
+      {table ? <Prop16 x={ROOM_TABLE.x} y={ST.floorY} d={ROOM_TABLE.d} name={`rt-${id}`}><g transform="scale(0.62)"><HotelTable w={ROOM_TABLE.w / 0.62} /></g><g transform="translate(260 -190) scale(0.6)"><TableLamp /></g></Prop16> : null}
       {/* police, ministry, platform */}
       <Prop16 x={ST.polL} d={D_FACADE} name={`pol-${id}`} lit={false}><Police /></Prop16>
       <Prop16 x={ST.minL} d={D_FACADE} name={`min-${id}`} lit={false}><Ministry /></Prop16>

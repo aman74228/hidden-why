@@ -11,15 +11,14 @@ import {Grade, SCRIPT_GOLDEN} from '../grade';
 import {FPS} from '../motion';
 import {REC16} from './kit16';
 import {Layers17} from './kit17';
-import {FRAME, FRAMES, SC, SceneId, T, WORDS, clamp01, sceneAt} from './plan17';
+import {CAP_AT, FRAME, FRAMES, SC, SceneId, T, WORDS, clamp01, sceneAt} from './plan17';
 import {R17, scene1} from './s17a';
-import {scene3} from './s17c';
 import {scenePart1} from './s17p1';
 import {scene2, scene4, sceneShame, scene5, scene6, scene7, sceneLoop} from './s17b';
 
 export {FRAMES as FRAMES17};
 const run = (id: SceneId, t: number, frame: number): R17 =>
-  id === 's1' ? scene1(t, frame) : id === 's2' ? scenePart1(t, frame) : id === 's3' ? scene3(t, frame) : id === 's4' ? scene4(t, frame)
+  id === 's1' ? scene1(t, frame) : id === 's2' || id === 's3' ? scenePart1(t, frame) : id === 's4' ? scene4(t, frame)
     : id === 'shame' ? sceneShame(t, frame) : id === 's5' ? scene5(t, frame) : id === 's6' ? scene6(t, frame) : id === 's7' ? scene7(t, frame) : sceneLoop(t, frame);
 
 export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?: boolean}> = ({id, t, frame, rec = true}) => {
@@ -88,7 +87,7 @@ export const Story17: React.FC = () => {
       <Card17 show={t > T('seven') - 0.1 && t < T('and', 3) - 0.05} k={(t - T('seven') + 0.1) / 0.25} word="7,000 TONS" size={84} sub="OF IRON" y={0.14} />
       <Card17 show={t > SC.s6 && t < T('but', 2) - 0.1} k={(t - SC.s6) / 0.25} label="Victor Lustig" word={'ALCATRAZ\nPRISONER 300'} size={66} />
       <Card17 show={t > T('printed', 1) - 0.1 && t < SC.s7} k={(t - T('printed', 1) + 0.1) / 0.25} label="the first book" word="1961" size={92} sub="36 YEARS LATER" y={0.14} />
-      <Captions words={WORDS} size={68} placeAt={(t0) => (t0 > 20 && t0 < 21.2 ? 0.855 : FRAME.caption)} /> {/* "city's scrap dealers": under the letter hand-off, which is at 78% */}
+      <Captions words={WORDS} size={68} placeAt={CAP_AT} />
       {silent ? null : <Audio src={staticFile('vo/17-eiffel-final.wav')} />}
     </AbsoluteFill>
   );
