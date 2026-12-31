@@ -50,6 +50,7 @@ const SNAP = TR + Math.sqrt((2 * 100) / 5200);
 const PAT = T('sold') - 0.12, BANG = T('sold') + 0.02;
 const UP0 = T('sold') + 0.14, UP1 = T('eiffel') + 0.58, DN0 = T('it') - 0.12, DN1 = T('his') - 0.05;
 const GL1 = T('it') + 0.05, GL2 = T('wasnt') + 0.08;
+const slideF = (k: number) => k * k * (2.8 - 1.8 * k); // slide progress: speeds up, then the hands brake it near the foot
 const SL0 = T('his') - 0.12, SL1 = SL0 + 0.55; // the slide (0.55 s: it reads as a slide, not a jump)
 const CANE0 = SL1 + 0.16, TIP0 = SL1 + 0.26, TIP1 = TIP0 + 0.32; // the tip ends before he turns into the walk
 const WALK0 = T('and') - 0.02; export const STOPX = 380; // 940 px = 6 natural steps for his legs, 0.29 s each (a jaunty walk, not a lunge)
@@ -64,7 +65,7 @@ const vikWalkX = (t: number) => gait(t, -560, SEGW, {who: 'vik'}).x;
 const vikPos = (t: number): {x: number; y: number} => {
   if (t < SL0) return {x: V0[0], y: V0[1]};
   if (t < SL1) { // slides down the rails (gravity along the ladder), stepping off its foot
-    const k = (t - SL0) / (SL1 - SL0), along = 620 * (1 - k * k);
+    const k = (t - SL0) / (SL1 - SL0), along = 620 * (1 - slideF(k)); // braked at the bottom by his hands (it read as a jump)
     const p = ladderPt(LF, LA, along), p0 = ladderPt(LF, LA, 620), off = 1 - sm(t, SL0, SL0 + 0.16); // eases off his standing spot onto the rails (no jump)
     return {x: p[0] + (V0[0] - p0[0]) * off + 70 * sm(t, SL1 - 0.12, SL1), y: p[1] + (V0[1] - p0[1]) * off};
   }
@@ -95,8 +96,8 @@ export const vik1 = (t: number, frame: number) => {
     lean: onLad ? lean0 - 6 * sm(t, SL0 - 0.04, SL0 + 0.1) : g.lean - 3 * back + al.sway * 0.9 + 3 * salute,
     spine: (onLad ? -6 * pat : 10 * coat * (1 - out) + 6 * tip + g.spine) + 12 * Math.max(0, land),
     shrug: 3 * grin - 2 * Math.max(0, land),
-    eyes: t < 0.2 ? 'open' : grin > 0.5 ? 'half' : sliding ? 'wide' : 'open',
-    mouth: sliding ? 'O' : grin > 0.3 ? 'smirk' : t > 0.2 && t < 1.6 ? 'smirk' : 'rest',
+    eyes: t < 0.2 ? 'open' : t >= SL0 && t < SL1 + 0.14 ? 'wide' : grin > 0.5 ? 'half' : 'open', // the shock lasts into the landing
+    mouth: t >= SL0 && t < SL1 + 0.14 ? 'O' : grin > 0.3 ? 'smirk' : t > 0.2 && t < 1.6 ? 'smirk' : 'rest',
     look: back > 0.5 ? [-0.6, -0.8] : onLad ? (t < 0.5 ? [-0.8, 0.2] : t < 2.4 ? [-0.7, 0.05] : t < GL1 ? [0, -0.9] : [glance * 0.9, 0]) : tip > 0.3 ? [-0.9, 0] : salute > 0.3 ? [0.9, 0] : [0.6, 0],
     browL: {lift: 0.15 + 0.2 * grin, tilt: -6}, browR: {lift: 0.25 + 0.35 * grin, tilt: -12},
     headNod: (onLad ? 0 : g.nod) + 10 * salute * Math.sin(Math.PI * clamp01((t - SAL0 - 0.25) / 0.5)) - 12 * back + 6 * Math.max(0, land) + 1.6 * al.nod,
@@ -107,7 +108,7 @@ export const vik1 = (t: number, frame: number) => {
   const W2 = (p: P): P => [p[0], p[1] - y]; // world → this cast's local y
   // arms
   const railAt = (along: number, side: -1 | 1): P => { const c = ladderPt(LF, LA, along); return [c[0] + side * (LW / 2) * Math.cos((LA * Math.PI) / 180), c[1] + side * (LW / 2) * Math.sin((LA * Math.PI) / 180)]; };
-  const slideAlong = t < SL0 ? 620 : 620 * (1 - clamp01((t - SL0) / (SL1 - SL0)) ** 2); // stays at the foot after the slide
+  const slideAlong = t < SL0 ? 620 : 620 * (1 - slideF(clamp01((t - SL0) / (SL1 - SL0)))); // stays at the foot after the slide
   // the rails are on the ladder's plane (D_LAD): the hand goes where the rail is ON SCREEN in Vik's plane
   const camNow = camS1(t);
   const holdRail = (side: -1 | 1, extra: number) => grip('off', pz, x, W2(reproj(camNow, railAt(slideAlong + extra, side), D_LAD, D_V)), side, [side * 0.5, 0.6], 'grip', 0);

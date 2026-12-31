@@ -176,7 +176,6 @@ const Pillbox: React.FC<{R: number; tip?: number}> = ({R, tip = 0}) => (
     <path d={rrectD(-R * 0.5, -R * 0.42, R * 1.0, R * 0.42, R * 0.08)} fill={C17.plum} />
     <path d={ellipseD(0, -R * 0.42, R * 0.5, R * 0.1)} fill={C17.plumDk} />
     <path d={`M ${-R * 0.5} ${-R * 0.1} L ${R * 0.5} ${-R * 0.1}`} stroke={C17.brass} strokeWidth={R * 0.07} />
-    <path d={`M ${R * 0.42} 0 Q ${R * 0.6} ${R * 0.9} ${R * 0.2} ${R * 1.3}`} stroke="#2A2028" strokeWidth={R * 0.03} fill="none" opacity={0.6} />
   </g>
 );
 
