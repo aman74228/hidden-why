@@ -103,7 +103,7 @@ const OUT0 = POL - 0.25, OUT1 = POL + 1.15, OUTMAX = 520;
 const STEP0 = BOOKW - 0.35; // the clerk steps in to the drawer
 const OPEN0 = SO + 0.05, OPEN1 = OPEN0 + 0.7, LIFT = 0.45; // his fingers lift the cover over LIFT s; then it falls open // he opens the cover
 const POP0 = OPEN1 - 0.05, POP1 = EIF + 0.12; // the paper tower rises
-export const M0 = END - 4.15 - 0.45, M1 = END - 4.15 + 1 / 30; // the dissolve into the real tower (s17a M_WIDE)
+export const M0 = END - 4.15 - 0.3, M1 = END - 4.15 + 1 / 30; // the dissolve into the real tower (s17a M_WIDE)
 const PUSH0 = POP1 - 0.1;
 const POP_S = 0.11;
 const outAt = (t: number) => OUTMAX * q5((t - OUT0) / (OUT1 - OUT0));

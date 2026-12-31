@@ -1,3 +1,21 @@
-{"slug": "17-eiffel", "title": "The man who sold the Eiffel Tower", "audio": "audio/17-eiffel.mp3", "kind": "cine",
- "note": "one continuous film (src/cine Story17); cues live in src/audio/17-eiffel.json", "payoffHold": 0.5,
- "shots": [{"id": "ALL", "duration": 75.73, "sfx": []}]}
+{
+  "slug": "17-eiffel",
+  "title": "The man who sold the Eiffel Tower",
+  "audio": "audio/17-eiffel.mp3",
+  "kind": "cine",
+  "note": "one continuous film (src/cine Story17); cues live in src/audio/17-eiffel.json",
+  "payoffHold": 0.5,
+  "shots": [
+    {
+      "id": "ALL",
+      "duration": 75.73,
+      "sfx": [],
+      "onScreen": [
+        "vik",
+        "gus",
+        "nik"
+      ],
+      "onScreenNote": "one continuous film, so no per-shot cast list: each moment the narration names Vik, Gus or Nik was checked by eye on the final contact frames (Dec 31)"
+    }
+  ]
+}

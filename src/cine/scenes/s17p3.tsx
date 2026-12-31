@@ -432,6 +432,12 @@ export const scenePart3 = (t: number, frame: number): R17 => {
       {street({id: 'p3', table: false})}
       {roomProps(t, {env: null, day: true, noTop: gu.hasTop})}
       <Prop16 x={DOOR_X} d={149} name="poldoor" lit={false}><OpenDoor k={doorK} /></Prop16>
+      {/* the ministry's back wall: a clock, a framed city map, a shelf of box files */}
+      <Prop16 x={CLERK_X - 20} y={0} d={140} name="minwall" lit={false}>
+        <g transform="translate(-380 -860)"><circle r={78} fill="#5E4630" /><circle r={64} fill={C17P.cream} />{Array.from({length: 12}).map((_, i) => <path key={i} d={rrectD(-3, -58, 6, 12, 2)} fill="#5E4630" transform={`rotate(${i * 30})`} />)}<path d="M 0 0 L 0 -42" stroke="#2E2A2E" strokeWidth={7} strokeLinecap="round" transform={`rotate(${(t * 6) % 360})`} /><path d="M 0 0 L 30 0" stroke="#2E2A2E" strokeWidth={8} strokeLinecap="round" /></g>
+        <g transform="translate(340 -840)"><path d={rrectD(-150, -110, 300, 220, 6)} fill="#B88A3A" /><path d={rrectD(-134, -94, 268, 188, 3)} fill="#E8DCC0" /><path d="M -134 10 Q -60 -40 0 0 Q 60 40 134 -20" stroke="#7E9CB4" strokeWidth={14} fill="none" />{[-90, -40, 20, 80].map((x) => <path key={x} d={`M ${x} -94 L ${x + 14} 94`} stroke="#C8B894" strokeWidth={4} />)}{[-50, 50].map((y) => <path key={y} d={`M -134 ${y} L 134 ${y - 10}`} stroke="#C8B894" strokeWidth={4} />)}</g>
+        <g transform="translate(-20 -1010)"><path d={rrectD(-200, 0, 400, 18, 4)} fill="#5E4630" />{Array.from({length: 8}).map((_, i) => <path key={i} d={rrectD(-188 + i * 47, -96 + (i % 3) * 8, 40, 96 - (i % 3) * 8, 3)} fill={['#8E3A32', '#2E5240', '#3E4E6E', '#B88A3A'][i % 4]} />)}</g>
+      </Prop16>
       <Prop16 x={CLERK_X - 20} y={-560} d={132} name="minsign" lit={false}><path d={rrectD(-190, -42, 380, 84, 8)} fill="#2E3A5C" /><path d={rrectD(-182, -34, 364, 68, 6)} fill="none" stroke="#F2A33A" strokeWidth={5} />{T17('MINISTRY', 40, {x: 0, y: 14, c: C17P.cream, ls: 4})}</Prop16>
       <Prop16 x={CTR_X} d={CTR_D} name="counter" lit={false}><g transform={`scale(${CTR_K})`}><Counter17 w={620} /></g><g transform={`translate(170 ${CTR_TOP})`}><Telephone lift={ck.lift} /></g></Prop16>
       {/* the room's tall window, thrown open (the sheets are knotted to its sill) */}

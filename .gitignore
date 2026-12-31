@@ -32,3 +32,4 @@ out/p4/*.mp4
 out/p4/*.log
 out/p4/fr/
 out/17-eiffel.mp4
+out/*.levels.json
