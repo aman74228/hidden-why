@@ -15,12 +15,13 @@ import {CAP_AT, FRAME, FRAMES, SC, SceneId, T, WORDS, clamp01, sceneAt} from './
 import {R17, scene1} from './s17a';
 import {scenePart1} from './s17p1';
 import {scenePart3} from './s17p3';
-import {scene6, scene7, sceneLoop} from './s17b';
+import {sceneLoop} from './s17b';
+import {scenePart4} from './s17p4';
 
 export {FRAMES as FRAMES17};
 const run = (id: SceneId, t: number, frame: number): R17 =>
   id === 's1' ? scene1(t, frame) : id === 's2' || id === 's3' || id === 's4' ? scenePart1(t, frame)
-    : id === 'shame' || id === 's5' ? scenePart3(t, frame) : id === 's6' ? scene6(t, frame) : id === 's7' ? scene7(t, frame) : sceneLoop(t, frame);
+    : id === 'shame' || id === 's5' ? scenePart3(t, frame) : id === 's6' || id === 's7' ? scenePart4(t, frame) : sceneLoop(t, frame);
 
 export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?: boolean}> = ({id, t, frame, rec = true}) => {
   const was = REC16.on;
@@ -36,6 +37,9 @@ export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?:
     <div style={{position: 'absolute', inset: 0, transformOrigin: z ? `${z.at[0]}px ${z.at[1]}px` : undefined, transform: z ? `scale(${zs})` : undefined}}>
       <Layers17 world={r.world} light={r.light} t={t} cam={r.cam} id={`${id}x`} kick={r.kick} set={r.set} fg={null} tower={r.tower} far={r.far} rays={r.rays}>{r.body}</Layers17>
       {r.fg}
+      {r.blend ? <div style={{position: 'absolute', inset: 0, opacity: r.blend.k}}>
+        <Layers17 world={r.blend.r.world} light={r.blend.r.light} t={t} cam={r.blend.r.cam} id={`${id}b`} kick={r.blend.r.kick} set={r.blend.r.set} fg={null} tower={r.blend.r.tower} far={r.blend.r.far} rays={r.blend.r.rays}>{r.blend.r.body}</Layers17>
+      </div> : null}
     </div>
   );
   REC16.on = was;
@@ -82,7 +86,10 @@ export const Story17: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#3A4F7A'}}>
       <StoryFrame17 t={t} frame={f} />
-      <Grade script={{...SCRIPT_GOLDEN, ...g}} frame={f} grain={0.022} edge={0.8} />
+      {r.blend ? <>
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - r.blend.k}}><Grade script={{...SCRIPT_GOLDEN, ...g}} frame={f} grain={0.022} edge={0.8} /></div>
+        <div style={{position: 'absolute', inset: 0, opacity: r.blend.k}}><Grade script={{...SCRIPT_GOLDEN, ...(GRADE[r.blend.r.light] ?? GRADE.morning)}} frame={f} grain={0.022} edge={0.8} /></div>
+      </> : <Grade script={{...SCRIPT_GOLDEN, ...g}} frame={f} grain={0.022} edge={0.8} />}
       <Card17 show={t < T('tower', 1) || t >= SC.loop} k={t >= SC.loop ? 1 : t / 0.2 + 1} word={'HE SOLD THE\nEIFFEL TOWER'} size={74} />
       <Card17 show={t > T('twenty') - 0.1 && t < T('now') - 0.1} k={(t - T('twenty') + 0.1) / 0.25} label="built 1889" word="20 YEARS" size={84} sub="THEN DOWN" y={0.14} />
       <Card17 show={t > T('seven') - 0.1 && t < T('and', 3) - 0.05} k={(t - T('seven') + 0.1) / 0.25} word="7,000 TONS" size={84} sub="OF IRON" y={0.14} />

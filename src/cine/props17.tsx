@@ -594,15 +594,24 @@ export const BookSpine: React.FC<{h?: number}> = ({h = 360}) => (
   <g><path d={rrectD(-34, -h, 68, h, 8)} fill={C17P.red} /><path d={rrectD(-34, -h + 30, 68, 10, 2)} fill={C17P.redDk} /><path d={rrectD(-34, -40, 68, 10, 2)} fill={C17P.redDk} /><text x={0} y={-h / 2} transform={`rotate(-90 0 ${-h / 2})`} textAnchor="middle" dominantBaseline="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C17P.cream}>1961</text></g>
 );
 // a book stall (under the tower in the echo): a green box with books on the counter
-export const BookStall: React.FC = () => (
-  <g>
-    <path d={rrectD(-260, -300, 520, 300, 6)} fill={C17P.lamp} />
-    <path d={rrectD(-280, -320, 560, 30, 6)} fill={C17P.lampDk} />
-    {Array.from({length: 7}).map((_, i) => <path key={i} d={rrectD(-240 + i * 70, -372, 50, 52, 3)} fill={C17P.red} />)}
-    <path d={`M -280 -620 L 280 -620 L 300 -540 L -300 -540 Z`} fill="#E8DCC4" />
-    {T17('BOOKS', 54, {y: -562, c: C17P.lampDk})}
-  </g>
-);
+// low (opt-in, Part 4's echo): a waist-high counter and the awning up on two posts, so the seller's face is never covered
+export const BookStall: React.FC<{low?: boolean}> = ({low = false}) => {
+  const k = low ? 0.78 : 1, aw = low ? -230 : 0;
+  return (
+    <g>
+      {low ? <><path d={rrectD(-276, -850, 14, 850, 5)} fill={C17P.lampDk} /><path d={rrectD(262, -850, 14, 850, 5)} fill={C17P.lampDk} /></> : null}
+      <g transform={`scale(1 ${k})`}>
+        <path d={rrectD(-260, -300, 520, 300, 6)} fill={C17P.lamp} />
+        <path d={rrectD(-280, -320, 560, 30, 6)} fill={C17P.lampDk} />
+      </g>
+      {Array.from({length: 7}).map((_, i) => <path key={i} d={rrectD(-240 + i * 70, -320 * k - 52, 50, 52, 3)} fill={C17P.red} />)}
+      <g transform={`translate(0 ${aw})`}>
+        <path d={`M -280 -620 L 280 -620 L 300 -540 L -300 -540 Z`} fill="#E8DCC4" />
+        {T17('BOOKS', 54, {y: -562, c: C17P.lampDk})}
+      </g>
+    </g>
+  );
+};
 export const _p17 = {hash};
 // the small model tower on its plinth (origin = plinth bottom): parts can be drawn alone ('legs' / 'mid' / 'top')
 export const ModelTower: React.FC<{s?: number; parts?: 'all' | 'legs' | 'mid' | 'top'; plinth?: boolean}> = ({s = 0.12, parts = 'all', plinth = true}) => (

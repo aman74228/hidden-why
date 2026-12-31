@@ -18,6 +18,7 @@ import {FRAME as FRAME17} from '../../src/cine/scenes/plan17';
 import {HITS_S1} from '../../src/cine/scenes/s17a';
 import {HITS_P1} from '../../src/cine/scenes/s17p1';
 import {HITS_P3} from '../../src/cine/scenes/s17p3';
+import {ARCH0, HITS_P4, M0, M1} from '../../src/cine/scenes/s17p4';
 import {renderToString} from 'react-dom/server';
 import {SPEC, armGeom2, Pose, Arm} from '../../src/flatgeo/Rig';
 import {Cam3, project} from '../../src/cine/camera';
@@ -33,10 +34,10 @@ const W = 1080, H = 1920, FPS = 30;
 const [a0, a1] = [Number(process.argv[2] ?? 0), Number(process.argv[3] ?? 21.233)];
 // hits: "t" or "t+dur" (a landing and its recoil); a jerk from 0.07 s before a hit to 0.07 s after its end is caused
 const hits: number[][] = (process.argv[4] ?? '').split(',').filter(Boolean).map((h) => h.split('+').map(Number));
-hits.push(...HITS_S1, ...HITS_P1, ...HITS_P3); // the scenes' own contact moments (landings, stamps)
+hits.push(...HITS_S1, ...HITS_P1, ...HITS_P3, ...HITS_P4); // the scenes' own contact moments (landings, stamps)
 // the brief's planned hard cuts (43.3 police door, 59.6 ferry, plus any Part 4 cut): everything may change at a cut, so the
 // frames from the cut to 3 after it are not compared with the frames before it (jerks, pops, camera kinks)
-const CUTS = [SC.shame, SC.s6];
+const CUTS = [SC.shame, SC.s6, ARCH0, M0, M1]; // the hard cuts, and Part 4's dissolve (paper tower → real tower)
 const atCut = (f: number) => CUTS.some((c) => f >= Math.round(c * FPS) && f <= Math.round(c * FPS) + 3);
 const nearHit = (f: number) => atCut(f) || hits.some(([h, d = 0]) => f / FPS > h - 0.07 && f / FPS < h + d + 0.07);
 const f0 = Math.round(a0 * FPS), f1 = Math.round(a1 * FPS);
