@@ -17,6 +17,7 @@ import React from 'react';
 import {FRAME as FRAME17} from '../../src/cine/scenes/plan17';
 import {HITS_S1} from '../../src/cine/scenes/s17a';
 import {HITS_P1} from '../../src/cine/scenes/s17p1';
+import {HITS_P3} from '../../src/cine/scenes/s17p3';
 import {renderToString} from 'react-dom/server';
 import {SPEC, armGeom2, Pose, Arm} from '../../src/flatgeo/Rig';
 import {Cam3, project} from '../../src/cine/camera';
@@ -25,15 +26,19 @@ import {REC16} from '../../src/cine/scenes/kit16';
 import {whoOf16, Look16} from '../../src/cine/scenes/costume16';
 import {handAt, headAt} from '../../src/cine/scenes/h16';
 import {fromSpine} from '../../src/cine/scenes/Story14';
-import {T, CAP_AT, WORDS as WORDS17} from '../../src/cine/scenes/plan17';
+import {T, CAP_AT, SC, WORDS as WORDS17} from '../../src/cine/scenes/plan17';
 
 type P = [number, number];
 const W = 1080, H = 1920, FPS = 30;
 const [a0, a1] = [Number(process.argv[2] ?? 0), Number(process.argv[3] ?? 21.233)];
 // hits: "t" or "t+dur" (a landing and its recoil); a jerk from 0.07 s before a hit to 0.07 s after its end is caused
 const hits: number[][] = (process.argv[4] ?? '').split(',').filter(Boolean).map((h) => h.split('+').map(Number));
-hits.push(...HITS_S1, ...HITS_P1); // the scenes' own contact moments (landings, stamps)
-const nearHit = (f: number) => hits.some(([h, d = 0]) => f / FPS > h - 0.07 && f / FPS < h + d + 0.07);
+hits.push(...HITS_S1, ...HITS_P1, ...HITS_P3); // the scenes' own contact moments (landings, stamps)
+// the brief's planned hard cuts (43.3 police door, 59.6 ferry, plus any Part 4 cut): everything may change at a cut, so the
+// frames from the cut to 3 after it are not compared with the frames before it (jerks, pops, camera kinks)
+const CUTS = [SC.shame, SC.s6];
+const atCut = (f: number) => CUTS.some((c) => f >= Math.round(c * FPS) && f <= Math.round(c * FPS) + 3);
+const nearHit = (f: number) => atCut(f) || hits.some(([h, d = 0]) => f / FPS > h - 0.07 && f / FPS < h + d + 0.07);
 const f0 = Math.round(a0 * FPS), f1 = Math.round(a1 * FPS);
 const who = (look: string) => whoOf16(look as Look16) as 'vik' | 'gus' | 'nik';
 // flip: the rig's straightest arm still reads |bend| 0.18 (about 10°), so an elbow passing through straight changes sign
@@ -161,7 +166,7 @@ for (let f = f0; f < f1; f++) {
     const prev = hist[hist.length - 1];
     for (const n of names) {
       const A = prev[n], B = cur[n];
-      if (!A) { if (onScreen({x: B.head[0], y: B.head[1]}, -60)) add('pop', f, `${n} appears inside the frame`); continue; }
+      if (!A) { if (onScreen({x: B.head[0], y: B.head[1]}, -60)) !atCut(f) && add('pop', f, `${n} appears inside the frame`); continue; }
       [0, 1].forEach((j) => {
         const ga = A.ground[j], gb = B.ground[j], fa = A.feet[j], fb = B.feet[j];
         if (ga && gb && fa && fb && Math.hypot(ga[0] - gb[0], ga[1] - gb[1]) < 0.5 && gb[1] > -3) {
@@ -177,7 +182,7 @@ for (let f = f0; f < f1; f++) {
       stillRun[n] = range < 0.5 ? (stillRun[n] ?? 0) + 1 : 0;
       if (stillRun[n] === 1 && onScreen({x: B.head[0], y: B.head[1]})) add('still', f, `${n} has not moved for 0.4 s`);
     }
-    for (const n of Object.keys(prev)) if (!cur[n] && onScreen({x: prev[n].head[0], y: prev[n].head[1]}, -60)) add('pop', f, `${n} disappears inside the frame`);
+    for (const n of Object.keys(prev)) if (!cur[n] && onScreen({x: prev[n].head[0], y: prev[n].head[1]}, -60)) !atCut(f) && add('pop', f, `${n} disappears inside the frame`);
   }
   // props: pops and jumps (screen position of each prop's origin)
   const pcur: Record<string, {x: number; y: number}> = {};
@@ -185,9 +190,9 @@ for (let f = f0; f < f1; f++) {
   for (const p of REC16.props ?? []) { const q = project(cam, p.x, p.y, p.d); pscr[p.name] = {x: q.x, y: q.y}; pcur[p.name] = {x: p.x, y: p.y}; pscale[p.name] = q.s; }
   if (propHist.length >= 1 && f > f0 + 1) {
     const prev = propHist[propHist.length - 1];
-    for (const n of Object.keys(pcur)) if (!prev[n] && onScreen(pscr[n], -40) && !/^(t89)$/.test(n)) add('pop', f, `prop ${n} appears inside the frame`);
+    for (const n of Object.keys(pcur)) if (!prev[n] && onScreen(pscr[n], -40) && !/^(t89)$/.test(n)) !atCut(f) && add('pop', f, `prop ${n} appears inside the frame`);
     // t89 (the 1889 paint layer) is revealed by a rising paint line and removed only after it has faded to opacity 0
-    for (const n of Object.keys(prev)) if (!pcur[n] && lastScr[n] && onScreen(lastScr[n], -40) && !/^(t89)$/.test(n) && !(HANDED.has(n) && gripsOK.has(f))) add('pop', f, `prop ${n} disappears inside the frame`);
+    for (const n of Object.keys(prev)) if (!pcur[n] && lastScr[n] && onScreen(lastScr[n], -40) && !/^(t89)$/.test(n) && !(HANDED.has(n) && gripsOK.has(f))) !atCut(f) && add('pop', f, `prop ${n} disappears inside the frame`);
     if (propHist.length >= 3) {
       const [pz0, pp] = propHist.slice(-3);
       for (const n of Object.keys(pcur)) {
@@ -208,7 +213,7 @@ camJ.forEach((c, i) => {
   if (near.length < 4 || nearHit(c.f)) return;
   const mp = Math.max(...near.map((o) => o.p)), mz = Math.max(...near.map((o) => o.z));
   const kp = c.p > 8 && c.p > 2.5 * mp, kz = c.z > 0.01 && c.z > 2.5 * mz;
-  if (kp || kz) add('jump', c.f, `camera kink ${c.p.toFixed(1)} px/f² (around ${mp.toFixed(1)}), zoom ${c.z.toFixed(4)} (around ${mz.toFixed(4)})`);
+  if ((kp || kz) && !atCut(c.f)) add('jump', c.f, `camera kink ${c.p.toFixed(1)} px/f² (around ${mp.toFixed(1)}), zoom ${c.z.toFixed(4)} (around ${mz.toFixed(4)})`);
   void i;
 });
 // ---- report: each kind, frames grouped (DUMP=kind prints every raw line of that kind)

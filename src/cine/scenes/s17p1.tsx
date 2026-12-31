@@ -25,6 +25,7 @@ import {Look16, whoOf16} from './costume16';
 import {R17, TD, TS, TX, D_V, edge, ease, scene1} from './s17a';
 import {SC, T, clamp01, lerp} from './plan17';
 import * as R2 from './s17p2';
+import {CAR_FLOOR, BENCH_SEAT, CAR_W, Mornings, countryEls, railsEl, trainEls} from '../train17';
 import {F, RM, D_UP, roomProps} from './s17p2';
 
 // =====================================================================================================================
@@ -62,6 +63,21 @@ const CLIMB = 21.3; // Vik watches Nik go, then (Part 2) goes on to the stair an
 // lips ("a secret"); climbs on, turns round at the top, walks back along the landing behind the stairwell to his place
 const TOPX = ST.stairTop + 20, VSTEP3 = VSTOP + (3 * (TOPX - VSTOP)) / 9; // his stop on the stair: three steps up
 const STOP1 = CLIMB, CLIMB2 = R2.SH1 + 0.1, TOPV = CLIMB2 + 9 * 0.16, WALKL = TOPV + 0.15, ATTABLE = WALKL + 3 * 0.17;
+// ---- Part 3a (38 – 43.3): he leaves the way he came (along the landing, down the stair), runs out of the hotel's
+// front door to the right, past the police and the ministry, leaps onto the open car of the departing train, sits on
+// its bench, picks up the paper lying there and reads it: three mornings (light and pose change); "Nothing": he relaxes
+const EXIT0 = R2.TIPHAT + 0.56, EXITX = 2520, DOWN0 = EXIT0 + 2 * 0.2 + 0.03, DOWN_N = 5, DOWN_S = 0.15, FOOTX = ST.stairFoot - 60;
+const RUN0 = DOWN0 + DOWN_N * DOWN_S + 0.12, RUN_N = 10, RUN_S = 0.14, RUN_END = RUN0 + RUN_N * RUN_S;
+const BOARDX = 5250, FLIGHT = 0.26, ONBOARD = RUN_END + FLIGHT;
+const RUN_T = RUN_N * RUN_S, RUN_V = (BOARDX - FOOTX) / (RUN_T - Math.min(0.22, RUN_T / 3) / 2); // his speed at the take-off
+const TR0 = 39.9, TRA = 1000, SEAT = 220; // the train sets off at TR0 (a steady pull); he lands SEAT px inside the car's rear
+const SKID = (RUN_V - TRA * (ONBOARD - TR0)) * 0.08; // he lands faster than the car: a short skid along its floor
+export const carRear = (t: number) => { const q = Math.max(0, t - TR0); return BOARDX + RUN_V * FLIGHT - SEAT - 0.5 * TRA * (ONBOARD - TR0) ** 2 + 0.5 * TRA * q * q; };
+const carV = (t: number) => TRA * Math.max(0, t - TR0);
+const SIT0 = ONBOARD + 0.06, SIT1 = SIT0 + 0.34, PICKP = SIT0 + 0.28; // he sits; on the way down his hand finds the paper
+const OPEN0 = PICKP + 0.06, OPEN1 = OPEN0 + 0.3;
+const MORN = [OPEN1 + 0.08, 42.02, 42.36]; // three mornings
+const NOTH = T('nothing') - 0.02;
 
 // =====================================================================================================================
 // places (world x; y up is negative)
@@ -80,7 +96,7 @@ const NIK_OUT = 2620; // where Nik's run stops: in the middle of the dealers, by
 // the dealers wait in a loose ring round that spot (two in front, two behind); Nik serves right, left, right, left
 // the dealers stand round the door: a front pair (d 106) and a back pair (d 124), one of each on either side of Nik
 // the tall pair behind Nik (their heads clear his), the short one (d3) and d2 in front on either side
-const DEAL = [{look: 'yd', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 114}, {look: 'd1', x: NIK_OUT + 250, d: 92, side: 1, to: NIK_OUT + 215}, {look: 'd2', x: NIK_OUT + 300, d: 114, side: 1, to: NIK_OUT + 285}] as const; // tall dealer left; on the right the short one in front, the tall one behind him (his face above): Nik lifts the pile to the back one. All left of the hotel's right pillar (x 2910).
+const DEAL = [{look: 'd2', x: NIK_OUT - 200, d: 110, side: -1, to: NIK_OUT - 114}, {look: 'd1', x: NIK_OUT + 250, d: 92, side: 1, to: NIK_OUT + 215}, {look: 'yd', x: NIK_OUT + 300, d: 114, side: 1, to: NIK_OUT + 285}] as const; // tall dealer left; on the right the short one in front, the tall one behind him (his face above): Nik lifts the pile to the back one. All left of the hotel's right pillar (x 2910).
 const TUCK = HANDOFF + 0.3; // the pile changes hands at his chest (right → left)
 const NIKRUN0 = HANDOFF + 0.1, NIK_STEPS = 6, NIK_STEP = 0.14;
 const ARRIVE = NIKRUN0 + NIK_STEPS * NIK_STEP; // on "dealers"
@@ -135,8 +151,8 @@ const KEYS: Key6[] = [
   [24.35, 2290, -900, 0.48, 0.92, 640], // Vik at the top, turning; the dealers on the stair
   [R2.LIFT1 + 0.35, 2250, -1000, 0.5, 0.92, 760], // the doll's house: the model onto the scale above, the last of them climbing below
   [R2.GASP + 0.35, 2385, -1250, 0.62, 0.98, 900], // all of them: the gasp
-  [R2.UPS[1] + 0.15, 2610, -1300, 0.5, 1.4, 1080], // in on the bidders: hands up, one after another
-  [R2.LIPEND - 0.2, 2600, -1300, 0.5, 1.42, 1080], // the nods: not a word to anyone
+  [R2.UPS[1] + 0.15, 2555, -1300, 0.5, 1.4, 1080], // in on the bidders: hands up, one after another
+  [R2.LIPEND - 0.2, 2545, -1300, 0.5, 1.42, 1080], // the nods: not a word to anyone
   [R2.DOUBT0 + 0.55, 2540, -1310, 0.46, 1.5, 900], // d2 holds his letter to the lamp
   [R2.WALK_END + 0.45, 2470, -1300, 0.46, 1.4, 900], // Vik at the table's end; he glances down the stairwell
   [R2.PALM0 + 0.45, 2480, -1300, 0.44, 1.9, 900], // the bribe: both faces, the open palm large between them
@@ -144,7 +160,6 @@ const KEYS: Key6[] = [
   [R2.SLIDE0 - 0.1, 2490, -1270, 0.47, 1.6, 900], // the envelope across the corner, into the palm
   [R2.TIPHAT + 0.3, 2440, -1290, 0.47, 1.35, 900],
   [SC.s4, 2420, -1290, 0.47, 1.3, 900],
-  [SC.s4 + 0.5, 2415, -1290, 0.47, 1.29, 900],
 ];
 const spline = (t: number) => {
   const K = KEYS, n = K.length;
@@ -289,10 +304,12 @@ const coinAt = (t: number, i: number) => {
 // =====================================================================================================================
 // Vik in Part 1: reads (plain suit) → the press → the screen (becomes the official) → the hotel → the stair
 // =====================================================================================================================
-const SEGS: [number, number, number, number][] = [[WALK1, PRESS_AT, 3, 0.27], [STEP2, TRAY_AT, 1, 0.3], [WALK3, SCREEN_AT, 4, 0.24], [WALK4, VSTOP, 4, 0.2], [CLIMB2, TOPX, 9, 0.16], [WALKL, RM.VIK, 3, 0.17], [R2.WALK_END, RM.END, 2, 0.26]];
-const vikGait = (t: number) => gait(t, VX0, SEGS, {who: 'vik'});
+const SEGS: [number, number, number, number][] = [[WALK1, PRESS_AT, 3, 0.27], [STEP2, TRAY_AT, 1, 0.3], [WALK3, SCREEN_AT, 4, 0.24], [WALK4, VSTOP, 4, 0.2], [CLIMB2, TOPX, 9, 0.16], [WALKL, RM.VIK, 3, 0.17], [R2.WALK_END, RM.END, 2, 0.26], [EXIT0, EXITX, 2, 0.2], [DOWN0, FOOTX, DOWN_N, DOWN_S]];
+const vikGait = (t: number) => t >= RUN0 ? gait(t, FOOTX, [[RUN0, BOARDX, RUN_N, RUN_S]], {who: 'vik', run: true, stop: false, deep: true}) : gait(t, VX0, SEGS, {who: 'vik'});
+// his world x: walking / running (the gait), the leap (straight on at his running speed), then carried by the car
+const vikPathX = (t: number) => t < RUN_END ? vikGait(t).x : t < ONBOARD ? BOARDX + RUN_V * (t - RUN_END) : carRear(t) + SEAT + SKID * (1 - Math.exp(-(t - ONBOARD) / 0.08));
 // his plane: the street's (112); behind the stair wall for the climb; the landing behind the stairwell, the table
-const vikD = (t: number) => t < TOPV ? lerp(D_V, D_UP.vikClimb, sm(t, SC.s3 + 0.02, CLIMB + 0.2)) : lerp(D_UP.vikClimb, D_UP.vik, sm(t, TOPV, WALKL + 0.12));
+const vikD = (t: number) => t >= DOWN0 - 0.1 ? (t < RUN0 ? lerp(D_UP.vik, D_UP.vikClimb, sm(t, DOWN0 - 0.1, DOWN0 + 0.08)) : lerp(D_UP.vikClimb, D_V, sm(t, RUN0 - 0.06, RUN0 + 0.02))) : t < TOPV ? lerp(D_V, D_UP.vikClimb, sm(t, SC.s3 + 0.02, CLIMB + 0.2)) : lerp(D_UP.vikClimb, D_UP.vik, sm(t, TOPV, WALKL + 0.12));
 const PALM_P: P = [RM.PALM, RM.TOP - 30], PALM_UP: P = [RM.PALM + 24, RM.TOP - 125]; // the palm: held up between the two faces (asking), then lowered past the table's end (taking) // just past the table's end, at its top (the front rail is lower)
 // Part 2: his face and head (what he looks at, when he smirks), layered on his Part 1 pose
 const vikFace2 = (t: number, frame: number, p: Pose): Pose => {
@@ -315,7 +332,47 @@ const vikFace2 = (t: number, frame: number, p: Pose): Pose => {
     lid: blinks(frame, 6, SC.s3),
   };
 };
-export const vikX = (t: number) => vikGait(t).x;
+export const vikX = (t: number) => vikPathX(t);
+// ---- Part 3a camera: down with him, along the street with the run, onto the train (keys from his own path)
+{
+  const k = (t: number, dx: number, y: number, sy: number, sc: number, h = lens.h): Key6 => [t, vikPathX(t) + dx, y, sy, sc, h];
+  KEYS.push(
+    [EXIT0 + 0.45, 2470, -1180, 0.5, 1.2, 860],
+    [DOWN0 + 0.4, 2280, -700, 0.5, 1.08, 560],
+    [RUN0 + 0.05, 2080, -440, 0.52, 1.05, 300],
+    k(RUN0 + 0.45, 250, -440, 0.52, 1.0), k(RUN0 + 0.85, 280, -450, 0.52, 1.0), k(RUN0 + 1.25, 300, -460, 0.52, 1.0),
+    k(RUN_END + 0.05, 260, -490, 0.52, 1.05),
+    k(ONBOARD + 0.25, 110, -510, 0.5, 1.25),
+    k(SIT1 + 0.2, 40, -480, 0.5, 1.5),
+    k(MORN[0] + 0.15, 30, -480, 0.5, 1.55), k(MORN[1] + 0.15, 30, -480, 0.5, 1.62), k(MORN[2] + 0.15, 30, -470, 0.5, 1.7),
+    k(NOTH + 0.3, 40, -470, 0.5, 1.62), k(SC.shame, 40, -470, 0.5, 1.6), k(SC.shame + 0.4, 40, -470, 0.5, 1.6));
+}
+// Part 3a: his face, and once he leaves the ground, his legs, hips and lean (the leap, the landing, sitting down)
+const vikPart3a = (t: number, frame: number, p: Pose, g: ReturnType<typeof gait>): Pose => {
+  const m = MORN.filter((a) => t >= a - 0.1).length; // which morning (0 = before the first)
+  const m2 = sm(t, MORN[1] - 0.18, MORN[1] + 0.1) * (1 - sm(t, MORN[2] - 0.18, MORN[2] + 0.1)), m3 = sm(t, MORN[2] - 0.18, MORN[2] + 0.1);
+  const worry = sm(t, OPEN1 - 0.1, OPEN1 + 0.15) * (1 - sm(t, NOTH, NOTH + 0.25)), relief = sm(t, NOTH, NOTH + 0.3);
+  const lkF = (q: number): P => q < DOWN0 ? [0.8, 0.3] : q < RUN0 - 0.05 ? [-0.7, 0.5] : q < ONBOARD ? [0.9, 0] : q < PICKP ? [0.7, 0.6]
+    : q < NOTH ? (m <= 1 ? [0.4 * Math.sin(q * 7), 0.5] : m === 2 ? [0.15, 0.35] : [0.5 * Math.sin(q * 9), 0.55]) : [0.15, -0.05];
+  const out: Pose = {
+    look: smoothP(lkF, t), eyes: relief > 0.5 ? 'half' : m === 3 && t < NOTH ? 'half' : 'open', mouth: relief > 0.4 ? 'smirk' : t > ONBOARD - 0.05 && t < ONBOARD + 0.3 ? 'O' : 'rest',
+    browL: {lift: 0.15 + 0.45 * worry, tilt: 10 * worry}, browR: {lift: 0.2 + 0.45 * worry, tilt: 10 * worry},
+    headNod: (p.headNod ?? 0) + 5 * m2 * worry - 4 * relief, headTilt: (p.headTilt ?? 0) + (2 - 7 * m3) * worry + 4 * relief,
+  };
+  if (t < RUN_END) return out;
+  const fl = clamp01((t - RUN_END) / FLIGHT), tuck = Math.sin(Math.PI * fl), k0 = sm(t, RUN_END, RUN_END + 0.08);
+  const fL = g.legs.legL.foot ?? [-16, 0], fR = g.legs.legR.foot ?? [16, 0];
+  const land = t > ONBOARD ? Math.sin(Math.PI * clamp01((t - ONBOARD) / 0.24)) : 0, sitK = sm(t, SIT0, SIT1), onK = sm(t, ONBOARD, SIT1);
+  const ride = t > ONBOARD ? 1 : 0; // the car rocks a little
+  return {
+    ...out,
+    legL: {hip: 0, knee: 0, foot: t < ONBOARD ? [lerp(fL[0], -30, k0), lerp(fL[1], 0, k0) - 75 * tuck] : [lerp(-30, -34, sm(t, ONBOARD, ONBOARD + 0.1)), 0]},
+    legR: {hip: 0, knee: 0, foot: t < ONBOARD ? [lerp(fR[0], 34, k0), lerp(fR[1], 0, k0) - 95 * tuck] : [lerp(34, 38, sm(t, ONBOARD, ONBOARD + 0.1)), 0]},
+    pelvis: t < ONBOARD ? [0, lerp(g.dip, 0, k0) + 22 * tuck] : [-22 * sitK, 46 * land * (1 - sitK) + 112 * sitK + 2 * ride * Math.sin(t * 19)],
+    lean: lerp(g.lean, -3 - 4 * relief + 3 * m2 * worry, onK) + 9 * land + 1.1 * ride * Math.sin(t * 11),
+    spine: lerp(g.spine, 3 - 6 * relief + 4 * m2 * worry, onK),
+  };
+};
 const lever = (t: number) => {
   if (t < PULL0) return 0;
   if (t < PULL1) return ease((t - PULL0) / (PULL1 - PULL0)) * 1.05;
@@ -324,9 +381,15 @@ const lever = (t: number) => {
   return Math.max(0, Math.exp(-5 * q) * Math.cos(9 * q)); // springs back up, a small bounce
 };
 const sheetX = (t: number) => lerp(PRESS - 20, SHEET_END[0], ease((t - (PULL1 - 0.05)) / 0.28));
+// the run: the rig sinks the hips as far as a long stride's feet need (reachFeet), which can jump between frames; so in
+// the run the hips take the most it needs over the neighbouring frames, smoothed (they sink ahead of the stride, never snap)
+const rigNeed = (q: number) => { const g = vikGait(q); const pz = body16('off', {legL: g.legs.legL, legR: g.legs.legR, pelvis: [0, g.dip], turn: g.dir * g.env}); return (pz.pelvis ?? [0, 0])[1]; };
+const runPelvis = (t: number) => { let s = 0, w = 0; for (let i = -4; i <= 4; i++) { let m = -1e9; for (let j = -3; j <= 3; j++) m = Math.max(m, rigNeed(t + (i + j) / 30)); const k = 5 - Math.abs(i); s += m * k; w += k; } return s / w; };
 const vikP1 = (t: number, frame: number) => {
-  const g = vikGait(t), x = g.x;
-  const y = t >= TOPV ? F : x > ST.stairFoot ? stairY(x) : 0; // on the stair, then the room's floor (the landing strip, the table)
+  const g = vikGait(t), x = vikPathX(t);
+  const fl = clamp01((t - RUN_END) / FLIGHT);
+  const y = t >= RUN_END ? (t < ONBOARD ? lerp(0, CAR_FLOOR, ease(fl)) - 80 * Math.sin(Math.PI * fl) : CAR_FLOOR) : t >= RUN0 ? 0 : t >= DOWN0 ? (x > ST.stairFoot ? lerp(F, stairY(x), sm(t, DOWN0, DOWN0 + 0.14)) : 0)
+    : t >= TOPV ? F : x > ST.stairFoot ? stairY(x) : 0; // on the stair, then the room's floor (the landing strip, the table)
   const look = t < SWAPLOOK ? 'plain' : 'off';
   // turn: reading (a little right), walks (side on), at the press (0.2, both hands show), behind the screen (front)
   const turnBase = t < WALK1 ? 0.15 : t < WALK3 - 0.1 ? 0.2 : t < BEHIND ? 0.2 : t < WALK4 - 0.1 ? 0 : t < CLIMB + 0.3 ? 0.3
@@ -335,7 +398,7 @@ const vikP1 = (t: number, frame: number) => {
   // the body turns into a walk over ~0.5 s (the gait's own envelope ramps in 0.18 s: a turn that fast reads as a snap);
   // w = the walk's direction smoothed, so a reversal (the stair's top) turns him through facing us
   let wS = 0; for (let i = -5; i <= 5; i++) { const q = vikGait(t + i * 0.05); wS += (q.dir * q.env) / 11; }
-  const turn = turnBase * (1 - Math.abs(wS)) + wS;
+  const turn0 = turnBase * (1 - Math.abs(wS)) + wS, turn = t > ONBOARD ? lerp(turn0, 0.22, sm(t, ONBOARD, SIT1)) : turn0;
   const lowerK = sm(t, LOWER, LOWER + 0.25), idea = sm(t, IDEA, IDEA + 0.2), fold = sm(t, FOLD, FOLD + 0.18);
   const pullK = t > PULL0 - 0.12 && t < REL + 0.25 ? Math.sin(Math.PI * clamp01((t - PULL0 + 0.12) / (REL + 0.25 - PULL0 + 0.12))) : 0;
   const stampK = t > STAMP - 0.2 && t < STAMP + 0.12 ? Math.sin(Math.PI * clamp01((t - STAMP + 0.2) / 0.32)) : 0;
@@ -343,9 +406,10 @@ const vikP1 = (t: number, frame: number) => {
   const base = person16(look, t, frame, idea > 0.5 && t < WALK3 ? 'smile' : 'idle', turn, {});
   const pose: Pose = {
     ...base, ...g.legs,
-    pelvis: [0, g.dip + 26 * pullK + 14 * stampK],
-    lean: g.lean + al.sway * 0.3 - 10 * pullK + 4 * stampK,
-    spine: g.spine + 6 * stampK - 4 * pullK + 10 * (t < LOWER ? 1 : 1 - lowerK) * (t < WALK1 ? 1 : 0),
+    pelvis: [0, t > RUN0 - 0.2 && t < RUN_END + 0.1 ? lerp(g.dip, runPelvis(t), sm(t, RUN0 - 0.08, RUN0 + 0.06)) : g.dip + 26 * pullK + 14 * stampK],
+    // the run's take-off: he leans into it before the first stride (the gait's own lean ramps in a frame)
+    lean: lerp(g.lean, 12.3, sm(t, RUN0 - 0.35, RUN0 + 0.1) * (1 - sm(t, RUN0 + 0.3, RUN0 + 0.6))) + al.sway * 0.3 - 10 * pullK + 4 * stampK,
+    spine: lerp(g.spine, 6.4, sm(t, RUN0 - 0.35, RUN0 + 0.15) * (1 - sm(t, RUN0 + 0.3, RUN0 + 0.6))) + 6 * stampK - 4 * pullK + 10 * (t < LOWER ? 1 : 1 - lowerK) * (t < WALK1 ? 1 : 0),
     headNod: (base.headNod ?? 0) + g.nod + al.nod + (t < LOWER ? 10 : 0) * (1 - lowerK),
     look: t < LOWER ? [0.15, 0.85] : t < IDEA + 0.3 ? [-0.9, 0.2] : t < WALK1 ? [0.2, 0] : t > PULL0 - 0.3 && t < STAMP + 0.2 ? [0.7, 0.4] : t > HANDOFF - 0.5 && t < HANDOFF + 0.5 ? ((k: number) => [0.7 - 0.1 * k, 0.6 * k] as P)(sm(t, HANDOFF - 0.5, HANDOFF - 0.28) * (1 - sm(t, HANDOFF + 0.25, HANDOFF + 0.47))) : [0.7, 0], // he looks down to Nik and back (eased)
     browR: {lift: 0.2 + 0.5 * idea * (1 - sm(t, WALK1 + 0.4, WALK1 + 0.8)), tilt: -12}, browL: {lift: 0.15, tilt: -6},
@@ -353,13 +417,21 @@ const vikP1 = (t: number, frame: number) => {
     lid: blinks(frame, 4),
   };
   if (t > SC.s3) Object.assign(pose, vikFace2(t, frame, pose));
+  if (t > EXIT0 - 0.3) Object.assign(pose, vikPart3a(t, frame, pose, g));
   const pz = body16(look, pose);
+  if (process.env.DBGV && REC16.on) console.log('DBGV', (t * 30).toFixed(0), 'x', x.toFixed(1), 'u', g.u.toFixed(3), 'dip', g.dip.toFixed(1), 'lean', (pose.lean ?? 0).toFixed(1), 'spine', (pose.spine ?? 0).toFixed(1), 'pel', JSON.stringify(pz.pelvis), 'lift', pz.lift, 'head', headAt(look, pz, x).map((q) => q.toFixed(0)).join(','), 'feet', JSON.stringify([pose.legL?.foot, pose.legR?.foot].map((f) => f?.map((q) => Math.round(q)))));
   // ---- the hands: ONE continuous path each (motion17 chain): every key eases from where the hand is to a live target
-  const free = (side: -1 | 1): Arm => { const a = gaitArm(g, side, 1 - 0.72 * sm(t, CLIMB2 - 0.3, CLIMB2) * (1 - sm(t, ATTABLE + 0.1, ATTABLE + 0.4))); return t > SC.s3 ? {...a, sh: a.sh + 2.5 * Math.sin(t * 1.7 + side), el: a.el + 3 * Math.sin(t * 1.3 + side)} : a; }; // walking swing (small on the stair), or hanging still (continuous in g.env)
+  const free = (side: -1 | 1): Arm => { const a = gaitArm(g, side, (1 - 0.72 * sm(t, CLIMB2 - 0.3, CLIMB2) * (1 - sm(t, ATTABLE + 0.1, ATTABLE + 0.4))) * (1 - 0.65 * sm(t, EXIT0 - 0.1, EXIT0 + 0.3) * (1 - sm(t, RUN0 - 0.05, RUN0 + 0.4))) * (1 - 0.5 * sm(t, RUN0 + 0.1, RUN0 + 0.5)) * (t > RUN0 - 0.1 ? lerp(0.25, 1, sm(t, RUN0, RUN0 + 0.85)) : 1)); if (t > RUN0 - 0.1 && t < RUN0 + 0.7) a.el = lerp(10, a.el, sm(t, RUN0 - 0.05, RUN0 + 0.5)); return t > SC.s3 ? {...a, sh: a.sh + 2.5 * Math.sin(t * 1.7 + side), el: a.el + 3 * Math.sin(t * 1.3 + side)} : a; }; // walking swing (small on the stair), or hanging still (continuous in g.env)
   const freeHand = (side: -1 | 1): P => handAt(look, {...pz, [side < 0 ? 'armL' : 'armR']: free(side)}, x, side).p;
   const W = (p: P): P => [p[0], p[1] - y]; // world → his local y (on the stair)
   const ch = chestAt(look, pz, x, 20), head = headAt(look, pz, x), RV = SPEC.vik.headR;
   const outL = (): P => { const q = shoulderAt(look, pz, x, -1), L = SPEC.vik.upper + SPEC.vik.fore; return [q[0] - 0.93 * L, q[1] + 0.25 * L]; }; // round the outside, not past the shoulder
+  // Part 3a: the folded paper on the bench (it rides with the car); the open paper's edges for each morning
+  const benchP = (): P => [carRear(t) + SEAT + SKID + 150, -BENCH_SEAT - 26];
+  const paperH = (i: number, side: -1 | 1): P => {
+    const c: P = i === 0 ? [x + 6, ch[1] + 70] : i === 1 ? [x + 6, head[1] + 128] : i === 2 ? [x + 34, ch[1] + 96] : [x + 14, ch[1] + 150];
+    return outFrom(look, pz, x, side, [c[0] + side * PAPER_HW, c[1] + (i === 2 ? side * 14 : 0)]);
+  };
   // the room's table items are drawn on the table's plane: a hand reaches the spot that covers them on screen
   const vd = vikD(t), tabl = (p: P): P => { const q = reproj(camP1(t), [p[0], F + p[1]], R2.D_TABLE, vd); return [q[0], q[1] - y]; };
   const topG = (): P => { const q = R2.piece(t, 'up').p; return [q[0], q[1] - 60]; }; // fingers round the top piece's waist
@@ -394,6 +466,12 @@ const vikP1 = (t: number, frame: number) => {
     {t: R2.CASH0 + 0.24, d: 0.01, to: () => tabl(PALM_P)},
     {t: R2.POCKET - 0.1, d: 0.36, to: () => [ch[0] + 6, ch[1] + 10]}, // the envelope into his coat
     {t: R2.POCKET + 0.32, d: 0.4, to: () => freeHand(1), free: true},
+    // ---- Part 3a: sitting down, the hand finds the paper on the bench; then the paper, two hands, each morning
+    {t: SIT0 - 0.02, d: PICKP - SIT0 + 0.02, to: benchP},
+    {t: PICKP + 0.02, d: 0.3, to: () => paperH(0, 1)},
+    {t: MORN[1] - 0.2, d: 0.3, to: () => paperH(1, 1)},
+    {t: MORN[2] - 0.2, d: 0.3, to: () => paperH(2, 1)},
+    {t: NOTH + 0.02, d: 0.45, to: () => paperH(3, 1)},
   ];
   const holdR = (t > PULL0 - 0.02 && t < REL) || (t > ST_ON && t < ST_OFF) || (t > CAP && t < CAP + 0.04) || (t > HG && t < HG + 0.04) || (t > R2.LIFT1 && t < R2.PUT1 + 0.06) || (t > R2.PALM0 + 0.3 && t < R2.POCKET - 0.1);
   const cR = chain(t, readR, keysR), qR = keysR[cR.last];
@@ -425,7 +503,12 @@ const vikP1 = (t: number, frame: number) => {
     {t: R2.LIP0 - 0.1, d: 0.36, to: () => { const q = shoulderAt(look, pz, x, -1); return [q[0] - 105, head[1] + RV * 0.6]; }, via: outL}, // the finger up again: not a word to anyone
     {t: R2.LIPEND + 0.12, d: 0.44, to: () => freeHand(-1), via: outL, free: true},
     {t: R2.TIPHAT - 0.16, d: 0.6, to: () => outFrom(look, pz, x, -1, [head[0] - 8, head[1] - RV * 0.8]), via: outL}, // he paid: Vik touches his hat's brim
-    {t: R2.TIPHAT + 0.42, d: 0.46, to: () => freeHand(-1), via: outL, free: true},
+    {t: R2.TIPHAT + 0.4, d: 0.4, to: () => freeHand(-1), via: outL, free: true},
+    // ---- Part 3a: the left hand takes the paper's other edge as it opens
+    {t: OPEN0, d: 0.3, to: () => paperH(0, -1)},
+    {t: MORN[1] - 0.17, d: 0.3, to: () => paperH(1, -1)},
+    {t: MORN[2] - 0.17, d: 0.3, to: () => paperH(2, -1)},
+    {t: NOTH + 0.05, d: 0.45, to: () => paperH(3, -1)},
   ];
   const holdL = (t > FOLD + 0.22 && t < PUT0 + 0.3) || (t > PICK && t < PICK + 0.02) || (t > HANDOFF - 0.04 && t < HANDOFF + 0.04) || (t > R2.LIFT1 && t < R2.PUT2 + 0.06);
   const cL = chain(t, [rh[0] - 200, rh[1]], keysL), qL = keysL[cL.last];
@@ -434,8 +517,10 @@ const vikP1 = (t: number, frame: number) => {
   pz.armL = qL?.free && cL.k >= 1 ? free(-1) : gripL();
   const hasPile = t > PICK && t < HANDOFF;
   const hat = look === 'off' ? t > HAT1 : t < CAP + 0.02;
-  return {x, y, d: vd, look, pz, hasPile, paper: t < FOLD + 0.24, paperL: t >= FOLD + 0.24 && t < PUT0 + 0.3, pocket: sm(t, PUT0 + 0.1, PUT0 + 0.3), fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
+  const hands = [handAt(look, pz, x, -1).p, handAt(look, pz, x, 1).p] as const;
+  return {x, y, d: vd, look, pz, hands, hasPile, paper: t < FOLD + 0.24, paperL: t >= FOLD + 0.24 && t < PUT0 + 0.3, pocket: sm(t, PUT0 + 0.1, PUT0 + 0.3), fold, hat, up: (s: -1 | 1) => upr(look, pz, x, s)};
 };
+const PAPER_HW = 125; // half the open paper's width (his hands at its edges)
 const handleRest = (t: number): P => reproj(camP1(t), [STAMP_REST[0], STAMP_REST[1] - 96], D_ITEMS, D_V);
 
 // =====================================================================================================================
@@ -575,16 +660,16 @@ const dealer3 = (t: number, frame: number) => {
 // Part 2: the way up. [lobby walk to the stair's foot, the climb, the landing walk to their spot]; d1 is short (runs)
 type Up = {walk: [number, number, number, boolean?]; climb: [number, number, number]; land: [number, number, number]; dUp: number};
 const UP: Up[] = [
-  {walk: [22.35, 4, 0.3], climb: [23.6, 9, 0.18], land: [25.25, 2, 0.28], dUp: 125}, // yd: first up behind Vik, furthest along
+  {walk: [22.35, 4, 0.3], climb: [23.6, 9, 0.18], land: [25.25, 2, 0.28], dUp: 125}, // d2: first up behind Vik, furthest along
   {walk: [21.95, 16, 0.13], climb: [24.05, 12, 0.15], land: [25.88, 5, 0.15], dUp: 115}, // d1
-  {walk: [23.75, 5, 0.26], climb: [25.15, 9, 0.165], land: [26.67, 1, 0.28], dUp: 117}, // d2: last up, nearest the table: the doubter
+  {walk: [23.75, 5, 0.26], climb: [25.15, 9, 0.165], land: [26.67, 1, 0.28], dUp: 117}, // yd (the young dealer of frame 0): last up, nearest the table: the doubter
 ];
 const dealerGait = (i: number, t: number) => {
   const q = DEAL[i], u = UP[i], who = whoOf16(q.look), got = ARRIVE + GIVE[i];
   const segs: [number, number, number, number][] = [[got - 0.62, q.to, 2, 0.26], [u.walk[0], ST.stairFoot, u.walk[1], u.walk[2]]];
   const g0 = gait(t, q.x, segs, {who, run: t < u.climb[0] && t > u.walk[0] && Boolean(u.walk[3])});
   if (t < u.climb[0]) return {g: g0, y: 0, phase: 0};
-  const extra: [number, number, number, number][] = q.look === 'd2' ? [[R2.CASH0 + 0.1, RM.SPOT.d2 - 60, 1, 0.3], [R2.TAKE + 0.35, RM.SPOT.d2, 1, 0.3]] : []; // the doubter: a step to the table's end with the cash, and back
+  const extra: [number, number, number, number][] = q.look === 'yd' ? [[R2.CASH0 + 0.1, RM.SPOT.yd - 60, 1, 0.3], [R2.TAKE + 0.35, RM.SPOT.yd, 1, 0.3]] : []; // the doubter: a step to the table's end with the cash, and back
   const g1 = gait(t, ST.stairFoot, [[u.climb[0], TOPX, u.climb[1], u.climb[2]], [u.land[0], RM.SPOT[q.look], u.land[1], u.land[2]], ...extra], {who});
   return {g: g1, y: stairY(g1.x), phase: t < u.land[0] ? 1 : 2};
 };
@@ -669,6 +754,12 @@ export const scenePart1 = (t: number, frame: number): R17 => {
       <Prop16 x={0} d={TD - 2} name="pier" lit={false}><path d={rrectD(-7200, -150, 7340, 150, 6)} fill={C17P.stoneDk} /><path d={rrectD(-7200, -150, 7340, 18, 6)} fill={C17P.stone} /></Prop16>
       {street({id: 'p1', lever: lev, screenStand: {hat: t < HG + 0.02, cane: false}, table: false})}
       {roomProps(t, {env: ds[2].env?.drop ?? null})}
+      {t > RUN0 - 0.5 ? <>{railsEl(4980, 22000)}{countryEls(t, sm(t, MORN[0] - 0.1, MORN[1]), vikPathX(42.3) + 400, 1 - sm(t, MORN[0] - 0.1, MORN[1] - 0.1))}{trainEls(carRear(t), carRear(t) - carRear(TR0), t, carV(t), 'p1')}</> : null}
+      {t > RUN0 - 0.5 ? (() => { const [hl, hr] = v.hands, open = sm(t, OPEN0, OPEN1), held = sm(t, PICKP - 0.02, PICKP + 0.02);
+        const a = hr[0] - hl[0], b = hr[1] - hl[1], dist = Math.hypot(a, b);
+        const bench: P = [carRear(t) + SEAT + SKID + 150, CAR_FLOOR - BENCH_SEAT - 18], inHand: P = [lerp(hr[0], (hl[0] + hr[0]) / 2, open), lerp(hr[1], (hl[1] + hr[1]) / 2, open) + v.y];
+        const p: P = [lerp(bench[0], inHand[0], held), lerp(bench[1], inHand[1], held)], w = (lerp(150 * 0.475, dist + 40, open)) / (0.3 + 0.7 * open);
+        return <Prop16 x={p[0]} y={p[1]} d={lerp(113, v.d - 0.6, held)} name="paperV" lit={false}><g transform={`rotate(${(Math.atan2(b, a) * 180) / Math.PI * open}) scale(1 ${lerp(0.35, 1, sm(t, PICKP, PICKP + 0.2))})`}><Paper17 w={w} open={open} /></g></Prop16>; })() : null}
       <Cast16 look="d3" x={d3.x} y={F} d={D_UP.d3} name="d3" pose={d3.pz} ready holdL={<Held up={d3.up(-1)} skin={skinOf('d3')} dy={20}><GovLetter w={60} /></Held>} />
       {/* the painter's cradle, pots, and the flakes */}
       <Prop16 x={PX} y={PY} d={PD - 2} name="cradle"><Cradle L={1400} /></Prop16>
@@ -703,8 +794,8 @@ export const scenePart1 = (t: number, frame: number): R17 => {
       {ds.map((q, i) => <Cast16 key={i} look={DEAL[i].look} x={q.x} y={q.y} d={q.d} name={DEAL[i].look} pose={q.pz} ready {...{[q.side < 0 ? 'holdR' : 'holdL']: q.env?.held ? <Held up={q.up(-q.side as -1 | 1)} skin={skinOf(DEAL[i].look)} dx={10}><CashEnvelope w={110} /></Held> : undefined}} {...{[q.side < 0 ? 'holdL' : 'holdR']: q.got ? <Held up={q.up(q.side)} skin={skinOf(DEAL[i].look)} dy={20}><GovLetter w={60} /></Held> : undefined}} />)}
     </Z>
   );
-  return {world: 'champ', light: 'morning', cam, body, fg: <Seasons t={t} />};
+  return {world: 'champ', light: 'morning', cam, body, fg: <><Seasons t={t} /><Mornings t={t} at={MORN} w={W} h={H} /></>};
 };
 export const _p1 = {vikGait, SCREEN_AT, TRAY_AT, LEV, Hand: null as unknown as Hand2, HANDOFF, D_ACT};
 // QA: the contact moments of Part 1 after scene 1, [time, duration]
-export const HITS_P1: [number, number][] = [[PULL1, 0.2], [STAMP, 0.22], [STK[0] + 0.12, 0.12], [STK[1] + 0.12, 0.12]]; // + the scraper biting the iron
+export const HITS_P1: [number, number][] = [[RUN_END, 0.12], [ONBOARD, 0.26], [PULL1, 0.2], [STAMP, 0.22], [STK[0] + 0.12, 0.12], [STK[1] + 0.12, 0.12]]; // + the scraper biting the iron

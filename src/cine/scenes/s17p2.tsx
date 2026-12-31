@@ -7,7 +7,7 @@
 //   dealer who was already waiting (d3, d 127).
 //   RIGHT of the stairwell: the landing, where the three dealers from the street stop in the order they come up (the
 //   first goes furthest: yd, then d1, then d2), so nobody walks past anybody.
-// The doubter is d2: the last one up, nearest the table and its lamp. Vik walks along the landing behind the stairwell
+// The doubter is yd (the young dealer who hugs the key in frame 0): the last one up, nearest the table and its lamp. Vik walks along the landing behind the stairwell
 // (d 122, over a strip of floor drawn there) from the stair's top to his place.
 import React from 'react';
 import {P, rrectD} from '../../flatgeo/style';
@@ -25,7 +25,7 @@ export const RM = {
   MX: 2105, SCX: 2190, LX: 2315, // the model tower, the scale, the lamp (lighting the faces at the table's end)
   PALM: 2488, // Vik's open palm: just past the table's end, below its top
   D3X: 1860, // the dealer who was already waiting
-  SPOT: {yd: 2875, d1: 2770, d2: 2625} as Record<string, number>, // the landing, right of the stairwell
+  SPOT: {d2: 2815, d1: 2765, yd: 2625} as Record<string, number>, // the landing, right of the stairwell
 };
 export const D_TABLE = 104, D_DARK = 100, D_GLOW = 99, D_STRIP = 124;
 export const D_UP = {vik: 124, d3: 127, climb: 114.5, vikClimb: 119} as const; // the climbers are behind the stair wall (113)
@@ -70,14 +70,15 @@ const ModelLegs: React.FC = () => {
   const w = 62, h = LEGH;
   return <g><path d={`M ${-w} 0 Q ${-w * 0.6} ${-h * 0.5} ${-w * 0.5} ${-h} L ${w * 0.5} ${-h} Q ${w * 0.6} ${-h * 0.5} ${w} 0 L ${w * 0.62} 0 Q 0 ${-h * 0.75} ${-w * 0.62} 0 Z`} fill={BR} /><path d={rrectD(-w * 0.62, -h - 8, w * 1.24, 10, 2)} fill={BRD} /></g>;
 };
-const ModelTop: React.FC = () => {
+export const ModelTop: React.FC = () => {
   const b = 31, h = 260 * MS * 10 * 0.95;
   return <g><path d={`M ${-b} ${-LEGH} Q ${-b * 0.4} ${-LEGH - h * 0.45} -3 ${-LEGH - h} L 3 ${-LEGH - h} Q ${b * 0.4} ${-LEGH - h * 0.45} ${b} ${-LEGH} Z`} fill={BR} /><path d={rrectD(-b * 0.75, -LEGH - h * 0.42, b * 1.5, 8, 2)} fill={BRD} /><path d={rrectD(-6, -LEGH - h * 0.85, 12, 8, 2)} fill={BRD} /></g>;
 };
 
 // ---------- the table, everything on it, the room's light (Z children: plain functions) ----------
 // env: the cash envelope on the table (local point) when it is not in a hand
-export const roomProps = (t: number, o: {env?: P | null}) => {
+// o.day (opt-in, Part 3): the same room by bright day (no veil, the lamp off); o.noTop: the model's top piece is in someone's hand
+export const roomProps = (t: number, o: {env?: P | null; day?: boolean; noTop?: boolean}) => {
   const up = piece(t, 'up'), lg = piece(t, 'legs');
   const w = RM.X1 - RM.X0, cx = (RM.X0 + RM.X1) / 2;
   return (
@@ -89,12 +90,12 @@ export const roomProps = (t: number, o: {env?: P | null}) => {
         <path d={rrectD(RM.MX - 60, RM.TOP - 24, 120, 24, 4)} fill={C17P.woodDk} />
         <g transform={`translate(${RM.SCX} ${RM.TOP}) scale(${SCK})`}><Scale17 v={scaleV(t)} /></g>
         <g transform={`translate(${lg.p[0]} ${lg.p[1]})`}><ModelLegs /></g>
-        <g transform={`translate(${up.p[0]} ${up.p[1] + LEGH})`}><ModelTop /></g>
+        {o.noTop ? null : <g transform={`translate(${up.p[0]} ${up.p[1] + LEGH})`}><ModelTop /></g>}
         <g transform={`translate(${RM.LX} ${RM.TOP}) scale(0.62)`}><TableLamp /></g>
         {o.env ? <g transform={`translate(${o.env[0]} ${o.env[1]})`}><CashEnvelope w={110} /></g> : null}
       </Prop16>
       {/* the room is dim (the curtains drawn), lit by the one low lamp: a dark veil with a hole of light round the lamp */}
-      <Prop16 x={0} y={F} d={D_DARK} name="dark" lit={false}>
+      {o.day ? null : <><Prop16 x={0} y={F} d={D_DARK} name="dark" lit={false}>
         <defs>
           <radialGradient id="roomDark17" cx={RM.LX} cy={RM.TOP - 60} r={900} gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#0E2A26" stopOpacity={0} /><stop offset="0.22" stopColor="#0E2A26" stopOpacity={0.1} /><stop offset="0.5" stopColor="#0E2A26" stopOpacity={0.42} /><stop offset="0.8" stopColor="#0B2320" stopOpacity={0.62} /><stop offset="1" stopColor="#0B2320" stopOpacity={0.7} />
@@ -102,7 +103,7 @@ export const roomProps = (t: number, o: {env?: P | null}) => {
         </defs>
         <path d={rrectD(ST.hotL + 40, ST.ceilY - F, ST.hotR - ST.hotL - 80, -(ST.ceilY - F) - 14, 0)} fill="url(#roomDark17)" />
       </Prop16>
-      <Prop16 x={RM.LX} y={F + RM.TOP - 100} d={D_GLOW} name="glow" lit={false}><LampGlow id="glow17r" r={620} o={0.46} /></Prop16>
+      <Prop16 x={RM.LX} y={F + RM.TOP - 100} d={D_GLOW} name="glow" lit={false}><LampGlow id="glow17r" r={620} o={0.46} /></Prop16></>}
     </>
   );
 };

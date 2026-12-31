@@ -11,7 +11,7 @@ const c01 = (x: number) => Math.max(0, Math.min(1, x));
 const ss = (k: number) => { const x = c01(k); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 export type Seg = [number, number, number, number?]; // [t0, x1, steps, s per step]
-export type GaitO = {who?: Who; run?: boolean; w?: number; stop?: boolean}; // stop: false = still at full speed at the end
+export type GaitO = {who?: Who; run?: boolean; w?: number; stop?: boolean; deep?: boolean}; // stop: false = still at full speed at the end; deep (opt-in, #17): a long run stride crouches the hips by what the legs need to reach (default off: unchanged)
 export const legLen = (who: Who) => SPEC[who].thigh + SPEC[who].shin;
 // how many steps this distance needs for this character (a natural walk step is 0.68 of the leg, a run step 1.9)
 export const stepsFor = (who: Who, dist: number, run = false) => Math.max(1, Math.round(Math.abs(dist) / (legLen(who) * (run ? 1.9 : 0.68))));
@@ -59,7 +59,7 @@ export const gait = (t: number, x0: number, segs: Seg[], o: GaitO = {}) => {
   const A = foot(0), B = foot(1), body = u * step;
   const half = Math.min(0.94 * L, s * step), need = L - Math.sqrt(L * L - half * half); // a long step needs lower hips
   const c = Math.sin(Math.PI * u) ** 2; // 0 = legs passing, 1 = contact
-  const dip = env * (run ? 0.09 * L * (1 - c) - 0.05 * L * c + 0.05 * L : 0.012 * L + need * lerp(0.2, 0.8, c));
+  const dip = env * (run ? 0.09 * L * (1 - c) - 0.05 * L * c + 0.05 * L + (o.deep ? need * ss((t - t0) / 0.45) : 0) : 0.012 * L + need * lerp(0.2, 0.8, c));
   const leg = (q: {x: number; y: number; pitch: number}): Leg => ({hip: 0, knee: 0, foot: [dir * (q.x - body), q.y] as P, pitch: dir * q.pitch});
   // swing: +1 = leg L is forward (contact), -1 = leg R forward. The arms go the other way.
   const swing = Math.sin(Math.PI * u) * env, x = from + dir * body;

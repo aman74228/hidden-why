@@ -14,12 +14,13 @@ import {Layers17} from './kit17';
 import {CAP_AT, FRAME, FRAMES, SC, SceneId, T, WORDS, clamp01, sceneAt} from './plan17';
 import {R17, scene1} from './s17a';
 import {scenePart1} from './s17p1';
-import {scene2, scene4, sceneShame, scene5, scene6, scene7, sceneLoop} from './s17b';
+import {scenePart3} from './s17p3';
+import {scene6, scene7, sceneLoop} from './s17b';
 
 export {FRAMES as FRAMES17};
 const run = (id: SceneId, t: number, frame: number): R17 =>
-  id === 's1' ? scene1(t, frame) : id === 's2' || id === 's3' ? scenePart1(t, frame) : id === 's4' ? scene4(t, frame)
-    : id === 'shame' ? sceneShame(t, frame) : id === 's5' ? scene5(t, frame) : id === 's6' ? scene6(t, frame) : id === 's7' ? scene7(t, frame) : sceneLoop(t, frame);
+  id === 's1' ? scene1(t, frame) : id === 's2' || id === 's3' || id === 's4' ? scenePart1(t, frame)
+    : id === 'shame' || id === 's5' ? scenePart3(t, frame) : id === 's6' ? scene6(t, frame) : id === 's7' ? scene7(t, frame) : sceneLoop(t, frame);
 
 export const SceneView17: React.FC<{id: SceneId; t: number; frame: number; rec?: boolean}> = ({id, t, frame, rec = true}) => {
   const was = REC16.on;

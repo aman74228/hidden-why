@@ -25,3 +25,6 @@ out/p1/*.log
 out/p2/*.mp4
 out/p2/*.log
 out/p2/fr/
+out/p3/*.mp4
+out/p3/*.log
+out/p3/fr/
